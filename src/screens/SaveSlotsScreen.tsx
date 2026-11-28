@@ -5,7 +5,8 @@ import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { DEFAULT_CHARACTER_ID, STORY_CHARACTERS } from '@/game/story/characters';
-import { useUnlockedCharacters } from '@/game/state/profileState';
+import { buyFighter, useRoster, useRosterEarned } from '@/game/state/rosterState';
+import { fighterPrice } from '@/game/state/rosterPricing';
 import { CharacterInfoPanel } from '@/game/menu/CharacterInfoPanel';
 import { DifficultyPicker } from '@/game/menu/DifficultyPicker';
 import { DIFFICULTY_PARAMS, type Difficulty } from '@/game/state/difficulty';
@@ -50,7 +51,9 @@ export function SaveSlotsScreen() {
   const [name, setName] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [characterId, setCharacterId] = useState(DEFAULT_CHARACTER_ID);
-  const unlockedCharacters = useUnlockedCharacters();
+  // O desbloqueio é o MESMO do Versus (rosterState): liberar na história, depois comprar com diamantes. Comprado vale nos dois modos.
+  const unlockedCharacters: string[] = useRoster();
+  const earnedCharacters: string[] = useRosterEarned();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
@@ -114,6 +117,10 @@ export function SaveSlotsScreen() {
           title={t('char_select_title')}
           tagText={t('char_select_tag')}
           unlocked={keys}
+          earned={earnedCharacters as CharacterKey[]}
+          diamonds={account.diamonds}
+          priceOf={fighterPrice}
+          onBuy={(k) => buyFighter(k).ok}
           entries={storyEntries()}
           initialP1={characterId as CharacterKey}
           initialP2={characterId as CharacterKey}

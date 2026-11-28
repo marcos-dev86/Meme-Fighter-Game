@@ -15,6 +15,9 @@ export const STRINGS_EXTRAS01: Record<Lang, Record<string, string>> = {
     char_select_btn: 'SELECIONAR PERSONAGEM',
     char_select_title: 'ESCOLHA O PERSONAGEM DA HISTÓRIA',
     char_select_tag: 'HISTÓRIA',
+    char_unlock_boss: 'Derrote {boss} na história para liberar a compra.',
+    char_unlock_tower: 'Suba até o andar {floor} da Torre para liberar a compra.',
+    char_unlock_buy: 'Liberado! Compre por {price} 💎 na seleção de personagem.',
   },
   en: {
     slots_buy_title: 'ONE MORE WORLD',
@@ -29,6 +32,9 @@ export const STRINGS_EXTRAS01: Record<Lang, Record<string, string>> = {
     char_select_btn: 'SELECT CHARACTER',
     char_select_title: 'CHOOSE THE STORY CHARACTER',
     char_select_tag: 'STORY',
+    char_unlock_boss: 'Defeat {boss} in the story to unlock it for purchase.',
+    char_unlock_tower: 'Reach floor {floor} of the Tower to unlock it for purchase.',
+    char_unlock_buy: 'Unlocked! Buy it for {price} 💎 on the character select.',
   },
   es: {
     slots_buy_title: 'UN MUNDO MÁS',
@@ -43,6 +49,9 @@ export const STRINGS_EXTRAS01: Record<Lang, Record<string, string>> = {
     char_select_btn: 'SELECCIONAR PERSONAJE',
     char_select_title: 'ELIGE EL PERSONAJE DE LA HISTORIA',
     char_select_tag: 'HISTORIA',
+    char_unlock_boss: 'Derrota a {boss} en la historia para poder comprarlo.',
+    char_unlock_tower: 'Llega al piso {floor} de la Torre para poder comprarlo.',
+    char_unlock_buy: '¡Liberado! Cómpralo por {price} 💎 en la selección de personaje.',
   },
   fr: {
     slots_buy_title: 'UN MONDE DE PLUS',
@@ -57,6 +66,9 @@ export const STRINGS_EXTRAS01: Record<Lang, Record<string, string>> = {
     char_select_btn: 'CHOISIR UN PERSONNAGE',
     char_select_title: "CHOISISSEZ LE PERSONNAGE DE L'HISTOIRE",
     char_select_tag: 'HISTOIRE',
+    char_unlock_boss: "Battez {boss} dans l'histoire pour pouvoir l'acheter.",
+    char_unlock_tower: "Atteignez l'étage {floor} de la Tour pour pouvoir l'acheter.",
+    char_unlock_buy: 'Débloqué ! Achetez-le pour {price} 💎 dans la sélection de personnage.',
   },
   ja: {
     slots_buy_title: 'ワールドを追加',
@@ -71,5 +83,8 @@ export const STRINGS_EXTRAS01: Record<Lang, Record<string, string>> = {
     char_select_btn: 'キャラクター選択',
     char_select_title: 'ストーリーのキャラクターを選ぶ',
     char_select_tag: 'ストーリー',
+    char_unlock_boss: 'ストーリーで{boss}を倒すと購入できるようになります。',
+    char_unlock_tower: 'タワーの{floor}階に到達すると購入できるようになります。',
+    char_unlock_buy: '解放済み！キャラクター選択で{price} 💎 で購入できます。',
   },
 };

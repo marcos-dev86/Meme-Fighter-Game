@@ -15,7 +15,7 @@ export const STRINGS_URGENTE2: Record<Lang, Record<string, string>> = {
     chill_tip_5: "Dica: no cassino a casa sempre leva cerca de 5%. Aposte só o que você pode perder.",
     chill_tip_6: "Dica: quanto mais rara a arma, mais forte ela bate. Espada rara pode congelar, martelo raro atordoa e machado épico queima.",
     chill_tip_7: "Dica: todo chefe muda de padrão quando chega na metade da vida. Aguenta firme e se prepara.",
-    chill_tip_8: "Dica: ao vencer um chefe pela primeira vez, às vezes um lutador novo é liberado no VERSUS.",
+    chill_tip_8: "Dica: ao vencer um chefe pela primeira vez, às vezes um lutador novo é liberado para compra (vale no VERSUS e no modo história).",
     // Troll Face (pegadinhas perto dos barcos)
     troll_a1: "Psiu! A passagem do barco hoje é de graça. É só me entregar 50 moedas antes.",
     troll_a2: "...Espera. Se é de graça, por que eu cobraria? Ah. Pois é.",

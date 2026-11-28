@@ -7,7 +7,6 @@ import { noteIslandVisit, noteMissionDone } from '@/game/account/accountState';
 import { allLorePiecesFound } from './loreState';
 import { getStoryCharacter } from '@/game/story/characters';
 import { setAbilityCharacter } from '@/game/story/abilities';
-import { unlockCharacters } from './profileState';
 import type { ChainStep, MissionDef, MissionType } from '@/game/story/missionTypes';
 import { MISSIONS_ALL } from '@/game/story/allMissions';
 
@@ -238,7 +237,6 @@ function complete(def: MissionDef) {
   if (def.reward?.cosmetic) grantCosmetic(def.reward.cosmetic);
   if (def.reward?.armor) giveArmor(def.reward.armor);
   if (def.reward?.flag) setFlag(def.reward.flag);
-  if (def.final) unlockCharacters(getStoryCharacter(characterId).unlocks);
   // Diamond Meme é da CONTA (vale em qualquer save); zerar a história também registra a conquista do personagem.
   const diamonds = noteMissionDone(!!def.final, characterId);
   completionListeners.forEach((fn) => fn(def, { coins, items, xp, diamonds }));

@@ -32,7 +32,7 @@ const BAG = require('../../../src/game/items/bagRuntime.ts');
 const { ICON_SOURCES } = require('../../../src/game/ui/iconRegistry.ts');
 
 const NO_DASH = /[–—]/;
-const NEW = ['gadigago', 'orc'];
+const NEW = ['gadigago', 'orc', 'soldier', 'dogking'];
 const fighter = (k) => createFighter(k, 1);
 const readDir = (p) => fs.readdirSync(new URL(`../../../${p}`, import.meta.url));
 
@@ -128,7 +128,9 @@ describe('aprender habilidades (nível, pontos, dependências)', () => {
     assert.equal(SKI.treeFor('gadigago').character, 'gadigago');
     assert.equal(SKI.treeFor('orc').character, 'orc');
     assert.equal(SKI.treeFor('dogge').character, 'dogge');
-    assert.equal(SKI.treeFor('soldier').character, 'dogge', 'personagem sem árvore própria ainda cai na do Dogge');
+    assert.equal(SKI.treeFor('soldier').character, 'soldier');
+    assert.equal(SKI.treeFor('dogking').character, 'dogking');
+    assert.equal(SKI.treeFor('tank').character, 'dogge', 'personagem sem árvore própria ainda cai na do Dogge');
   });
 });
 
@@ -189,16 +191,16 @@ describe('as duas habilidades principais: Versus x Exploração', () => {
 });
 
 describe('supremas', () => {
-  it('catálogo: duas supremas, ícones existentes, textos em 5 idiomas sem travessão, mecânica e uso descritos', () => {
-    assert.deepEqual(Object.keys(SUP.SUPREMES).sort(), ['ordem_recusada', 'trofeu_revanche']);
+  it('catálogo: quatro supremas, ícones existentes, textos em 5 idiomas sem travessão, mecânica e uso descritos', () => {
+    assert.deepEqual(Object.keys(SUP.SUPREMES).sort(), ['matilha_real', 'ordem_recusada', 'trofeu_revanche', 'veredito_marcial']);
     for (const s of Object.values(SUP.SUPREMES)) {
       assert.ok(ICON_SOURCES[s.icon], s.id);
       for (const f of ['name', 'desc', 'usage']) {
         assert.equal(s[f].length, 5);
-        for (const t of s[f]) { assert.ok(t.length > 5); assert.ok(!NO_DASH.test(t), `${s.id}.${f}`); }
+        for (const t of s[f]) { assert.ok(t.length > (f === 'name' ? 2 : 5)); assert.ok(!NO_DASH.test(t), `${s.id}.${f}`); }
       }
     }
-    assert.notEqual(SUP.SUPREMES.trofeu_revanche.icon, SUP.SUPREMES.ordem_recusada.icon);
+    assert.equal(new Set(Object.values(SUP.SUPREMES).map((s) => s.icon)).size, 4);
   });
   it('attachSupreme é idempotente e não liga suprema inexistente', () => {
     const f = fighter('gadigago');
@@ -287,11 +289,11 @@ describe('supremas', () => {
     g.health = g.maxHealth * 0.1;
     assert.deepEqual(SUP.supremeAfterDamaged(g, { dealt: 5, blocked: false }), []);
   });
-  it('o HUD de combo só existe para o Troféu da Revanche', () => {
+  it('o HUD de contador existe para o Troféu, o Veredito e a Matilha (não para a Ordem Recusada)', () => {
     const g = fighter('gadigago'), o = fighter('orc');
     SUP.attachSupreme(g, 'trofeu_revanche');
     SUP.attachSupreme(o, 'ordem_recusada');
-    assert.deepEqual(SUP.supremeHudStacks(g), { current: 0, max: SUP.TROFEU_MAX_STACKS });
+    assert.deepEqual(SUP.supremeHudStacks(g), { current: 0, max: SUP.TROFEU_MAX_STACKS, key: 'sup_trofeu_hud' });
     assert.equal(SUP.supremeHudStacks(o), null);
   });
   it('a suprema só entra na luta se estiver aprendida na árvore (efeito t:"supreme" em applySkills)', () => {
@@ -316,8 +318,8 @@ describe('mochila, pesos e velocidade no mundo usam a Exploração', () => {
 });
 
 describe('ícones 2D novos', () => {
-  const names = ['ab_boot_march', 'ab_casca_grossa', 'ab_club', 'ab_combo', 'ab_costas_largas', 'ab_crosshair', 'ab_fury', 'ab_notebook', 'ab_pe_madrugada', 'ab_pot', 'ab_soco_certeiro', 'ab_soup', 'ab_sup_ordem_recusada', 'ab_sup_trofeu_revanche'];
-  it('14 arquivos ab_*.png existem, estão registrados e nenhum caminho é duplicado ou inexistente', () => {
+  const names = ['ab_boot_march', 'ab_casca_grossa', 'ab_club', 'ab_combo', 'ab_costas_largas', 'ab_crosshair', 'ab_disciplina_ferro', 'ab_fury', 'ab_medalha', 'ab_notebook', 'ab_olho_sentinela', 'ab_osso', 'ab_pata', 'ab_pe_madrugada', 'ab_pot', 'ab_rota_real', 'ab_soco_certeiro', 'ab_soup', 'ab_sup_matilha_real', 'ab_sup_ordem_recusada', 'ab_sup_trofeu_revanche', 'ab_sup_veredito_marcial', 'ab_uivo_real'];
+  it('23 arquivos ab_*.png existem, estão registrados e nenhum caminho é duplicado ou inexistente', () => {
     const files = readDir('assets/icons').filter((f) => f.startsWith('ab_'));
     assert.deepEqual(files.sort(), names.map((n) => `${n}.png`).sort());
     for (const n of names) assert.ok(ICON_SOURCES[n], n);

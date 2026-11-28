@@ -582,6 +582,29 @@ export const NPCS: Record<string, NpcDef> = {
       'Dizem que as galerias de baixo guardam coisa velha. Eu só ouço o eco.',
     ],
   },
+  // NPCs que só existem em campanhas (posto por campaigns/*.ts, extraPlacements): nunca aparecem no mundo do Dogge.
+  major_cinzas: {
+    id: 'major_cinzas',
+    name: 'Major Cinzas',
+    role: 'Oficial de Intendência da Legião',
+    kind: 'enemy',
+    skinColor: '#c9a98b',
+    outfitColor: '#5a5a6a',
+    hairColor: '#3a3a3a',
+    fighterSprite: 'mystic',
+    dialogue: ['Soldado. A despensa está em ordem. Todo o resto também.', 'Não se preocupe com formulários. Quem se preocupa com eles sou eu.'],
+  },
+  dragao_colecionador: {
+    id: 'dragao_colecionador',
+    name: 'Dragão Sombrio',
+    role: 'Colecionador de Brilhos',
+    kind: 'enemy',
+    skinColor: '#3a2a4a',
+    outfitColor: '#1a1a2a',
+    hairColor: '#0a0a1a',
+    fighterSprite: 'shadow_dragon',
+    dialogue: ['Eu só queria ter algo para olhar. A coroa brilha tanto que quase não sinto o silêncio.', 'Se alguém me chamasse para uma festa, eu levaria um presente.'],
+  },
 };
 
 // Moradores do cassino gigante + 9 memes estáticos (Urgente 3).

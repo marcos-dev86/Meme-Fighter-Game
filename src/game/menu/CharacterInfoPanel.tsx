@@ -6,6 +6,9 @@ import { STORY_CHARACTERS } from '@/game/story/characters';
 import { abilityEffect, abilityIcon, abilityName, abilityUsage, mainAbilities, type AbilityDef } from '@/game/story/abilities';
 import { campaignMissionTotal, campaignSecretTotal, characterSummary, characterTagline, pick5, treeInfo } from '@/game/story/characterInfo';
 import { skillName } from '@/game/items/skillText';
+import { ROSTER, useRosterEarned } from '@/game/state/rosterState';
+import { fighterPrice } from '@/game/state/rosterPricing';
+import { BOSS_BY_ID } from '@/game/state/bossState';
 
 export interface CharacterInfoProps {
   characterId: string;
@@ -27,6 +30,15 @@ export interface CharacterInfoProps {
  */
 export function CharacterInfoPanel({ characterId, locked, progress, secrets, endingSeen, maxHeight }: CharacterInfoProps) {
   const { t } = useI18n();
+  const earnedKeys = useRosterEarned() as string[];
+  /** Como liberar o personagem: a regra é a do elenco (chefe ou Torre); já liberado, diz o preço da compra em diamantes. */
+  const unlockHint = (id: string, earned: string[]): string => {
+    if (earned.includes(id)) return t('char_unlock_buy').replace('{price}', String(fighterPrice(id as never)));
+    const rule = ROSTER.find((r) => r.key === id)?.unlock;
+    if (rule?.kind === 'boss') return t('char_unlock_boss').replace('{boss}', BOSS_BY_ID[rule.bossId]?.name ?? rule.bossId);
+    if (rule?.kind === 'tower') return t('char_unlock_tower').replace('{floor}', String(rule.floor));
+    return t('char_unlock_buy').replace('{price}', String(fighterPrice(id as never)));
+  };
   const ch = STORY_CHARACTERS[characterId];
   const summary = characterSummary(characterId);
   const tagline = characterTagline(characterId);
@@ -75,7 +87,7 @@ export function CharacterInfoPanel({ characterId, locked, progress, secrets, end
         {!locked && endingSeen && <Text style={styles.okChip}>{t('char_ending_seen')}</Text>}
       </View>
       {tagline && <Text style={styles.tagline}>{pick5(tagline)}</Text>}
-      {locked && <Text style={styles.lockHint}>{t('char_unlock_hint')}</Text>}
+      {locked && <Text style={styles.lockHint} testID="character-unlock-hint">{unlockHint(characterId, earnedKeys)}</Text>}
 
       {summary && (
         <>

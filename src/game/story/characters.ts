@@ -3,6 +3,8 @@ import type { MissionDef } from './missionTypes';
 import { DOGGE_MISSIONS } from './missionsDogge';
 import { GADIGAGO_CAMPAIGN } from './campaigns/gadigago';
 import { ORC_CAMPAIGN } from './campaigns/orc';
+import { SOLDIER_CAMPAIGN } from './campaigns/soldier';
+import { DOGKING_CAMPAIGN } from './campaigns/dogking';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -12,9 +14,9 @@ import { ORC_CAMPAIGN } from './campaigns/orc';
  *      every character is called FINAL_MISSION_TITLE),
  *   2. add an entry below (fighter, spawn tile, unique ability, who unlocks it),
  *   3. (optional) give it its own save point / start island via `spawn`.
- * A save file remembers which character it was created with, and the
- * profile (profileState.ts) remembers which characters the player has
- * unlocked - picking one on "new world" always starts a NEW save.
+ * A save file remembers which character it was created with. WHO can be picked on "new world" is decided by the same unlock
+ * system as the Versus roster (state/rosterState.ts): earned in the story (boss / tower), then bought with diamonds, and a
+ * character bought once is playable in BOTH modes. Picking one on "new world" always starts a NEW save.
  */
 export const FINAL_MISSION_TITLE = 'Meme Fighter';
 
@@ -50,7 +52,7 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     ability: { id: 'dogge_stronk', name: 'Músculos de Meme', description: 'Dogge é o lutador equilibrado do reino: nenhum bônus, nenhum ponto fraco.' },
     unlockedByDefault: true,
     // Terminar a história do Dogge libera os personagens com campanha (o lote 1 libera Gadigago e Orc; os próximos lotes acrescentam os seus).
-    unlocks: ['gadigago', 'orc'],
+    unlocks: [],
   },
   gadigago: {
     id: 'gadigago',
@@ -69,6 +71,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: ORC_CAMPAIGN.missions,
     ability: { id: 'casca_grossa', name: 'Casca Grossa', description: 'Recebe 15% menos dano de todos os golpes.' },
     spawn: { x: 400, y: 1340 }, // acampamento da Legião Cinzenta
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  soldier: {
+    id: 'soldier',
+    name: 'Soldier',
+    fighter: 'soldier',
+    missions: SOLDIER_CAMPAIGN.missions,
+    ability: { id: 'disciplina_ferro', name: 'Disciplina de Ferro', description: 'Começa cada luta com 35 de energia e o escudo gasta 40% menos energia.' },
+    spawn: { x: 412, y: 1318 }, // acampamento da Legião Cinzenta, perto do salão
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  dogking: {
+    id: 'dogking',
+    name: 'Rei dos Cães',
+    fighter: 'dogking',
+    missions: DOGKING_CAMPAIGN.missions,
+    ability: { id: 'uivo_real', name: 'Uivo Real', description: '15% de chance de atordoar o oponente por 0,9 s ao acertar um golpe.' },
+    spawn: { x: 1276, y: 1296 }, // castelo da Ilha dos Cães
     unlockedByDefault: false,
     unlocks: [],
   },

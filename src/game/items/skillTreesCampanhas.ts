@@ -139,3 +139,71 @@ export const ORC_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_ordem_recusada', id: 'ordem_recusada' },
 });
+
+/** SOLDIER, Disciplina e inquérito: A Escudo (defesa e energia do escudo) · B Perícia (críticos e golpes certeiros) · C Marcha (energia) · D Honra (vida e brio). */
+export const SOLDIER_TREE = buildCustomTree({
+  character: 'soldier',
+  prefix: 'sd',
+  branches: [
+    [
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'ab_disciplina_ferro', effects: [{ t: 'shieldCost', mult: 0.8 }, { t: 'taken', mult: 0.97 }] },
+      { icon: 'tower', effects: [{ t: 'shieldCost', mult: 0.75 }, { t: 'resist', mult: 0.9 }] },
+    ],
+    [
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.05 }] },
+      { icon: 'ab_notebook', effects: [{ t: 'crit', chance: 0.06 }, { t: 'flashdmg', mult: 1.08 }] },
+      { icon: 'target', effects: [{ t: 'crit', chance: 0.05, mult: 0.3 }, { t: 'strongdmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'bolt', effects: [{ t: 'startEnergy', add: 15 }] },
+      { icon: 'ab_boot_march', effects: [{ t: 'energyGain', mult: 1.15 }] },
+      { icon: 'moon', effects: [{ t: 'startEnergy', add: 15 }, { t: 'energyGain', mult: 1.1 }, { t: 'speed', mult: 1.04 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_medalha', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'star', effects: [{ t: 'health', add: 25 }, { t: 'resist', mult: 0.9 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'swords', needs: [0, 1], effects: [{ t: 'strongdmg', mult: 1.1 }, { t: 'crit', chance: 0.05, mult: 0.2 }, { t: 'taken', mult: 0.95 }] },
+    { icon: 'ab_combo', needs: [1, 2], effects: [{ t: 'flashdmg', mult: 1.1 }, { t: 'energyGain', mult: 1.15 }, { t: 'startEnergy', add: 10 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'regen', perSec: 0.4 }, { t: 'taken', mult: 0.92 }, { t: 'health', add: 25 }] },
+  ],
+  supreme: { icon: 'ab_sup_veredito_marcial', id: 'veredito_marcial' },
+});
+
+/** REI DOS CÃES, Realeza e matilha: A Uivo (atordoamento) · B Realeza (golpes fortes) · C Matilha (velocidade e energia) · D Banquete (vida e regeneração). */
+export const DOGKING_TREE = buildCustomTree({
+  character: 'dogking',
+  prefix: 'dk',
+  branches: [
+    [
+      { icon: 'ab_uivo_real', effects: [{ t: 'proc', kind: 'stun', chance: 0.06, ms: 600, on: ['flash', 'strong'] }] },
+      { icon: 'crown', effects: [{ t: 'proc', kind: 'stun', chance: 0.08, ms: 700, on: ['strong'] }, { t: 'strongdmg', mult: 1.06 }] },
+      { icon: 'ab_pata', effects: [{ t: 'proc', kind: 'stun', chance: 0.1, ms: 800, on: ['strong', 'ultimate'] }, { t: 'ultdmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'fist', effects: [{ t: 'dmg', mult: 1.05 }] },
+      { icon: 'crown', effects: [{ t: 'strongdmg', mult: 1.1 }] },
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.1 }, { t: 'crit', chance: 0.05, mult: 0.2 }] },
+    ],
+    [
+      { icon: 'wind', effects: [{ t: 'speed', mult: 1.05 }] },
+      { icon: 'ab_pata', effects: [{ t: 'dashCd', mult: 0.8 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.2 }, { t: 'startEnergy', add: 10 }, { t: 'speed', mult: 1.04 }] },
+    ],
+    [
+      { icon: 'ab_osso', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'heart', effects: [{ t: 'regen', perSec: 0.35 }, { t: 'health', add: 10 }] },
+      { icon: 'star', effects: [{ t: 'taken', mult: 0.93 }, { t: 'health', add: 20 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'skull', needs: [0, 1], effects: [{ t: 'dmg', mult: 1.06 }, { t: 'proc', kind: 'stun', chance: 0.1, ms: 800, on: ['strong'] }] },
+    { icon: 'ab_combo', needs: [1, 2], effects: [{ t: 'flashdmg', mult: 1.1 }, { t: 'speed', mult: 1.05 }, { t: 'energyGain', mult: 1.15 }] },
+    { icon: 'ab_osso', needs: [2, 3], effects: [{ t: 'lifesteal', pct: 0.04 }, { t: 'regen', perSec: 0.4 }, { t: 'taken', mult: 0.92 }] },
+  ],
+  supreme: { icon: 'ab_sup_matilha_real', id: 'matilha_real' },
+});

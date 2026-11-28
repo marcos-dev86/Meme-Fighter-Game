@@ -76,6 +76,29 @@ export async function ensureRosterLoaded() {
   } catch {
     // sem armazenamento: continua só com os padrão
   }
+  await migrateLegacyProfile();
+}
+
+/**
+ * Contas antigas: quem terminou a história do Dogge tinha Gadigago e Orc "liberados" num perfil à parte (profileState).
+ * Agora há um único desbloqueio (este), então esses personagens passam a contar como LIBERADOS para compra; nada que já era
+ * comprado se perde e nada é cobrado de novo.
+ */
+async function migrateLegacyProfile() {
+  try {
+    const raw = await AsyncStorage.getItem('meme_fighter_profile_v1');
+    if (!raw) return;
+    const ids = ((JSON.parse(raw) as { unlocked?: string[] }).unlocked ?? []) as string[];
+    const known = new Set(ROSTER.map((r) => r.key as string));
+    const add = ids.filter((id) => known.has(id) && !earned.includes(id as CharacterKey)) as CharacterKey[];
+    if (add.length) {
+      earned = [...earned, ...add];
+      notify();
+      persist();
+    }
+  } catch {
+    // perfil ilegível: nada a migrar
+  }
 }
 
 export function isFighterUnlocked(key: CharacterKey): boolean {

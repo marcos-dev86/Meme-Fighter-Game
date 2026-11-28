@@ -56,6 +56,19 @@ export const ORDEM_DURATION_MS = 6000;
 export const ORDEM_TAKEN_MULT = 0.65;
 export const ORDEM_DAMAGE_MULT = 1.2;
 
+/** Veredito Marcial (Soldier): bloqueios com o escudo enchem os "autos"; cheios, o próximo golpe é o veredito. */
+export const VEREDITO_MAX = 3;
+export const VEREDITO_CRIT_MULT_BONUS = 0.4;
+export const VEREDITO_STUN_MS = 1200;
+export const VEREDITO_ENERGY_REFUND = 15;
+
+/** Chamado da Matilha (Rei dos Cães): a matilha chega sozinha com o tempo (1 ponto por segundo); cheia, o próximo golpe a chama. */
+export const MATILHA_MAX = 10;
+export const MATILHA_STUN_MS = 1000;
+export const MATILHA_HEAL_PCT = 0.05;
+export const MATILHA_DAMAGE_MULT = 1.2;
+export const MATILHA_BUFF_MS = 4000;
+
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
     id: 'trofeu_revanche',
@@ -87,6 +100,35 @@ export const SUPREMES: Record<string, SupremeInfo> = {
   },
 };
 
+SUPREMES.veredito_marcial = {
+  id: 'veredito_marcial',
+  characterId: 'soldier',
+  icon: 'ab_sup_veredito_marcial',
+  name: ['Veredito Marcial', 'Martial Verdict', 'Veredicto Marcial', 'Verdict Martial', '軍法の判決'],
+  desc: [
+    'Cada golpe bloqueado com o escudo soma 1 nos autos (máximo 3); levar um golpe sem bloquear tira 1. Com os autos cheios, o próximo golpe é o veredito: crítico garantido com +40% de dano crítico, atordoa o oponente por 1,2 s e devolve 15 de energia.',
+    'Every hit blocked with the shield adds 1 to the case file (max 3); taking an unblocked hit removes 1. With the file full, the next hit is the verdict: a guaranteed critical with +40% critical damage that stuns the opponent for 1.2 s and refunds 15 energy.',
+    'Cada golpe bloqueado con el escudo suma 1 a los autos (máximo 3); recibir un golpe sin bloquear quita 1. Con los autos llenos, el siguiente golpe es el veredicto: crítico garantizado con +40% de daño crítico, aturde al rival 1,2 s y devuelve 15 de energía.',
+    'Chaque coup bloqué avec le bouclier ajoute 1 au dossier (max 3) ; subir un coup non bloqué en retire 1. Dossier plein, le coup suivant est le verdict : critique garanti avec +40% de dégâts critiques, étourdit l’adversaire 1,2 s et rend 15 d’énergie.',
+    'シールドで攻撃を防ぐたびに調書が1増える（最大3）。防げずに攻撃を受けると1減る。調書が満タンの次の攻撃が判決となり、必ずクリティカル（クリティカルダメージ+40%）で相手を1.2秒気絶させ、エネルギー15回復。',
+  ],
+  usage: ['Automática, em toda luta (use o escudo para encher os autos).', 'Automatic, in every fight (use the shield to fill the file).', 'Automática, en toda pelea (usa el escudo para llenar los autos).', 'Automatique, à chaque combat (utilise le bouclier pour remplir le dossier).', '自動発動、全ての戦闘で有効（シールドで調書を満たす）。'],
+};
+SUPREMES.matilha_real = {
+  id: 'matilha_real',
+  characterId: 'dogking',
+  icon: 'ab_sup_matilha_real',
+  name: ['Chamado da Matilha', 'Call of the Pack', 'Llamado de la Manada', 'Appel de la Meute', '群れの呼び声'],
+  desc: [
+    'A matilha se reúne sozinha: 1 ponto por segundo de luta, até 10. Com a matilha pronta, o próximo golpe que acerta a chama: atordoa o oponente por 1 s, recupera 5% da vida máxima e dá +20% de dano por 4 s. Depois, a matilha recomeça do zero.',
+    'The pack gathers by itself: 1 point per second of fighting, up to 10. With the pack ready, the next hit that lands calls it: stuns the opponent for 1 s, recovers 5% of max health and gives +20% damage for 4 s. Then the pack starts again from zero.',
+    'La manada se reúne sola: 1 punto por segundo de pelea, hasta 10. Con la manada lista, el siguiente golpe que acierta la llama: aturde al rival 1 s, recupera el 5% de la vida máxima y da +20% de daño durante 4 s. Después, la manada vuelve a empezar de cero.',
+    'La meute se rassemble toute seule : 1 point par seconde de combat, jusqu’à 10. Meute prête, le prochain coup qui touche l’appelle : étourdit l’adversaire 1 s, récupère 5% de la vie max et donne +20% de dégâts pendant 4 s. Puis la meute repart de zéro.',
+    '群れは自然に集まる。戦闘中は毎秒1ポイント、最大10。群れが揃った次の命中攻撃で群れを呼び、相手を1秒気絶させ、最大体力の5%を回復し、4秒間ダメージ+20%。その後、群れはゼロから集まり直す。',
+  ],
+  usage: ['Automática, em toda luta (a matilha carrega com o tempo).', 'Automatic, in every fight (the pack charges over time).', 'Automática, en toda pelea (la manada se carga con el tiempo).', 'Automatique, à chaque combat (la meute se charge avec le temps).', '自動発動、全ての戦闘で有効（群れは時間で溜まる）。'],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -107,6 +149,10 @@ export interface BeforeHit {
 const NONE: BeforeHit = { critBonus: 0, critMultBonus: 0, forceCrit: false };
 
 export function supremeBeforeHit(attacker: Fighter, defender: Fighter): BeforeHit {
+  if (attacker.supremeId === 'veredito_marcial' && attacker.supreme) {
+    const ready = attacker.supreme.stacks >= VEREDITO_MAX;
+    return ready ? { critBonus: 0, critMultBonus: VEREDITO_CRIT_MULT_BONUS, forceCrit: true } : NONE;
+  }
   if (attacker.supremeId !== 'trofeu_revanche' || !attacker.supreme) return NONE;
   const full = attacker.supreme.stacks >= TROFEU_MAX_STACKS;
   const behind = attacker.health / attacker.maxHealth < defender.health / defender.maxHealth;
@@ -118,10 +164,29 @@ export interface AfterHit {
   blocked: boolean;
   /** O golpe usou o crítico garantido do combo cheio. */
   forced: boolean;
+  /** Quem apanhou (o veredito e a matilha atordoam o oponente). */
+  defender?: Fighter;
 }
 
 export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent[] {
   const st = attacker.supreme;
+  if (attacker.supremeId === 'veredito_marcial' && st) {
+    if (!info.forced) return [];
+    st.stacks = 0;
+    attacker.gainEnergy(VEREDITO_ENERGY_REFUND);
+    if (info.defender && !info.blocked && !info.defender.isKO) info.defender.applyStatus('stun', VEREDITO_STUN_MS);
+    return [{ key: 'sup_veredito_hit', color: '255,200,80', sfx: 'hit_heavy', banner: true }];
+  }
+  if (attacker.supremeId === 'matilha_real' && st) {
+    if (st.stacks < MATILHA_MAX || info.blocked || info.dealt <= 0) return [];
+    st.stacks = 0;
+    st.idleMs = 0;
+    st.activeMs = MATILHA_BUFF_MS;
+    attacker.tempDamageMult = MATILHA_DAMAGE_MULT;
+    if (!attacker.isKO) attacker.health = Math.min(attacker.maxHealth, attacker.health + attacker.maxHealth * MATILHA_HEAL_PCT);
+    if (info.defender && !info.defender.isKO) info.defender.applyStatus('stun', MATILHA_STUN_MS);
+    return [{ key: 'sup_matilha_hit', color: '255,170,60', sfx: 'levelup', banner: true }];
+  }
   if (attacker.supremeId !== 'trofeu_revanche' || !st) return [];
   if (info.forced) {
     st.stacks = 0;
@@ -141,6 +206,17 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
 export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; blocked: boolean }): SupremeEvent[] {
   const st = defender.supreme;
   if (!st) return [];
+  if (defender.supremeId === 'veredito_marcial') {
+    if (info.blocked) {
+      if (st.stacks < VEREDITO_MAX) {
+        st.stacks += 1;
+        if (st.stacks === VEREDITO_MAX) return [{ key: 'sup_veredito_ready', color: '255,220,120', sfx: 'charge', banner: true }];
+      }
+    } else if (info.dealt > 0 && st.stacks > 0) {
+      st.stacks -= 1;
+    }
+    return [];
+  }
   if (defender.supremeId === 'trofeu_revanche') {
     if (!info.blocked && info.dealt > 0) {
       st.stacks = 0;
@@ -172,6 +248,20 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       st.idleMs = 0;
     }
   }
+  if (f.supremeId === 'matilha_real') {
+    if (st.stacks < MATILHA_MAX) {
+      st.idleMs += dtMs;
+      while (st.idleMs >= 1000 && st.stacks < MATILHA_MAX) {
+        st.idleMs -= 1000;
+        st.stacks += 1;
+      }
+      if (st.stacks >= MATILHA_MAX) st.idleMs = 0;
+    }
+    if (st.activeMs > 0) {
+      st.activeMs = Math.max(0, st.activeMs - dtMs);
+      if (st.activeMs <= 0) f.tempDamageMult = 1;
+    }
+  }
   if (f.supremeId === 'ordem_recusada' && st.activeMs > 0) {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     f.statusGuardMs = st.activeMs;
@@ -197,7 +287,10 @@ export function resetSupremeForRound(f: Fighter) {
 }
 
 /** Texto curto do estado atual para a interface da luta (ex.: "COMBO 3/5"), ou null. */
-export function supremeHudStacks(f: Fighter): { current: number; max: number } | null {
-  if (f.supremeId !== 'trofeu_revanche' || !f.supreme) return null;
-  return { current: f.supreme.stacks, max: TROFEU_MAX_STACKS };
+export function supremeHudStacks(f: Fighter): { current: number; max: number; key: string } | null {
+  if (!f.supreme) return null;
+  if (f.supremeId === 'trofeu_revanche') return { current: f.supreme.stacks, max: TROFEU_MAX_STACKS, key: 'sup_trofeu_hud' };
+  if (f.supremeId === 'veredito_marcial') return { current: f.supreme.stacks, max: VEREDITO_MAX, key: 'sup_veredito_hud' };
+  if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };
+  return null;
 }

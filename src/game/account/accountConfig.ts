@@ -63,13 +63,37 @@ export const PROFILE_PRICES = {
 };
 
 /**
- * SLOTS DE MUNDO EXTRAS (comprados com Diamond Meme, valem para a CONTA inteira). Todo jogador começa com `base` slots grátis;
- * cada slot extra custa o próximo preço da lista (100 a 150). Para mudar o balanceamento mexa só aqui.
+ * SLOTS DE MUNDO EXTRAS (comprados com Diamond Meme, valem para a CONTA inteira). Todo jogador começa com `base` slots grátis
+ * (1 a 3). O slot 4 custa 125 e o preço sobe por faixa de slot:
+ *   slots 4 a 7:   de 25 em 25   (125, 150, 175, 200)
+ *   slots 8 a 13:  de 50 em 50   (250, 300, 350, 400, 450, 500)
+ *   slots 14 a 20: de 100 em 100 (600, 700, 800, 900, 1000, 1100, 1200)
+ * Para mudar o balanceamento mexa só em FIRST_SLOT_PRICE e SLOT_PRICE_BANDS.
  */
+export const FIRST_SLOT_PRICE = 125;
+/** `to` = último número de slot da faixa (1 = primeiro slot) e `step` = quanto o preço sobe a cada slot dentro dela. */
+export const SLOT_PRICE_BANDS: readonly { to: number; step: number }[] = [
+  { to: 7, step: 25 },
+  { to: 13, step: 50 },
+  { to: 20, step: 100 },
+];
+const FREE_SLOTS = 3;
+
+/** Preço de cada slot comprado, na ordem (slot 4 = índice 0). */
+function buildSlotPrices(): number[] {
+  const out: number[] = [];
+  let price = FIRST_SLOT_PRICE;
+  for (let slot = FREE_SLOTS + 1; slot <= SLOT_PRICE_BANDS[SLOT_PRICE_BANDS.length - 1].to; slot++) {
+    if (slot > FREE_SLOTS + 1) price += (SLOT_PRICE_BANDS.find((b) => slot <= b.to) ?? SLOT_PRICE_BANDS[SLOT_PRICE_BANDS.length - 1]).step;
+    out.push(price);
+  }
+  return out;
+}
+
 export const SLOT_SHOP = {
-  base: 3,
-  /** preço de cada compra, na ordem; o tamanho da lista é o máximo de slots extras */
-  prices: [100, 125, 150, 150, 150, 150] as readonly number[],
+  base: FREE_SLOTS,
+  /** preço de cada compra, na ordem; o tamanho da lista é o máximo de slots extras (17, até o slot 20) */
+  prices: buildSlotPrices() as readonly number[],
 };
 export const MAX_EXTRA_SLOTS = SLOT_SHOP.prices.length;
 export const MAX_SLOTS = SLOT_SHOP.base + MAX_EXTRA_SLOTS;

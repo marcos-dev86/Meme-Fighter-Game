@@ -158,7 +158,7 @@ function checkHit(attacker: Fighter, defender: Fighter, ctx: HitCtx, onEffect: (
     const dealt = Math.max(0, hpBefore - defender.health);
     lastHitDealt = dealt; // quem chamou usa isto (ex.: segredo "Sem um Arranhão")
     // Supremas: combo e energia de quem bateu; quebra de combo e gatilho de vida baixa de quem apanhou.
-    ctx.onSupreme?.(attacker, supremeAfterHit(attacker, { dealt, blocked, forced: pre.forceCrit }));
+    ctx.onSupreme?.(attacker, supremeAfterHit(attacker, { dealt, blocked, forced: pre.forceCrit, defender }));
     ctx.onSupreme?.(defender, supremeAfterDamaged(defender, { dealt, blocked }));
     if (seaHook) seaHook.after({ attacker: defender === seaHook.beast ? 'player' : 'beast', type: attacker.currentAttack.type, blocked, dealt });
     // Roubo de vida: parte do dano que realmente entrou volta para quem bateu.
@@ -881,7 +881,7 @@ export function BattleScreen() {
           return (
             <View pointerEvents="none" style={[styles.centerWrap, { top: 112 }]} testID="supreme-combo">
               <Text style={[styles.centerText, { fontSize: 18, color: combo.current >= combo.max ? '#ff9a28' : '#ffd23c' }]}>
-                {t('sup_trofeu_hud').replace('{n}', String(combo.current)).replace('{max}', String(combo.max))}
+                {t(combo.key).replace('{n}', String(combo.current)).replace('{max}', String(combo.max))}
               </Text>
             </View>
           );

@@ -38,7 +38,7 @@ const { GAD_STATUE } = require('../../../src/game/story/campaigns/gadigago.ts');
 const { ORC_SPY_SPOT } = require('../../../src/game/story/campaigns/orc.ts');
 
 const LANGS = ['pt', 'en', 'es', 'fr', 'ja'];
-const IDS = ['gadigago', 'orc'];
+const IDS = ['gadigago', 'orc', 'soldier', 'dogking'];
 const SOLID = new Set(['water', 'tree', 'rock', 'wall', 'lava', 'shop', 'house', 'cliff']);
 const walkable3x3 = (x, y) => {
   for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) if (SOLID.has(WG.getWorldTile(x + ox, y + oy))) return false;
@@ -92,7 +92,7 @@ describe('estrutura das campanhas', () => {
       assert.equal(new Set(camp.summary).size, 5);
     });
   }
-  it('as duas campanhas são registradas em STORY_CHARACTERS com missões, lutador e posição inicial andável', () => {
+  it('as campanhas são registradas em STORY_CHARACTERS com missões, lutador e posição inicial andável', () => {
     for (const id of IDS) {
       const c = CH.STORY_CHARACTERS[id];
       assert.equal(c.missions, REG.CAMPAIGNS[id].missions);
@@ -160,13 +160,14 @@ describe('escolhas e finais', () => {
 
 describe('fluxo no estado do jogo', () => {
   it('a missão final concluída faz o final tocar uma vez (em cada caminho da campanha)', () => {
-    const paths = { gadigago: [null], orc: ['voltar', 'desertor'] };
+    const paths = { gadigago: [null], orc: ['voltar', 'desertor'], soldier: ['seguir', 'calar'], dogking: [null] };
+    const choiceOf = { orc: 'orc_caminho', soldier: 'sol_decisao' };
     for (const id of IDS) {
       for (const opt of paths[id]) {
         resetFlags();
         Q.resetQuestState(id);
         assert.equal(SE.endingShouldPlay(), false);
-        if (opt) SC.applyChoice('orc_caminho', opt); // escolhe o caminho (a missão final do caminho passa a existir)
+        if (opt) SC.applyChoice(choiceOf[id], opt); // escolhe o caminho (a missão final do caminho passa a existir)
         const fin = Q.getMissionList().find((m) => m.final);
         assert.ok(fin, `${id}/${opt}: missão final do caminho existe`);
         Q.setQuestStatus(fin.id, 'completed');
@@ -178,8 +179,9 @@ describe('fluxo no estado do jogo', () => {
     resetFlags();
     Q.resetQuestState('dogge');
   });
-  it('terminar a história do Dogge libera Gadigago e Orc', () => {
-    assert.deepEqual([...CH.STORY_CHARACTERS.dogge.unlocks].sort(), ['gadigago', 'orc']);
+  it('terminar a história NÃO libera mais personagens por um perfil à parte: o desbloqueio é o do elenco (chefe/Torre + diamantes)', () => {
+    for (const c of Object.values(CH.STORY_CHARACTERS)) assert.deepEqual(c.unlocks ?? [], [], c.id);
+    assert.ok(!/unlockCharacters/.test(fs.readFileSync(new URL('../../../src/game/state/questState.ts', import.meta.url), 'utf8')));
   });
   it('a escolha pendente do NPC só aparece depois da missão exigida e some depois de feita', () => {
     resetFlags();
@@ -278,7 +280,7 @@ describe('painel de personagem (dados)', () => {
       assert.ok(t.skills >= 16);
       assert.ok(t.supreme?.supreme);
     }
-    assert.equal(INFO.treeInfo('soldier'), null);
+    assert.equal(INFO.treeInfo('tank'), null);
   });
 });
 
@@ -332,7 +334,8 @@ describe('missões secretas das campanhas', () => {
       resetFlags();
       Q.resetQuestState(id);
       for (const m of Q.getMissionList().filter((x) => !x.final && !x.optional && !x.branch)) Q.setQuestStatus(m.id, 'completed');
-      if (id === 'orc') SC.applyChoice('orc_caminho', 'voltar');
+      const pick = { orc: ['orc_caminho', 'voltar'], soldier: ['sol_decisao', 'seguir'] }[id];
+      if (pick) SC.applyChoice(pick[0], pick[1]);
       for (const m of Q.getMissionList().filter((x) => !x.final && !x.optional)) Q.setQuestStatus(m.id, 'completed');
       const fin = Q.getMissionList().find((m) => m.final);
       assert.equal(Q.isMissionAvailable(fin), true);

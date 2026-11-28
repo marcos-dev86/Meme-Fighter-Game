@@ -145,15 +145,27 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['Os itens pesam 30% menos na mochila: dá para carregar cerca de 43% mais peso.', 'Items weigh 30% less in the bag: you can carry about 43% more weight.', 'Los objetos pesan un 30% menos en la mochila: puedes cargar un 43% más de peso.', 'Les objets pèsent 30% de moins dans le sac : environ 43% de poids en plus.', 'バッグ内のアイテムの重さが30%減り、約43%多く運べる。'],
     usage: ['Automática, só no mundo (soma com o efeito da mochila; os espaços não mudam).', 'Automatic, world only (stacks with the bag effect; slots do not change).', 'Automática, solo en el mundo (se suma al efecto de la mochila; los espacios no cambian).', 'Automatique, monde seulement (s’ajoute à l’effet du sac ; les emplacements ne changent pas).', '自動発動、ワールドのみ（バッグ効果と重複、スロット数は変わらない）。'],
   },
+  soldier: {
+    characterId: 'soldier', id: 'olho_sentinela', area: 'world',
+    name: ['Olho de Sentinela', 'Sentinel Eye', 'Ojo de Centinela', 'Œil de Sentinelle', '歩哨の目'],
+    effect: ['O alcance para pegar itens e falar com NPCs no mundo aumenta 35%.', 'The reach to pick up items and talk to NPCs in the world grows by 35%.', 'El alcance para recoger objetos y hablar con NPCs en el mundo aumenta un 35%.', 'La portée pour ramasser des objets et parler aux PNJ dans le monde augmente de 35%.', 'ワールドでアイテムを拾う距離とNPCに話しかける距離が35%広がる。'],
+    usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
+  },
+  dogking: {
+    characterId: 'dogking', id: 'rota_real', area: 'world',
+    name: ['Rota Real', 'Royal Route', 'Ruta Real', 'Route Royale', '王の航路'],
+    effect: ['As viagens de barco entre as ilhas duram 25% menos.', 'Boat trips between islands take 25% less time.', 'Los viajes en barco entre islas duran un 25% menos.', 'Les traversées en bateau entre les îles durent 25% de moins.', '島から島への船の移動時間が25%短くなる。'],
+    usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
+  },
 };
 
 /** Ícone de cada habilidade principal (assets/icons). As das campanhas ainda não entregues usam ícones provisórios existentes. */
 export const ABILITY_ICONS: Record<string, IconName> = {
-  segundo_folego: 'heart', soco_certeiro: 'ab_soco_certeiro', casca_grossa: 'ab_casca_grossa', disciplina_ferro: 'tower',
-  uivo_real: 'crown', pele_de_rocha: 'moai', mao_leve: 'chest_open', mente_aberta: 'bulb', seiva_viva: 'tree',
+  segundo_folego: 'heart', soco_certeiro: 'ab_soco_certeiro', casca_grossa: 'ab_casca_grossa', disciplina_ferro: 'ab_disciplina_ferro',
+  uivo_real: 'ab_uivo_real', pele_de_rocha: 'moai', mao_leve: 'chest_open', mente_aberta: 'bulb', seiva_viva: 'tree',
   toque_de_gelo: 'snow', sede_de_sombra: 'shadowstar', sorte_absurda: 'dice', preco_camarada: 'coin',
   batida_contagiante: 'bolt', luz_restauradora: 'sun', brasa_no_calor: 'fire',
-  pe_de_madrugada: 'ab_pe_madrugada', costas_largas: 'ab_costas_largas',
+  pe_de_madrugada: 'ab_pe_madrugada', costas_largas: 'ab_costas_largas', olho_sentinela: 'ab_olho_sentinela', rota_real: 'ab_rota_real',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -270,7 +282,7 @@ export function applyAbility(f: Fighter, characterId: string): boolean {
 }
 
 /* ------------------------------------------------------------------ */
-/* Exploração (Gadigago e Orc): só o mundo lê isto                    */
+/* Exploração (Gadigago, Orc, Soldier e Rei dos Cães): só o mundo lê isto                    */
 /* ------------------------------------------------------------------ */
 export const DAWN_STRIDE_SPEED = 1.1;
 /** Multiplicador da velocidade de caminhada no mundo (Pé de Madrugada, Gadigago). */
@@ -281,6 +293,17 @@ export const BROAD_BACK_WEIGHT = 0.7;
 /** Multiplicador do peso dos itens na mochila (Costas Largas, Orc). Soma com o efeito da mochila equipada. */
 export function carryWeightMult(): number {
   return hasAbility('costas_largas') ? BROAD_BACK_WEIGHT : 1;
+}
+
+export const SENTINEL_REACH = 1.35;
+/** Multiplicador do alcance de coleta e de conversa no mundo (Olho de Sentinela, Soldier). */
+export function worldReachMult(): number {
+  return hasAbility('olho_sentinela') ? SENTINEL_REACH : 1;
+}
+export const ROYAL_ROUTE_TIME = 0.75;
+/** Multiplicador da duração das viagens de barco (Rota Real, Rei dos Cães). */
+export function sailTimeMult(): number {
+  return hasAbility('rota_real') ? ROYAL_ROUTE_TIME : 1;
 }
 
 /* ------------------------------------------------------------------ */

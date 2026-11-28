@@ -81,6 +81,20 @@ export const CUTSCENES: CutsceneDef[] = [
   { id: 'orc_end_a', title: 'Final: Dispensa Honrosa', trigger: { campaignEnding: 'orc_end_a' }, final: true },
   { id: 'orc_end_b', title: 'Final: A Tropa Inteira', trigger: { campaignEnding: 'orc_end_b' }, final: true },
   { id: 'orc_end_c', title: 'Final: O Desertor', trigger: { campaignEnding: 'orc_end_c' }, final: true },
+  // ---- Campanha do Soldier (campaigns/soldier.ts) ----
+  { id: 'sol_c1_inquerito', title: 'O Inventário que Não Fecha', trigger: { missions: ['sol_despensa'] } },
+  { id: 'sol_c2_assinatura', title: 'A Assinatura que Sobrou', trigger: { missions: ['sol_calar'] } },
+  { id: 'sol_c3_corte', title: 'Corte Marcial', trigger: { missions: ['sol_tropa'] } },
+  { id: 'sol_end_a', title: 'Final: Caso Encerrado', trigger: { campaignEnding: 'sol_end_a' }, final: true },
+  { id: 'sol_end_b', title: 'Final: O Regulamento Tem Nota de Rodapé', trigger: { campaignEnding: 'sol_end_b' }, final: true },
+  { id: 'sol_end_c', title: 'Final: Arquivado', trigger: { campaignEnding: 'sol_end_c' }, final: true },
+  // ---- Campanha do Rei dos Cães (campaigns/dogking.ts) ----
+  { id: 'dk_c1_coroa', title: 'A Cabeça Sem Coroa', trigger: { missions: ['dk_trono'] } },
+  { id: 'dk_c2_convite', title: 'Só Quer Ser Convidado', trigger: { missions: ['dk_sombra'] } },
+  { id: 'dk_c3_festa', title: 'A Festa do Osso', trigger: { missions: ['dk_convites'] } },
+  { id: 'dk_end_a', title: 'Final: Coroação Sincera', trigger: { campaignEnding: 'dk_end_a' }, final: true },
+  { id: 'dk_end_b', title: 'Final: O Rei Sem Coroa', trigger: { campaignEnding: 'dk_end_b' }, final: true },
+  { id: 'dk_end_c', title: 'Final: A Coroa de Ferro', trigger: { campaignEnding: 'dk_end_c' }, final: true },
 
   // ---- cutscenes CURTAS por ação (repetíveis) ----
   { id: 'climb_montanha_sobe', title: 'Subindo a montanha', trigger: { event: 'climb:montanha:sobe' }, repeat: true, short: true },

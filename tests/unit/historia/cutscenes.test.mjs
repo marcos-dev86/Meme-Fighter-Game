@@ -18,18 +18,18 @@ const CODE = require('../../../src/game/story/campaigns/index.ts');
 const TXT = require('../../../src/game/story/cutsceneText.ts');
 const LU = require('../../../src/game/story/levelUpScene.ts');
 
-const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
+const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc', 'campaigns/soldier', 'campaigns/dogking'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
 const missionIds = new Set([...missionSrc.matchAll(/\bid: '([a-z0-9_]+)'/g)].map((m) => m[1]));
 const STORY = CS.CUTSCENES.filter((c) => !c.short);
 const SHORT = CS.CUTSCENES.filter((c) => c.short);
 
 describe('registro das cutscenes', () => {
-  it('tem 53 itens: 37 de história (13 + 8 do mar + 3 finais do Dogge + 13 das campanhas do Gadigago e do Orc) + 16 curtas por ação, ids únicos', () => {
-    assert.equal(CS.CUTSCENES.length, 53);
-    assert.equal(STORY.length, 37);
+  it('tem 65 itens: 49 de história (13 + 8 do mar + 3 finais do Dogge + 25 das campanhas do Gadigago, Orc, Soldier e Rei dos Cães) + 16 curtas por ação, ids únicos', () => {
+    assert.equal(CS.CUTSCENES.length, 65);
+    assert.equal(STORY.length, 49);
     assert.equal(SHORT.length, 16);
-    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 53);
-    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 9);
+    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 65);
+    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 15);
     for (const c of CS.CUTSCENES) assert.ok(c.title.length > 3, c.id);
   });
   it('todas as missões usadas como gatilho existem', () => {

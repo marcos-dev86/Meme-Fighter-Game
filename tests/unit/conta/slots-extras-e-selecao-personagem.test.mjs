@@ -32,14 +32,25 @@ const read = (p) => fs.readFileSync(new URL(`../../../${p}`, import.meta.url), '
 const rich = (n) => ({ ...CORE.emptyAccount(), diamonds: n });
 
 describe('preços e limites dos slots extras', () => {
-  it('3 slots grátis, preços de 100 a 150 diamantes, nunca em queda, até 6 extras (9 no total)', () => {
+  it('3 slots grátis, o 4º custa 125 e o preço segue a tabela por faixa até o slot 20', () => {
     assert.equal(CFG.SLOT_SHOP.base, 3);
-    assert.ok(CFG.SLOT_SHOP.prices.length >= 1);
-    for (const p of CFG.SLOT_SHOP.prices) assert.ok(p >= 100 && p <= 150, `preço ${p}`);
-    for (let i = 1; i < CFG.SLOT_SHOP.prices.length; i++) assert.ok(CFG.SLOT_SHOP.prices[i] >= CFG.SLOT_SHOP.prices[i - 1]);
-    assert.equal(CFG.MAX_EXTRA_SLOTS, CFG.SLOT_SHOP.prices.length);
-    assert.equal(CFG.MAX_SLOTS, 3 + CFG.MAX_EXTRA_SLOTS);
+    assert.equal(CFG.FIRST_SLOT_PRICE, 125);
+    const byNumber = (n) => CFG.SLOT_SHOP.prices[n - 4];
+    // slots 4 a 7: de 25 em 25
+    assert.deepEqual([4, 5, 6, 7].map(byNumber), [125, 150, 175, 200]);
+    // slots 8 a 13: de 50 em 50
+    assert.deepEqual([8, 9, 10, 11, 12, 13].map(byNumber), [250, 300, 350, 400, 450, 500]);
+    // slots 14 a 20: de 100 em 100
+    assert.deepEqual([14, 15, 16, 17, 18, 19, 20].map(byNumber), [600, 700, 800, 900, 1000, 1100, 1200]);
+    assert.equal(CFG.MAX_EXTRA_SLOTS, 17);
+    assert.equal(CFG.MAX_SLOTS, 20);
+    assert.equal(CFG.SLOT_SHOP.prices.length, CFG.MAX_EXTRA_SLOTS);
     assert.equal(S.SLOT_COUNT, 3, 'o número de slots grátis continua 3');
+  });
+  it('o degrau entre um preço e o seguinte só muda nas viradas de faixa (25, depois 50, depois 100)', () => {
+    const p = CFG.SLOT_SHOP.prices;
+    const steps = p.slice(1).map((v, i) => v - p[i]);
+    assert.deepEqual(steps, [...Array(3).fill(25), ...Array(6).fill(50), ...Array(7).fill(100)]);
   });
 });
 
@@ -60,21 +71,21 @@ describe('compra na conta', () => {
   it('comprar gasta exatamente o preço, soma 1 slot e conta a estatística', () => {
     const r = CORE.buySlot(rich(130));
     assert.equal(r.ok, true);
-    assert.equal(r.price, 100);
-    assert.equal(r.account.diamonds, 30);
+    assert.equal(r.price, 125);
+    assert.equal(r.account.diamonds, 5);
     assert.equal(r.account.extraSlots, 1);
     assert.equal(CORE.slotTotal(r.account), 4);
     assert.equal(r.account.stats.bought_slots, 1);
   });
-  it('sem diamantes suficientes nada muda (nem 1 diamante a menos)', () => {
-    const a = rich(99);
+  it('sem diamantes suficientes nada muda (nem com 1 diamante a menos)', () => {
+    const a = rich(124);
     const r = CORE.buySlot(a);
     assert.deepEqual(r, { ok: false, reason: 'poor' });
-    assert.equal(a.diamonds, 99);
+    assert.equal(a.diamonds, 124);
     assert.equal(a.extraSlots, 0);
   });
   it('o preço sobe a cada compra, segue a lista e no limite não vende mais', () => {
-    let a = rich(5000);
+    let a = rich(20000);
     const paid = [];
     for (let i = 0; i < CFG.MAX_EXTRA_SLOTS; i++) {
       assert.equal(CORE.nextSlotPrice(a), CFG.SLOT_SHOP.prices[i]);

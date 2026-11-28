@@ -1,4 +1,4 @@
-"""Gera os 14 ícones de habilidades (ab_*) em assets/icons/ (PNG RGBA 64x64, nearest).
+"""Gera os 23 ícones de habilidades (ab_*) em assets/icons/ (PNG RGBA 64x64, nearest).
 
 Uso (na raiz do projeto):  python3 tools/make_ability_icons.py [pasta_saida] [folha_contato.png]
 - Comuns: grade 16x16 ampliada 4x.  - Supremas: grade 32x32 ampliada 2x.
@@ -444,8 +444,149 @@ def sup_ordem():
     starburst(g, 16, 8, 3.2, 1.2, 4, 'y'); g.px(16, 8, 'w')
     reg('ab_sup_ordem_recusada', g)
 
+
+# ============================================================ lote 2: Soldier e Rei dos Cães
+def disciplina_ferro():
+    g = Img(16)
+    g.poly([(7, 0), (10, 0), (12, 2), (10, 4), (6, 4), (6, 2)], 'r')
+    g.poly([(8, 1), (10, 1), (10, 2), (8, 3)], 'R')
+    g.px(7, 1, 'p')
+    g.ellipse(2, 3, 13, 15, fill='S')
+    g.ellipse(2, 3, 12, 13, fill='s')
+    g.rect(2, 9, 13, 14, 'S')
+    g.rect(3, 9, 12, 13, 's')
+    g.rect(4, 7, 11, 8, 'd')
+    g.rect(7, 7, 8, 13, 'S')
+    g.rect(3, 12, 12, 12, 'D')
+    for (x, y) in ((4, 4), (5, 4), (4, 5), (3, 6)):
+        g.px(x, y, 'W')
+    g.px(12, 13, 'D'); g.px(13, 12, 'D')
+    reg('ab_disciplina_ferro', g)
+
+def uivo_real():
+    g = Img(16)
+    g.ellipse(2, 6, 9, 14, fill='n')
+    g.poly([(8, 7), (13, 2), (15, 4), (11, 10), (9, 11)], 'n')
+    g.poly([(11, 9), (15, 5), (15, 7), (12, 11)], 'N')
+    g.poly([(2, 7), (1, 3), (5, 6)], 'N')
+    g.rect(3, 10, 8, 13, 't')
+    g.px(14, 3, 'k'); g.px(15, 4, 'k')
+    g.px(6, 8, 'k'); g.px(7, 8, 'k')
+    g.px(10, 8, 'r'); g.px(11, 7, 'r')
+    g.poly([(4, 5), (4, 2), (6, 4), (7, 1), (9, 4), (10, 2), (10, 5)], 'y')
+    g.rect(4, 5, 10, 5, 'Y')
+    g.px(7, 3, 'w')
+    for (x, y) in ((12, 0), (14, 0), (15, 1), (13, 1)):
+        g.px(x, y, 'W')
+    reg('ab_uivo_real', g)
+
+def olho_sentinela():
+    g = Img(16)
+    for (x0, y0, x1, y1) in ((2, 1, 4, 3), (8, 0, 8, 2), (13, 1, 11, 3)):
+        g.line(x0, y0, x1, y1, 'y')
+    g.poly([(0, 8), (4, 4), (11, 4), (15, 8), (11, 12), (4, 12)], 'W')
+    g.line(0, 8, 4, 4, 'S'); g.line(4, 4, 11, 4, 'S'); g.line(11, 4, 15, 8, 'S')
+    g.line(0, 8, 4, 12, 's'); g.line(4, 12, 11, 12, 's'); g.line(11, 12, 15, 8, 's')
+    g.ellipse(5, 5, 10, 11, fill='B')
+    g.ellipse(5, 5, 10, 10, fill='b')
+    g.rect(7, 7, 8, 9, 'k')
+    g.px(6, 6, 'w'); g.px(9, 6, 'c')
+    reg('ab_olho_sentinela', g)
+
+def rota_real():
+    g = Img(16)
+    g.rect(0, 13, 15, 15, 'b')
+    for x in (1, 5, 9, 13):
+        g.px(x, 13, 'c'); g.px(x + 1, 14, 'c')
+    g.poly([(1, 10), (14, 10), (12, 13), (4, 13)], 'n')
+    g.poly([(2, 11), (13, 11), (12, 13), (4, 13)], 'N')
+    g.rect(7, 3, 8, 10, 'N')
+    g.poly([(9, 4), (14, 9), (9, 9)], 'W')
+    g.poly([(6, 5), (2, 9), (6, 9)], 's')
+    g.poly([(5, 1), (5, 0), (6, 1), (7, 0), (8, 1), (9, 0), (10, 1), (10, 2), (5, 2)], 'y')
+    g.px(7, 1, 'w')
+    reg('ab_rota_real', g)
+
+def medalha():
+    g = Img(16)
+    g.poly([(3, 0), (7, 0), (9, 6), (5, 8)], 'r')
+    g.poly([(8, 0), (12, 0), (10, 8), (6, 6)], 'b')
+    g.ellipse(3, 6, 12, 15, fill='Y')
+    g.ellipse(4, 6, 11, 14, fill='y')
+    starburst(g, 7.5, 10.5, 3.6, 1.5, 5, 'w', rot=-math.pi / 2)
+    g.px(7, 10, 'o'); g.px(8, 10, 'o')
+    reg('ab_medalha', g)
+
+def osso():
+    g = Img(16)
+    for k in range(9):
+        g.px(4 + k, 11 - k, 'W'); g.px(5 + k, 11 - k, 'W'); g.px(4 + k, 12 - k, 's')
+    g.ellipse(1, 9, 5, 13, fill='W'); g.ellipse(3, 11, 7, 15, fill='W')
+    g.ellipse(8, 0, 12, 4, fill='W'); g.ellipse(10, 2, 14, 6, fill='W')
+    g.px(3, 13, 's'); g.px(5, 14, 's'); g.px(1, 12, 's'); g.px(13, 5, 's'); g.px(11, 3, 's'); g.px(12, 5, 's')
+    reg('ab_osso', g)
+
+def pata():
+    g = Img(16)
+    g.ellipse(4, 8, 11, 14, fill='N')
+    g.ellipse(4, 8, 11, 13, fill='n')
+    g.ellipse(5, 9, 8, 11, fill='t')
+    for (x0, y0, x1, y1) in ((0, 5, 3, 8), (4, 1, 7, 5), (8, 1, 11, 5), (12, 5, 15, 8)):
+        g.ellipse(x0, y0, x1, y1, fill='n')
+        g.px(x0 + 1, y0 + 1, 't')
+    reg('ab_pata', g)
+
+def sup_veredito():
+    g = Img(32)
+    starburst(g, 16, 14, 15.5, 9.5, 14, 'Y', rot=0.05)
+    starburst(g, 16, 14, 13, 8.5, 14, 'y', rot=0.3)
+    # base do tribunal
+    g.rect(5, 25, 26, 29, 'N'); g.rect(6, 25, 25, 26, 'n'); g.rect(8, 28, 23, 28, 'D')
+    # cabo
+    g.poly([(12, 13), (14, 11), (27, 24), (25, 26)], 'N'); g.poly([(13, 13), (14, 12), (26, 24), (25, 25)], 'n')
+    # cabeça do martelo
+    g.poly([(3, 9), (12, 2), (20, 9), (11, 17)], 'N')
+    g.poly([(4, 9), (12, 3), (19, 9), (11, 16)], 'n')
+    g.poly([(5, 8), (11, 4), (13, 5), (7, 10)], 't')
+    # faixas de ferro
+    g.poly([(3, 9), (6, 6), (9, 11), (6, 14)], 'S'); g.poly([(4, 9), (6, 7), (8, 11), (6, 13)], 's')
+    g.poly([(14, 4), (17, 7), (20, 9), (17, 13), (14, 10)], 'S'); g.poly([(15, 6), (17, 8), (18, 9), (16, 11)], 's')
+    # selo de cera
+    g.ellipse(2, 18, 11, 27, fill='R'); g.ellipse(3, 18, 10, 26, fill='r')
+    starburst(g, 6.5, 22.5, 3.4, 1.4, 5, 'y', rot=-math.pi / 2)
+    # estrelas de impacto
+    starburst(g, 26, 8, 4.5, 1.8, 4, 'w'); starburst(g, 29, 18, 3.5, 1.4, 4, 'w')
+    reg('ab_sup_veredito_marcial', g)
+
+def sup_matilha():
+    g = Img(32)
+    g.ellipse(5, 0, 27, 22, fill='Y'); g.ellipse(6, 1, 26, 21, fill='w')
+    g.ellipse(9, 4, 14, 8, fill='y'); g.ellipse(19, 12, 23, 16, fill='y')
+    # cães de trás (silhuetas)
+    for (ox, flip) in ((1, 1), (22, -1)):
+        g.ellipse(ox, 14, ox + 8, 24, fill='N')
+        g.poly([(ox + 1, 15), (ox + 1, 10), (ox + 4, 14)] if flip == 1 else [(ox + 7, 15), (ox + 7, 10), (ox + 4, 14)], 'd')
+        g.rect(ox + 2, 19, ox + 6, 21, 'n')
+    # cão central
+    g.poly([(8, 12), (6, 5), (13, 10)], 'N'); g.poly([(24, 12), (26, 5), (19, 10)], 'N')
+    g.ellipse(8, 9, 23, 26, fill='N'); g.ellipse(8, 9, 23, 25, fill='n')
+    g.ellipse(12, 17, 19, 25, fill='t')
+    g.rect(15, 19, 16, 20, 'k'); g.line(15, 22, 16, 22, 'r')
+    g.rect(11, 14, 12, 15, 'k'); g.rect(19, 14, 20, 15, 'k')
+    g.px(11, 14, 'W'); g.px(19, 14, 'W')
+    # coroa
+    g.poly([(10, 9), (10, 3), (13, 6), (16, 1), (19, 6), (22, 3), (22, 9)], 'Y')
+    g.poly([(11, 9), (11, 5), (13, 7), (16, 3), (19, 7), (21, 5), (21, 9)], 'y')
+    g.px(16, 4, 'w'); g.px(11, 8, 'r'); g.px(16, 8, 'b'); g.px(21, 8, 'r')
+    # ossos cruzados embaixo
+    g.line(6, 29, 26, 29, 'W'); g.line(6, 30, 26, 30, 's')
+    for x in (5, 27):
+        g.ellipse(x - 2, 27, x + 1, 31, fill='W')
+    reg('ab_sup_matilha_real', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
-         combo, crosshair, notebook, club, pot, soup, boot_march, fury]
+         combo, crosshair, notebook, club, pot, soup, boot_march, fury,
+         disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha]
 for f in ORDER:
     f()
 
@@ -458,7 +599,7 @@ def write_all():
 def contact(path):
     names = list(ICONS)
     cols = 8
-    rows = 2
+    rows = (len(names) + cols - 1) // cols
     S = 128
     sheet = Image.new('RGBA', (cols * (S + 8) + 8, rows * (S + 8) + 8 + 40), (50, 52, 64, 255))
     for i, n in enumerate(names):

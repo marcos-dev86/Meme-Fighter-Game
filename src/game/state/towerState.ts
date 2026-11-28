@@ -56,7 +56,7 @@ export function floorCleared(floor: number, hpPct: number) {
   run.hpPct = Math.min(1, Math.max(0.35, hpPct + 0.35)); // a bit of rest between floors
   if (floor > bestFloor) bestFloor = floor;
   // Segredo: chegar ao andar do rival, lá no alto (missão "Mais Alto na Torre").
-  unlockByEvent({ floor }); // elenco do VERSUS: andar 10 libera o Orc
+  unlockByEvent({ floor }); // elenco (VERSUS e HISTÓRIA): andar 10 libera o Orc para compra
   if (floor >= 10) setFlag('found:sec_torre25');
   if (floor >= 25) setFlag('tower_25');
   notify();
