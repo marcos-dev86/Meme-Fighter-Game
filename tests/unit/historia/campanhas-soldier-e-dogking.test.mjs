@@ -133,19 +133,18 @@ describe('habilidades de Exploração e Versus', () => {
     A.setAbilityCharacter('soldier');
     assert.equal(A.worldReachMult(), A.SENTINEL_REACH);
     assert.equal(A.SENTINEL_REACH, 1.35);
-    assert.equal(A.sailTimeMult(), 1);
+    assert.equal(A.ferryFare(7), 7);
     A.setAbilityCharacter('dogge');
   });
-  it('Rei dos Cães: Uivo Real (Versus) e Rota Real (Exploração, viagens de barco 25% mais curtas só no mundo)', () => {
+  it('Rei dos Cães: Uivo Real (Versus) e Rota Real (Exploração, todas as rotas marítimas gratuitas só no mundo)', () => {
     const m = A.mainAbilities('dogking');
     assert.equal(m.versus.id, 'uivo_real');
     assert.equal(m.exploration.id, 'rota_real');
     A.setAbilityCharacter('dogking');
-    assert.equal(A.sailTimeMult(), A.ROYAL_ROUTE_TIME);
-    assert.equal(A.ROYAL_ROUTE_TIME, 0.75);
+    for (const f of [0, 4, 7, 11, 17, 21, 28]) assert.equal(A.ferryFare(f), 0);
     assert.equal(A.worldReachMult(), 1);
     A.setAbilityCharacter('dogge');
-    assert.equal(A.sailTimeMult(), 1);
+    assert.equal(A.ferryFare(28), 28);
   });
   it('a Exploração não mexe no lutador (a velocidade de luta segue igual com a Versus aplicada)', () => {
     for (const id of ['soldier', 'dogking']) {

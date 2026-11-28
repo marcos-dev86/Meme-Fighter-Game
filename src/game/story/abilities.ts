@@ -154,7 +154,7 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
   dogking: {
     characterId: 'dogking', id: 'rota_real', area: 'world',
     name: ['Rota Real', 'Royal Route', 'Ruta Real', 'Route Royale', '王の航路'],
-    effect: ['As viagens de barco entre as ilhas duram 25% menos.', 'Boat trips between islands take 25% less time.', 'Los viajes en barco entre islas duran un 25% menos.', 'Les traversées en bateau entre les îles durent 25% de moins.', '島から島への船の移動時間が25%短くなる。'],
+    effect: ['Todas as rotas marítimas entre as ilhas são gratuitas: o Barqueiro não cobra passagem.', 'Every sea route between islands is free: the Ferryman charges no fare.', 'Todas las rutas marítimas entre islas son gratuitas: el Barquero no cobra pasaje.', 'Toutes les routes maritimes entre les îles sont gratuites : le Passeur ne fait pas payer la traversée.', '島から島への航路はすべて無料。船頭は運賃を取らない。'],
     usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
   },
 };
@@ -300,10 +300,9 @@ export const SENTINEL_REACH = 1.35;
 export function worldReachMult(): number {
   return hasAbility('olho_sentinela') ? SENTINEL_REACH : 1;
 }
-export const ROYAL_ROUTE_TIME = 0.75;
-/** Multiplicador da duração das viagens de barco (Rota Real, Rei dos Cães). */
-export function sailTimeMult(): number {
-  return hasAbility('rota_real') ? ROYAL_ROUTE_TIME : 1;
+/** Preço da passagem de barco: com a Rota Real (Rei dos Cães) toda rota marítima é gratuita. */
+export function ferryFare(base: number): number {
+  return hasAbility('rota_real') ? 0 : base;
 }
 
 /* ------------------------------------------------------------------ */

@@ -55,7 +55,7 @@ import { OutdoorNpcs } from '@/game/world/OutdoorNpcs';
 import { BossMarkers } from '@/game/world/BossMarkers';
 import { BOSSES, BOSS_BY_ID, isBossDefeated, type BossDef } from '@/game/state/bossState';
 import { applySkills } from '@/game/items/skills';
-import { applyAbility, healMult, lootBonusItem, lootCoins, sailTimeMult, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
+import { applyAbility, healMult, lootBonusItem, lootCoins, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
 import { getLearned } from '@/game/state/skillState';
 import { npcPose } from '@/game/world/npcRoutine';
 import { tip } from '@/game/state/tipsState';
@@ -1144,7 +1144,7 @@ export function WorldScreen() {
     for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
     const total = routeLength(pts);
     // 7-18 s depending on distance (the brief asked for 5-20 s).
-    const dur = Math.min(18000, Math.max(7000, (total / 45) * 1000)) * sailTimeMult(); // Rota Real (Rei dos Cães): viagem 25% mais curta
+    const dur = Math.min(18000, Math.max(7000, (total / 45) * 1000));
     const dir: BoatDir = Math.abs(pts[1].x - pts[0].x) > Math.abs(pts[1].y - pts[0].y) ? (pts[1].x > pts[0].x ? 'right' : 'left') : pts[1].y > pts[0].y ? 'down' : 'up';
     sailRef.current = { pts, cum, total, t: 0, dur, dest, dir, frameT: 0, chunkKey: '' };
     playSfx('water');

@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } fr
 import { CURRENCY_ABBR } from '@/game/items/itemDefs';
 import { spendCoins, usePlayerState } from '@/game/state/playerState';
 import { ISLANDS, isIslandUnlocked, type IslandId } from '@/game/state/islandState';
+import { ferryFare } from '@/game/story/abilities';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { useI18n } from '@/game/i18n/i18n';
 
@@ -37,7 +38,7 @@ export function FerryOverlay({ current, onClose, onDepart }: Props) {
       setMessage(t('ferry_locked'));
       return;
     }
-    const fare = ISLANDS[id].fare;
+    const fare = ferryFare(ISLANDS[id].fare); // Rota Real (Rei dos Cães): rotas gratuitas
     if (!spendCoins(fare)) {
       setMessage(t('shop_insufficient'));
       return;
@@ -57,7 +58,7 @@ export function FerryOverlay({ current, onClose, onDepart }: Props) {
           return (
             <Pressable key={def.id} style={[styles.row, !unlocked && styles.rowLocked]} onPress={() => pick(def.id)}>
               <Text style={styles.rowName}>{unlocked ? t(ISLAND_NAME_KEY[def.id]) : '???'}</Text>
-              <Text style={styles.rowFare}>{unlocked ? `${def.fare} ${CURRENCY_ABBR}` : t('ferry_locked_short')}</Text>
+              <Text style={styles.rowFare}>{unlocked ? (ferryFare(def.fare) === 0 && def.fare > 0 ? t('ferry_free') : `${ferryFare(def.fare)} ${CURRENCY_ABBR}`) : t('ferry_locked_short')}</Text>
             </Pressable>
           );
         })}
