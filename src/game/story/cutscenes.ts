@@ -95,6 +95,18 @@ export const CUTSCENES: CutsceneDef[] = [
   { id: 'dk_end_a', title: 'Final: Coroação Sincera', trigger: { campaignEnding: 'dk_end_a' }, final: true },
   { id: 'dk_end_b', title: 'Final: O Rei Sem Coroa', trigger: { campaignEnding: 'dk_end_b' }, final: true },
   { id: 'dk_end_c', title: 'Final: A Coroa de Ferro', trigger: { campaignEnding: 'dk_end_c' }, final: true },
+  // Lote 3: Tank e Ninja
+  { id: 'tk_c1_posto', title: 'Sem Incidentes', trigger: { missions: ['tk_posto'] } },
+  { id: 'tk_c2_sombra', title: 'Onde a Luz Termina', trigger: { missions: ['tk_sombrio'] } },
+  { id: 'tk_c3_ultimo', title: 'O Último Turno', trigger: { missions: ['tk_volta'] } },
+  { id: 'tk_end_a', title: 'Final: A Chama que Voltou', trigger: { campaignEnding: 'tk_end_a' }, final: true },
+  { id: 'tk_end_b', title: 'Final: O Posto Esquecido', trigger: { campaignEnding: 'tk_end_b' }, final: true },
+  { id: 'nj_c1_cartazes', title: 'O Nome Sujo', trigger: { missions: ['nj_cartazes'] } },
+  { id: 'nj_c2_bandeja', title: 'A Bandeja Derretida', trigger: { missions: ['nj_vulcao'] } },
+  { id: 'nj_c3_mascara', title: 'Máscara Contra Máscara', trigger: { missions: ['nj_mercador'] } },
+  { id: 'nj_end_a', title: 'Final: O Último Furto', trigger: { campaignEnding: 'nj_end_a' }, final: true },
+  { id: 'nj_end_b', title: 'Final: O Nome Limpo, a Capa Assumida', trigger: { campaignEnding: 'nj_end_b' }, final: true },
+  { id: 'nj_end_c', title: 'Final: O Impostor com Caráter', trigger: { campaignEnding: 'nj_end_c' }, final: true },
 
   // ---- cutscenes CURTAS por ação (repetíveis) ----
   { id: 'climb_montanha_sobe', title: 'Subindo a montanha', trigger: { event: 'climb:montanha:sobe' }, repeat: true, short: true },

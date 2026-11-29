@@ -183,6 +183,8 @@ export class Fighter {
    * recebeu applyAbility; os valores nunca se somam sozinhos porque abilityId guarda qual já foi aplicada.
    */
   abilityId: string | null = null;
+  /** A 2ª habilidade principal de Versus (quando existe) já foi aplicada neste lutador. */
+  abilityExtraApplied = false;
   /** Suprema da árvore individual (battle/supremes.ts): id e contadores da luta. Nunca vão para o save. */
   supremeId: string | null = null;
   supreme: SupremeState | null = null;

@@ -5,6 +5,8 @@ import { GADIGAGO_CAMPAIGN } from './campaigns/gadigago';
 import { ORC_CAMPAIGN } from './campaigns/orc';
 import { SOLDIER_CAMPAIGN } from './campaigns/soldier';
 import { DOGKING_CAMPAIGN } from './campaigns/dogking';
+import { TANK_CAMPAIGN, TANK_SPAWN } from './campaigns/tank';
+import { NINJA_CAMPAIGN } from './campaigns/ninja';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -91,6 +93,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: DOGKING_CAMPAIGN.missions,
     ability: { id: 'uivo_real', name: 'Uivo Real', description: '15% de chance de atordoar o oponente por 0,9 s ao acertar um golpe.' },
     spawn: { x: 1276, y: 1296 }, // castelo da Ilha dos Cães
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  tank: {
+    id: 'tank',
+    name: 'Tank',
+    fighter: 'tank',
+    missions: TANK_CAMPAIGN.missions,
+    ability: { id: 'pele_de_rocha', name: 'Pele de Rocha', description: 'Imune a queimadura e a veneno.' },
+    spawn: TANK_SPAWN, // posto do vulcão
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  ninja: {
+    id: 'ninja',
+    name: 'Ninja',
+    fighter: 'ninja',
+    missions: NINJA_CAMPAIGN.missions,
+    ability: { id: 'mao_leve', name: 'Mão Leve', description: '+35% de moedas em tesouros e baús, e 25% de chance de achar um item extra raro em baús.' },
+    spawn: { x: 877, y: 952 }, // telhados da praça
     unlockedByDefault: false,
     unlocks: [],
   },

@@ -115,7 +115,8 @@ describe('Rei dos Cães: A Coroa e a Matilha', () => {
     assert.equal(camp.extraPlacements[0].afterMission, 'dk_convites');
     assert.ok(walkable(DK.DOGKING_DRAGON_SPOT.x, DK.DOGKING_DRAGON_SPOT.y));
     const mine = NPCS.OUTDOOR_NPCS.filter((n) => n.npcId === 'dragao_colecionador');
-    assert.ok(mine.length === 1 && mine.every((n) => n.campaign === 'dogking'), 'só existe no mundo do Rei dos Cães');
+    assert.ok(mine.some((n) => n.campaign === 'dogking'), 'existe no mundo do Rei dos Cães');
+    assert.ok(mine.every((n) => n.campaign !== undefined), 'nunca aparece fora de uma campanha');
   });
   it('as lutas usam o lutador certo: Tank, Gadigago, Ferro, Troll Face, Sahur Evil e o Dragão Sombrio', () => {
     const opp = Object.fromEntries(camp.missions.filter((m) => m.objective.kind === 'battle').map((m) => [m.id, m.objective.opponent]));
@@ -260,7 +261,7 @@ describe('textos e cutscenes do lote 2', () => {
     for (const l of LANGS) for (const k of keys) assert.ok(STRINGS_CAMPANHAS[l][k], `${l}.${k}`);
   });
   it('o personagem sem campanha (Tank) continua usando a árvore do Dogge e o save antigo segue válido', () => {
-    assert.equal(SKI.treeFor('tank').character, 'dogge');
+    assert.equal(SKI.treeFor('mystic').character, 'dogge');
     Q.resetQuestState('dogge');
     assert.ok(Q.getMissionList().every((m) => !m.id.startsWith('sol_') && !m.id.startsWith('dk_')));
   });

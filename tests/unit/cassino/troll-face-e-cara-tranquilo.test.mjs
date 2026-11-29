@@ -84,7 +84,8 @@ describe('elenco e chefes', () => {
 });
 
 describe('NPCs', () => {
-  const placed = (id) => OUTDOOR_NPCS.filter((p) => p.npcId === id);
+  // Só as posições do mundo base: as extras de uma campanha (campaign) ficam onde a história pede, longe dos cais.
+  const placed = (id) => OUTDOOR_NPCS.filter((p) => p.npcId === id && !p.campaign);
   it('existem, usam o sprite do lutador e estao em chao andavel', () => {
     assert.equal(NPCS.troll_trapaceiro.fighterSprite, 'troll_face');
     assert.equal(NPCS.cara_tranquilo.fighterSprite, 'cara_tranquilo');

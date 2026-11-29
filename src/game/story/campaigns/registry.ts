@@ -3,6 +3,8 @@ import { GADIGAGO_CAMPAIGN } from './gadigago';
 import { ORC_CAMPAIGN } from './orc';
 import { SOLDIER_CAMPAIGN } from './soldier';
 import { DOGKING_CAMPAIGN } from './dogking';
+import { TANK_CAMPAIGN } from './tank';
+import { NINJA_CAMPAIGN } from './ninja';
 
 /**
  * Todas as campanhas além da do Dogge (que tem os próprios arquivos), por id do personagem. PURO.
@@ -13,6 +15,8 @@ export const CAMPAIGNS: Record<string, CampaignDef> = {
   orc: ORC_CAMPAIGN,
   soldier: SOLDIER_CAMPAIGN,
   dogking: DOGKING_CAMPAIGN,
+  tank: TANK_CAMPAIGN,
+  ninja: NINJA_CAMPAIGN,
 };
 
 export const getCampaign = (id: string | null | undefined): CampaignDef | null => (id && CAMPAIGNS[id]) || null;

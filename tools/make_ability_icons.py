@@ -584,9 +584,120 @@ def sup_matilha():
         g.ellipse(x - 2, 27, x + 1, 31, fill='W')
     reg('ab_sup_matilha_real', g)
 
+
+# ---------------------------------------------------------------- lote 3: Tank e Ninja
+def pele_de_rocha():
+    g = Img(16)
+    g.poly([(3, 3), (7, 1), (12, 2), (14, 6), (14, 11), (11, 14), (5, 14), (2, 10), (2, 6)], 'S')
+    g.poly([(4, 4), (7, 2), (11, 3), (13, 6), (13, 10), (10, 13), (5, 13), (3, 10), (3, 6)], 's')
+    g.poly([(3, 9), (5, 13), (10, 13), (13, 10), (13, 8), (8, 11)], 'S')
+    g.line(6, 3, 8, 6, 'D'); g.line(8, 6, 7, 9, 'D'); g.line(8, 6, 11, 7, 'D')
+    g.px(7, 5, 'o'); g.px(8, 6, 'y'); g.px(7, 7, 'o'); g.px(7, 8, 'r'); g.px(9, 6, 'o'); g.px(10, 7, 'r')
+    for (x, y) in ((4, 4), (5, 4), (4, 5)):
+        g.px(x, y, 'W')
+    reg('ab_pele_de_rocha', g)
+
+def posto_firme():
+    g = Img(16)
+    g.rect(2, 13, 13, 15, 'D'); g.rect(3, 13, 12, 14, 'S')
+    g.rect(5, 4, 10, 13, 'S'); g.rect(6, 4, 9, 13, 's'); g.rect(9, 5, 10, 12, 'D')
+    g.rect(4, 2, 11, 4, 'S'); g.rect(5, 2, 10, 3, 's')
+    g.line(6, 6, 6, 11, 'W')
+    g.rect(7, 0, 7, 2, 'N')
+    g.poly([(8, 0), (13, 1), (8, 3)], 'r'); g.px(9, 1, 'p')
+    g.line(6, 8, 9, 8, 'D')
+    reg('ab_posto_firme', g)
+
+def mao_leve():
+    g = Img(16)
+    g.ellipse(2, 7, 11, 15, fill='f')
+    for (x0, y0, x1, y1) in ((2, 3, 4, 9), (5, 1, 7, 8), (8, 2, 10, 8), (11, 5, 13, 11)):
+        g.rect(x0, y0, x1, y1, 'f')
+    g.rect(2, 12, 11, 14, 'f')
+    g.line(5, 3, 5, 7, 't'); g.line(8, 4, 8, 7, 't'); g.line(11, 7, 11, 10, 't')
+    g.ellipse(8, 8, 14, 14, fill='Y'); g.ellipse(8, 8, 13, 13, fill='y')
+    g.px(10, 10, 'w'); g.px(11, 10, 'w'); g.rect(10, 11, 11, 12, 'o')
+    reg('ab_mao_leve', g)
+
+def passo_sombra():
+    g = Img(16)
+    for (x, y) in ((0, 3), (1, 3), (0, 6), (1, 6), (0, 9), (1, 9)):
+        g.px(x, y, 'V')
+    g.ellipse(5, 8, 11, 15, fill='V')
+    g.ellipse(5, 8, 10, 14, fill='v')
+    g.rect(4, 7, 11, 9, 'V')
+    for (x, y) in ((5, 3), (7, 2), (9, 3), (11, 4)):
+        g.ellipse(x, y, x + 1, y + 1, fill='v')
+    g.px(7, 12, 'V'); g.px(8, 11, 'V')
+    g.line(12, 5, 15, 5, 'c'); g.line(12, 8, 15, 8, 'c'); g.line(12, 11, 15, 11, 'c')
+    reg('ab_passo_sombra', g)
+
+def diario():
+    g = Img(16)
+    g.rect(2, 1, 12, 14, 'N'); g.rect(3, 1, 12, 13, 'n')
+    g.rect(2, 1, 3, 14, 'N')
+    g.rect(5, 3, 10, 5, 't'); g.line(6, 4, 9, 4, 'N')
+    for y in (7, 9, 11):
+        g.line(5, y, 10, y, 't')
+    g.rect(11, 6, 13, 8, 'Y'); g.px(12, 7, 'w')
+    g.px(10, 13, 'r'); g.px(11, 14, 'r')
+    reg('ab_diario', g)
+
+def shuriken():
+    g = Img(16)
+    g.poly([(8, 0), (10, 6), (8, 8), (6, 6)], 's')
+    g.poly([(15, 8), (10, 10), (8, 8), (10, 6)], 'S')
+    g.poly([(8, 15), (6, 10), (8, 8), (10, 10)], 's')
+    g.poly([(0, 8), (6, 6), (8, 8), (6, 10)], 'S')
+    g.ellipse(6, 6, 9, 9, fill='D'); g.px(7, 7, 'k'); g.px(8, 8, 'k'); g.px(7, 8, 'k'); g.px(8, 7, 'k')
+    g.px(8, 2, 'W'); g.px(13, 8, 'W'); g.px(2, 8, 'W')
+    reg('ab_shuriken', g)
+
+def sup_erupcao():
+    g = Img(32)
+    # nuvem de cinza
+    g.ellipse(3, 0, 15, 8, fill='S'); g.ellipse(11, 0, 26, 9, fill='s'); g.ellipse(8, 2, 22, 10, fill='S')
+    # jato de lava
+    g.poly([(13, 12), (16, 2), (19, 12)], 'r'); g.poly([(14, 12), (16, 5), (18, 12)], 'o'); g.poly([(15, 12), (16, 8), (17, 12)], 'y')
+    for (x, y, c) in ((8, 8, 'o'), (23, 7, 'o'), (6, 4, 'r'), (26, 3, 'y'), (10, 3, 'y')):
+        g.ellipse(x, y, x + 2, y + 2, fill=c)
+    # montanha
+    g.poly([(1, 30), (10, 12), (22, 12), (31, 30)], 'D')
+    g.poly([(3, 30), (11, 14), (21, 14), (29, 30)], 'S')
+    g.poly([(21, 14), (29, 30), (22, 30)], 'D')
+    g.poly([(10, 12), (22, 12), (20, 15), (12, 15)], 'R')
+    g.rect(12, 12, 20, 13, 'o')
+    # rios de lava
+    g.poly([(14, 15), (16, 15), (15, 22), (17, 30), (13, 30), (14, 22)], 'r')
+    g.poly([(15, 16), (15, 16), (16, 22), (16, 29), (15, 29)], 'o')
+    g.line(9, 22, 12, 30, 'r'); g.line(22, 20, 25, 28, 'r')
+    reg('ab_sup_erupcao', g)
+
+def sup_sombra():
+    g = Img(32)
+    # lua
+    g.ellipse(2, 1, 30, 29, fill='V'); g.ellipse(3, 2, 29, 28, fill='v')
+    g.ellipse(7, 1, 33, 27, fill='V')  # recorte aproximado (crescente)
+    g.ellipse(9, 5, 24, 20, fill='D')
+    # capuz do ninja
+    g.ellipse(8, 8, 23, 24, fill='d'); g.ellipse(9, 9, 22, 23, fill='D')
+    g.poly([(9, 10), (16, 4), (22, 10)], 'd')
+    g.rect(10, 13, 21, 17, 'k')
+    g.rect(11, 14, 14, 15, 'W'); g.rect(17, 14, 20, 15, 'W')
+    g.px(13, 14, 'r'); g.px(18, 14, 'r')
+    # faixa e bilhete
+    g.rect(8, 11, 23, 12, 'R')
+    g.poly([(21, 11), (27, 8), (28, 10), (23, 13)], 'r')
+    # estrelas e assinatura apagada
+    for (x, y) in ((4, 4), (27, 20), (5, 24), (26, 4)):
+        g.px(x, y, 'w'); g.px(x + 1, y, 'y'); g.px(x, y + 1, 'y')
+    g.line(10, 26, 21, 26, 'W'); g.line(12, 28, 19, 28, 's')
+    reg('ab_sup_sombra', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
-         disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha]
+         disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
+         pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra]
 for f in ORDER:
     f()
 

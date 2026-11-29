@@ -69,6 +69,17 @@ export const MATILHA_HEAL_PCT = 0.05;
 export const MATILHA_DAMAGE_MULT = 1.2;
 export const MATILHA_BUFF_MS = 4000;
 
+/** Erupção do Posto (Tank): cada golpe sofrido enche a brasa; cheia, o próximo golpe que acerta a libera. */
+export const ERUPCAO_MAX = 6;
+export const ERUPCAO_BURN_MS = 4500;
+export const ERUPCAO_BUFF_MS = 4000;
+export const ERUPCAO_TAKEN_MULT = 0.7;
+
+/** Sombra Sem Nome (Ninja): 1 ponto por segundo sem apanhar (máx 5); cheia, o próximo golpe que acerta é o furto. */
+export const SOMBRA_MAX = 5;
+export const SOMBRA_CRIT_MULT_BONUS = 0.3;
+export const SOMBRA_STEAL_ENERGY = 20;
+
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
     id: 'trofeu_revanche',
@@ -129,6 +140,35 @@ SUPREMES.matilha_real = {
   usage: ['Automática, em toda luta (a matilha carrega com o tempo).', 'Automatic, in every fight (the pack charges over time).', 'Automática, en toda pelea (la manada se carga con el tiempo).', 'Automatique, à chaque combat (la meute se charge avec le temps).', '自動発動、全ての戦闘で有効（群れは時間で溜まる）。'],
 };
 
+SUPREMES.erupcao_do_posto = {
+  id: 'erupcao_do_posto',
+  characterId: 'tank',
+  icon: 'ab_sup_erupcao',
+  name: ["Erupção do Posto", "Post Eruption", "Erupción del Puesto", "Éruption du Poste", "持ち場の噴火"],
+  desc: [
+    "Cada golpe que o Tank recebe (bloqueado ou não) enche a brasa em 1 (máximo 6). Com a brasa cheia, o próximo golpe que acerta libera a erupção: queima o oponente por 4,5 s, limpa todos os efeitos ruins do Tank e reduz o dano sofrido em 30% por 4 s.",
+    "Every hit Tank takes (blocked or not) adds 1 to the ember (max 6). With a full ember, the next hit that lands releases the eruption: it burns the opponent for 4.5 s, clears every bad effect from Tank and cuts the damage taken by 30% for 4 s.",
+    "Cada golpe que recibe Tank (bloqueado o no) suma 1 a la brasa (máximo 6). Con la brasa llena, el siguiente golpe que acierta libera la erupción: quema al rival 4,5 s, limpia todos los efectos malos de Tank y reduce el daño recibido un 30% durante 4 s.",
+    "Chaque coup que Tank reçoit (bloqué ou non) ajoute 1 à la braise (max 6). Braise pleine, le prochain coup qui touche libère l’éruption : l’adversaire brûle 4,5 s, tous les effets négatifs de Tank disparaissent et les dégâts subis baissent de 30% pendant 4 s.",
+    "タンクが攻撃を受けるたび（防御しても）熾火が1増える（最大6）。満タンの次の命中攻撃で噴火が起き、相手を4.5秒燃やし、タンクの悪い状態をすべて消し、4秒間受けるダメージを30%減らす。",
+  ],
+  usage: ["Automática, em toda luta (aguente os golpes para encher a brasa).", "Automatic, in every fight (take the hits to fill the ember).", "Automática, en toda pelea (aguanta los golpes para llenar la brasa).", "Automatique, à chaque combat (encaisse les coups pour remplir la braise).", "自動発動、全ての戦闘で有効（攻撃を耐えて熾火を満たす）。"],
+};
+SUPREMES.sombra_sem_nome = {
+  id: 'sombra_sem_nome',
+  characterId: 'ninja',
+  icon: 'ab_sup_sombra',
+  name: ["Sombra Sem Nome", "Nameless Shadow", "Sombra Sin Nombre", "Ombre Sans Nom", "名もなき影"],
+  desc: [
+    "A sombra se forma sozinha: 1 ponto por segundo sem levar dano (máximo 5; levar um golpe sem bloquear zera). Com a sombra pronta, o próximo golpe que acerta é o furto: crítico garantido com +30% de dano crítico, rouba 20 de energia do oponente e deixa o Ninja com ela.",
+    "The shadow forms by itself: 1 point per second without taking damage (max 5; taking an unblocked hit resets it). With the shadow ready, the next hit that lands is the theft: a guaranteed critical with +30% critical damage that steals 20 energy from the opponent and gives it to the Ninja.",
+    "La sombra se forma sola: 1 punto por segundo sin recibir daño (máximo 5; recibir un golpe sin bloquear la reinicia). Con la sombra lista, el siguiente golpe que acierta es el hurto: crítico garantizado con +30% de daño crítico que roba 20 de energía al rival y se la da al Ninja.",
+    "L’ombre se forme toute seule : 1 point par seconde sans subir de dégâts (max 5 ; un coup non bloqué remet à zéro). Ombre prête, le prochain coup qui touche est le vol : critique garanti avec +30% de dégâts critique, qui prend 20 d’énergie à l’adversaire et la donne au Ninja.",
+    "影は自然に形になる。ダメージを受けない間は毎秒1ポイント（最大5。防げずに攻撃を受けるとリセット）。影が揃った次の命中攻撃が盗みとなり、必ずクリティカル（クリティカル倍率+30%）で、相手のエネルギーを20奪ってニンジャに与える。",
+  ],
+  usage: ["Automática, em toda luta (fique sem apanhar para formar a sombra).", "Automatic, in every fight (avoid damage to form the shadow).", "Automática, en toda pelea (evita el daño para formar la sombra).", "Automatique, à chaque combat (évite les dégâts pour former l’ombre).", "自動発動、全ての戦闘で有効（ダメージを避けて影を作る）。"],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -152,6 +192,9 @@ export function supremeBeforeHit(attacker: Fighter, defender: Fighter): BeforeHi
   if (attacker.supremeId === 'veredito_marcial' && attacker.supreme) {
     const ready = attacker.supreme.stacks >= VEREDITO_MAX;
     return ready ? { critBonus: 0, critMultBonus: VEREDITO_CRIT_MULT_BONUS, forceCrit: true } : NONE;
+  }
+  if (attacker.supremeId === 'sombra_sem_nome' && attacker.supreme) {
+    return attacker.supreme.stacks >= SOMBRA_MAX ? { critBonus: 0, critMultBonus: SOMBRA_CRIT_MULT_BONUS, forceCrit: true } : NONE;
   }
   if (attacker.supremeId !== 'trofeu_revanche' || !attacker.supreme) return NONE;
   const full = attacker.supreme.stacks >= TROFEU_MAX_STACKS;
@@ -187,6 +230,26 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
     if (info.defender && !info.defender.isKO) info.defender.applyStatus('stun', MATILHA_STUN_MS);
     return [{ key: 'sup_matilha_hit', color: '255,170,60', sfx: 'levelup', banner: true }];
   }
+  if (attacker.supremeId === 'erupcao_do_posto' && st) {
+    if (st.stacks < ERUPCAO_MAX || info.blocked || info.dealt <= 0) return [];
+    st.stacks = 0;
+    st.activeMs = ERUPCAO_BUFF_MS;
+    attacker.tempTakenMult = ERUPCAO_TAKEN_MULT;
+    attacker.status = { ...attacker.status, stun: 0, freeze: 0, burn: 0, poison: 0 };
+    if (info.defender && !info.defender.isKO) info.defender.applyStatus('burn', ERUPCAO_BURN_MS);
+    return [{ key: 'sup_erupcao_hit', color: '255,110,40', sfx: 'hit_heavy', banner: true }];
+  }
+  if (attacker.supremeId === 'sombra_sem_nome' && st) {
+    if (!info.forced) return [];
+    st.stacks = 0;
+    st.idleMs = 0;
+    if (info.defender && !info.defender.isKO) {
+      const stolen = Math.min(SOMBRA_STEAL_ENERGY, info.defender.energy);
+      info.defender.energy = Math.max(0, info.defender.energy - stolen);
+      attacker.gainEnergy(stolen);
+    }
+    return [{ key: 'sup_sombra_hit', color: '150,100,220', sfx: 'hit_heavy', banner: true }];
+  }
   if (attacker.supremeId !== 'trofeu_revanche' || !st) return [];
   if (info.forced) {
     st.stacks = 0;
@@ -214,6 +277,20 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
       }
     } else if (info.dealt > 0 && st.stacks > 0) {
       st.stacks -= 1;
+    }
+    return [];
+  }
+  if (defender.supremeId === 'erupcao_do_posto') {
+    if ((info.blocked || info.dealt > 0) && st.stacks < ERUPCAO_MAX) {
+      st.stacks += 1;
+      if (st.stacks === ERUPCAO_MAX) return [{ key: 'sup_erupcao_ready', color: '255,140,50', sfx: 'charge', banner: true }];
+    }
+    return [];
+  }
+  if (defender.supremeId === 'sombra_sem_nome') {
+    if (!info.blocked && info.dealt > 0) {
+      st.stacks = 0;
+      st.idleMs = 0;
     }
     return [];
   }
@@ -262,6 +339,21 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       if (st.activeMs <= 0) f.tempDamageMult = 1;
     }
   }
+  if (f.supremeId === 'sombra_sem_nome' && st.stacks < SOMBRA_MAX) {
+    st.idleMs += dtMs;
+    while (st.idleMs >= 1000 && st.stacks < SOMBRA_MAX) {
+      st.idleMs -= 1000;
+      st.stacks += 1;
+      if (st.stacks >= SOMBRA_MAX) {
+        st.idleMs = 0;
+        return [{ key: 'sup_sombra_ready', color: '170,120,240', sfx: 'charge', banner: true }];
+      }
+    }
+  }
+  if (f.supremeId === 'erupcao_do_posto' && st.activeMs > 0) {
+    st.activeMs = Math.max(0, st.activeMs - dtMs);
+    if (st.activeMs <= 0) f.tempTakenMult = 1;
+  }
   if (f.supremeId === 'ordem_recusada' && st.activeMs > 0) {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     f.statusGuardMs = st.activeMs;
@@ -291,6 +383,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (!f.supreme) return null;
   if (f.supremeId === 'trofeu_revanche') return { current: f.supreme.stacks, max: TROFEU_MAX_STACKS, key: 'sup_trofeu_hud' };
   if (f.supremeId === 'veredito_marcial') return { current: f.supreme.stacks, max: VEREDITO_MAX, key: 'sup_veredito_hud' };
+  if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
+  if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };
   if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };
   return null;
 }

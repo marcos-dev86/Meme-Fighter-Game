@@ -157,15 +157,28 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['Todas as rotas marítimas entre as ilhas são gratuitas: o Barqueiro não cobra passagem.', 'Every sea route between islands is free: the Ferryman charges no fare.', 'Todas las rutas marítimas entre islas son gratuitas: el Barquero no cobra pasaje.', 'Toutes les routes maritimes entre les îles sont gratuites : le Passeur ne fait pas payer la traversée.', '島から島への航路はすべて無料。船頭は運賃を取らない。'],
     usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
   },
+  tank: {
+    characterId: 'tank', id: 'posto_firme', area: 'world',
+    name: ['Posto Firme', 'Steady Post', 'Puesto Firme', 'Poste Ferme', '不動の持ち場'],
+    effect: ['O dano que você sofre no mundo (inimigos, bichos e perigos fora das lutas) cai 35%.', 'Damage you take in the world (enemies, critters and hazards outside fights) drops by 35%.', 'El daño que recibes en el mundo (enemigos, bichos y peligros fuera de las peleas) baja un 35%.', 'Les dégâts subis dans le monde (ennemis, bêtes et dangers hors des combats) baissent de 35%.', 'ワールドで受けるダメージ（敵・生き物・危険、戦闘以外）が35%減る。'],
+    usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
+  },
+  ninja: {
+    characterId: 'ninja', id: 'passo_de_sombra', area: 'combat',
+    name: ['Passo de Sombra', 'Shadow Step', 'Paso de Sombra', 'Pas d’Ombre', '影の足運び'],
+    effect: ['O dash recarrega 50% mais rápido e corre 15% mais.', 'The dash recharges 50% faster and travels 15% faster.', 'El dash se recarga un 50% más rápido y avanza un 15% más.', 'L’esquive se recharge 50% plus vite et va 15% plus vite.', 'ダッシュの再使用が50%速くなり、速度も15%上がる。'],
+    usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (sans effet dans le monde).', '自動発動、戦闘のみ（ワールドでは無効）。'],
+  },
 };
 
 /** Ícone de cada habilidade principal (assets/icons). As das campanhas ainda não entregues usam ícones provisórios existentes. */
 export const ABILITY_ICONS: Record<string, IconName> = {
   segundo_folego: 'heart', soco_certeiro: 'ab_soco_certeiro', casca_grossa: 'ab_casca_grossa', disciplina_ferro: 'ab_disciplina_ferro',
-  uivo_real: 'ab_uivo_real', pele_de_rocha: 'moai', mao_leve: 'chest_open', mente_aberta: 'bulb', seiva_viva: 'tree',
+  uivo_real: 'ab_uivo_real', pele_de_rocha: 'ab_pele_de_rocha', mao_leve: 'ab_mao_leve', mente_aberta: 'bulb', seiva_viva: 'tree',
   toque_de_gelo: 'snow', sede_de_sombra: 'shadowstar', sorte_absurda: 'dice', preco_camarada: 'coin',
   batida_contagiante: 'bolt', luz_restauradora: 'sun', brasa_no_calor: 'fire',
   pe_de_madrugada: 'ab_pe_madrugada', costas_largas: 'ab_costas_largas', olho_sentinela: 'ab_olho_sentinela', rota_real: 'ab_rota_real',
+  posto_firme: 'ab_posto_firme', passo_de_sombra: 'ab_passo_sombra',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -227,9 +240,20 @@ export function hasAbility(id: string): boolean {
  */
 export function applyAbility(f: Fighter, characterId: string): boolean {
   const a = ABILITIES[characterId];
+  // 2ª habilidade principal de Versus (quando a principal original é de mundo, como a do Ninja): só mexe no lutador.
+  const extra = EXPLORATION_ABILITIES[characterId];
+  if (extra && extra.area === 'combat' && !f.abilityExtraApplied) {
+    f.abilityExtraApplied = true;
+    applyCombatEffect(f, extra.id);
+  }
   if (!a || f.abilityId === a.id) return false;
   f.abilityId = a.id;
-  switch (a.id) {
+  applyCombatEffect(f, a.id);
+  return true;
+}
+
+function applyCombatEffect(f: Fighter, id: string): void {
+  switch (id) {
     case 'segundo_folego':
       f.secondWindPct = 0.25;
       f.secondWindUsed = false;
@@ -275,10 +299,13 @@ export function applyAbility(f: Fighter, characterId: string): boolean {
       f.burnDotMult = 1.5;
       if (!f.immune.includes('burn')) f.immune.push('burn');
       break;
+    case 'passo_de_sombra':
+      f.dashCooldown *= 0.5;
+      f.dashSpeed *= 1.15;
+      break;
     default:
       break;
   }
-  return true;
 }
 
 /* ------------------------------------------------------------------ */
@@ -301,6 +328,11 @@ export function worldReachMult(): number {
   return hasAbility('olho_sentinela') ? SENTINEL_REACH : 1;
 }
 /** Preço da passagem de barco: com a Rota Real (Rei dos Cães) toda rota marítima é gratuita. */
+export const POST_DAMAGE_MULT = 0.65;
+/** Multiplicador do dano sofrido no mundo (Posto Firme, Tank). Nas lutas nada muda. */
+export function worldDamageMult(): number {
+  return hasAbility('posto_firme') ? POST_DAMAGE_MULT : 1;
+}
 export function ferryFare(base: number): number {
   return hasAbility('rota_real') ? 0 : base;
 }

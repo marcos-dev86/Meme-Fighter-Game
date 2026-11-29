@@ -55,7 +55,7 @@ import { OutdoorNpcs } from '@/game/world/OutdoorNpcs';
 import { BossMarkers } from '@/game/world/BossMarkers';
 import { BOSSES, BOSS_BY_ID, isBossDefeated, type BossDef } from '@/game/state/bossState';
 import { applySkills } from '@/game/items/skills';
-import { applyAbility, healMult, lootBonusItem, lootCoins, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
+import { applyAbility, healMult, lootBonusItem, lootCoins, worldDamageMult, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
 import { getLearned } from '@/game/state/skillState';
 import { npcPose } from '@/game/world/npcRoutine';
 import { tip } from '@/game/state/tipsState';
@@ -902,7 +902,7 @@ export function WorldScreen() {
       if (invulnRef.current > 0 || fighter.state === 'dash' || fighter.isKO) continue;
       invulnRef.current = 750;
       sinceHurtRef.current = 0;
-      fighter.takeHit(c.damage * getGear().guardMult);
+      fighter.takeHit(c.damage * getGear().guardMult * worldDamageMult()); // Posto Firme (Tank): menos dano no mundo
       noteDamage({ kind: 'entity', role: 'enemy', name: c.name }); // quem feriu por último é quem aparece no aviso de morte
       playSfx('player_hurt');
       haptic('heavy');

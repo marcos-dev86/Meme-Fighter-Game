@@ -605,6 +605,17 @@ export const NPCS: Record<string, NpcDef> = {
     fighterSprite: 'shadow_dragon',
     dialogue: ['Eu só queria ter algo para olhar. A coroa brilha tanto que quase não sinto o silêncio.', 'Se alguém me chamasse para uma festa, eu levaria um presente.'],
   },
+  apagao: {
+    id: 'apagao',
+    name: 'Apagão',
+    role: 'O Que Apaga os Postos',
+    kind: 'enemy',
+    skinColor: '#2a2a3a',
+    outfitColor: '#14141e',
+    hairColor: '#0a0a12',
+    fighterSprite: 'ice_dragon',
+    dialogue: ['Todo posto acaba. Eu só chego primeiro.', 'Você guarda algo que já apagou. Por que insiste?'],
+  },
 };
 
 // Moradores do cassino gigante + 9 memes estáticos (Urgente 3).

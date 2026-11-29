@@ -207,3 +207,71 @@ export const DOGKING_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_matilha_real', id: 'matilha_real' },
 });
+
+/** TANK, Posto e brasa: A Muralha (defesa) · B Brasa (queimadura e dano contra alvos queimados) · C Vigília (vida e regeneração) · D Forja (golpes fortes e energia). */
+export const TANK_TREE = buildCustomTree({
+  character: 'tank',
+  prefix: 'tk',
+  branches: [
+    [
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'ab_pele_de_rocha', effects: [{ t: 'resist', mult: 0.9 }, { t: 'shieldCost', mult: 0.85 }] },
+      { icon: 'ab_posto_firme', effects: [{ t: 'taken', mult: 0.93 }, { t: 'shieldCost', mult: 0.8 }] },
+    ],
+    [
+      { icon: 'fire', effects: [{ t: 'proc', kind: 'burn', chance: 0.06, ms: 2500, on: ['flash', 'strong'] }] },
+      { icon: 'ab_sup_erupcao', effects: [{ t: 'proc', kind: 'burn', chance: 0.08, ms: 3000, on: ['strong'] }, { t: 'statusDmg', mult: 1.08 }] },
+      { icon: 'fire', effects: [{ t: 'statusChance', mult: 1.2 }, { t: 'statusDmg', mult: 1.12 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 25 }] },
+      { icon: 'ab_diario', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'star', effects: [{ t: 'health', add: 30 }, { t: 'regen', perSec: 0.2 }] },
+    ],
+    [
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.06 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }, { t: 'startEnergy', add: 8 }] },
+      { icon: 'ab_fury', effects: [{ t: 'strongdmg', mult: 1.1 }, { t: 'ultdmg', mult: 1.1 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'tower', needs: [0, 1], effects: [{ t: 'taken', mult: 0.94 }, { t: 'statusDmg', mult: 1.1 }, { t: 'resist', mult: 0.92 }] },
+    { icon: 'heart', needs: [1, 2], effects: [{ t: 'regen', perSec: 0.4 }, { t: 'proc', kind: 'burn', chance: 0.08, ms: 3000, on: ['flash', 'strong'] }, { t: 'health', add: 20 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'health', add: 30 }, { t: 'strongdmg', mult: 1.1 }, { t: 'taken', mult: 0.94 }] },
+  ],
+  supreme: { icon: 'ab_sup_erupcao', id: 'erupcao_do_posto' },
+});
+
+/** NINJA, Sombra e furto: A Lâmina (críticos) · B Sombra (velocidade e dash) · C Furto (energia e roubo de vida) · D Silêncio (esquiva de dano e atordoamento). */
+export const NINJA_TREE = buildCustomTree({
+  character: 'ninja',
+  prefix: 'nj',
+  branches: [
+    [
+      { icon: 'ab_shuriken', effects: [{ t: 'crit', chance: 0.05 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.06 }, { t: 'flashdmg', mult: 1.08 }] },
+      { icon: 'target', effects: [{ t: 'crit', chance: 0.05, mult: 0.35 }, { t: 'flashdmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'ab_passo_sombra', effects: [{ t: 'speed', mult: 1.04 }] },
+      { icon: 'ab_boot_march', effects: [{ t: 'dashCd', mult: 0.85 }, { t: 'speed', mult: 1.03 }] },
+      { icon: 'moon', effects: [{ t: 'dashCd', mult: 0.8 }, { t: 'speed', mult: 1.05 }] },
+    ],
+    [
+      { icon: 'ab_mao_leve', effects: [{ t: 'startEnergy', add: 12 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.15 }] },
+      { icon: 'heart', effects: [{ t: 'lifesteal', pct: 0.04 }, { t: 'energyGain', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.96 }] },
+      { icon: 'ab_notebook', effects: [{ t: 'proc', kind: 'stun', chance: 0.05, ms: 500, on: ['flash', 'strong'] }] },
+      { icon: 'star', effects: [{ t: 'taken', mult: 0.94 }, { t: 'proc', kind: 'stun', chance: 0.06, ms: 700, on: ['strong'] }] },
+    ],
+  ],
+  powers: [
+    { icon: 'swords', needs: [0, 1], effects: [{ t: 'flashdmg', mult: 1.1 }, { t: 'crit', chance: 0.05, mult: 0.2 }, { t: 'speed', mult: 1.03 }] },
+    { icon: 'ab_combo', needs: [1, 2], effects: [{ t: 'dashCd', mult: 0.85 }, { t: 'energyGain', mult: 1.12 }, { t: 'startEnergy', add: 10 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'lifesteal', pct: 0.04 }, { t: 'taken', mult: 0.94 }, { t: 'strongdmg', mult: 1.08 }] },
+  ],
+  supreme: { icon: 'ab_sup_sombra', id: 'sombra_sem_nome' },
+});
