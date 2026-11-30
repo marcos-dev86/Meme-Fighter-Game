@@ -92,6 +92,17 @@ export const PALAVRA_BUFF_MS = 5000;
 export const REPLANTIO_MAX = 5;
 export const REPLANTIO_REGEN_PER_STACK = 0.5;
 
+/** O Degelo Sereno (Dragão de Gelo): cada golpe que acerta forma uma camada de gelo (máx 4), e cada camada reduz o dano sofrido em 6%. Apanhar com 4 camadas derrete o casco sem desfazer o dragão: cura 10% e limpa os efeitos ruins. */
+export const DEGELO_MAX = 4;
+export const DEGELO_TAKEN_PER_LAYER = 0.06;
+export const DEGELO_HEAL_PCT = 0.1;
+
+/** O Convite Aceito (Dragão Sombrio): cada golpe que acerta acende uma lanterna (máx 5); com 5, o próximo golpe que acerta convida o oponente à festa: cura o dragão em 10% da vida máxima, tira mais 4% da vida do oponente e 15 de energia. */
+export const CONVITE_MAX = 5;
+export const CONVITE_HEAL_PCT = 0.1;
+export const CONVITE_DRAIN_PCT = 0.04;
+export const CONVITE_ENERGY = 15;
+
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
     id: 'trofeu_revanche',
@@ -209,6 +220,34 @@ SUPREMES.replantio = {
   ],
   usage: ["Automática, em toda luta (acerte e evite apanhar para manter as mudas).", "Automatic, in every fight (hit and avoid damage to keep the saplings).", "Automática, en toda pelea (acierta y evita el daño para mantener los brotes).", "Automatique, à chaque combat (touche et évite les dégâts pour garder les pousses).", "自動発動、全ての戦闘で有効（当てて被弾を避け、苗を保つ）。"],
 };
+SUPREMES.degelo_sereno = {
+  id: 'degelo_sereno',
+  characterId: 'ice_dragon',
+  icon: 'ab_sup_degelo',
+  name: ["Degelo Sereno", "Serene Thaw", "Deshielo Sereno", "Dégel Serein", "穏やかな雪解け"],
+  desc: [
+    "Cada golpe do Dragão de Gelo que acerta forma uma camada de gelo (máximo 4), e cada camada reduz o dano que ele sofre em 6%. Ao apanhar com 4 camadas, o casco derrete sem desfazer o dragão: cura 10% da vida máxima e limpa os efeitos ruins. Derreter não é desaparecer.",
+    "Every Ice Dragon hit that lands forms a layer of ice (max 4), and each layer cuts the damage he takes by 6%. When hit with 4 layers, the shell melts without undoing the dragon: it heals 10% of max health and clears bad effects. Melting is not vanishing.",
+    "Cada golpe del Dragón de Hielo que acierta forma una capa de hielo (máximo 4), y cada capa reduce un 6% el daño que recibe. Al recibir un golpe con 4 capas, la coraza se derrite sin deshacer al dragón: cura el 10% de la vida máxima y limpia los efectos malos. Derretirse no es desaparecer.",
+    "Chaque coup du Dragon de Glace qui touche forme une couche de glace (max 4), et chaque couche réduit de 6% les dégâts qu’il subit. Touché avec 4 couches, la carapace fond sans défaire le dragon : il soigne 10% de sa vie max et efface les effets négatifs. Fondre n’est pas disparaître.",
+    "氷のドラゴンの攻撃が当たるたびに氷の層が1枚できる（最大4）。層1枚につき受けるダメージが6%減る。4枚の状態で攻撃を受けると殻が溶け、ドラゴンは消えずに体力の10%を回復し、悪い状態を消す。溶けることは消えることではない。",
+  ],
+  usage: ["Automática, em toda luta (acerte para formar as camadas).", "Automatic, in every fight (hit to form the layers).", "Automática, en toda pelea (acierta para formar las capas).", "Automatique, à chaque combat (touche pour former les couches).", "自動発動、全ての戦闘で有効（当てて層を作る）。"],
+};
+SUPREMES.convite_aceito = {
+  id: 'convite_aceito',
+  characterId: 'shadow_dragon',
+  icon: 'ab_sup_convite',
+  name: ["Convite Aceito", "Invitation Accepted", "Invitación Aceptada", "Invitation Acceptée", "受け取った招待"],
+  desc: [
+    "Cada golpe do Dragão Sombrio que acerta acende uma lanterna (máximo 5). Com 5 lanternas, o próximo golpe que acerta convida o oponente à festa: cura o dragão em 10% da vida máxima, tira mais 4% da vida do oponente e 15 de energia. Levar um golpe sem bloquear apaga uma lanterna.",
+    "Every Shadow Dragon hit that lands lights a lantern (max 5). With 5 lanterns, the next hit that lands invites the opponent to the party: it heals the dragon for 10% of max health, takes another 4% of the opponent’s health and 15 energy. Taking an unblocked hit puts out one lantern.",
+    "Cada golpe del Dragón Sombrío que acierta enciende una linterna (máximo 5). Con 5 linternas, el siguiente golpe que acierta invita al rival a la fiesta: cura al dragón el 10% de la vida máxima, quita otro 4% de la vida del rival y 15 de energía. Recibir un golpe sin bloquear apaga una linterna.",
+    "Chaque coup du Dragon des Ombres qui touche allume une lanterne (max 5). Avec 5 lanternes, le prochain coup qui touche invite l’adversaire à la fête : le dragon soigne 10% de sa vie max, l’adversaire perd encore 4% de sa vie et 15 d’énergie. Un coup non bloqué éteint une lanterne.",
+    "影のドラゴンの攻撃が当たるたびに提灯が1つ灯る（最大5）。5つ灯った状態の次の命中攻撃で相手をパーティーに招き、ドラゴンは最大体力の10%を回復し、相手の体力をさらに4%とエネルギー15を奪う。防げずに攻撃を受けると提灯が1つ消える。",
+  ],
+  usage: ["Automática, em toda luta (acerte para acender as lanternas).", "Automatic, in every fight (hit to light the lanterns).", "Automática, en toda pelea (acierta para encender las linternas).", "Automatique, à chaque combat (touche pour allumer les lanternes).", "自動発動、全ての戦闘で有効（当てて提灯を灯す）。"],
+};
 
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
@@ -286,6 +325,29 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
     if (st.stacks === REPLANTIO_MAX) return [{ key: 'sup_replantio_ready', color: '110,200,90', sfx: 'charge', banner: true }];
     return [];
   }
+  if (attacker.supremeId === 'degelo_sereno' && st) {
+    if (info.blocked || info.dealt <= 0 || st.stacks >= DEGELO_MAX) return [];
+    st.stacks += 1;
+    attacker.tempTakenMult = 1 - st.stacks * DEGELO_TAKEN_PER_LAYER;
+    if (st.stacks === DEGELO_MAX) return [{ key: 'sup_degelo_ready', color: '150,210,255', sfx: 'charge', banner: true }];
+    return [];
+  }
+  if (attacker.supremeId === 'convite_aceito' && st) {
+    if (info.blocked || info.dealt <= 0) return [];
+    if (st.stacks < CONVITE_MAX) {
+      st.stacks += 1;
+      if (st.stacks === CONVITE_MAX) return [{ key: 'sup_convite_ready', color: '220,160,255', sfx: 'charge', banner: true }];
+      return [];
+    }
+    st.stacks = 0;
+    if (!attacker.isKO) attacker.health = Math.min(attacker.maxHealth, attacker.health + attacker.maxHealth * CONVITE_HEAL_PCT);
+    const d = info.defender;
+    if (d && !d.isKO) {
+      d.health = Math.max(1, d.health - d.maxHealth * CONVITE_DRAIN_PCT);
+      d.energy = Math.max(0, d.energy - CONVITE_ENERGY);
+    }
+    return [{ key: 'sup_convite_hit', color: '210,140,255', sfx: 'levelup', banner: true }];
+  }
   if (attacker.supremeId === 'sombra_sem_nome' && st) {
     if (!info.forced) return [];
     st.stacks = 0;
@@ -350,6 +412,20 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
     if (!info.blocked && info.dealt > 0 && st.stacks > 0) st.stacks -= 1;
     return [];
   }
+  if (defender.supremeId === 'degelo_sereno') {
+    if (st.stacks >= DEGELO_MAX && !info.blocked && info.dealt > 0 && !defender.isKO) {
+      st.stacks = 0;
+      defender.tempTakenMult = 1;
+      defender.health = Math.min(defender.maxHealth, defender.health + defender.maxHealth * DEGELO_HEAL_PCT);
+      defender.status = { ...defender.status, stun: 0, freeze: 0, burn: 0, poison: 0 };
+      return [{ key: 'sup_degelo_hit', color: '170,225,255', sfx: 'levelup', banner: true }];
+    }
+    return [];
+  }
+  if (defender.supremeId === 'convite_aceito') {
+    if (!info.blocked && info.dealt > 0 && st.stacks > 0) st.stacks -= 1;
+    return [];
+  }
   if (defender.supremeId === 'sombra_sem_nome') {
     if (!info.blocked && info.dealt > 0) {
       st.stacks = 0;
@@ -406,6 +482,7 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     if (st.activeMs <= 0) f.tempDamageMult = 1;
   }
+  if (f.supremeId === 'degelo_sereno') f.tempTakenMult = 1 - st.stacks * DEGELO_TAKEN_PER_LAYER;
   if (f.supremeId === 'replantio') {
     if (st.base === undefined) st.base = f.regenPerSec;
     f.regenPerSec = st.base + st.stacks * REPLANTIO_REGEN_PER_STACK;
@@ -446,6 +523,7 @@ export function resetSupremeForRound(f: Fighter) {
   st.stacks = 0;
   st.idleMs = 0;
   st.activeMs = 0;
+  if (f.supremeId === 'degelo_sereno') f.tempTakenMult = 1;
   endOrdem(f);
 }
 
@@ -456,6 +534,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (f.supremeId === 'veredito_marcial') return { current: f.supreme.stacks, max: VEREDITO_MAX, key: 'sup_veredito_hud' };
   if (f.supremeId === 'palavra_inteira') return { current: f.supreme.used ? 0 : 1, max: 1, key: 'sup_palavra_hud' };
   if (f.supremeId === 'replantio') return { current: f.supreme.stacks, max: REPLANTIO_MAX, key: 'sup_replantio_hud' };
+  if (f.supremeId === 'degelo_sereno') return { current: f.supreme.stacks, max: DEGELO_MAX, key: 'sup_degelo_hud' };
+  if (f.supremeId === 'convite_aceito') return { current: f.supreme.stacks, max: CONVITE_MAX, key: 'sup_convite_hud' };
   if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
   if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };
   if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };

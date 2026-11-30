@@ -627,6 +627,17 @@ export const NPCS: Record<string, NpcDef> = {
     fighterSprite: 'ninja',
     dialogue: ['Eu aprendia mais depressa e perguntava menos. Agora sei a Palavra inteira.', 'Você sempre esperou o mestre explicar. Eu fui ler sozinho.'],
   },
+  encapuzado: {
+    id: 'encapuzado',
+    name: 'Encapuzado Misterioso',
+    role: 'A Sombra Maior',
+    kind: 'enemy',
+    skinColor: '#b8a0d0',
+    outfitColor: '#3a2858',
+    hairColor: '#1a1030',
+    fighterSprite: 'mystic',
+    dialogue: ['Eu só estudei o que o mundo escondia. Você ficou com a fama, e eu com a sombra.', 'Se a culpa tem dono, que seja quem aceitou o papel de vilão.'],
+  },
 };
 
 // Moradores do cassino gigante + 9 memes estáticos (Urgente 3).

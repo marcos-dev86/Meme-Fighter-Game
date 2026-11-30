@@ -795,11 +795,103 @@ def sup_replantio():
     g.ellipse(24, 18, 27, 21, fill='c'); g.px(25, 19, 'W')
     reg('ab_sup_replantio', g)
 
+def toque_gelo():
+    g = Img(16)
+    # mão/pata azul tocando um cristal
+    g.ellipse(2, 7, 9, 14, fill='B'); g.ellipse(3, 7, 8, 13, fill='b')
+    for x in (3, 5, 7): g.rect(x, 5, x + 1, 8, 'b'); g.px(x, 4, 'c')
+    g.px(4, 10, 'c'); g.px(6, 11, 'c')
+    # cristal de gelo
+    g.poly([(12, 0), (15, 4), (14, 10), (11, 10), (10, 4)], 'c'); g.poly([(12, 0), (15, 4), (14, 10), (12, 10)], 'b')
+    g.px(11, 3, 'W'); g.px(12, 5, 'W')
+    g.px(10, 12, 'c'); g.px(13, 13, 'W'); g.px(15, 11, 'c')
+    reg('ab_toque_gelo', g)
+
+def sede_sombra():
+    g = Img(16)
+    # gota roxa escura com presas
+    g.poly([(8, 1), (13, 8), (12, 12), (8, 14), (4, 12), (3, 8)], 'V')
+    g.poly([(8, 1), (13, 8), (12, 12), (8, 14)], 'D')
+    g.poly([(8, 3), (6, 7), (5, 10), (7, 12)], 'v')
+    g.px(6, 6, 'w')
+    g.poly([(5, 9), (7, 9), (6, 12)], 'W'); g.poly([(9, 9), (11, 9), (10, 12)], 'W')
+    g.px(2, 13, 'r'); g.px(13, 14, 'r'); g.px(1, 14, 'R')
+    reg('ab_sede_sombra', g)
+
+def tesouro_degelo():
+    g = Img(16)
+    # baú de gelo com moedas
+    g.rect(1, 7, 14, 14, 'B'); g.rect(2, 7, 13, 13, 'b'); g.rect(2, 7, 13, 9, 'c')
+    g.line(1, 10, 14, 10, 'B'); g.rect(7, 9, 8, 12, 'y'); g.px(7, 11, 'Y')
+    g.rect(2, 4, 13, 7, 'c'); g.poly([(2, 7), (13, 7), (11, 4), (4, 4)], 'c')
+    g.px(5, 5, 'W'); g.px(9, 5, 'W')
+    g.ellipse(4, 0, 7, 3, fill='y'); g.ellipse(9, 1, 12, 4, fill='y'); g.px(5, 1, 'w'); g.px(10, 2, 'w')
+    reg('ab_tesouro_degelo', g)
+
+def banquete():
+    g = Img(16)
+    # prato com biscoito e vela roxa
+    g.ellipse(1, 10, 14, 15, fill='S'); g.ellipse(2, 10, 13, 14, fill='W')
+    g.ellipse(4, 6, 11, 12, fill='n'); g.ellipse(5, 6, 10, 11, fill='t')
+    g.px(6, 8, 'N'); g.px(8, 9, 'N'); g.px(9, 7, 'N'); g.px(7, 10, 'N')
+    g.rect(7, 0, 8, 4, 'v'); g.px(7, 0, 'y'); g.px(8, 0, 'o'); g.px(7, 1, 'w')
+    g.rect(1, 3, 2, 5, 'V'); g.rect(13, 3, 14, 5, 'V')
+    reg('ab_banquete', g)
+
+def floco():
+    g = Img(16)
+    for (x0, y0, x1, y1) in ((8, 0, 8, 15), (1, 4, 14, 11), (1, 11, 14, 4)):
+        g.line(x0, y0, x1, y1, 'c')
+    for (x, y) in ((8, 1), (8, 14), (2, 4), (13, 11), (2, 11), (13, 4)):
+        g.px(x - 1, y, 'b'); g.px(x + 1, y, 'b')
+    g.rect(7, 7, 9, 9, 'W'); g.px(8, 8, 'c')
+    reg('ab_floco', g)
+
+def lanterna():
+    g = Img(16)
+    g.rect(6, 0, 9, 1, 'D'); g.line(7, 0, 8, 0, 'S')
+    g.ellipse(2, 2, 13, 13, fill='V'); g.ellipse(3, 2, 12, 12, fill='v')
+    g.ellipse(5, 4, 10, 10, fill='y'); g.rect(6, 5, 9, 9, 'w'); g.px(7, 6, 'W')
+    g.line(2, 7, 13, 7, 'V'); g.rect(6, 13, 9, 14, 'D')
+    g.px(4, 15, 'v'); g.px(8, 15, 'v'); g.px(11, 15, 'v')
+    reg('ab_lanterna', g)
+
+def sup_degelo():
+    g = Img(32)
+    # cristal central com casca em camadas e gota
+    g.poly([(16, 1), (26, 10), (24, 24), (16, 30), (8, 24), (6, 10)], 'B')
+    g.poly([(16, 3), (24, 11), (22, 23), (16, 28), (10, 23), (8, 11)], 'b')
+    g.poly([(16, 6), (21, 12), (20, 21), (16, 25), (12, 21), (11, 12)], 'c')
+    g.poly([(16, 8), (19, 13), (18, 19), (16, 22)], 'W')
+    g.line(9, 12, 15, 4, 'W'); g.px(12, 10, 'W')
+    # gotas do degelo
+    g.ellipse(24, 22, 28, 27, fill='c'); g.px(25, 23, 'W'); g.ellipse(3, 24, 6, 28, fill='c'); g.px(4, 25, 'W')
+    # flocos
+    for (x, y) in ((3, 4), (28, 4), (29, 15), (2, 15)):
+        g.px(x, y, 'W'); g.px(x - 1, y, 'c'); g.px(x + 1, y, 'c'); g.px(x, y - 1, 'c'); g.px(x, y + 1, 'c')
+    reg('ab_sup_degelo', g)
+
+def sup_convite():
+    g = Img(32)
+    # envelope roxo com lacre e lanternas
+    g.rect(3, 12, 28, 28, 'V'); g.rect(4, 12, 27, 27, 'v')
+    g.poly([(3, 12), (28, 12), (15, 22)], 'V'); g.poly([(5, 13), (26, 13), (15, 21)], 'W')
+    g.line(3, 28, 14, 19, 'V'); g.line(28, 28, 17, 19, 'V')
+    g.ellipse(12, 17, 19, 24, fill='r'); g.ellipse(13, 17, 18, 23, fill='p'); g.px(15, 19, 'w'); g.px(15, 20, 'R')
+    # lanternas acesas no alto
+    for (x, y) in ((4, 2), (14, 0), (24, 2)):
+        g.rect(x + 1, y, x + 3, y, 'D')
+        g.ellipse(x, y + 1, x + 4, y + 8, fill='V'); g.ellipse(x + 1, y + 2, x + 3, y + 7, fill='y'); g.px(x + 2, y + 3, 'w')
+    # estrela sombria
+    g.px(1, 20, 'y'); g.px(30, 20, 'y'); g.px(1, 24, 'w')
+    reg('ab_sup_convite', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
          pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra,
-         mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio]
+         mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio,
+         toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite]
 for f in ORDER:
     f()
 

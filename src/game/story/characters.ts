@@ -9,6 +9,8 @@ import { TANK_CAMPAIGN, TANK_SPAWN } from './campaigns/tank';
 import { NINJA_CAMPAIGN } from './campaigns/ninja';
 import { MYSTIC_CAMPAIGN } from './campaigns/mystic';
 import { GREEN_DRAGON_CAMPAIGN, GREEN_DRAGON_SPAWN } from './campaigns/greenDragon';
+import { ICE_DRAGON_CAMPAIGN, ICE_DRAGON_SPAWN } from './campaigns/iceDragon';
+import { SHADOW_DRAGON_CAMPAIGN, SHADOW_DRAGON_SPAWN } from './campaigns/shadowDragon';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -135,6 +137,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: GREEN_DRAGON_CAMPAIGN.missions,
     ability: { id: 'seiva_viva', name: 'Seiva Viva', description: 'Fora de combate, recupera 0,4% da vida máxima por segundo ao andar pelo mundo.' },
     spawn: GREEN_DRAGON_SPAWN, // covil da Ilha dos Fragmentos
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  ice_dragon: {
+    id: 'ice_dragon',
+    name: 'Dragão de Gelo',
+    fighter: 'ice_dragon',
+    missions: ICE_DRAGON_CAMPAIGN.missions,
+    ability: { id: 'toque_de_gelo', name: 'Toque de Gelo', description: 'Ao acertar, chance de congelar o oponente por 2 s (8% rápido, 14% forte, 30% ultimate).' },
+    spawn: ICE_DRAGON_SPAWN, // cume da Ilha Gelada, ao lado da estátua do Sigma Boy
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  shadow_dragon: {
+    id: 'shadow_dragon',
+    name: 'Dragão Sombrio',
+    fighter: 'shadow_dragon',
+    missions: SHADOW_DRAGON_CAMPAIGN.missions,
+    ability: { id: 'sede_de_sombra', name: 'Sede de Sombra', description: 'Recupera uma pequena parte da vida ao acertar golpes.' },
+    spawn: SHADOW_DRAGON_SPAWN, // salão do trono, Ilha das Trevas
     unlockedByDefault: false,
     unlocks: [],
   },

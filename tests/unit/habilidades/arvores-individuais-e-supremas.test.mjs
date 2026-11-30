@@ -32,7 +32,7 @@ const BAG = require('../../../src/game/items/bagRuntime.ts');
 const { ICON_SOURCES } = require('../../../src/game/ui/iconRegistry.ts');
 
 const NO_DASH = /[–—]/;
-const NEW = ['gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon'];
+const NEW = ['gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon', 'ice_dragon', 'shadow_dragon'];
 const fighter = (k) => createFighter(k, 1);
 const readDir = (p) => fs.readdirSync(new URL(`../../../${p}`, import.meta.url));
 
@@ -134,7 +134,7 @@ describe('aprender habilidades (nível, pontos, dependências)', () => {
     assert.equal(SKI.treeFor('ninja').character, 'ninja');
     assert.equal(SKI.treeFor('mystic').character, 'mystic');
     assert.equal(SKI.treeFor('green_dragon').character, 'green_dragon');
-    assert.equal(SKI.treeFor('ice_dragon').character, 'dogge', 'personagem sem árvore própria ainda cai na do Dogge');
+    assert.equal(SKI.treeFor('troll_face').character, 'dogge', 'personagem sem árvore própria ainda cai na do Dogge');
   });
 });
 
@@ -195,8 +195,8 @@ describe('as duas habilidades principais: Versus x Exploração', () => {
 });
 
 describe('supremas', () => {
-  it('catálogo: oito supremas, ícones existentes, textos em 5 idiomas sem travessão, mecânica e uso descritos', () => {
-    assert.deepEqual(Object.keys(SUP.SUPREMES).sort(), ['erupcao_do_posto', 'matilha_real', 'ordem_recusada', 'palavra_inteira', 'replantio', 'sombra_sem_nome', 'trofeu_revanche', 'veredito_marcial']);
+  it('catálogo: dez supremas, ícones existentes, textos em 5 idiomas sem travessão, mecânica e uso descritos', () => {
+    assert.deepEqual(Object.keys(SUP.SUPREMES).sort(), ['convite_aceito', 'degelo_sereno', 'erupcao_do_posto', 'matilha_real', 'ordem_recusada', 'palavra_inteira', 'replantio', 'sombra_sem_nome', 'trofeu_revanche', 'veredito_marcial']);
     for (const s of Object.values(SUP.SUPREMES)) {
       assert.ok(ICON_SOURCES[s.icon], s.id);
       for (const f of ['name', 'desc', 'usage']) {
@@ -204,7 +204,7 @@ describe('supremas', () => {
         for (const t of s[f]) { assert.ok(t.length > (f === 'name' ? 2 : 5)); assert.ok(!NO_DASH.test(t), `${s.id}.${f}`); }
       }
     }
-    assert.equal(new Set(Object.values(SUP.SUPREMES).map((s) => s.icon)).size, 8);
+    assert.equal(new Set(Object.values(SUP.SUPREMES).map((s) => s.icon)).size, 10);
   });
   it('attachSupreme é idempotente e não liga suprema inexistente', () => {
     const f = fighter('gadigago');
@@ -322,8 +322,8 @@ describe('mochila, pesos e velocidade no mundo usam a Exploração', () => {
 });
 
 describe('ícones 2D novos', () => {
-  const names = ['ab_boot_march', 'ab_casca_grossa', 'ab_club', 'ab_combo', 'ab_costas_largas', 'ab_crosshair', 'ab_diario', 'ab_disciplina_ferro', 'ab_folha', 'ab_fury', 'ab_livro', 'ab_mao_leve', 'ab_medalha', 'ab_mente_aberta', 'ab_notas_margens', 'ab_notebook', 'ab_olho_sentinela', 'ab_osso', 'ab_passo_sombra', 'ab_pata', 'ab_pe_madrugada', 'ab_pele_de_rocha', 'ab_posto_firme', 'ab_pot', 'ab_raizes_firmes', 'ab_rota_real', 'ab_seiva_viva', 'ab_shuriken', 'ab_soco_certeiro', 'ab_soup', 'ab_sup_erupcao', 'ab_sup_matilha_real', 'ab_sup_ordem_recusada', 'ab_sup_palavra', 'ab_sup_replantio', 'ab_sup_sombra', 'ab_sup_trofeu_revanche', 'ab_sup_veredito_marcial', 'ab_uivo_real'];
-  it('39 arquivos ab_*.png existem, estão registrados e nenhum caminho é duplicado ou inexistente', () => {
+  const names = ['ab_banquete', 'ab_boot_march', 'ab_casca_grossa', 'ab_club', 'ab_combo', 'ab_costas_largas', 'ab_crosshair', 'ab_diario', 'ab_disciplina_ferro', 'ab_floco', 'ab_folha', 'ab_fury', 'ab_lanterna', 'ab_livro', 'ab_mao_leve', 'ab_medalha', 'ab_mente_aberta', 'ab_notas_margens', 'ab_notebook', 'ab_olho_sentinela', 'ab_osso', 'ab_passo_sombra', 'ab_pata', 'ab_pe_madrugada', 'ab_pele_de_rocha', 'ab_posto_firme', 'ab_pot', 'ab_raizes_firmes', 'ab_rota_real', 'ab_sede_sombra', 'ab_seiva_viva', 'ab_shuriken', 'ab_soco_certeiro', 'ab_soup', 'ab_sup_convite', 'ab_sup_degelo', 'ab_sup_erupcao', 'ab_sup_matilha_real', 'ab_sup_ordem_recusada', 'ab_sup_palavra', 'ab_sup_replantio', 'ab_sup_sombra', 'ab_sup_trofeu_revanche', 'ab_sup_veredito_marcial', 'ab_tesouro_degelo', 'ab_toque_gelo', 'ab_uivo_real'];
+  it('47 arquivos ab_*.png existem, estão registrados e nenhum caminho é duplicado ou inexistente', () => {
     const files = readDir('assets/icons').filter((f) => f.startsWith('ab_'));
     assert.deepEqual(files.sort(), names.map((n) => `${n}.png`).sort());
     for (const n of names) assert.ok(ICON_SOURCES[n], n);

@@ -55,7 +55,7 @@ import { OutdoorNpcs } from '@/game/world/OutdoorNpcs';
 import { BossMarkers } from '@/game/world/BossMarkers';
 import { BOSSES, BOSS_BY_ID, isBossDefeated, type BossDef } from '@/game/state/bossState';
 import { applySkills } from '@/game/items/skills';
-import { applyAbility, healMult, lootBonusItem, lootCoins, worldDamageMult, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
+import { applyAbility, healMult, killCoinsMult, killXpMult, lootBonusItem, lootCoins, worldDamageMult, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
 import { getLearned } from '@/game/state/skillState';
 import { npcPose } from '@/game/world/npcRoutine';
 import { tip } from '@/game/state/tipsState';
@@ -989,6 +989,8 @@ export function WorldScreen() {
           else names.push(t('bag_full'));
         }
       }
+      coins = Math.round(coins * killCoinsMult()); // Tesouro do Degelo (Dragão de Gelo)
+      xp = Math.round(xp * killXpMult()); // Banquete Sombrio (Dragão Sombrio)
       addCoins(coins);
       addXp(xp);
       showToast(`+${coins} ${CURRENCY_ABBR}  ·  +${xp} XP${names.length ? '  ·  ' + names.join(', ') : ''}`);

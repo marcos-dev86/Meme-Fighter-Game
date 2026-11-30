@@ -343,3 +343,71 @@ export const GREEN_DRAGON_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_replantio', id: 'replantio' },
 });
+
+/** DRAGÃO DE GELO, derreter sem se desfazer: A Neve (defesa) · B Gelo (congelar) · C Cume (vida e regeneração) · D Trilha (velocidade e energia). */
+export const ICE_DRAGON_TREE = buildCustomTree({
+  character: 'ice_dragon',
+  prefix: 'ic',
+  branches: [
+    [
+      { icon: 'ab_floco', effects: [{ t: 'taken', mult: 0.96 }] },
+      { icon: 'tower', effects: [{ t: 'resist', mult: 0.9 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.94 }, { t: 'shieldCost', mult: 0.85 }] },
+    ],
+    [
+      { icon: 'ab_toque_gelo', effects: [{ t: 'proc', kind: 'freeze', chance: 0.05, ms: 1500, on: ['flash', 'strong'] }] },
+      { icon: 'snow', effects: [{ t: 'statusChance', mult: 1.2 }] },
+      { icon: 'ab_floco', effects: [{ t: 'proc', kind: 'freeze', chance: 0.12, ms: 1800, on: ['ultimate'] }, { t: 'statusDmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_soup', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'ab_tesouro_degelo', effects: [{ t: 'health', add: 25 }, { t: 'regen', perSec: 0.2 }] },
+    ],
+    [
+      { icon: 'ab_boot_march', effects: [{ t: 'speed', mult: 1.04 }] },
+      { icon: 'wind', effects: [{ t: 'dashCd', mult: 0.88 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }, { t: 'startEnergy', add: 10 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_floco', needs: [0, 1], effects: [{ t: 'taken', mult: 0.94 }, { t: 'proc', kind: 'freeze', chance: 0.06, ms: 1800, on: ['strong'] }, { t: 'resist', mult: 0.92 }] },
+    { icon: 'snow', needs: [1, 2], effects: [{ t: 'statusChance', mult: 1.15 }, { t: 'health', add: 20 }, { t: 'regen', perSec: 0.3 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'ultdmg', mult: 1.12 }, { t: 'speed', mult: 1.04 }, { t: 'startEnergy', add: 15 }] },
+  ],
+  supreme: { icon: 'ab_sup_degelo', id: 'degelo_sereno' },
+});
+
+/** DRAGÃO SOMBRIO, o vilão sem convite: A Sombra (roubo de vida e crítico) · B Festa (energia) · C Lanterna (defesa) · D Coroa (vida e super). */
+export const SHADOW_DRAGON_TREE = buildCustomTree({
+  character: 'shadow_dragon',
+  prefix: 'sh',
+  branches: [
+    [
+      { icon: 'ab_sede_sombra', effects: [{ t: 'lifesteal', pct: 0.02 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.05 }] },
+      { icon: 'ab_sede_sombra', effects: [{ t: 'lifesteal', pct: 0.03 }, { t: 'crit', chance: 0.04, mult: 0.25 }] },
+    ],
+    [
+      { icon: 'ab_lanterna', effects: [{ t: 'startEnergy', add: 10 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }] },
+      { icon: 'ab_banquete', effects: [{ t: 'energyGain', mult: 1.1 }, { t: 'ultdmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'ab_lanterna', effects: [{ t: 'taken', mult: 0.96 }] },
+      { icon: 'tower', effects: [{ t: 'resist', mult: 0.9 }, { t: 'shieldCost', mult: 0.9 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.94 }, { t: 'shieldCost', mult: 0.85 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_soup', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'star', effects: [{ t: 'health', add: 25 }, { t: 'ultdmg', mult: 1.08 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_sede_sombra', needs: [0, 1], effects: [{ t: 'lifesteal', pct: 0.03 }, { t: 'flashdmg', mult: 1.08 }, { t: 'energyGain', mult: 1.1 }] },
+    { icon: 'ab_lanterna', needs: [1, 2], effects: [{ t: 'taken', mult: 0.94 }, { t: 'startEnergy', add: 15 }, { t: 'strongdmg', mult: 1.08 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'health', add: 30 }, { t: 'regen', perSec: 0.3 }, { t: 'crit', chance: 0.04 }] },
+  ],
+  supreme: { icon: 'ab_sup_convite', id: 'convite_aceito' },
+});

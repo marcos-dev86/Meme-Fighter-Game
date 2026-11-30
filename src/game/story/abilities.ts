@@ -175,6 +175,18 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['Missões da história rendem 30% mais XP: o Místico anota tudo e aprende mais com cada pista.', 'Story missions give 30% more XP: the Mystic notes everything down and learns more from every clue.', 'Las misiones de la historia dan un 30% más de XP: el Místico lo anota todo y aprende más con cada pista.', 'Les missions de l’histoire rapportent 30% d’XP en plus : le Mystique note tout et apprend davantage de chaque indice.', 'ストーリーミッションのXPが30%増える。ミスティックはすべてをメモし、手がかりから多く学ぶ。'],
     usage: ['Automática, só no mundo (ao concluir missões).', 'Automatic, world only (when completing missions).', 'Automática, solo en el mundo (al completar misiones).', 'Automatique, monde seulement (à la fin des missions).', '自動発動、ワールドのみ（ミッション完了時）。'],
   },
+  ice_dragon: {
+    characterId: 'ice_dragon', id: 'tesouro_do_degelo', area: 'world',
+    name: ['Tesouro do Degelo', 'Thaw Treasure', 'Tesoro del Deshielo', 'Trésor du Dégel', '雪解けの宝'],
+    effect: ['Os monstros derrotados no mundo soltam 25% mais moedas: o gelo guarda o que cai e o degelo devolve.', 'Monsters defeated in the world drop 25% more coins: the ice keeps what falls and the thaw gives it back.', 'Los monstruos derrotados en el mundo sueltan un 25% más de monedas: el hielo guarda lo que cae y el deshielo lo devuelve.', 'Les monstres vaincus dans le monde lâchent 25% de pièces en plus : la glace garde ce qui tombe et le dégel le rend.', 'ワールドで倒したモンスターが落とすコインが25%増える。氷は落ちた物を守り、雪解けが返してくれる。'],
+    usage: ['Automática, só no mundo (ao derrotar monstros; não vale em lutas nem no Versus).', 'Automatic, world only (when defeating monsters; does not apply in fights or Versus).', 'Automática, solo en el mundo (al derrotar monstruos; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en vainquant des monstres ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（モンスター撃破時。戦闘とVersusでは無効）。'],
+  },
+  shadow_dragon: {
+    characterId: 'shadow_dragon', id: 'banquete_sombrio', area: 'world',
+    name: ['Banquete Sombrio', 'Dark Banquet', 'Banquete Sombrío', 'Banquet Sombre', '闇の宴'],
+    effect: ['Os monstros derrotados no mundo rendem 25% mais XP: o dragão aprendeu que até o vilão come melhor acompanhado.', 'Monsters defeated in the world give 25% more XP: the dragon learned that even a villain eats better in company.', 'Los monstruos derrotados en el mundo dan un 25% más de XP: el dragón aprendió que hasta el villano come mejor acompañado.', 'Les monstres vaincus dans le monde donnent 25% d’XP en plus : le dragon a appris que même un méchant mange mieux en compagnie.', 'ワールドで倒したモンスターのXPが25%増える。悪役も誰かと一緒のほうが美味しく食べられると、ドラゴンは学んだ。'],
+    usage: ['Automática, só no mundo (ao derrotar monstros; não vale em lutas nem no Versus).', 'Automatic, world only (when defeating monsters; does not apply in fights or Versus).', 'Automática, solo en el mundo (al derrotar monstruos; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en vainquant des monstres ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（モンスター撃破時。戦闘とVersusでは無効）。'],
+  },
   green_dragon: {
     characterId: 'green_dragon', id: 'raizes_firmes', area: 'combat',
     name: ['Raízes Firmes', 'Firm Roots', 'Raíces Firmes', 'Racines Fermes', '根の踏ん張り'],
@@ -187,11 +199,12 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
 export const ABILITY_ICONS: Record<string, IconName> = {
   segundo_folego: 'heart', soco_certeiro: 'ab_soco_certeiro', casca_grossa: 'ab_casca_grossa', disciplina_ferro: 'ab_disciplina_ferro',
   uivo_real: 'ab_uivo_real', pele_de_rocha: 'ab_pele_de_rocha', mao_leve: 'ab_mao_leve', mente_aberta: 'ab_mente_aberta', seiva_viva: 'ab_seiva_viva',
-  toque_de_gelo: 'snow', sede_de_sombra: 'shadowstar', sorte_absurda: 'dice', preco_camarada: 'coin',
+  sorte_absurda: 'dice', preco_camarada: 'coin',
   batida_contagiante: 'bolt', luz_restauradora: 'sun', brasa_no_calor: 'fire',
   pe_de_madrugada: 'ab_pe_madrugada', costas_largas: 'ab_costas_largas', olho_sentinela: 'ab_olho_sentinela', rota_real: 'ab_rota_real',
   posto_firme: 'ab_posto_firme', passo_de_sombra: 'ab_passo_sombra',
   notas_nas_margens: 'ab_notas_margens', raizes_firmes: 'ab_raizes_firmes',
+  tesouro_do_degelo: 'ab_tesouro_degelo', banquete_sombrio: 'ab_banquete', toque_de_gelo: 'ab_toque_gelo', sede_de_sombra: 'ab_sede_sombra',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -349,6 +362,17 @@ export const NOTES_XP_MULT = 1.3;
 /** Multiplicador do XP das missões da história (Notas nas Margens, Mystic). */
 export function missionXpMult(): number {
   return hasAbility('notas_nas_margens') ? NOTES_XP_MULT : 1;
+}
+
+export const THAW_COIN_MULT = 1.25;
+/** Multiplicador das moedas dos monstros derrotados no mundo (Tesouro do Degelo, Dragão de Gelo). */
+export function killCoinsMult(): number {
+  return hasAbility('tesouro_do_degelo') ? THAW_COIN_MULT : 1;
+}
+export const BANQUET_XP_MULT = 1.25;
+/** Multiplicador do XP dos monstros derrotados no mundo (Banquete Sombrio, Dragão Sombrio). */
+export function killXpMult(): number {
+  return hasAbility('banquete_sombrio') ? BANQUET_XP_MULT : 1;
 }
 
 export const POST_DAMAGE_MULT = 0.65;
