@@ -1,8 +1,14 @@
 import type { Lang } from './translations';
 
-/** Lote 3 (Tank e Ninja): avisos das supremas. Mesclado em extraStrings.ts. */
+/** Lotes 3 e 4 (Tank, Ninja, Mystic e Dragão Verde): avisos das supremas. Mesclado em extraStrings.ts. */
 export const STRINGS_LOTE3: Record<Lang, Record<string, string>> = {
   pt: {
+    sup_palavra_ready: "PALAVRA PRONTA!",
+    sup_palavra_hit: "A PALAVRA INTEIRA!",
+    sup_palavra_hud: "PALAVRA {n}/{max}",
+    sup_replantio_ready: "FLORESTA PLENA! Cinco mudas",
+    sup_replantio_hit: "O REPLANTIO!",
+    sup_replantio_hud: "MUDAS {n}/{max}",
     sup_erupcao_ready: "BRASA CHEIA! Próximo golpe libera a erupção",
     sup_erupcao_hit: "ERUPÇÃO DO POSTO!",
     sup_erupcao_hud: "BRASA {n}/{max}",
@@ -11,6 +17,12 @@ export const STRINGS_LOTE3: Record<Lang, Record<string, string>> = {
     sup_sombra_hud: "SOMBRA {n}/{max}",
   },
   en: {
+    sup_palavra_ready: "WORD READY!",
+    sup_palavra_hit: "THE WHOLE WORD!",
+    sup_palavra_hud: "WORD {n}/{max}",
+    sup_replantio_ready: "FULL FOREST! Five saplings",
+    sup_replantio_hit: "THE REPLANTING!",
+    sup_replantio_hud: "SAPLINGS {n}/{max}",
     sup_erupcao_ready: "EMBER FULL! Next hit releases the eruption",
     sup_erupcao_hit: "POST ERUPTION!",
     sup_erupcao_hud: "EMBER {n}/{max}",
@@ -19,6 +31,12 @@ export const STRINGS_LOTE3: Record<Lang, Record<string, string>> = {
     sup_sombra_hud: "SHADOW {n}/{max}",
   },
   es: {
+    sup_palavra_ready: "¡PALABRA LISTA!",
+    sup_palavra_hit: "¡LA PALABRA ENTERA!",
+    sup_palavra_hud: "PALABRA {n}/{max}",
+    sup_replantio_ready: "¡BOSQUE PLENO! Cinco brotes",
+    sup_replantio_hit: "¡EL REPLANTÍO!",
+    sup_replantio_hud: "BROTES {n}/{max}",
     sup_erupcao_ready: "¡BRASA LLENA! El próximo golpe libera la erupción",
     sup_erupcao_hit: "¡ERUPCIÓN DEL PUESTO!",
     sup_erupcao_hud: "ASCUA {n}/{max}",
@@ -27,6 +45,12 @@ export const STRINGS_LOTE3: Record<Lang, Record<string, string>> = {
     sup_sombra_hud: "SIGILO {n}/{max}",
   },
   fr: {
+    sup_palavra_ready: "MOT PRÊT !",
+    sup_palavra_hit: "LE MOT ENTIER !",
+    sup_palavra_hud: "MOT {n}/{max}",
+    sup_replantio_ready: "FORÊT PLEINE ! Cinq pousses",
+    sup_replantio_hit: "LE REPIQUAGE !",
+    sup_replantio_hud: "POUSSES {n}/{max}",
     sup_erupcao_ready: "BRAISE PLEINE ! Le prochain coup libère l’éruption",
     sup_erupcao_hit: "ÉRUPTION DU POSTE !",
     sup_erupcao_hud: "BRAISE {n}/{max}",
@@ -35,6 +59,12 @@ export const STRINGS_LOTE3: Record<Lang, Record<string, string>> = {
     sup_sombra_hud: "OMBRE {n}/{max}",
   },
   ja: {
+    sup_palavra_ready: "言葉の準備完了！",
+    sup_palavra_hit: "完全なる言葉！",
+    sup_palavra_hud: "言葉 {n}/{max}",
+    sup_replantio_ready: "森が満ちた！ 苗5本",
+    sup_replantio_hit: "植え直し！",
+    sup_replantio_hud: "苗 {n}/{max}",
     sup_erupcao_ready: "熾火が満タン！ 次の一撃で噴火する",
     sup_erupcao_hit: "持ち場の噴火！",
     sup_erupcao_hud: "熾火 {n}/{max}",

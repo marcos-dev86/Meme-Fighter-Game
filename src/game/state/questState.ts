@@ -6,7 +6,7 @@ import { grantCosmetic } from './cosmeticsState';
 import { noteIslandVisit, noteMissionDone } from '@/game/account/accountState';
 import { allLorePiecesFound } from './loreState';
 import { getStoryCharacter } from '@/game/story/characters';
-import { setAbilityCharacter } from '@/game/story/abilities';
+import { missionXpMult, setAbilityCharacter } from '@/game/story/abilities';
 import type { ChainStep, MissionDef, MissionType } from '@/game/story/missionTypes';
 import { MISSIONS_ALL } from '@/game/story/allMissions';
 
@@ -232,7 +232,7 @@ function complete(def: MissionDef) {
   } else if (def.objective.kind === 'battle') {
     coins = def.objective.reward;
   }
-  const xp = missionXp(def);
+  const xp = Math.round(missionXp(def) * missionXpMult()); // Notas nas Margens (Mystic)
   addXp(xp);
   if (def.reward?.cosmetic) grantCosmetic(def.reward.cosmetic);
   if (def.reward?.armor) giveArmor(def.reward.armor);

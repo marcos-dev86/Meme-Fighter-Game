@@ -694,10 +694,112 @@ def sup_sombra():
     g.line(10, 26, 21, 26, 'W'); g.line(12, 28, 19, 28, 's')
     reg('ab_sup_sombra', g)
 
+
+# ---------------------------------------------------------------- lote 4: Mystic e Dragão Verde
+def mente_aberta():
+    g = Img(16)
+    g.poly([(8, 3), (1, 5), (1, 14), (8, 12)], 'W'); g.poly([(8, 3), (15, 5), (15, 14), (8, 12)], 'W')
+    g.line(8, 3, 8, 12, 'S')
+    g.line(1, 5, 1, 14, 'S'); g.line(15, 5, 15, 14, 'S')
+    for y in (6, 8, 10):
+        g.line(3, y, 6, y, 's'); g.line(10, y, 13, y, 's')
+    g.ellipse(5, 0, 10, 4, fill='y'); g.rect(6, 1, 9, 3, 'w')
+    for (x, y) in ((3, 0), (12, 0), (8, -1)):
+        g.px(x, y, 'y')
+    g.px(7, 2, 'o')
+    reg('ab_mente_aberta', g)
+
+def notas_margens():
+    g = Img(16)
+    g.rect(2, 1, 12, 14, 'W'); g.rect(2, 1, 3, 14, 'S')
+    g.rect(2, 14, 12, 14, 'S')
+    for y in (3, 5, 7, 9, 11):
+        g.line(5, y, 10, y, 's')
+    g.line(5, 3, 8, 3, 'k'); g.line(5, 9, 7, 9, 'k')
+    g.rect(10, 4, 11, 12, 'p')
+    g.poly([(11, 8), (15, 4), (15, 6), (12, 10)], 'y'); g.px(15, 3, 'Y'); g.px(11, 10, 'r')
+    g.px(13, 12, 'b'); g.px(12, 12, 'B')
+    reg('ab_notas_margens', g)
+
+def raizes_firmes():
+    g = Img(16)
+    g.rect(0, 11, 15, 15, 'N'); g.rect(0, 11, 15, 12, 'n')
+    g.rect(6, 1, 9, 11, 'n'); g.rect(7, 1, 8, 11, 't'); g.rect(9, 3, 9, 10, 'N')
+    g.ellipse(2, 0, 13, 5, fill='G'); g.ellipse(3, 0, 12, 4, fill='g'); g.px(5, 1, 'l'); g.px(9, 2, 'l')
+    for (x0, y0, x1, y1) in ((6, 11, 2, 15), (7, 12, 5, 15), (9, 12, 11, 15), (9, 11, 14, 15)):
+        g.line(x0, y0, x1, y1, 'N')
+    reg('ab_raizes_firmes', g)
+
+def seiva_viva():
+    g = Img(16)
+    g.poly([(8, 1), (13, 6), (12, 11), (8, 14), (4, 11), (3, 6)], 'g')
+    g.poly([(8, 1), (13, 6), (12, 11), (8, 14)], 'G')
+    g.poly([(8, 3), (11, 7), (10, 11), (8, 12)], 'l'); g.px(7, 5, 'w')
+    g.line(8, 3, 8, 15, 'N')
+    g.line(8, 7, 5, 5, 'G'); g.line(8, 9, 11, 7, 'G')
+    g.ellipse(11, 11, 14, 14, fill='r'); g.px(12, 12, 'p')
+    reg('ab_seiva_viva', g)
+
+def livro():
+    g = Img(16)
+    g.rect(1, 3, 14, 13, 'V'); g.rect(2, 3, 13, 12, 'v')
+    g.rect(1, 3, 3, 13, 'V')
+    g.rect(5, 5, 11, 7, 'y'); g.line(6, 6, 10, 6, 'Y')
+    g.line(5, 9, 11, 9, 'V'); g.line(5, 11, 9, 11, 'V')
+    g.rect(12, 8, 13, 13, 'r')
+    g.px(14, 1, 'w'); g.px(13, 0, 'y'); g.px(15, 2, 'y')
+    reg('ab_livro', g)
+
+def folha():
+    g = Img(16)
+    g.poly([(2, 13), (3, 6), (8, 1), (14, 2), (13, 8), (8, 13)], 'g')
+    g.poly([(8, 1), (14, 2), (13, 8), (8, 13), (7, 7)], 'G')
+    g.line(2, 14, 12, 4, 'N')
+    for (x0, y0, x1, y1) in ((5, 11, 5, 8), (7, 9, 8, 6), (9, 7, 11, 6), (4, 10, 2, 9)):
+        g.line(x0, y0, x1, y1, 'l')
+    g.px(10, 3, 'w')
+    reg('ab_folha', g)
+
+def sup_palavra():
+    g = Img(32)
+    # livro aberto
+    g.poly([(16, 14), (2, 10), (2, 28), (16, 30)], 'W'); g.poly([(16, 14), (30, 10), (30, 28), (16, 30)], 's')
+    g.line(16, 14, 16, 30, 'S'); g.line(2, 10, 2, 28, 'S'); g.line(30, 10, 30, 28, 'S')
+    for i, y in enumerate((14, 17, 20, 23)):
+        g.line(4, y, 14, y + 2, 'S'); g.line(18, y + 2, 28, y, 'D')
+    # letras brilhantes subindo
+    for (x, y, c) in ((6, 12, 'y'), (12, 8, 'w'), (16, 3, 'y'), (20, 8, 'w'), (26, 12, 'y')):
+        g.rect(x, y, x + 2, y + 2, c); g.px(x + 1, y + 1, 'o')
+    # aura roxa
+    g.line(16, 0, 16, 10, 'v'); g.line(10, 2, 13, 8, 'v'); g.line(22, 2, 19, 8, 'v')
+    g.poly([(13, 4), (16, 0), (19, 4), (16, 9)], 'V'); g.poly([(14, 4), (16, 2), (18, 4), (16, 8)], 'w')
+    reg('ab_sup_palavra', g)
+
+def sup_replantio():
+    g = Img(32)
+    # chão
+    g.ellipse(2, 24, 30, 31, fill='N'); g.ellipse(3, 24, 29, 29, fill='n')
+    g.rect(2, 26, 30, 28, 'N')
+    # tronco da muda
+    g.rect(14, 12, 17, 26, 'N'); g.rect(15, 12, 16, 26, 'n')
+    # copa em folhas
+    g.ellipse(4, 2, 18, 14, fill='G'); g.ellipse(14, 0, 28, 12, fill='G'); g.ellipse(9, 5, 24, 17, fill='g')
+    g.ellipse(11, 7, 20, 13, fill='l')
+    g.px(8, 6, 'w'); g.px(22, 5, 'w'); g.px(16, 9, 'w')
+    # raízes e brotos
+    for (x0, y0, x1, y1) in ((15, 26, 8, 30), (16, 26, 24, 30), (15, 27, 15, 31)):
+        g.line(x0, y0, x1, y1, 'N')
+    for (x, y) in ((5, 22), (26, 21), (9, 20)):
+        g.px(x, y, 'g'); g.px(x, y - 1, 'l'); g.px(x + 1, y - 2, 'g')
+    # gotas de seiva
+    g.ellipse(24, 18, 27, 21, fill='c'); g.px(25, 19, 'W')
+    reg('ab_sup_replantio', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
-         pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra]
+         pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra,
+         mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio]
 for f in ORDER:
     f()
 

@@ -169,16 +169,29 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['O dash recarrega 50% mais rápido e corre 15% mais.', 'The dash recharges 50% faster and travels 15% faster.', 'El dash se recarga un 50% más rápido y avanza un 15% más.', 'L’esquive se recharge 50% plus vite et va 15% plus vite.', 'ダッシュの再使用が50%速くなり、速度も15%上がる。'],
     usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (sans effet dans le monde).', '自動発動、戦闘のみ（ワールドでは無効）。'],
   },
+  mystic: {
+    characterId: 'mystic', id: 'notas_nas_margens', area: 'world',
+    name: ['Notas nas Margens', 'Notes in the Margins', 'Notas en los Márgenes', 'Notes en Marge', '余白のメモ'],
+    effect: ['Missões da história rendem 30% mais XP: o Místico anota tudo e aprende mais com cada pista.', 'Story missions give 30% more XP: the Mystic notes everything down and learns more from every clue.', 'Las misiones de la historia dan un 30% más de XP: el Místico lo anota todo y aprende más con cada pista.', 'Les missions de l’histoire rapportent 30% d’XP en plus : le Mystique note tout et apprend davantage de chaque indice.', 'ストーリーミッションのXPが30%増える。ミスティックはすべてをメモし、手がかりから多く学ぶ。'],
+    usage: ['Automática, só no mundo (ao concluir missões).', 'Automatic, world only (when completing missions).', 'Automática, solo en el mundo (al completar misiones).', 'Automatique, monde seulement (à la fin des missions).', '自動発動、ワールドのみ（ミッション完了時）。'],
+  },
+  green_dragon: {
+    characterId: 'green_dragon', id: 'raizes_firmes', area: 'combat',
+    name: ['Raízes Firmes', 'Firm Roots', 'Raíces Firmes', 'Racines Fermes', '根の踏ん張り'],
+    effect: ['Imune a congelamento; atordoamento, queimadura e veneno duram metade do tempo.', 'Immune to freezing; stun, burn and poison last half as long.', 'Inmune a la congelación; aturdimiento, quemadura y veneno duran la mitad.', 'Immunisé au gel ; étourdissement, brûlure et poison durent deux fois moins.', '凍結を無効化し、気絶・火傷・毒の持続時間が半分になる。'],
+    usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (sans effet dans le monde).', '自動発動、戦闘のみ（ワールドでは無効）。'],
+  },
 };
 
 /** Ícone de cada habilidade principal (assets/icons). As das campanhas ainda não entregues usam ícones provisórios existentes. */
 export const ABILITY_ICONS: Record<string, IconName> = {
   segundo_folego: 'heart', soco_certeiro: 'ab_soco_certeiro', casca_grossa: 'ab_casca_grossa', disciplina_ferro: 'ab_disciplina_ferro',
-  uivo_real: 'ab_uivo_real', pele_de_rocha: 'ab_pele_de_rocha', mao_leve: 'ab_mao_leve', mente_aberta: 'bulb', seiva_viva: 'tree',
+  uivo_real: 'ab_uivo_real', pele_de_rocha: 'ab_pele_de_rocha', mao_leve: 'ab_mao_leve', mente_aberta: 'ab_mente_aberta', seiva_viva: 'ab_seiva_viva',
   toque_de_gelo: 'snow', sede_de_sombra: 'shadowstar', sorte_absurda: 'dice', preco_camarada: 'coin',
   batida_contagiante: 'bolt', luz_restauradora: 'sun', brasa_no_calor: 'fire',
   pe_de_madrugada: 'ab_pe_madrugada', costas_largas: 'ab_costas_largas', olho_sentinela: 'ab_olho_sentinela', rota_real: 'ab_rota_real',
   posto_firme: 'ab_posto_firme', passo_de_sombra: 'ab_passo_sombra',
+  notas_nas_margens: 'ab_notas_margens', raizes_firmes: 'ab_raizes_firmes',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -299,6 +312,10 @@ function applyCombatEffect(f: Fighter, id: string): void {
       f.burnDotMult = 1.5;
       if (!f.immune.includes('burn')) f.immune.push('burn');
       break;
+    case 'raizes_firmes':
+      f.statusDurationMult *= 0.5;
+      if (!f.immune.includes('freeze')) f.immune.push('freeze');
+      break;
     case 'passo_de_sombra':
       f.dashCooldown *= 0.5;
       f.dashSpeed *= 1.15;
@@ -328,6 +345,12 @@ export function worldReachMult(): number {
   return hasAbility('olho_sentinela') ? SENTINEL_REACH : 1;
 }
 /** Preço da passagem de barco: com a Rota Real (Rei dos Cães) toda rota marítima é gratuita. */
+export const NOTES_XP_MULT = 1.3;
+/** Multiplicador do XP das missões da história (Notas nas Margens, Mystic). */
+export function missionXpMult(): number {
+  return hasAbility('notas_nas_margens') ? NOTES_XP_MULT : 1;
+}
+
 export const POST_DAMAGE_MULT = 0.65;
 /** Multiplicador do dano sofrido no mundo (Posto Firme, Tank). Nas lutas nada muda. */
 export function worldDamageMult(): number {

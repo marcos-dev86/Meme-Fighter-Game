@@ -7,6 +7,8 @@ import { SOLDIER_CAMPAIGN } from './campaigns/soldier';
 import { DOGKING_CAMPAIGN } from './campaigns/dogking';
 import { TANK_CAMPAIGN, TANK_SPAWN } from './campaigns/tank';
 import { NINJA_CAMPAIGN } from './campaigns/ninja';
+import { MYSTIC_CAMPAIGN } from './campaigns/mystic';
+import { GREEN_DRAGON_CAMPAIGN, GREEN_DRAGON_SPAWN } from './campaigns/greenDragon';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -113,6 +115,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: NINJA_CAMPAIGN.missions,
     ability: { id: 'mao_leve', name: 'Mão Leve', description: '+35% de moedas em tesouros e baús, e 25% de chance de achar um item extra raro em baús.' },
     spawn: { x: 877, y: 952 }, // telhados da praça
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  mystic: {
+    id: 'mystic',
+    name: 'Mystic',
+    fighter: 'mystic',
+    missions: MYSTIC_CAMPAIGN.missions,
+    ability: { id: 'mente_aberta', name: 'Mente Aberta', description: 'Uma vida extra por luta: ao zerar a vida, revive com 1 de vida e fica imune por 1 s.' },
+    spawn: { x: 1163, y: 336 }, // cais da Ilha Misteriosa
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  green_dragon: {
+    id: 'green_dragon',
+    name: 'Dragão Verde',
+    fighter: 'green_dragon',
+    missions: GREEN_DRAGON_CAMPAIGN.missions,
+    ability: { id: 'seiva_viva', name: 'Seiva Viva', description: 'Fora de combate, recupera 0,4% da vida máxima por segundo ao andar pelo mundo.' },
+    spawn: GREEN_DRAGON_SPAWN, // covil da Ilha dos Fragmentos
     unlockedByDefault: false,
     unlocks: [],
   },

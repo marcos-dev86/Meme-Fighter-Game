@@ -43,6 +43,8 @@ export interface SupremeState {
   activeMs: number;
   /** Ordem Recusada: já usada nesta luta (só uma vez por luta; não reinicia a cada round). */
   used: boolean;
+  /** Replantio: regeneração por segundo que o lutador já tinha antes da suprema (para somar sem perder a da árvore). */
+  base?: number;
 }
 
 export const TROFEU_MAX_STACKS = 5;
@@ -79,6 +81,16 @@ export const ERUPCAO_TAKEN_MULT = 0.7;
 export const SOMBRA_MAX = 5;
 export const SOMBRA_CRIT_MULT_BONUS = 0.3;
 export const SOMBRA_STEAL_ENERGY = 20;
+
+/** A Palavra Inteira (Mystic): quando a Mente Aberta traz o Místico de volta, a Palavra é dita inteira. Uma vez por luta. */
+export const PALAVRA_HEAL_PCT = 0.25;
+export const PALAVRA_ENERGY = 40;
+export const PALAVRA_DAMAGE_MULT = 1.35;
+export const PALAVRA_BUFF_MS = 5000;
+
+/** O Replantio (Dragão Verde): cada golpe que acerta planta uma muda (máx 5); cada muda regenera vida; apanhar sem bloquear arranca uma. */
+export const REPLANTIO_MAX = 5;
+export const REPLANTIO_REGEN_PER_STACK = 0.5;
 
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
@@ -169,6 +181,35 @@ SUPREMES.sombra_sem_nome = {
   usage: ["Automática, em toda luta (fique sem apanhar para formar a sombra).", "Automatic, in every fight (avoid damage to form the shadow).", "Automática, en toda pelea (evita el daño para formar la sombra).", "Automatique, à chaque combat (évite les dégâts pour former l’ombre).", "自動発動、全ての戦闘で有効（ダメージを避けて影を作る）。"],
 };
 
+SUPREMES.palavra_inteira = {
+  id: 'palavra_inteira',
+  characterId: 'mystic',
+  icon: 'ab_sup_palavra',
+  name: ["A Palavra Inteira", "The Whole Word", "La Palabra Entera", "Le Mot Entier", "完全なる言葉"],
+  desc: [
+    "Quando a Mente Aberta traz o Místico de volta, ele diz a Palavra inteira: revive com 25% da vida (em vez de 1), ganha 40 de energia e causa 35% mais dano por 5 s. Só acontece uma vez por luta.",
+    "When Open Mind brings the Mystic back, he speaks the Whole Word: he revives with 25% health (instead of 1), gains 40 energy and deals 35% more damage for 5 s. It happens once per fight.",
+    "Cuando Mente Abierta devuelve al Místico, dice la Palabra entera: revive con el 25% de la vida (en vez de 1), gana 40 de energía y hace un 35% más de daño durante 5 s. Solo ocurre una vez por pelea.",
+    "Quand Esprit Ouvert ramène le Mystique, il dit le Mot entier : il revient avec 25% de vie (au lieu de 1), gagne 40 d’énergie et inflige 35% de dégâts en plus pendant 5 s. Une seule fois par combat.",
+    "開かれた心でミスティックが蘇ると、完全なる言葉を唱える。体力1ではなく25%で復活し、エネルギーを40得て、5秒間与ダメージが35%増える。1戦に1回だけ。",
+  ],
+  usage: ["Automática, em toda luta (depende da Mente Aberta; uma vez por luta).", "Automatic, in every fight (depends on Open Mind; once per fight).", "Automática, en toda pelea (depende de Mente Abierta; una vez por pelea).", "Automatique, à chaque combat (dépend d’Esprit Ouvert ; une fois par combat).", "自動発動、全ての戦闘で有効（開かれた心に依存、1戦に1回）。"],
+};
+SUPREMES.replantio = {
+  id: 'replantio',
+  characterId: 'green_dragon',
+  icon: 'ab_sup_replantio',
+  name: ["O Replantio", "The Replanting", "El Replantío", "Le Repiquage", "植え直し"],
+  desc: [
+    "Cada golpe do Dragão Verde que acerta planta uma muda (máximo 5). Cada muda regenera 0,5 de vida por segundo. Levar um golpe sem bloquear arranca uma muda. Quem cuida do chão não perde a canção.",
+    "Every Green Dragon hit that lands plants a sapling (max 5). Each sapling regenerates 0.5 health per second. Taking an unblocked hit uproots one. Whoever tends the ground never loses the song.",
+    "Cada golpe del Dragón Verde que acierta planta un brote (máximo 5). Cada brote regenera 0,5 de vida por segundo. Recibir un golpe sin bloquear arranca uno. Quien cuida el suelo no pierde la canción.",
+    "Chaque coup du Dragon Vert qui touche plante une pousse (max 5). Chaque pousse régénère 0,5 de vie par seconde. Un coup non bloqué en arrache une. Qui soigne le sol ne perd pas la chanson.",
+    "ドラゴン・グリーンの攻撃が当たるたびに苗が1本植わる（最大5）。苗1本につき毎秒体力が0.5回復する。防げずに攻撃を受けると1本抜ける。大地を世話する者は歌を失わない。",
+  ],
+  usage: ["Automática, em toda luta (acerte e evite apanhar para manter as mudas).", "Automatic, in every fight (hit and avoid damage to keep the saplings).", "Automática, en toda pelea (acierta y evita el daño para mantener los brotes).", "Automatique, à chaque combat (touche et évite les dégâts pour garder les pousses).", "自動発動、全ての戦闘で有効（当てて被弾を避け、苗を保つ）。"],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -239,6 +280,12 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
     if (info.defender && !info.defender.isKO) info.defender.applyStatus('burn', ERUPCAO_BURN_MS);
     return [{ key: 'sup_erupcao_hit', color: '255,110,40', sfx: 'hit_heavy', banner: true }];
   }
+  if (attacker.supremeId === 'replantio' && st) {
+    if (info.blocked || info.dealt <= 0 || st.stacks >= REPLANTIO_MAX) return [];
+    st.stacks += 1;
+    if (st.stacks === REPLANTIO_MAX) return [{ key: 'sup_replantio_ready', color: '110,200,90', sfx: 'charge', banner: true }];
+    return [];
+  }
   if (attacker.supremeId === 'sombra_sem_nome' && st) {
     if (!info.forced) return [];
     st.stacks = 0;
@@ -285,6 +332,22 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
       st.stacks += 1;
       if (st.stacks === ERUPCAO_MAX) return [{ key: 'sup_erupcao_ready', color: '255,140,50', sfx: 'charge', banner: true }];
     }
+    return [];
+  }
+  if (defender.supremeId === 'palavra_inteira') {
+    // A Mente Aberta acabou de trazer o Místico de volta: health 1, imune por um instante, ainda de pé.
+    if (!st.used && !defender.isKO && defender.health <= 1 && defender.invulnTimer > 0) {
+      st.used = true;
+      st.activeMs = PALAVRA_BUFF_MS;
+      defender.health = Math.min(defender.maxHealth, Math.max(defender.health, defender.maxHealth * PALAVRA_HEAL_PCT));
+      defender.gainEnergy(PALAVRA_ENERGY);
+      defender.tempDamageMult = PALAVRA_DAMAGE_MULT;
+      return [{ key: 'sup_palavra_hit', color: '190,150,255', sfx: 'levelup', banner: true }];
+    }
+    return [];
+  }
+  if (defender.supremeId === 'replantio') {
+    if (!info.blocked && info.dealt > 0 && st.stacks > 0) st.stacks -= 1;
     return [];
   }
   if (defender.supremeId === 'sombra_sem_nome') {
@@ -339,6 +402,14 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       if (st.activeMs <= 0) f.tempDamageMult = 1;
     }
   }
+  if (f.supremeId === 'palavra_inteira' && st.activeMs > 0) {
+    st.activeMs = Math.max(0, st.activeMs - dtMs);
+    if (st.activeMs <= 0) f.tempDamageMult = 1;
+  }
+  if (f.supremeId === 'replantio') {
+    if (st.base === undefined) st.base = f.regenPerSec;
+    f.regenPerSec = st.base + st.stacks * REPLANTIO_REGEN_PER_STACK;
+  }
   if (f.supremeId === 'sombra_sem_nome' && st.stacks < SOMBRA_MAX) {
     st.idleMs += dtMs;
     while (st.idleMs >= 1000 && st.stacks < SOMBRA_MAX) {
@@ -383,6 +454,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (!f.supreme) return null;
   if (f.supremeId === 'trofeu_revanche') return { current: f.supreme.stacks, max: TROFEU_MAX_STACKS, key: 'sup_trofeu_hud' };
   if (f.supremeId === 'veredito_marcial') return { current: f.supreme.stacks, max: VEREDITO_MAX, key: 'sup_veredito_hud' };
+  if (f.supremeId === 'palavra_inteira') return { current: f.supreme.used ? 0 : 1, max: 1, key: 'sup_palavra_hud' };
+  if (f.supremeId === 'replantio') return { current: f.supreme.stacks, max: REPLANTIO_MAX, key: 'sup_replantio_hud' };
   if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
   if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };
   if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };

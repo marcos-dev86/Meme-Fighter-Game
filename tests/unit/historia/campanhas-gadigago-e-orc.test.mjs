@@ -36,12 +36,14 @@ const WG = require('../../../src/game/world/worldGen.ts');
 const { STRINGS_CAMPANHAS: S_BASE } = require('../../../src/game/i18n/stringsCampanhas.ts');
 const { STRINGS_TANK } = require('../../../src/game/i18n/stringsTank.ts');
 const { STRINGS_NINJA } = require('../../../src/game/i18n/stringsNinja.ts');
-const STRINGS_CAMPANHAS = Object.fromEntries(['pt', 'en', 'es', 'fr', 'ja'].map((l) => [l, { ...S_BASE[l], ...STRINGS_TANK[l], ...STRINGS_NINJA[l] }]));
+const { STRINGS_MYSTIC } = require('../../../src/game/i18n/stringsMystic.ts');
+const { STRINGS_GREEN_DRAGON } = require('../../../src/game/i18n/stringsGreenDragon.ts');
+const STRINGS_CAMPANHAS = Object.fromEntries(['pt', 'en', 'es', 'fr', 'ja'].map((l) => [l, { ...S_BASE[l], ...STRINGS_TANK[l], ...STRINGS_NINJA[l], ...STRINGS_MYSTIC[l], ...STRINGS_GREEN_DRAGON[l] }]));
 const { GAD_STATUE } = require('../../../src/game/story/campaigns/gadigago.ts');
 const { ORC_SPY_SPOT } = require('../../../src/game/story/campaigns/orc.ts');
 
 const LANGS = ['pt', 'en', 'es', 'fr', 'ja'];
-const IDS = ['gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja'];
+const IDS = ['gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon'];
 const SOLID = new Set(['water', 'tree', 'rock', 'wall', 'lava', 'shop', 'house', 'cliff']);
 const walkable3x3 = (x, y) => {
   for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) if (SOLID.has(WG.getWorldTile(x + ox, y + oy))) return false;
@@ -164,7 +166,7 @@ describe('escolhas e finais', () => {
 
 describe('fluxo no estado do jogo', () => {
   it('a missão final concluída faz o final tocar uma vez (em cada caminho da campanha)', () => {
-    const paths = { gadigago: [null], orc: ['voltar', 'desertor'], soldier: ['seguir', 'calar'], dogking: [null], tank: [null], ninja: [null] };
+    const paths = { gadigago: [null], orc: ['voltar', 'desertor'], soldier: ['seguir', 'calar'], dogking: [null], tank: [null], ninja: [null], mystic: [null], green_dragon: [null] };
     const choiceOf = { orc: 'orc_caminho', soldier: 'sol_decisao' };
     for (const id of IDS) {
       for (const opt of paths[id]) {
@@ -284,7 +286,7 @@ describe('painel de personagem (dados)', () => {
       assert.ok(t.skills >= 16);
       assert.ok(t.supreme?.supreme);
     }
-    assert.equal(INFO.treeInfo('mystic'), null);
+    assert.equal(INFO.treeInfo('ice_dragon'), null);
   });
 });
 

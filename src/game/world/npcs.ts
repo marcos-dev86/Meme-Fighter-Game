@@ -616,6 +616,17 @@ export const NPCS: Record<string, NpcDef> = {
     fighterSprite: 'ice_dragon',
     dialogue: ['Todo posto acaba. Eu só chego primeiro.', 'Você guarda algo que já apagou. Por que insiste?'],
   },
+  discipulo: {
+    id: 'discipulo',
+    name: 'O Discípulo',
+    role: 'Antigo Colega do Místico',
+    kind: 'enemy',
+    skinColor: '#e0b890',
+    outfitColor: '#2a2438',
+    hairColor: '#1a1424',
+    fighterSprite: 'ninja',
+    dialogue: ['Eu aprendia mais depressa e perguntava menos. Agora sei a Palavra inteira.', 'Você sempre esperou o mestre explicar. Eu fui ler sozinho.'],
+  },
 };
 
 // Moradores do cassino gigante + 9 memes estáticos (Urgente 3).

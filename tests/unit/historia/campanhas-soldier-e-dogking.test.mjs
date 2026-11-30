@@ -261,7 +261,7 @@ describe('textos e cutscenes do lote 2', () => {
     for (const l of LANGS) for (const k of keys) assert.ok(STRINGS_CAMPANHAS[l][k], `${l}.${k}`);
   });
   it('o personagem sem campanha (Tank) continua usando a árvore do Dogge e o save antigo segue válido', () => {
-    assert.equal(SKI.treeFor('mystic').character, 'dogge');
+    assert.equal(SKI.treeFor('ice_dragon').character, 'dogge');
     Q.resetQuestState('dogge');
     assert.ok(Q.getMissionList().every((m) => !m.id.startsWith('sol_') && !m.id.startsWith('dk_')));
   });

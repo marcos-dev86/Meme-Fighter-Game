@@ -275,3 +275,71 @@ export const NINJA_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_sombra', id: 'sombra_sem_nome' },
 });
+
+/** MYSTIC, O alfabeto das ilhas: A Livro (energia) · B Eco (críticos e golpes rápidos) · C Pedra (defesa) · D Chá (vida e regeneração). */
+export const MYSTIC_TREE = buildCustomTree({
+  character: 'mystic',
+  prefix: 'my',
+  branches: [
+    [
+      { icon: 'ab_livro', effects: [{ t: 'startEnergy', add: 10 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }] },
+      { icon: 'ab_mente_aberta', effects: [{ t: 'energyGain', mult: 1.1 }, { t: 'startEnergy', add: 10 }, { t: 'ultdmg', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.05 }] },
+      { icon: 'ab_notas_margens', effects: [{ t: 'crit', chance: 0.05 }, { t: 'flashdmg', mult: 1.08 }] },
+      { icon: 'target', effects: [{ t: 'crit', chance: 0.05, mult: 0.35 }, { t: 'strongdmg', mult: 1.08 }] },
+    ],
+    [
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.96 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'resist', mult: 0.9 }, { t: 'shieldCost', mult: 0.9 }] },
+      { icon: 'ab_pele_de_rocha', effects: [{ t: 'taken', mult: 0.94 }, { t: 'shieldCost', mult: 0.85 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_soup', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'star', effects: [{ t: 'health', add: 25 }, { t: 'regen', perSec: 0.2 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_livro', needs: [0, 1], effects: [{ t: 'ultdmg', mult: 1.12 }, { t: 'startEnergy', add: 10 }, { t: 'crit', chance: 0.04 }] },
+    { icon: 'tower', needs: [1, 2], effects: [{ t: 'crit', chance: 0.04, mult: 0.25 }, { t: 'taken', mult: 0.94 }, { t: 'statusChance', mult: 1.15 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'health', add: 30 }, { t: 'taken', mult: 0.94 }, { t: 'regen', perSec: 0.3 }] },
+  ],
+  supreme: { icon: 'ab_sup_palavra', id: 'palavra_inteira' },
+});
+
+/** DRAGÃO VERDE, a floresta que adoece: A Raiz (defesa) · B Seiva (vida e regeneração) · C Espinho (veneno e golpes fortes) · D Folha (velocidade e dash). */
+export const GREEN_DRAGON_TREE = buildCustomTree({
+  character: 'green_dragon',
+  prefix: 'gr',
+  branches: [
+    [
+      { icon: 'ab_raizes_firmes', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'tower', effects: [{ t: 'resist', mult: 0.9 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.93 }, { t: 'shieldCost', mult: 0.85 }] },
+    ],
+    [
+      { icon: 'ab_seiva_viva', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'heart', effects: [{ t: 'health', add: 25 }] },
+      { icon: 'ab_folha', effects: [{ t: 'regen', perSec: 0.3 }, { t: 'health', add: 25 }] },
+    ],
+    [
+      { icon: 'poison', effects: [{ t: 'proc', kind: 'poison', chance: 0.06, ms: 3000, on: ['flash', 'strong'] }] },
+      { icon: 'ab_club', effects: [{ t: 'strongdmg', mult: 1.08 }] },
+      { icon: 'poison', effects: [{ t: 'statusChance', mult: 1.2 }, { t: 'statusDmg', mult: 1.12 }] },
+    ],
+    [
+      { icon: 'ab_folha', effects: [{ t: 'speed', mult: 1.03 }] },
+      { icon: 'ab_boot_march', effects: [{ t: 'dashCd', mult: 0.88 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }, { t: 'startEnergy', add: 10 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'tower', needs: [0, 1], effects: [{ t: 'taken', mult: 0.94 }, { t: 'regen', perSec: 0.3 }, { t: 'resist', mult: 0.92 }] },
+    { icon: 'poison', needs: [1, 2], effects: [{ t: 'lifesteal', pct: 0.04 }, { t: 'proc', kind: 'poison', chance: 0.08, ms: 3500, on: ['strong'] }, { t: 'health', add: 20 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'strongdmg', mult: 1.1 }, { t: 'speed', mult: 1.04 }, { t: 'statusDmg', mult: 1.1 }] },
+  ],
+  supreme: { icon: 'ab_sup_replantio', id: 'replantio' },
+});
