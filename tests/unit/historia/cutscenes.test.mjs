@@ -18,18 +18,18 @@ const CODE = require('../../../src/game/story/campaigns/index.ts');
 const TXT = require('../../../src/game/story/cutsceneText.ts');
 const LU = require('../../../src/game/story/levelUpScene.ts');
 
-const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc', 'campaigns/soldier', 'campaigns/dogking', 'campaigns/tank', 'campaigns/ninja', 'campaigns/mystic', 'campaigns/greenDragon', 'campaigns/iceDragon', 'campaigns/shadowDragon'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
+const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc', 'campaigns/soldier', 'campaigns/dogking', 'campaigns/tank', 'campaigns/ninja', 'campaigns/mystic', 'campaigns/greenDragon', 'campaigns/iceDragon', 'campaigns/shadowDragon', 'campaigns/trollFace', 'campaigns/caraTranquilo'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
 const missionIds = new Set([...missionSrc.matchAll(/\bid: '([a-z0-9_]+)'/g)].map((m) => m[1]));
 const STORY = CS.CUTSCENES.filter((c) => !c.short);
 const SHORT = CS.CUTSCENES.filter((c) => c.short);
 
 describe('registro das cutscenes', () => {
-  it('tem 105 itens: 89 de história (13 + 8 do mar + 3 finais do Dogge + 65 das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Dragão Verde, Dragão de Gelo e Dragão Sombrio) + 16 curtas por ação, ids únicos', () => {
-    assert.equal(CS.CUTSCENES.length, 105);
-    assert.equal(STORY.length, 89);
+  it('tem 118 itens: 102 de história (13 + 8 do mar + 3 finais do Dogge + 78 das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Dragão Verde, Dragão de Gelo, Dragão Sombrio, Troll Face e Cara Tranquilo) + 16 curtas por ação, ids únicos', () => {
+    assert.equal(CS.CUTSCENES.length, 118);
+    assert.equal(STORY.length, 102);
     assert.equal(SHORT.length, 16);
-    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 105);
-    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 33);
+    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 118);
+    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 38);
     for (const c of CS.CUTSCENES) assert.ok(c.title.length > 3, c.id);
   });
   it('todas as missões usadas como gatilho existem', () => {

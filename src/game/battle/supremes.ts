@@ -103,6 +103,15 @@ export const CONVITE_HEAL_PCT = 0.1;
 export const CONVITE_DRAIN_PCT = 0.04;
 export const CONVITE_ENERGY = 15;
 
+/** A Casa Perdeu (Troll Face): cada golpe levado sem bloquear vira uma ficha (máx 4: o azar vira sorte). Com 4 fichas, o próximo golpe que acerta é o JACKPOT: crítico garantido (+50% de dano crítico) e cura de 8% da vida máxima. */
+export const CASA_MAX = 4;
+export const CASA_CRIT_MULT_BONUS = 0.5;
+export const CASA_HEAL_PCT = 0.08;
+/** A Soneca do Século (Cara Tranquilo): a cada 2 s sem levar golpe sem bloqueio soma 1 de calma (máx 5; levar um golpe zera). Com 5, o próximo golpe que acerta faz SILÊNCIO: zera a energia do oponente e dá 20 de energia ao Cara Tranquilo. */
+export const SONECA_MAX = 5;
+export const SONECA_STEP_MS = 2000;
+export const SONECA_ENERGY = 20;
+
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
     id: 'trofeu_revanche',
@@ -249,6 +258,35 @@ SUPREMES.convite_aceito = {
   usage: ["Automática, em toda luta (acerte para acender as lanternas).", "Automatic, in every fight (hit to light the lanterns).", "Automática, en toda pelea (acierta para encender las linternas).", "Automatique, à chaque combat (touche pour allumer les lanternes).", "自動発動、全ての戦闘で有効（当てて提灯を灯す）。"],
 };
 
+SUPREMES.casa_perdeu = {
+  id: 'casa_perdeu',
+  characterId: 'troll_face',
+  icon: 'ab_sup_casa',
+  name: ["A Casa Perdeu", "The House Lost", "La Casa Perdió", "La Maison a Perdu", "胴元の負け"],
+  desc: [
+    "Cada golpe que o Troll Face leva sem bloquear vira uma ficha (máximo 4): o azar vira sorte. Com 4 fichas, o próximo golpe que acerta é o JACKPOT: crítico garantido com +50% de dano crítico e cura de 8% da vida máxima. A casa só perde quando quer.",
+    "Every hit Troll Face takes unblocked turns into a chip (max 4): bad luck becomes good luck. With 4 chips, the next hit that lands is the JACKPOT: a guaranteed critical with +50% critical damage and an 8% max health heal. The house only loses when it wants to.",
+    "Cada golpe que recibe el Troll Face sin bloquear se vuelve una ficha (máximo 4): la mala suerte se vuelve buena. Con 4 fichas, el siguiente golpe que acierta es el JACKPOT: crítico garantizado con +50% de daño crítico y cura del 8% de la vida máxima. La casa solo pierde cuando quiere.",
+    "Chaque coup que Troll Face subit sans bloquer devient un jeton (max 4) : la malchance devient de la chance. Avec 4 jetons, le prochain coup qui touche est le JACKPOT : critique garanti avec +50% de dégâts critiques et soin de 8% de la vie max. La maison ne perd que quand elle le veut.",
+    "トロールフェイスがガードできずに攻撃を受けるたびにチップが1枚増える（最大4）。不運が幸運に変わる。4枚そろうと、次に命中する攻撃がジャックポット：確定クリティカル（クリティカルダメージ+50%）で最大体力の8%を回復する。",
+  ],
+  usage: ["Automática, em toda luta (apanhe sem bloquear para juntar fichas).", "Automatic, in every fight (take unblocked hits to collect chips).", "Automática, en toda pelea (recibe golpes sin bloquear para juntar fichas).", "Automatique, à chaque combat (subissez des coups non bloqués pour amasser des jetons).", "自動発動、全ての戦闘で有効（ガードせずに攻撃を受けるとチップが貯まる）。"],
+};
+SUPREMES.soneca_do_seculo = {
+  id: 'soneca_do_seculo',
+  characterId: 'cara_tranquilo',
+  icon: 'ab_sup_soneca',
+  name: ["Soneca do Século", "Nap of the Century", "Siesta del Siglo", "Sieste du Siècle", "世紀の昼寝"],
+  desc: [
+    "A cada 2 s sem levar um golpe sem bloquear, o Cara Tranquilo soma 1 de calma (máximo 5). Levar um golpe sem bloquear zera a calma. Com 5 de calma, o próximo golpe que acerta faz SILÊNCIO: zera a energia do oponente e dá 20 de energia ao Cara Tranquilo.",
+    "Every 2 s without taking an unblocked hit, Chill Guy gains 1 calm (max 5). Taking an unblocked hit resets the calm. With 5 calm, the next hit that lands makes SILENCE: it empties the opponent's energy and gives Chill Guy 20 energy.",
+    "Cada 2 s sin recibir un golpe sin bloquear, el Cara Tranquilo suma 1 de calma (máximo 5). Recibir un golpe sin bloquear reinicia la calma. Con 5 de calma, el siguiente golpe que acierta hace SILENCIO: vacía la energía del rival y da 20 de energía al Cara Tranquilo.",
+    "Toutes les 2 s sans subir de coup non bloqué, Cara Tranquilo gagne 1 de calme (max 5). Un coup non bloqué remet le calme à zéro. Avec 5 de calme, le prochain coup qui touche fait SILENCE : il vide l’énergie de l’adversaire et donne 20 d’énergie à Cara Tranquilo.",
+    "ガードできない攻撃を受けずに2秒たつごとに、チルガイの静けさが1増える（最大5）。ガードせずに攻撃を受けると静けさはゼロに戻る。静けさが5になると、次に命中する攻撃が静寂となり、相手のエネルギーを空にしてチルガイに20のエネルギーを与える。",
+  ],
+  usage: ["Automática, em toda luta (evite apanhar sem bloquear para juntar calma).", "Automatic, in every fight (avoid unblocked hits to gather calm).", "Automática, en toda pelea (evita recibir golpes sin bloquear para juntar calma).", "Automatique, à chaque combat (évitez les coups non bloqués pour amasser du calme).", "自動発動、全ての戦闘で有効（ガードせずに攻撃を受けないようにして静けさを貯める）。"],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -275,6 +313,9 @@ export function supremeBeforeHit(attacker: Fighter, defender: Fighter): BeforeHi
   }
   if (attacker.supremeId === 'sombra_sem_nome' && attacker.supreme) {
     return attacker.supreme.stacks >= SOMBRA_MAX ? { critBonus: 0, critMultBonus: SOMBRA_CRIT_MULT_BONUS, forceCrit: true } : NONE;
+  }
+  if (attacker.supremeId === 'casa_perdeu' && attacker.supreme) {
+    return attacker.supreme.stacks >= CASA_MAX ? { critBonus: 0, critMultBonus: CASA_CRIT_MULT_BONUS, forceCrit: true } : NONE;
   }
   if (attacker.supremeId !== 'trofeu_revanche' || !attacker.supreme) return NONE;
   const full = attacker.supreme.stacks >= TROFEU_MAX_STACKS;
@@ -347,6 +388,20 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
       d.energy = Math.max(0, d.energy - CONVITE_ENERGY);
     }
     return [{ key: 'sup_convite_hit', color: '210,140,255', sfx: 'levelup', banner: true }];
+  }
+  if (attacker.supremeId === 'casa_perdeu' && st) {
+    if (!info.forced) return [];
+    st.stacks = 0;
+    if (!attacker.isKO && info.dealt > 0) attacker.health = Math.min(attacker.maxHealth, attacker.health + attacker.maxHealth * CASA_HEAL_PCT);
+    return [{ key: 'sup_casa_hit', color: '255,215,80', sfx: 'levelup', banner: true }];
+  }
+  if (attacker.supremeId === 'soneca_do_seculo' && st) {
+    if (st.stacks < SONECA_MAX || info.blocked || info.dealt <= 0) return [];
+    st.stacks = 0;
+    st.idleMs = 0;
+    attacker.gainEnergy(SONECA_ENERGY);
+    if (info.defender && !info.defender.isKO) info.defender.energy = 0;
+    return [{ key: 'sup_soneca_hit', color: '255,190,120', sfx: 'levelup', banner: true }];
   }
   if (attacker.supremeId === 'sombra_sem_nome' && st) {
     if (!info.forced) return [];
@@ -426,6 +481,20 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
     if (!info.blocked && info.dealt > 0 && st.stacks > 0) st.stacks -= 1;
     return [];
   }
+  if (defender.supremeId === 'casa_perdeu') {
+    if (!info.blocked && info.dealt > 0 && st.stacks < CASA_MAX) {
+      st.stacks += 1;
+      if (st.stacks === CASA_MAX) return [{ key: 'sup_casa_ready', color: '255,225,110', sfx: 'charge', banner: true }];
+    }
+    return [];
+  }
+  if (defender.supremeId === 'soneca_do_seculo') {
+    if (!info.blocked && info.dealt > 0) {
+      st.stacks = 0;
+      st.idleMs = 0;
+    }
+    return [];
+  }
   if (defender.supremeId === 'sombra_sem_nome') {
     if (!info.blocked && info.dealt > 0) {
       st.stacks = 0;
@@ -498,6 +567,17 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       }
     }
   }
+  if (f.supremeId === 'soneca_do_seculo' && st.stacks < SONECA_MAX) {
+    st.idleMs += dtMs;
+    while (st.idleMs >= SONECA_STEP_MS && st.stacks < SONECA_MAX) {
+      st.idleMs -= SONECA_STEP_MS;
+      st.stacks += 1;
+      if (st.stacks >= SONECA_MAX) {
+        st.idleMs = 0;
+        return [{ key: 'sup_soneca_ready', color: '255,200,130', sfx: 'charge', banner: true }];
+      }
+    }
+  }
   if (f.supremeId === 'erupcao_do_posto' && st.activeMs > 0) {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     if (st.activeMs <= 0) f.tempTakenMult = 1;
@@ -536,6 +616,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (f.supremeId === 'replantio') return { current: f.supreme.stacks, max: REPLANTIO_MAX, key: 'sup_replantio_hud' };
   if (f.supremeId === 'degelo_sereno') return { current: f.supreme.stacks, max: DEGELO_MAX, key: 'sup_degelo_hud' };
   if (f.supremeId === 'convite_aceito') return { current: f.supreme.stacks, max: CONVITE_MAX, key: 'sup_convite_hud' };
+  if (f.supremeId === 'casa_perdeu') return { current: f.supreme.stacks, max: CASA_MAX, key: 'sup_casa_hud' };
+  if (f.supremeId === 'soneca_do_seculo') return { current: f.supreme.stacks, max: SONECA_MAX, key: 'sup_soneca_hud' };
   if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
   if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };
   if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };

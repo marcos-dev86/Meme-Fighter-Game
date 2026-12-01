@@ -187,6 +187,18 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['Os monstros derrotados no mundo rendem 25% mais XP: o dragão aprendeu que até o vilão come melhor acompanhado.', 'Monsters defeated in the world give 25% more XP: the dragon learned that even a villain eats better in company.', 'Los monstruos derrotados en el mundo dan un 25% más de XP: el dragón aprendió que hasta el villano come mejor acompañado.', 'Les monstres vaincus dans le monde donnent 25% d’XP en plus : le dragon a appris que même un méchant mange mieux en compagnie.', 'ワールドで倒したモンスターのXPが25%増える。悪役も誰かと一緒のほうが美味しく食べられると、ドラゴンは学んだ。'],
     usage: ['Automática, só no mundo (ao derrotar monstros; não vale em lutas nem no Versus).', 'Automatic, world only (when defeating monsters; does not apply in fights or Versus).', 'Automática, solo en el mundo (al derrotar monstruos; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en vainquant des monstres ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（モンスター撃破時。戦闘とVersusでは無効）。'],
   },
+  troll_face: {
+    characterId: 'troll_face', id: 'pegadinha_de_sorte', area: 'combat',
+    name: ['Pegadinha de Sorte', 'Lucky Prank', 'Broma de Suerte', 'Farce Chanceuse', '幸運のいたずら'],
+    effect: ['12% de chance de esquivar de um golpe que não foi bloqueado: o golpe erra e não causa dano nem efeitos.', '12% chance to dodge an unblocked hit: the hit misses and causes no damage or effects.', '12% de probabilidad de esquivar un golpe sin bloquear: el golpe falla y no causa daño ni efectos.', '12% de chance d’esquiver un coup non bloqué : le coup rate et ne cause ni dégâts ni effets.', 'ガードしていない攻撃を12%の確率で回避する。攻撃は外れ、ダメージも効果もない。'],
+    usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (ne vaut pas dans le monde).', '自動発動、戦闘中のみ（ワールドでは無効）。'],
+  },
+  cara_tranquilo: {
+    characterId: 'cara_tranquilo', id: 'cara_de_paisagem', area: 'combat',
+    name: ['Cara de Paisagem', 'Poker Face', 'Cara de Póker', 'Visage de Marbre', 'ポーカーフェイス'],
+    effect: ['Sofre 30% menos dano de ultimates (SUPER). Golpes comuns não mudam.', 'Takes 30% less damage from ultimates (SUPER). Regular hits do not change.', 'Sufre un 30% menos de daño de ultimates (SUPER). Los golpes comunes no cambian.', 'Subit 30% de dégâts en moins des ultimates (SUPER). Les coups normaux ne changent pas.', '必殺技（SUPER）から受けるダメージが30%減る。通常の攻撃は変わらない。'],
+    usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (ne vaut pas dans le monde).', '自動発動、戦闘中のみ（ワールドでは無効）。'],
+  },
   green_dragon: {
     characterId: 'green_dragon', id: 'raizes_firmes', area: 'combat',
     name: ['Raízes Firmes', 'Firm Roots', 'Raíces Firmes', 'Racines Fermes', '根の踏ん張り'],
@@ -205,6 +217,7 @@ export const ABILITY_ICONS: Record<string, IconName> = {
   posto_firme: 'ab_posto_firme', passo_de_sombra: 'ab_passo_sombra',
   notas_nas_margens: 'ab_notas_margens', raizes_firmes: 'ab_raizes_firmes',
   tesouro_do_degelo: 'ab_tesouro_degelo', banquete_sombrio: 'ab_banquete', toque_de_gelo: 'ab_toque_gelo', sede_de_sombra: 'ab_sede_sombra',
+  pegadinha_de_sorte: 'ab_pegadinha', cara_de_paisagem: 'ab_paisagem',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -278,6 +291,9 @@ export function applyAbility(f: Fighter, characterId: string): boolean {
   return true;
 }
 
+export const PRANK_DODGE_CHANCE = 0.12;
+export const POKER_ULT_TAKEN_MULT = 0.7;
+
 function applyCombatEffect(f: Fighter, id: string): void {
   switch (id) {
     case 'segundo_folego':
@@ -328,6 +344,12 @@ function applyCombatEffect(f: Fighter, id: string): void {
     case 'raizes_firmes':
       f.statusDurationMult *= 0.5;
       if (!f.immune.includes('freeze')) f.immune.push('freeze');
+      break;
+    case 'pegadinha_de_sorte':
+      f.luckDodge = PRANK_DODGE_CHANCE;
+      break;
+    case 'cara_de_paisagem':
+      f.ultTakenMult = POKER_ULT_TAKEN_MULT;
       break;
     case 'passo_de_sombra':
       f.dashCooldown *= 0.5;

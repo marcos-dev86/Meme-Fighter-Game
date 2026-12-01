@@ -886,12 +886,76 @@ def sup_convite():
     g.px(1, 20, 'y'); g.px(30, 20, 'y'); g.px(1, 24, 'w')
     reg('ab_sup_convite', g)
 
+def pegadinha():
+    g = Img(16)
+    # rosto de troll sorridente com bolinha de confete
+    g.ellipse(1, 2, 14, 14, fill='W'); g.ellipse(1, 2, 14, 14, ring='S')
+    g.rect(4, 5, 5, 7, 'k'); g.rect(10, 5, 11, 7, 'k')
+    g.line(3, 4, 6, 4, 'S'); g.line(9, 4, 12, 4, 'S')
+    g.line(3, 9, 4, 11, 'k'); g.line(4, 11, 11, 11, 'k'); g.line(11, 11, 12, 9, 'k')
+    g.px(5, 10, 'W'); g.px(6, 10, 'W'); g.px(9, 10, 'W'); g.px(10, 10, 'W')
+    g.px(1, 1, 'y'); g.px(14, 1, 'r'); g.px(0, 8, 'b'); g.px(15, 9, 'g')
+    reg('ab_pegadinha', g)
+
+def paisagem():
+    g = Img(16)
+    # moldura com montanhas, sol baixo e lua: a cara de paisagem
+    g.rect(1, 2, 14, 13, 'N'); g.rect(2, 3, 13, 12, 'c')
+    g.poly([(2, 12), (6, 6), (9, 10), (11, 7), (13, 12)], 'G'); g.poly([(2, 12), (6, 7), (8, 11)], 'g')
+    g.px(6, 6, 'W'); g.px(11, 7, 'W')
+    g.ellipse(10, 3, 12, 5, fill='y')
+    g.rect(2, 12, 13, 12, 'H')
+    reg('ab_paisagem', g)
+
+def ficha():
+    g = Img(16)
+    # ficha de cassino vista de cima
+    g.ellipse(1, 1, 14, 14, fill='R'); g.ellipse(2, 2, 13, 13, fill='r')
+    for (x, y) in ((7, 1), (7, 13), (1, 7), (13, 7), (3, 3), (11, 3), (3, 11), (11, 11)):
+        g.rect(x, y, x + 1, y + 1, 'W')
+    g.ellipse(4, 4, 11, 11, fill='W'); g.ellipse(5, 5, 10, 10, fill='R')
+    g.px(7, 7, 'y'); g.px(8, 7, 'y'); g.px(7, 8, 'y'); g.px(8, 8, 'Y')
+    reg('ab_ficha', g)
+
+def zzz():
+    g = Img(16)
+    # lua crescente com Zs
+    g.ellipse(0, 3, 10, 13, fill='y'); g.ellipse(3, 1, 12, 11, fill=(0, 0, 0, 0))
+    g.rect(9, 1, 14, 1, 'W'); g.line(14, 1, 9, 5, 'W'); g.rect(9, 5, 14, 5, 'W')
+    g.rect(11, 8, 14, 8, 'c'); g.line(14, 8, 11, 11, 'c'); g.rect(11, 11, 14, 11, 'c')
+    reg('ab_zzz', g)
+
+def sup_casa():
+    g = Img(32)
+    # fichas empilhadas e dado de jackpot com estrelas
+    for i, y in enumerate((24, 20, 16)):
+        g.ellipse(4, y, 20, y + 6, fill='R'); g.ellipse(5, y, 19, y + 4, fill='r'); g.line(8, y + 2, 16, y + 2, 'W')
+    g.rect(15, 4, 28, 17, 'W'); g.rect(15, 4, 28, 17, 'W'); g.line(15, 4, 28, 4, 'S'); g.line(15, 17, 28, 17, 'S')
+    g.line(15, 4, 15, 17, 'S'); g.line(28, 4, 28, 17, 'S')
+    for (x, y) in ((18, 7), (25, 7), (21, 10), (18, 14), (25, 14)):
+        g.rect(x, y, x + 1, y + 1, 'k')
+    for (x, y) in ((3, 4), (10, 2), (29, 22), (27, 27)):
+        g.px(x, y, 'y'); g.px(x - 1, y, 'w'); g.px(x + 1, y, 'w'); g.px(x, y - 1, 'w'); g.px(x, y + 1, 'w')
+    reg('ab_sup_casa', g)
+
+def sup_soneca():
+    g = Img(32)
+    # travesseiro azul, lua grande e Zs do silêncio
+    g.ellipse(2, 18, 29, 29, fill='B'); g.ellipse(3, 18, 28, 27, fill='b'); g.ellipse(6, 19, 20, 24, fill='c')
+    g.ellipse(4, 2, 18, 16, fill='y'); g.ellipse(9, 0, 22, 13, fill=(0, 0, 0, 0));
+    g.rect(20, 3, 28, 4, 'W'); g.line(28, 4, 20, 11, 'W'); g.rect(20, 11, 28, 12, 'W')
+    g.rect(23, 15, 28, 15, 'c'); g.line(28, 15, 23, 19, 'c'); g.rect(23, 19, 28, 19, 'c')
+    for (x, y) in ((2, 12), (30, 8), (13, 30)):
+        g.px(x, y, 'W')
+    reg('ab_sup_soneca', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
          pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra,
          mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio,
-         toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite]
+         toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite,
+         pegadinha, paisagem, ficha, zzz, sup_casa, sup_soneca]
 for f in ORDER:
     f()
 

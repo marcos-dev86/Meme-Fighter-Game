@@ -11,6 +11,8 @@ import { MYSTIC_CAMPAIGN } from './campaigns/mystic';
 import { GREEN_DRAGON_CAMPAIGN, GREEN_DRAGON_SPAWN } from './campaigns/greenDragon';
 import { ICE_DRAGON_CAMPAIGN, ICE_DRAGON_SPAWN } from './campaigns/iceDragon';
 import { SHADOW_DRAGON_CAMPAIGN, SHADOW_DRAGON_SPAWN } from './campaigns/shadowDragon';
+import { TROLL_FACE_CAMPAIGN, TROLL_FACE_SPAWN } from './campaigns/trollFace';
+import { CARA_TRANQUILO_CAMPAIGN, CARA_TRANQUILO_SPAWN } from './campaigns/caraTranquilo';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -157,6 +159,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: SHADOW_DRAGON_CAMPAIGN.missions,
     ability: { id: 'sede_de_sombra', name: 'Sede de Sombra', description: 'Recupera uma pequena parte da vida ao acertar golpes.' },
     spawn: SHADOW_DRAGON_SPAWN, // salão do trono, Ilha das Trevas
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  troll_face: {
+    id: 'troll_face',
+    name: 'Troll Face',
+    fighter: 'troll_face',
+    missions: TROLL_FACE_CAMPAIGN.missions,
+    ability: { id: 'sorte_absurda', name: 'Sorte Absurda', description: 'No cassino, 4% das rodadas perdidas são sorteadas de novo e vale o novo resultado.' },
+    spawn: TROLL_FACE_SPAWN, // na frente do cassino, Ilha Misteriosa
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  cara_tranquilo: {
+    id: 'cara_tranquilo',
+    name: 'Cara Tranquilo',
+    fighter: 'cara_tranquilo',
+    missions: CARA_TRANQUILO_CAMPAIGN.missions,
+    ability: { id: 'preco_camarada', name: 'Preço Camarada', description: 'Tudo nas lojas custa 20% menos (nunca menos de 1 moeda).' },
+    spawn: CARA_TRANQUILO_SPAWN, // em casa, Ilha dos Cães
     unlockedByDefault: false,
     unlocks: [],
   },

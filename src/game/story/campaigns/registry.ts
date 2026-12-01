@@ -9,6 +9,8 @@ import { MYSTIC_CAMPAIGN } from './mystic';
 import { GREEN_DRAGON_CAMPAIGN } from './greenDragon';
 import { ICE_DRAGON_CAMPAIGN } from './iceDragon';
 import { SHADOW_DRAGON_CAMPAIGN } from './shadowDragon';
+import { TROLL_FACE_CAMPAIGN } from './trollFace';
+import { CARA_TRANQUILO_CAMPAIGN } from './caraTranquilo';
 
 /**
  * Todas as campanhas além da do Dogge (que tem os próprios arquivos), por id do personagem. PURO.
@@ -25,6 +27,8 @@ export const CAMPAIGNS: Record<string, CampaignDef> = {
   green_dragon: GREEN_DRAGON_CAMPAIGN,
   ice_dragon: ICE_DRAGON_CAMPAIGN,
   shadow_dragon: SHADOW_DRAGON_CAMPAIGN,
+  troll_face: TROLL_FACE_CAMPAIGN,
+  cara_tranquilo: CARA_TRANQUILO_CAMPAIGN,
 };
 
 export const getCampaign = (id: string | null | undefined): CampaignDef | null => (id && CAMPAIGNS[id]) || null;

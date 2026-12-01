@@ -411,3 +411,71 @@ export const SHADOW_DRAGON_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_convite', id: 'convite_aceito' },
 });
+
+/** TROLL FACE, a casa nunca perde: A Pegadinha (crítico e golpes rápidos) · B Fichas (energia) · C Álibi (defesa e escudo) · D Casa (vida, super e status). */
+export const TROLL_FACE_TREE = buildCustomTree({
+  character: 'troll_face',
+  prefix: 'tf',
+  branches: [
+    [
+      { icon: 'ab_pegadinha', effects: [{ t: 'crit', chance: 0.04 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'flashdmg', mult: 1.06 }] },
+      { icon: 'dice', effects: [{ t: 'crit', chance: 0.05, mult: 0.25 }, { t: 'flashdmg', mult: 1.05 }] },
+    ],
+    [
+      { icon: 'ab_ficha', effects: [{ t: 'startEnergy', add: 10 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }] },
+      { icon: 'coin', effects: [{ t: 'energyGain', mult: 1.1 }, { t: 'ultdmg', mult: 1.08 }] },
+    ],
+    [
+      { icon: 'wind', effects: [{ t: 'dashCd', mult: 0.88 }] },
+      { icon: 'tower', effects: [{ t: 'shieldCost', mult: 0.88 }] },
+      { icon: 'ab_boot_march', effects: [{ t: 'taken', mult: 0.95 }, { t: 'speed', mult: 1.04 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_soup', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'star', effects: [{ t: 'health', add: 25 }, { t: 'strongdmg', mult: 1.08 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_pegadinha', needs: [0, 1], effects: [{ t: 'crit', chance: 0.04 }, { t: 'flashdmg', mult: 1.08 }, { t: 'energyGain', mult: 1.1 }] },
+    { icon: 'ab_ficha', needs: [1, 2], effects: [{ t: 'startEnergy', add: 15 }, { t: 'dashCd', mult: 0.9 }, { t: 'taken', mult: 0.95 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'health', add: 30 }, { t: 'ultdmg', mult: 1.1 }, { t: 'speed', mult: 1.03 }] },
+  ],
+  supreme: { icon: 'ab_sup_casa', id: 'casa_perdeu' },
+});
+
+/** CARA TRANQUILO, a soneca do século: A Calma (defesa) · B Soneca (vida e regeneração) · C Silêncio (energia e atordoamento) · D Pausa (dano e passo). */
+export const CARA_TRANQUILO_TREE = buildCustomTree({
+  character: 'cara_tranquilo',
+  prefix: 'ct',
+  branches: [
+    [
+      { icon: 'ab_paisagem', effects: [{ t: 'taken', mult: 0.96 }] },
+      { icon: 'tower', effects: [{ t: 'shieldCost', mult: 0.88 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.94 }, { t: 'resist', mult: 0.9 }] },
+    ],
+    [
+      { icon: 'ab_zzz', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_soup', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'heart', effects: [{ t: 'health', add: 25 }, { t: 'regen', perSec: 0.2 }] },
+    ],
+    [
+      { icon: 'ab_zzz', effects: [{ t: 'startEnergy', add: 10 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }] },
+      { icon: 'ab_paisagem', effects: [{ t: 'proc', kind: 'stun', chance: 0.08, ms: 800, on: ['strong', 'ultimate'] }, { t: 'energyGain', mult: 1.08 }] },
+    ],
+    [
+      { icon: 'ab_boot_march', effects: [{ t: 'speed', mult: 1.03 }] },
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.1 }] },
+      { icon: 'star', effects: [{ t: 'ultdmg', mult: 1.12 }, { t: 'dashCd', mult: 0.9 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_paisagem', needs: [0, 1], effects: [{ t: 'taken', mult: 0.94 }, { t: 'health', add: 20 }, { t: 'resist', mult: 0.92 }] },
+    { icon: 'ab_zzz', needs: [1, 2], effects: [{ t: 'regen', perSec: 0.3 }, { t: 'startEnergy', add: 15 }, { t: 'energyGain', mult: 1.1 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'ultdmg', mult: 1.1 }, { t: 'strongdmg', mult: 1.06 }, { t: 'speed', mult: 1.03 }] },
+  ],
+  supreme: { icon: 'ab_sup_soneca', id: 'soneca_do_seculo' },
+});

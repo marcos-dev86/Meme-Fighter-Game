@@ -149,12 +149,20 @@ function checkHit(attacker: Fighter, defender: Fighter, ctx: HitCtx, onEffect: (
       crit = true;
     }
     const isUlt = attacker.currentAttack.type === 'ultimate';
+    if (isUlt && defender.ultTakenMult !== 1) dmg *= defender.ultTakenMult; // Cara de Paisagem (Cara Tranquilo)
     const blocked = defender.isShielding && defender.energy >= defender.shieldCost;
 
     attacker.resolveAttackDamage();
     const atkType = attacker.currentAttack.type;
     const hpBefore = defender.health;
     defender.takeHit(dmg);
+    if (defender.dodgedLastHit) {
+      // Pegadinha de Sorte (Troll Face): o golpe erra. Sem acerto, sem energia de combo, sem status, só um aviso leve.
+      const dd = defender.getHurtbox();
+      spawnBurst(ctx.fx, { x: (dd.x1 + dd.x2) / 2, y: (dd.y1 + dd.y2) / 2, count: 8, speed: 2.5, life: 400, color: '255,215,90', vyBias: -1, light: ctx.light });
+      playSfx('debuff', { minGapMs: 120, gain: 0.5 });
+      return;
+    }
     const dealt = Math.max(0, hpBefore - defender.health);
     lastHitDealt = dealt; // quem chamou usa isto (ex.: segredo "Sem um Arranhão")
     // Supremas: combo e energia de quem bateu; quebra de combo e gatilho de vida baixa de quem apanhou.

@@ -197,6 +197,12 @@ export class Fighter {
   secondWindUsed = false;
   /** Vidas extras por luta: ao zerar a vida volta com 1 de vida e 1 s de imunidade. */
   extraLives = 0;
+  /** Pegadinha de Sorte (Troll Face): chance de o golpe recebido, sem bloquear, simplesmente não acontecer (0 = nunca). */
+  luckDodge = 0;
+  /** O último takeHit foi esquivado pela sorte (o BattleScreen não desenha acerto nem aplica efeitos). */
+  dodgedLastHit = false;
+  /** Cara de Paisagem (Cara Tranquilo): multiplicador do dano de ULTIMATES recebidos (1 = normal). */
+  ultTakenMult = 1;
   /** Quanto mais forte é a queimadura que ESTE lutador causa (1 = normal). */
   burnDotMult = 1;
   /** Intensidade da queimadura que ESTE lutador está recebendo (definida por quem queimou). */
@@ -318,11 +324,17 @@ export class Fighter {
     if (!this.isKO && this.hitstunTimer <= 0) this.setState('idle');
   }
 
-  takeHit(damage: number) {
+  takeHit(damage: number, rng: () => number = Math.random) {
+    this.dodgedLastHit = false;
     if (this.isKO || this.invulnTimer > 0) return;
     this.lastHurtBy = 'hit';
 
     const blocked = this.isShielding && this.energy >= this.shieldCost;
+    // Pegadinha de Sorte: só vale sem escudo; o golpe erra de verdade (sem dano, sem recuo, sem status).
+    if (!blocked && this.luckDodge > 0 && rng() < this.luckDodge) {
+      this.dodgedLastHit = true;
+      return;
+    }
     let finalDamage = damage;
 
     // Flash branco do sprite (mais fraco quando o golpe foi bloqueado). Só visual.
