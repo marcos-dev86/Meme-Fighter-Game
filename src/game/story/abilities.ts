@@ -205,6 +205,18 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['Imune a congelamento; atordoamento, queimadura e veneno duram metade do tempo.', 'Immune to freezing; stun, burn and poison last half as long.', 'Inmune a la congelación; aturdimiento, quemadura y veneno duran la mitad.', 'Immunisé au gel ; étourdissement, brûlure et poison durent deux fois moins.', '凍結を無効化し、気絶・火傷・毒の持続時間が半分になる。'],
     usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (sans effet dans le monde).', '自動発動、戦闘のみ（ワールドでは無効）。'],
   },
+  sahur: {
+    characterId: 'sahur', id: 'cache_da_festa', area: 'world',
+    name: ['Cachê da Festa', 'Party Fee', 'Cachet de la Fiesta', 'Cachet de la Fête', '祭りの出演料'],
+    effect: ['As missões da história pagam 40% mais moedas (exceto os prêmios dos duelos): tocar na festa rende um bom cachê.', 'Story missions pay 40% more coins (except duel prizes): playing at the party earns a good fee.', 'Las misiones de la historia pagan un 40% más de monedas (excepto los premios de los duelos): tocar en la fiesta deja un buen cachet.', 'Les missions de l’histoire rapportent 40% de pièces en plus (hors prix des duels) : jouer à la fête rapporte un bon cachet.', 'ストーリーミッションの報酬コインが40%増える（決闘の賞金は除く）。祭りで演奏すれば、いい出演料になる。'],
+    usage: ['Automática, só no mundo (ao concluir missões; não vale em lutas nem no Versus).', 'Automatic, world only (when completing missions; does not apply in fights or Versus).', 'Automática, solo en el mundo (al completar misiones; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en terminant des missions ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（ミッション完了時。戦闘とVersusでは無効）。'],
+  },
+  sahur_god: {
+    characterId: 'sahur_god', id: 'halo_radiante', area: 'combat',
+    name: ['Halo Radiante', 'Radiant Halo', 'Halo Radiante', 'Halo Rayonnant', '輝く光輪'],
+    effect: ['Cada golpe bloqueado com o escudo cura 3% da vida máxima: a luz devolve o que a pancada levou.', 'Every hit blocked with the shield heals 3% of max health: the light returns what the blow took.', 'Cada golpe bloqueado con el escudo cura el 3% de la vida máxima: la luz devuelve lo que el golpe se llevó.', 'Chaque coup bloqué avec le bouclier soigne 3% de la vie max : la lumière rend ce que le coup a pris.', 'シールドで防いだ攻撃のたびに最大体力の3%を回復する。光が、殴られた分を返してくれる。'],
+    usage: ['Automática, só nas lutas (não vale no mundo).', 'Automatic, fights only (does not apply in the world).', 'Automática, solo en las peleas (no vale en el mundo).', 'Automatique, combats seulement (ne vaut pas dans le monde).', '自動発動、戦闘中のみ（ワールドでは無効）。'],
+  },
 };
 
 /** Ícone de cada habilidade principal (assets/icons). As das campanhas ainda não entregues usam ícones provisórios existentes. */
@@ -218,6 +230,7 @@ export const ABILITY_ICONS: Record<string, IconName> = {
   notas_nas_margens: 'ab_notas_margens', raizes_firmes: 'ab_raizes_firmes',
   tesouro_do_degelo: 'ab_tesouro_degelo', banquete_sombrio: 'ab_banquete', toque_de_gelo: 'ab_toque_gelo', sede_de_sombra: 'ab_sede_sombra',
   pegadinha_de_sorte: 'ab_pegadinha', cara_de_paisagem: 'ab_paisagem',
+  cache_da_festa: 'ab_cache_festa', halo_radiante: 'ab_halo',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -293,6 +306,8 @@ export function applyAbility(f: Fighter, characterId: string): boolean {
 
 export const PRANK_DODGE_CHANCE = 0.12;
 export const POKER_ULT_TAKEN_MULT = 0.7;
+export const HALO_BLOCK_HEAL = 0.03;
+export const PARTY_COIN_MULT = 1.4;
 
 function applyCombatEffect(f: Fighter, id: string): void {
   switch (id) {
@@ -351,6 +366,9 @@ function applyCombatEffect(f: Fighter, id: string): void {
     case 'cara_de_paisagem':
       f.ultTakenMult = POKER_ULT_TAKEN_MULT;
       break;
+    case 'halo_radiante':
+      f.blockHealPct = HALO_BLOCK_HEAL;
+      break;
     case 'passo_de_sombra':
       f.dashCooldown *= 0.5;
       f.dashSpeed *= 1.15;
@@ -395,6 +413,11 @@ export const BANQUET_XP_MULT = 1.25;
 /** Multiplicador do XP dos monstros derrotados no mundo (Banquete Sombrio, Dragão Sombrio). */
 export function killXpMult(): number {
   return hasAbility('banquete_sombrio') ? BANQUET_XP_MULT : 1;
+}
+
+/** Multiplicador das moedas das missões da história que não são duelos (Cachê da Festa, Sahur). */
+export function missionCoinsMult(): number {
+  return hasAbility('cache_da_festa') ? PARTY_COIN_MULT : 1;
 }
 
 export const POST_DAMAGE_MULT = 0.65;

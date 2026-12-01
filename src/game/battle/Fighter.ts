@@ -203,6 +203,8 @@ export class Fighter {
   dodgedLastHit = false;
   /** Cara de Paisagem (Cara Tranquilo): multiplicador do dano de ULTIMATES recebidos (1 = normal). */
   ultTakenMult = 1;
+  /** Halo Radiante (Sahur God): fração da vida máxima curada a cada golpe BLOQUEADO com o escudo (0 = nunca). */
+  blockHealPct = 0;
   /** Quanto mais forte é a queimadura que ESTE lutador causa (1 = normal). */
   burnDotMult = 1;
   /** Intensidade da queimadura que ESTE lutador está recebendo (definida por quem queimou). */
@@ -345,6 +347,7 @@ export class Fighter {
       finalDamage = damage * (1 - this.shieldReduction);
       this.energy -= this.shieldCost;
       this.hitstunTimer = 120;
+      if (this.blockHealPct > 0) this.health = Math.min(this.maxHealth, this.health + this.maxHealth * this.blockHealPct);
     } else {
       this.currentAttack = null;
       this.dashTimer = 0;

@@ -13,6 +13,8 @@ import { ICE_DRAGON_CAMPAIGN, ICE_DRAGON_SPAWN } from './campaigns/iceDragon';
 import { SHADOW_DRAGON_CAMPAIGN, SHADOW_DRAGON_SPAWN } from './campaigns/shadowDragon';
 import { TROLL_FACE_CAMPAIGN, TROLL_FACE_SPAWN } from './campaigns/trollFace';
 import { CARA_TRANQUILO_CAMPAIGN, CARA_TRANQUILO_SPAWN } from './campaigns/caraTranquilo';
+import { SAHUR_CAMPAIGN, SAHUR_SPAWN } from './campaigns/sahur';
+import { SAHUR_GOD_CAMPAIGN, SAHUR_GOD_SPAWN } from './campaigns/sahurGod';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -179,6 +181,26 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: CARA_TRANQUILO_CAMPAIGN.missions,
     ability: { id: 'preco_camarada', name: 'Preço Camarada', description: 'Tudo nas lojas custa 20% menos (nunca menos de 1 moeda).' },
     spawn: CARA_TRANQUILO_SPAWN, // em casa, Ilha dos Cães
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  sahur: {
+    id: 'sahur',
+    name: 'Sahur',
+    fighter: 'sahur',
+    missions: SAHUR_CAMPAIGN.missions,
+    ability: { id: 'batida_contagiante', name: 'Batida Contagiante', description: 'A barra de ultimate carrega 40% mais rápido.' },
+    spawn: SAHUR_SPAWN, // na praça, ao lado do palco do tambor
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  sahur_god: {
+    id: 'sahur_god',
+    name: 'Sahur God',
+    fighter: 'sahur_god',
+    missions: SAHUR_GOD_CAMPAIGN.missions,
+    ability: { id: 'luz_restauradora', name: 'Luz Restauradora', description: 'Efeitos de cura têm 40% mais efeito.' },
+    spawn: SAHUR_GOD_SPAWN, // no cume da Ilha Gelada
     unlockedByDefault: false,
     unlocks: [],
   },

@@ -2,8 +2,10 @@
 import type { ImageSourcePropType } from 'react-native';
 
 export const ICON_SOURCES = {
+  ab_asa: require('../../../assets/icons/ab_asa.png') as ImageSourcePropType,
   ab_banquete: require('../../../assets/icons/ab_banquete.png') as ImageSourcePropType,
   ab_boot_march: require('../../../assets/icons/ab_boot_march.png') as ImageSourcePropType,
+  ab_cache_festa: require('../../../assets/icons/ab_cache_festa.png') as ImageSourcePropType,
   ab_casca_grossa: require('../../../assets/icons/ab_casca_grossa.png') as ImageSourcePropType,
   ab_club: require('../../../assets/icons/ab_club.png') as ImageSourcePropType,
   ab_combo: require('../../../assets/icons/ab_combo.png') as ImageSourcePropType,
@@ -15,6 +17,7 @@ export const ICON_SOURCES = {
   ab_floco: require('../../../assets/icons/ab_floco.png') as ImageSourcePropType,
   ab_folha: require('../../../assets/icons/ab_folha.png') as ImageSourcePropType,
   ab_fury: require('../../../assets/icons/ab_fury.png') as ImageSourcePropType,
+  ab_halo: require('../../../assets/icons/ab_halo.png') as ImageSourcePropType,
   ab_lanterna: require('../../../assets/icons/ab_lanterna.png') as ImageSourcePropType,
   ab_livro: require('../../../assets/icons/ab_livro.png') as ImageSourcePropType,
   ab_mao_leve: require('../../../assets/icons/ab_mao_leve.png') as ImageSourcePropType,
@@ -46,11 +49,14 @@ export const ICON_SOURCES = {
   ab_sup_matilha_real: require('../../../assets/icons/ab_sup_matilha_real.png') as ImageSourcePropType,
   ab_sup_ordem_recusada: require('../../../assets/icons/ab_sup_ordem_recusada.png') as ImageSourcePropType,
   ab_sup_palavra: require('../../../assets/icons/ab_sup_palavra.png') as ImageSourcePropType,
+  ab_sup_peso: require('../../../assets/icons/ab_sup_peso.png') as ImageSourcePropType,
   ab_sup_replantio: require('../../../assets/icons/ab_sup_replantio.png') as ImageSourcePropType,
   ab_sup_sombra: require('../../../assets/icons/ab_sup_sombra.png') as ImageSourcePropType,
   ab_sup_soneca: require('../../../assets/icons/ab_sup_soneca.png') as ImageSourcePropType,
   ab_sup_trofeu_revanche: require('../../../assets/icons/ab_sup_trofeu_revanche.png') as ImageSourcePropType,
+  ab_sup_tum: require('../../../assets/icons/ab_sup_tum.png') as ImageSourcePropType,
   ab_sup_veredito_marcial: require('../../../assets/icons/ab_sup_veredito_marcial.png') as ImageSourcePropType,
+  ab_tambor: require('../../../assets/icons/ab_tambor.png') as ImageSourcePropType,
   ab_tesouro_degelo: require('../../../assets/icons/ab_tesouro_degelo.png') as ImageSourcePropType,
   ab_toque_gelo: require('../../../assets/icons/ab_toque_gelo.png') as ImageSourcePropType,
   ab_uivo_real: require('../../../assets/icons/ab_uivo_real.png') as ImageSourcePropType,

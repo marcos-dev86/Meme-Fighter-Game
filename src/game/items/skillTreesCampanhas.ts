@@ -479,3 +479,71 @@ export const CARA_TRANQUILO_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_soneca', id: 'soneca_do_seculo' },
 });
+
+/** SAHUR, o tambor da festa: A Batida (energia) · B Festa (golpes rápidos e críticos) · C Tambor (golpes fortes e atordoamento) · D Fôlego (vida e defesa). */
+export const SAHUR_TREE = buildCustomTree({
+  character: 'sahur',
+  prefix: 'sa',
+  branches: [
+    [
+      { icon: 'ab_tambor', effects: [{ t: 'startEnergy', add: 10 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.12 }] },
+      { icon: 'ab_cache_festa', effects: [{ t: 'energyGain', mult: 1.1 }, { t: 'ultdmg', mult: 1.08 }] },
+    ],
+    [
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.04 }] },
+      { icon: 'swords', effects: [{ t: 'flashdmg', mult: 1.08 }] },
+      { icon: 'ab_combo', effects: [{ t: 'crit', chance: 0.04, mult: 0.2 }, { t: 'flashdmg', mult: 1.05 }] },
+    ],
+    [
+      { icon: 'ab_tambor', effects: [{ t: 'strongdmg', mult: 1.08 }] },
+      { icon: 'ab_club', effects: [{ t: 'proc', kind: 'stun', chance: 0.06, ms: 700, on: ['strong', 'ultimate'] }] },
+      { icon: 'star', effects: [{ t: 'strongdmg', mult: 1.08 }, { t: 'proc', kind: 'stun', chance: 0.06, ms: 800, on: ['ultimate'] }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'ab_boot_march', effects: [{ t: 'speed', mult: 1.04 }] },
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.95 }, { t: 'shieldCost', mult: 0.92 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'ab_tambor', needs: [0, 1], effects: [{ t: 'energyGain', mult: 1.1 }, { t: 'flashdmg', mult: 1.08 }, { t: 'crit', chance: 0.04 }] },
+    { icon: 'ab_cache_festa', needs: [1, 2], effects: [{ t: 'startEnergy', add: 15 }, { t: 'strongdmg', mult: 1.08 }, { t: 'dashCd', mult: 0.9 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'ultdmg', mult: 1.12 }, { t: 'health', add: 25 }, { t: 'taken', mult: 0.95 }] },
+  ],
+  supreme: { icon: 'ab_sup_tum', id: 'tum_tum_sahur' },
+});
+
+/** SAHUR GOD, o peso da luz: A Luz (vida e cura) · B Halo (escudo e defesa) · C Asas (passo e velocidade) · D Juízo (dano e crítico). */
+export const SAHUR_GOD_TREE = buildCustomTree({
+  character: 'sahur_god',
+  prefix: 'sg',
+  branches: [
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 20 }] },
+      { icon: 'sun', effects: [{ t: 'regen', perSec: 0.3 }] },
+      { icon: 'ab_halo', effects: [{ t: 'health', add: 25 }, { t: 'regen', perSec: 0.25 }] },
+    ],
+    [
+      { icon: 'tower', effects: [{ t: 'shieldCost', mult: 0.88 }] },
+      { icon: 'ab_halo', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'taken', mult: 0.94 }, { t: 'resist', mult: 0.88 }] },
+    ],
+    [
+      { icon: 'ab_asa', effects: [{ t: 'dashCd', mult: 0.88 }] },
+      { icon: 'wind', effects: [{ t: 'speed', mult: 1.04 }] },
+      { icon: 'ab_asa', effects: [{ t: 'dashCd', mult: 0.92 }, { t: 'startEnergy', add: 10 }] },
+    ],
+    [
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.08 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.05 }] },
+      { icon: 'star', effects: [{ t: 'ultdmg', mult: 1.1 }, { t: 'lifesteal', pct: 0.02 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'sun', needs: [0, 1], effects: [{ t: 'health', add: 25 }, { t: 'regen', perSec: 0.3 }, { t: 'taken', mult: 0.95 }] },
+    { icon: 'ab_asa', needs: [1, 2], effects: [{ t: 'shieldCost', mult: 0.9 }, { t: 'speed', mult: 1.03 }, { t: 'startEnergy', add: 15 }] },
+    { icon: 'ab_fury', needs: [2, 3], effects: [{ t: 'strongdmg', mult: 1.08 }, { t: 'crit', chance: 0.04 }, { t: 'ultdmg', mult: 1.08 }] },
+  ],
+  supreme: { icon: 'ab_sup_peso', id: 'peso_da_luz' },
+});

@@ -949,13 +949,74 @@ def sup_soneca():
         g.px(x, y, 'W')
     reg('ab_sup_soneca', g)
 
+def tambor():
+    g = Img(16)
+    # tambor laranja de tronco com duas baquetas
+    g.ellipse(1, 4, 14, 8, fill='W'); g.ellipse(1, 4, 14, 8, ring='S')
+    g.rect(1, 6, 14, 12, 'o'); g.rect(1, 6, 2, 12, 'O'); g.rect(13, 6, 14, 12, 'O')
+    g.ellipse(1, 10, 14, 14, fill='o'); g.rect(2, 6, 13, 11, 'o')
+    g.line(2, 7, 6, 12, 'O'); g.line(6, 7, 10, 12, 'O'); g.line(10, 7, 13, 11, 'O')
+    g.ellipse(1, 4, 14, 8, fill='t'); g.line(3, 6, 12, 6, 'W')
+    g.line(3, 0, 7, 4, 'N'); g.line(12, 0, 8, 4, 'N'); g.px(2, 0, 'y'); g.px(13, 0, 'y')
+    reg('ab_tambor', g)
+
+def cache_festa():
+    g = Img(16)
+    # tambor pequeno com moeda dourada na frente
+    g.ellipse(0, 2, 10, 6, fill='t'); g.rect(0, 4, 10, 10, 'o'); g.ellipse(0, 8, 10, 12, fill='o'); g.rect(1, 4, 9, 9, 'o')
+    g.line(2, 5, 5, 10, 'O'); g.line(6, 5, 9, 9, 'O'); g.ellipse(0, 2, 10, 6, ring='O')
+    g.ellipse(7, 7, 15, 15, fill='Y'); g.ellipse(8, 8, 14, 14, fill='y'); g.rect(10, 9, 11, 13, 'Y'); g.px(9, 9, 'w')
+    g.px(13, 1, 'y'); g.px(12, 2, 'w'); g.px(14, 2, 'w'); g.px(13, 3, 'y')
+    reg('ab_cache_festa', g)
+
+def halo():
+    g = Img(16)
+    # halo dourado sobre um escudo de luz
+    g.ellipse(2, 0, 13, 4, ring='y'); g.ellipse(3, 1, 12, 3, ring='Y')
+    g.poly([(2, 6), (13, 6), (13, 10), (7.5, 15), (2, 10)], 'W')
+    g.poly([(4, 7), (11, 7), (11, 10), (7.5, 13), (4, 10)], 'y')
+    g.line(7, 7, 7, 12, 'w'); g.line(5, 9, 10, 9, 'w')
+    reg('ab_halo', g)
+
+def asa():
+    g = Img(16)
+    # asa branca com penas e brilho dourado
+    g.poly([(1, 12), (3, 6), (7, 2), (12, 1), (14, 3), (11, 4), (13, 6), (10, 7), (12, 9), (8, 10), (9, 13), (5, 12)], 'W')
+    g.line(3, 11, 8, 4, 's'); g.line(5, 11, 10, 6, 's'); g.line(7, 12, 11, 8, 's')
+    g.px(14, 0, 'y'); g.px(2, 3, 'y'); g.px(1, 3, 'w'); g.px(3, 3, 'w'); g.px(2, 2, 'w'); g.px(2, 4, 'w')
+    reg('ab_asa', g)
+
+def sup_tum():
+    g = Img(32)
+    # tambor grande laranja com ondas de som e nota "TUM"
+    g.ellipse(3, 12, 28, 21, fill='t'); g.rect(3, 17, 28, 27, 'o'); g.ellipse(3, 22, 28, 30, fill='o'); g.rect(4, 17, 27, 26, 'o')
+    for x in (6, 12, 18, 24):
+        g.line(x, 18, x + 5, 27, 'O')
+    g.ellipse(3, 12, 28, 21, ring='O'); g.ellipse(6, 14, 25, 19, ring='W')
+    g.line(6, 1, 13, 11, 'N'); g.line(25, 1, 18, 11, 'N'); g.ellipse(4, 0, 8, 4, fill='y'); g.ellipse(23, 0, 27, 4, fill='y')
+    for (x, y) in ((1, 8), (30, 8), (0, 15), (31, 15)):
+        g.px(x, y, 'w'); g.px(x, y + 1, 'y')
+    reg('ab_sup_tum', g)
+
+def sup_peso():
+    g = Img(32)
+    # sol de luz com borda escura: dourado e sombra (o equilíbrio dos três troncos)
+    starburst(g, 15.5, 15.5, 15, 9, 12, 'y', rot=0)
+    g.ellipse(6, 6, 25, 25, fill='Y'); g.ellipse(7, 7, 24, 24, fill='y'); g.ellipse(10, 10, 21, 21, fill='w')
+    g.ellipse(13, 7, 27, 25, fill='V'); g.ellipse(9, 5, 25, 27, fill=(0, 0, 0, 0))
+    g.ellipse(6, 6, 25, 25, ring='D')
+    g.ellipse(10, 10, 21, 21, fill='w'); g.ellipse(12, 12, 19, 19, fill='W')
+    g.px(3, 3, 'W'); g.px(28, 4, 'W'); g.px(4, 28, 'W')
+    reg('ab_sup_peso', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
          pele_de_rocha, posto_firme, mao_leve, passo_sombra, diario, shuriken, sup_erupcao, sup_sombra,
          mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio,
          toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite,
-         pegadinha, paisagem, ficha, zzz, sup_casa, sup_soneca]
+         pegadinha, paisagem, ficha, zzz, sup_casa, sup_soneca,
+         tambor, cache_festa, halo, asa, sup_tum, sup_peso]
 for f in ORDER:
     f()
 

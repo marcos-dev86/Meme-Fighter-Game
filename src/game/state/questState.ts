@@ -6,7 +6,7 @@ import { grantCosmetic } from './cosmeticsState';
 import { noteIslandVisit, noteMissionDone } from '@/game/account/accountState';
 import { allLorePiecesFound } from './loreState';
 import { getStoryCharacter } from '@/game/story/characters';
-import { missionXpMult, setAbilityCharacter } from '@/game/story/abilities';
+import { missionCoinsMult, missionXpMult, setAbilityCharacter } from '@/game/story/abilities';
 import type { ChainStep, MissionDef, MissionType } from '@/game/story/missionTypes';
 import { MISSIONS_ALL } from '@/game/story/allMissions';
 
@@ -222,7 +222,7 @@ function complete(def: MissionDef) {
   // Battle prizes are paid by the fight screen; everything else here.
   if (def.objective.kind !== 'battle' && def.reward) {
     if (def.reward.coins) {
-      coins = def.reward.coins;
+      coins = Math.round(def.reward.coins * missionCoinsMult()); // Cachê da Festa (Sahur)
       addCoins(coins);
     }
     for (const [itemId, qty] of Object.entries(def.reward.items ?? {})) {

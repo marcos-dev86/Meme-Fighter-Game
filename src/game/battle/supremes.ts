@@ -112,6 +112,18 @@ export const SONECA_MAX = 5;
 export const SONECA_STEP_MS = 2000;
 export const SONECA_ENERGY = 20;
 
+/** Tum, Tum, Tum, Sahur! (Sahur): cada golpe que acerta marca uma batida (máx 3; zera após 3 s sem acertar ou ao levar dano sem bloquear). Com 3 batidas, o próximo golpe que acerta solta o SAHUR!: tira mais 6% da vida do oponente e devolve 25 de energia. */
+export const TUM_MAX = 3;
+export const TUM_WINDOW_MS = 3000;
+export const TUM_DRAIN_PCT = 0.06;
+export const TUM_ENERGY = 25;
+/** O Peso da Luz (Sahur God): uma vez por luta, ao cair a 30% de vida ou menos, a luz explode: cura 20% da vida máxima, limpa os efeitos ruins, dá 1,2 s de imunidade e 6 s de dano recebido 20% menor. */
+export const PESO_TRIGGER_HP = 0.3;
+export const PESO_HEAL_PCT = 0.2;
+export const PESO_INVULN_MS = 1200;
+export const PESO_DURATION_MS = 6000;
+export const PESO_TAKEN_MULT = 0.8;
+
 export const SUPREMES: Record<string, SupremeInfo> = {
   trofeu_revanche: {
     id: 'trofeu_revanche',
@@ -287,6 +299,35 @@ SUPREMES.soneca_do_seculo = {
   usage: ["Automática, em toda luta (evite apanhar sem bloquear para juntar calma).", "Automatic, in every fight (avoid unblocked hits to gather calm).", "Automática, en toda pelea (evita recibir golpes sin bloquear para juntar calma).", "Automatique, à chaque combat (évitez les coups non bloqués pour amasser du calme).", "自動発動、全ての戦闘で有効（ガードせずに攻撃を受けないようにして静けさを貯める）。"],
 };
 
+SUPREMES.tum_tum_sahur = {
+  id: 'tum_tum_sahur',
+  characterId: 'sahur',
+  icon: 'ab_sup_tum',
+  name: ["Tum, Tum, Tum, Sahur!", "Tum, Tum, Tum, Sahur!", "¡Tum, Tum, Tum, Sahur!", "Toum, Toum, Toum, Sahur !", "トン、トン、トン、サフール！"],
+  desc: [
+    "Cada golpe do Sahur que acerta marca uma batida do tambor (máximo 3; zera após 3 s sem acertar ou ao levar um golpe sem bloquear). Na 3ª batida, o próximo golpe que acerta solta o SAHUR!: tira mais 6% da vida do oponente e devolve 25 de energia. Quem mantém o ritmo, mantém a festa.",
+    "Every Sahur hit that lands marks a drum beat (max 3; resets after 3 s without hitting or when you take an unblocked hit). On the 3rd beat, the next hit that lands lets out the SAHUR!: it takes another 6% of the opponent’s health and refunds 25 energy. Whoever keeps the rhythm keeps the party.",
+    "Cada golpe del Sahur que acierta marca un golpe de tambor (máximo 3; se reinicia tras 3 s sin acertar o al recibir un golpe sin bloquear). En el 3.º, el siguiente golpe que acierta suelta el SAHUR!: quita otro 6% de la vida del rival y devuelve 25 de energía. Quien mantiene el ritmo, mantiene la fiesta.",
+    "Chaque coup de Sahur qui touche marque une frappe de tambour (max 3 ; remise à zéro après 3 s sans toucher ou en subissant un coup non bloqué). À la 3e, le coup suivant qui touche lâche le SAHUR ! : l’adversaire perd encore 6% de sa vie et vous récupérez 25 d’énergie. Qui garde le rythme garde la fête.",
+    "サフールの攻撃が当たるたびに太鼓の拍が1つ刻まれる（最大3。3秒間当てないか、ガードせずに攻撃を受けるとリセット）。3拍そろうと、次に命中する攻撃が「サフール！」を放ち、相手の体力をさらに6%奪ってエネルギー25を返す。リズムを保つ者が、宴を保つ。",
+  ],
+  usage: ["Automática, em toda luta (acerte em sequência para manter o ritmo).", "Automatic, in every fight (hit in sequence to keep the rhythm).", "Automática, en toda pelea (acierta en secuencia para mantener el ritmo).", "Automatique, à chaque combat (touchez à la suite pour garder le rythme).", "自動発動、全ての戦闘で有効（続けて当ててリズムを保つ）。"],
+};
+SUPREMES.peso_da_luz = {
+  id: 'peso_da_luz',
+  characterId: 'sahur_god',
+  icon: 'ab_sup_peso',
+  name: ["O Peso da Luz", "The Weight of Light", "El Peso de la Luz", "Le Poids de la Lumière", "光の重み"],
+  desc: [
+    "Uma vez por luta, ao cair a 30% de vida ou menos, a luz do Sahur God explode: cura 20% da vida máxima, limpa congelamento, atordoamento, queimadura e veneno, dá 1,2 s de imunidade e reduz em 20% o dano recebido por 6 s. A luz queima, mas também carrega.",
+    "Once per fight, when health falls to 30% or less, Sahur God’s light bursts: it heals 20% of max health, clears freeze, stun, burn and poison, grants 1.2 s of immunity and cuts damage taken by 20% for 6 s. The light burns, but it also carries.",
+    "Una vez por pelea, al caer al 30% de vida o menos, la luz del Sahur God estalla: cura el 20% de la vida máxima, limpia congelación, aturdimiento, quemadura y veneno, da 1,2 s de inmunidad y reduce un 20% el daño recibido durante 6 s. La luz quema, pero también carga.",
+    "Une fois par combat, quand la vie tombe à 30% ou moins, la lumière de Sahur God explose : elle soigne 20% de la vie max, efface gel, étourdissement, brûlure et poison, donne 1,2 s d’immunité et réduit de 20% les dégâts subis pendant 6 s. La lumière brûle, mais elle porte aussi.",
+    "1戦に1回、体力が30%以下になると、サフール・ゴッドの光が弾ける。最大体力の20%を回復し、凍結・気絶・火傷・毒を消し、1.2秒の無敵と6秒間の被ダメージ20%減を得る。光は燃やすが、背負ってもくれる。",
+  ],
+  usage: ["Automática, uma vez por luta (dispara sozinha ao cair a 30% de vida).", "Automatic, once per fight (triggers by itself at 30% health).", "Automática, una vez por pelea (se dispara sola al caer al 30% de vida).", "Automatique, une fois par combat (se déclenche seule à 30% de vie).", "自動発動、1戦に1回（体力30%で自動的に発動）。"],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -403,6 +444,20 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
     if (info.defender && !info.defender.isKO) info.defender.energy = 0;
     return [{ key: 'sup_soneca_hit', color: '255,190,120', sfx: 'levelup', banner: true }];
   }
+  if (attacker.supremeId === 'tum_tum_sahur' && st) {
+    if (info.blocked || info.dealt <= 0) return [];
+    st.idleMs = 0;
+    if (st.stacks < TUM_MAX) {
+      st.stacks += 1;
+      if (st.stacks === TUM_MAX) return [{ key: 'sup_tum_ready', color: '255,160,40', sfx: 'charge', banner: true }];
+      return [];
+    }
+    st.stacks = 0;
+    attacker.gainEnergy(TUM_ENERGY);
+    const d = info.defender;
+    if (d && !d.isKO) d.health = Math.max(1, d.health - d.maxHealth * TUM_DRAIN_PCT);
+    return [{ key: 'sup_tum_hit', color: '255,150,30', sfx: 'hit_heavy', banner: true }];
+  }
   if (attacker.supremeId === 'sombra_sem_nome' && st) {
     if (!info.forced) return [];
     st.stacks = 0;
@@ -485,6 +540,25 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
     if (!info.blocked && info.dealt > 0 && st.stacks < CASA_MAX) {
       st.stacks += 1;
       if (st.stacks === CASA_MAX) return [{ key: 'sup_casa_ready', color: '255,225,110', sfx: 'charge', banner: true }];
+    }
+    return [];
+  }
+  if (defender.supremeId === 'tum_tum_sahur') {
+    if (!info.blocked && info.dealt > 0) {
+      st.stacks = 0;
+      st.idleMs = 0;
+    }
+    return [];
+  }
+  if (defender.supremeId === 'peso_da_luz') {
+    if (!st.used && !defender.isKO && defender.health > 0 && defender.health <= defender.maxHealth * PESO_TRIGGER_HP) {
+      st.used = true;
+      st.activeMs = PESO_DURATION_MS;
+      defender.health = Math.min(defender.maxHealth, defender.health + defender.maxHealth * PESO_HEAL_PCT);
+      defender.status = { ...defender.status, stun: 0, freeze: 0, burn: 0, poison: 0 };
+      defender.invulnTimer = Math.max(defender.invulnTimer, PESO_INVULN_MS);
+      defender.tempTakenMult = PESO_TAKEN_MULT;
+      return [{ key: 'sup_peso_hit', color: '255,235,150', sfx: 'levelup', banner: true }];
     }
     return [];
   }
@@ -582,6 +656,17 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     if (st.activeMs <= 0) f.tempTakenMult = 1;
   }
+  if (f.supremeId === 'peso_da_luz' && st.activeMs > 0) {
+    st.activeMs = Math.max(0, st.activeMs - dtMs);
+    if (st.activeMs <= 0) f.tempTakenMult = 1;
+  }
+  if (f.supremeId === 'tum_tum_sahur' && st.stacks > 0 && st.stacks < TUM_MAX) {
+    st.idleMs += dtMs;
+    if (st.idleMs >= TUM_WINDOW_MS) {
+      st.stacks = 0;
+      st.idleMs = 0;
+    }
+  }
   if (f.supremeId === 'ordem_recusada' && st.activeMs > 0) {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     f.statusGuardMs = st.activeMs;
@@ -618,6 +703,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (f.supremeId === 'convite_aceito') return { current: f.supreme.stacks, max: CONVITE_MAX, key: 'sup_convite_hud' };
   if (f.supremeId === 'casa_perdeu') return { current: f.supreme.stacks, max: CASA_MAX, key: 'sup_casa_hud' };
   if (f.supremeId === 'soneca_do_seculo') return { current: f.supreme.stacks, max: SONECA_MAX, key: 'sup_soneca_hud' };
+  if (f.supremeId === 'tum_tum_sahur') return { current: f.supreme.stacks, max: TUM_MAX, key: 'sup_tum_hud' };
+  if (f.supremeId === 'peso_da_luz') return { current: f.supreme.used ? 0 : 1, max: 1, key: 'sup_peso_hud' };
   if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
   if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };
   if (f.supremeId === 'matilha_real') return { current: f.supreme.stacks, max: MATILHA_MAX, key: 'sup_matilha_hud' };
