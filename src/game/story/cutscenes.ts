@@ -173,6 +173,15 @@ export const CUTSCENES: CutsceneDef[] = [
   { id: 'se_end_b', title: 'Final: O Rei Sozinho', trigger: { campaignEnding: 'se_end_b' }, final: true },
   { id: 'se_end_c', title: 'Final: O Irmão do Meio', trigger: { campaignEnding: 'se_end_c' }, final: true },
   { id: 'se_end_d', title: 'Final: O Vilão de Plantão', trigger: { campaignEnding: 'se_end_d' }, final: true },
+  { id: 'po_c1_despertar', title: 'O Rei Acorda Molhado', trigger: { missions: ['po_despertar'] } },
+  { id: 'po_c2_capitao', title: 'O Diário do Capitão', trigger: { missions: ['po_naufragio'] } },
+  { id: 'po_c3_atlantida', title: 'De Volta a Atlântida', trigger: { missions: ['po_chave'] } },
+  { id: 'po_c4_extremos', title: 'Os Mares Extremos', trigger: { missions: ['po_gruta'] } },
+  { id: 'po_c5_abismo', title: 'Descer ao Abismo', trigger: { missions: ['po_abismo'] } },
+  { id: 'po_c6_leviata', title: 'O Leviatã Dorme', trigger: { missions: ['po_leviata'] } },
+  { id: 'po_end_a', title: 'Final: O Mar de Todos', trigger: { campaignEnding: 'po_end_a' }, final: true },
+  { id: 'po_end_b', title: 'Final: O Mar Fechado', trigger: { campaignEnding: 'po_end_b' }, final: true },
+  { id: 'po_end_c', title: 'Final: O Rei Maior', trigger: { campaignEnding: 'po_end_c' }, final: true },
 
   // ---- cutscenes CURTAS por ação (repetíveis) ----
   { id: 'climb_montanha_sobe', title: 'Subindo a montanha', trigger: { event: 'climb:montanha:sobe' }, repeat: true, short: true },

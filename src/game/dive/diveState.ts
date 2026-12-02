@@ -4,8 +4,9 @@ import { addCoins, addItem, addXp, getEquippedArmorId, getInventory, giveArmor, 
 import { hasFlag, setFlag } from '@/game/state/storyFlags';
 import { ITEMS } from '@/game/items/itemDefs';
 import { ARMORS, armorBreathOf } from '@/game/items/armorDefs';
+import { diveBreathAbilityMods } from '@/game/story/abilities';
 import { NO_BREATH_MODS, combineMods, type BreathMods } from './breath';
-import { ALL_SITES, CROSSINGS, SECRET_MISSION_OF_WALL, type DiveChest } from './diveSites';
+import { ALL_SITES, CROSSINGS, POSEIDON_SECRET_OF_WALL, SECRET_MISSION_OF_WALL, type DiveChest } from './diveSites';
 import { EVENT_KINDS, recordEvent, type EventHistory, type EventKind } from './diveEvents';
 
 /**
@@ -106,6 +107,8 @@ export function revealWall(id: string): boolean {
   // Achar a parede secreta revela a missão secreta correspondente na lista.
   const m = SECRET_MISSION_OF_WALL[id];
   if (m) setFlag(`found:${m}`);
+  const pm = POSEIDON_SECRET_OF_WALL[id];
+  if (pm) setFlag(`found:${pm}`);
   noteStat('dive_secrets');
   return true;
 }
@@ -227,7 +230,8 @@ export function noteCrossing(crossingId?: string) {
 /** Efeitos de fôlego de agora: armadura equipada + elixir ativo. */
 export function currentBreathMods(): BreathMods {
   const buff = data.buff && data.buff.msLeft > 0 ? { drainMult: data.buff.drainMult } : undefined;
-  return combineMods(armorBreathOf(getEquippedArmorId()), buff) ?? NO_BREATH_MODS;
+  // Maior Fôlego (Rei Poseidon) soma com a armadura e com o elixir: capacidade soma, os multiplicadores se multiplicam.
+  return combineMods(combineMods(armorBreathOf(getEquippedArmorId()), buff), diveBreathAbilityMods()) ?? NO_BREATH_MODS;
 }
 /** O tempo do elixir só passa dentro do mergulho. */
 export function tickBuff(dtMs: number) {

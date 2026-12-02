@@ -237,6 +237,14 @@ export const SECRET_MISSION_OF_WALL: Record<string, string> = {
   h_abismo: 'sec_mar_abismo',
 };
 
+/** Parede secreta -> missão secreta da campanha do Rei Poseidon (revela "???" na lista dele, além da missão secreta do mar). */
+export const POSEIDON_SECRET_OF_WALL: Record<string, string> = {
+  h_cabine: 'po_sec_cabine',
+  h_ruinas: 'po_sec_ruinas',
+  h_atlantis: 'po_sec_coracao',
+  h_abismo: 'po_sec_abismo',
+};
+
 // ---- Rotas entre ilhas (as antigas "travessias"): agora o mar é aberto, então uma travessia é mergulhar na costa de uma
 // ilha e emergir na costa de OUTRA, num mesmo mergulho. As 8 rotas abaixo (ids estáveis) alimentam missões e conquistas.
 export interface CrossingDef {

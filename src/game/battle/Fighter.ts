@@ -205,6 +205,8 @@ export class Fighter {
   ultTakenMult = 1;
   /** Halo Radiante (Sahur God): fração da vida máxima curada a cada golpe BLOQUEADO com o escudo (0 = nunca). */
   blockHealPct = 0;
+  /** Energia devolvida a cada golpe bloqueado (Maré Contrária, Rei Poseidon). */
+  blockEnergy = 0;
   /** Quanto mais forte é a queimadura que ESTE lutador causa (1 = normal). */
   burnDotMult = 1;
   /** Intensidade da queimadura que ESTE lutador está recebendo (definida por quem queimou). */
@@ -348,6 +350,7 @@ export class Fighter {
       this.energy -= this.shieldCost;
       this.hitstunTimer = 120;
       if (this.blockHealPct > 0) this.health = Math.min(this.maxHealth, this.health + this.maxHealth * this.blockHealPct);
+      if (this.blockEnergy > 0) this.energy = Math.min(this.maxEnergy, this.energy + this.blockEnergy);
     } else {
       this.currentAttack = null;
       this.dashTimer = 0;

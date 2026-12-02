@@ -581,3 +581,38 @@ export const SAHUR_EVIL_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_coroa', id: 'coroa_de_brasa' },
 });
+
+/** REI POSEIDON, a maré do rei: A Maré (energia e escudo) · B Tridente (golpes fortes e crítico) · C Abissal (vida e defesa) · D Correnteza (passo e cura). */
+export const POSEIDON_TREE = buildCustomTree({
+  character: 'poseidon',
+  prefix: 'po',
+  branches: [
+    [
+      { icon: 'bolt', effects: [{ t: 'startEnergy', add: 15 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'shieldCost', mult: 0.88 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.15 }, { t: 'shieldCost', mult: 0.92 }] },
+    ],
+    [
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.08 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.06 }] },
+      { icon: 'swords', effects: [{ t: 'ultdmg', mult: 1.1 }, { t: 'dmg', mult: 1.04 }] },
+    ],
+    [
+      { icon: 'heart', effects: [{ t: 'health', add: 25 }] },
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'resist', mult: 0.85 }, { t: 'regen', perSec: 0.25 }] },
+    ],
+    [
+      { icon: 'wind', effects: [{ t: 'speed', mult: 1.04 }] },
+      { icon: 'wind', effects: [{ t: 'dashCd', mult: 0.88 }] },
+      { icon: 'heart', effects: [{ t: 'regen', perSec: 0.35 }, { t: 'lifesteal', pct: 0.02 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'bolt', needs: [0, 1], effects: [{ t: 'energyGain', mult: 1.12 }, { t: 'strongdmg', mult: 1.06 }, { t: 'startEnergy', add: 10 }] },
+    { icon: 'tower', needs: [1, 2], effects: [{ t: 'crit', chance: 0.04 }, { t: 'taken', mult: 0.94 }, { t: 'health', add: 20 }] },
+    { icon: 'wind', needs: [2, 3], effects: [{ t: 'speed', mult: 1.03 }, { t: 'regen', perSec: 0.3 }, { t: 'dmg', mult: 1.04 }] },
+  ],
+  supreme: { icon: 'ab_sup_tsunami', id: 'tsunami_real' },
+});
+

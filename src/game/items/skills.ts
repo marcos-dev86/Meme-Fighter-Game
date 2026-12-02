@@ -1,7 +1,7 @@
 import type { AttackType, Fighter, StatusKind } from '@/game/battle/Fighter';
 import type { IconName } from '@/game/ui/iconRegistry';
 import { attachSupreme, SUPREMES } from '@/game/battle/supremes';
-import { DOGKING_TREE, GADIGAGO_TREE, GREEN_DRAGON_TREE, ICE_DRAGON_TREE, MYSTIC_TREE, SHADOW_DRAGON_TREE, TROLL_FACE_TREE, CARA_TRANQUILO_TREE, SAHUR_TREE, SAHUR_GOD_TREE, SAHUR_EVIL_TREE, NINJA_TREE, ORC_TREE, SOLDIER_TREE, TANK_TREE } from './skillTreesCampanhas';
+import { DOGKING_TREE, GADIGAGO_TREE, GREEN_DRAGON_TREE, ICE_DRAGON_TREE, MYSTIC_TREE, SHADOW_DRAGON_TREE, TROLL_FACE_TREE, CARA_TRANQUILO_TREE, SAHUR_TREE, SAHUR_GOD_TREE, SAHUR_EVIL_TREE, POSEIDON_TREE, NINJA_TREE, ORC_TREE, SOLDIER_TREE, TANK_TREE } from './skillTreesCampanhas';
 
 /**
  * Árvore de habilidades, uma por personagem jogável (Parte 36), paga com os
@@ -145,7 +145,7 @@ const DOGGE = buildTree(
 
 
 /** Árvores individuais já entregues; quem ainda não tem a sua usa a do Dogge (treeFor) até a campanha chegar. */
-export const SKILL_TREES: Record<string, SkillTree> = { dogge: DOGGE, gadigago: GADIGAGO_TREE, orc: ORC_TREE, soldier: SOLDIER_TREE, dogking: DOGKING_TREE, tank: TANK_TREE, ninja: NINJA_TREE, mystic: MYSTIC_TREE, green_dragon: GREEN_DRAGON_TREE, ice_dragon: ICE_DRAGON_TREE, shadow_dragon: SHADOW_DRAGON_TREE, troll_face: TROLL_FACE_TREE, cara_tranquilo: CARA_TRANQUILO_TREE, sahur: SAHUR_TREE, sahur_god: SAHUR_GOD_TREE, sahur_evil: SAHUR_EVIL_TREE };
+export const SKILL_TREES: Record<string, SkillTree> = { dogge: DOGGE, gadigago: GADIGAGO_TREE, orc: ORC_TREE, soldier: SOLDIER_TREE, dogking: DOGKING_TREE, tank: TANK_TREE, ninja: NINJA_TREE, mystic: MYSTIC_TREE, green_dragon: GREEN_DRAGON_TREE, ice_dragon: ICE_DRAGON_TREE, shadow_dragon: SHADOW_DRAGON_TREE, troll_face: TROLL_FACE_TREE, cara_tranquilo: CARA_TRANQUILO_TREE, sahur: SAHUR_TREE, sahur_god: SAHUR_GOD_TREE, sahur_evil: SAHUR_EVIL_TREE, poseidon: POSEIDON_TREE };
 
 /** Quantos ramos (colunas) a árvore tem: 5 nas árvores originais, 4 nas individuais das campanhas. */
 export function treeBranchCount(tree: SkillTree): number {

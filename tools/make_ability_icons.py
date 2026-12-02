@@ -1051,6 +1051,37 @@ def sup_torcida():
     g.px(2, 4, 'w'); g.px(3, 5, 'y'); g.px(29, 12, 'w'); g.px(1, 14, 'y')
     reg('ab_sup_torcida', g)
 
+def mare_contraria():
+    g = Img(16)
+    # onda azul que se enrola, com escudo de espuma
+    g.ellipse(1, 3, 14, 15, fill='B'); g.ellipse(2, 4, 13, 14, fill='b')
+    g.rect(0, 9, 15, 15, 'b'); g.rect(0, 12, 15, 15, 'B')
+    g.ellipse(4, 2, 12, 10, fill='c'); g.ellipse(6, 4, 10, 8, fill='b')
+    g.line(2, 8, 5, 5, 'W'); g.line(5, 5, 9, 4, 'W'); g.px(10, 5, 'W'); g.px(11, 7, 'W')
+    g.px(3, 10, 'W'); g.px(7, 11, 'W'); g.px(12, 10, 'W')
+    reg('ab_mare_contraria', g)
+
+def maior_folego():
+    g = Img(16)
+    # bolha de ar grande com brilho e duas bolhas pequenas subindo
+    g.ellipse(2, 4, 13, 15, fill='c'); g.ellipse(2, 4, 13, 15, ring='B')
+    g.ellipse(3, 5, 12, 14, fill='W'); g.ellipse(4, 6, 11, 13, fill='c')
+    g.px(5, 7, 'W'); g.px(6, 7, 'W'); g.px(5, 8, 'W')
+    g.ellipse(10, 1, 12, 3, ring='c'); g.px(11, 2, 'W'); g.ellipse(7, 0, 8, 1, ring='c')
+    reg('ab_maior_folego', g)
+
+def sup_tsunami():
+    g = Img(32)
+    # grande onda real: crista azul com espuma branca e um pequeno tridente dourado
+    g.poly([(0, 31), (0, 14), (6, 7), (14, 4), (22, 5), (28, 9), (31, 16), (24, 14), (20, 19), (27, 24), (31, 31)], 'B')
+    g.poly([(2, 31), (2, 17), (7, 10), (14, 7), (21, 8), (26, 12), (22, 12), (17, 16), (14, 22), (20, 31)], 'b')
+    g.poly([(6, 13), (11, 9), (17, 8), (22, 10), (17, 11), (11, 14)], 'c')
+    for (x, y) in ((8, 9), (13, 6), (19, 6), (24, 9), (27, 13), (5, 12)):
+        g.ellipse(x - 1, y - 1, x + 1, y + 1, fill='W')
+    g.line(16, 29, 16, 15, 'Y'); g.line(11, 15, 21, 15, 'Y'); g.line(11, 15, 11, 12, 'Y'); g.line(21, 15, 21, 12, 'Y'); g.line(16, 15, 16, 11, 'Y')
+    g.px(11, 11, 'y'); g.px(16, 10, 'y'); g.px(21, 11, 'y')
+    reg('ab_sup_tsunami', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
@@ -1059,7 +1090,8 @@ ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, s
          toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite,
          pegadinha, paisagem, ficha, zzz, sup_casa, sup_soneca,
          tambor, cache_festa, halo, asa, sup_tum, sup_peso,
-         olhar_vilao, pulo_pipa, sup_coroa, sup_torcida]
+         olhar_vilao, pulo_pipa, sup_coroa, sup_torcida,
+         mare_contraria, maior_folego, sup_tsunami]
 for f in ORDER:
     f()
 

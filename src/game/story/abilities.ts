@@ -118,6 +118,12 @@ export const ABILITIES: Record<string, AbilityDef> = {
     effect: ['Todos os efeitos de cura (poções, comida e regeneração) rendem 40% a mais.', 'Every healing effect (potions, food and regeneration) is 40% stronger.', 'Todos los efectos de curación (pociones, comida y regeneración) rinden un 40% más.', 'Tous les effets de soin (potions, nourriture et régénération) sont 40% plus forts.', '全ての回復効果（ポーション、食べ物、再生）が40%強くなる。'],
     usage: ['Automática, em itens e regeneração.', 'Automatic, on items and regeneration.', 'Automática, en objetos y regeneración.', 'Automatique, sur les objets et la régénération.', '自動発動、アイテムと再生に有効。'],
   },
+  poseidon: {
+    characterId: 'poseidon', id: 'mare_contraria', area: 'combat',
+    name: ["Maré Contrária", "Counter Tide", "Marea Contraria", "Marée Contraire", "逆巻く潮"],
+    effect: ["Cada golpe bloqueado devolve 10 de energia: o escudo vira maré e enche a barra de golpes fortes.", "Every blocked hit refunds 10 energy: the shield becomes a tide and fills the strong-attack bar.", "Cada golpe bloqueado devuelve 10 de energía: el escudo se vuelve marea y llena la barra de golpes fuertes.", "Chaque coup bloqué rend 10 d’énergie : le bouclier devient marée et remplit la barre des coups puissants.", "ガードした攻撃のたびにエネルギー10を回復する。盾が潮になり、強攻撃のゲージを満たす。"],
+    usage: ["Automática, só em lutas e no Versus, enquanto o escudo estiver ativo e com energia.", "Automatic, only in fights and Versus, while the shield is up and there is energy.", "Automática, solo en peleas y Versus, mientras el escudo esté activo y haya energía.", "Automatique, en combat et en Versus seulement, tant que le bouclier est actif et qu’il reste de l’énergie.", "自動発動、戦闘とVersusのみ。盾が有効でエネルギーがあるときに働く。"],
+  },
   sahur_evil: {
     characterId: 'sahur_evil', id: 'brasa_no_calor', area: 'combat',
     name: ['Brasa no Calor', 'Ember in the Heat', 'Brasa en el Calor', 'Braise dans la Chaleur', '熱の燠火'],
@@ -211,6 +217,12 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['As missões da história pagam 40% mais moedas (exceto os prêmios dos duelos): tocar na festa rende um bom cachê.', 'Story missions pay 40% more coins (except duel prizes): playing at the party earns a good fee.', 'Las misiones de la historia pagan un 40% más de monedas (excepto los premios de los duelos): tocar en la fiesta deja un buen cachet.', 'Les missions de l’histoire rapportent 40% de pièces en plus (hors prix des duels) : jouer à la fête rapporte un bon cachet.', 'ストーリーミッションの報酬コインが40%増える（決闘の賞金は除く）。祭りで演奏すれば、いい出演料になる。'],
     usage: ['Automática, só no mundo (ao concluir missões; não vale em lutas nem no Versus).', 'Automatic, world only (when completing missions; does not apply in fights or Versus).', 'Automática, solo en el mundo (al completar misiones; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en terminant des missions ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（ミッション完了時。戦闘とVersusでは無効）。'],
   },
+  poseidon: {
+    characterId: 'poseidon', id: 'maior_folego', area: 'world',
+    name: ["Maior Fôlego debaixo d’Água", "Deeper Breath Underwater", "Mayor Aliento bajo el Agua", "Plus Grand Souffle sous l’Eau", "水中の大きな息"],
+    effect: ["No mergulho: +26 s de ar (de 24 s para 50 s), gasta 30% menos ar e recupera ar 50% mais rápido. Soma com armadura e elixir.", "While diving: +26 s of air (from 24 s to 50 s), spends 30% less air and recovers air 50% faster. Stacks with armor and elixir.", "En el buceo: +26 s de aire (de 24 s a 50 s), gasta un 30% menos aire y recupera aire un 50% más rápido. Se suma a armadura y elixir.", "En plongée : +26 s d’air (de 24 s à 50 s), consomme 30% d’air en moins et récupère l’air 50% plus vite. Se cumule avec l’armure et l’élixir.", "潜水中：空気+26秒（24秒から50秒へ）、消費30%減、回復50%増。防具やエリクサーと重なる。"],
+    usage: ["Automática, só no mergulho (não vale em lutas nem no Versus).", "Automatic, only while diving (does not apply in fights or Versus).", "Automática, solo en el buceo (no vale en peleas ni en Versus).", "Automatique, en plongée seulement (sans effet en combat ni en Versus).", "自動発動、潜水中のみ（戦闘とVersusでは無効）。"],
+  },
   sahur_evil: {
     characterId: 'sahur_evil', id: 'olhar_de_vilao', area: 'world',
     name: ['Olhar de Vilão', 'Villain’s Glare', 'Mirada de Villano', 'Regard de Méchant', '悪役の眼光'],
@@ -244,6 +256,7 @@ export const ABILITY_ICONS: Record<string, IconName> = {
   pegadinha_de_sorte: 'ab_pegadinha', cara_de_paisagem: 'ab_paisagem',
   cache_da_festa: 'ab_cache_festa', halo_radiante: 'ab_halo',
   olhar_de_vilao: 'ab_olhar_vilao', pulo_de_pipa: 'ab_pulo_pipa',
+  mare_contraria: 'ab_mare_contraria', maior_folego: 'ab_maior_folego',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -321,6 +334,9 @@ export const PRANK_DODGE_CHANCE = 0.12;
 export const POKER_ULT_TAKEN_MULT = 0.7;
 export const HALO_BLOCK_HEAL = 0.03;
 export const PARTY_COIN_MULT = 1.4;
+export const TIDE_BLOCK_ENERGY = 10;
+/** Maior Fôlego debaixo d'Água (Rei Poseidon): ar extra, gasto menor e recuperação maior no mergulho. */
+export const DEEP_BREATH = { capacitySec: 26, drainMult: 0.7, regenMult: 1.5 } as const;
 
 function applyCombatEffect(f: Fighter, id: string): void {
   switch (id) {
@@ -382,6 +398,9 @@ function applyCombatEffect(f: Fighter, id: string): void {
     case 'halo_radiante':
       f.blockHealPct = HALO_BLOCK_HEAL;
       break;
+    case 'mare_contraria':
+      f.blockEnergy = TIDE_BLOCK_ENERGY;
+      break;
     case 'passo_de_sombra':
       f.dashCooldown *= 0.5;
       f.dashSpeed *= 1.15;
@@ -408,6 +427,10 @@ export const KITE_JUMP_MULT = 1.3;
 /** Multiplicador da duração/altura do pulo no mundo (Pulo de Pipa, Dogge). O recarregamento cai pela metade. */
 export function worldJumpMult(): number {
   return hasAbility('pulo_de_pipa') ? KITE_JUMP_MULT : 1;
+}
+/** Efeitos do Maior Fôlego no mergulho (undefined para os outros personagens). Lido por dive/diveState.ts. */
+export function diveBreathAbilityMods(): { capacitySec: number; drainMult: number; regenMult: number } | undefined {
+  return hasAbility('maior_folego') ? { ...DEEP_BREATH } : undefined;
 }
 export const BROAD_BACK_WEIGHT = 0.7;
 /** Multiplicador do peso dos itens na mochila (Costas Largas, Orc). Soma com o efeito da mochila equipada. */

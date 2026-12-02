@@ -16,6 +16,7 @@ import { CARA_TRANQUILO_CAMPAIGN, CARA_TRANQUILO_SPAWN } from './campaigns/caraT
 import { SAHUR_CAMPAIGN, SAHUR_SPAWN } from './campaigns/sahur';
 import { SAHUR_GOD_CAMPAIGN, SAHUR_GOD_SPAWN } from './campaigns/sahurGod';
 import { SAHUR_EVIL_CAMPAIGN, SAHUR_EVIL_SPAWN } from './campaigns/sahurEvil';
+import { POSEIDON_CAMPAIGN, POSEIDON_SPAWN } from './campaigns/poseidon';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -212,6 +213,16 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: SAHUR_EVIL_CAMPAIGN.missions,
     ability: { id: 'brasa_no_calor', name: 'Brasa no Calor', description: 'Versus: golpes podem queimar. Exploração: Olhar de Vilão, os inimigos do mundo te notam de menos longe.' },
     spawn: SAHUR_EVIL_SPAWN, // no vulcão, perto do posto do Tank
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  poseidon: {
+    id: 'poseidon',
+    name: 'Rei Poseidon',
+    fighter: 'poseidon',
+    missions: POSEIDON_CAMPAIGN.missions,
+    ability: { id: 'maior_folego', name: 'Maior Fôlego debaixo d’Água', description: 'Versus: Maré Contrária, bloquear devolve energia. Exploração: Maior Fôlego, o ar do mergulho dura muito mais.' },
+    spawn: POSEIDON_SPAWN, // no cais da Ilha Principal, ao lado do Zeca
     unlockedByDefault: false,
     unlocks: [],
   },

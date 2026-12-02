@@ -13,15 +13,15 @@ const A = require('../../../src/game/story/abilities.ts');
 const { createFighter } = require('../../../src/game/battle/Fighter.ts');
 const M = require('../../../src/game/casino/casinoMath.ts');
 
-const PLAYABLE = ['dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon', 'ice_dragon', 'shadow_dragon', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil'];
+const PLAYABLE = ['dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon', 'ice_dragon', 'shadow_dragon', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil', 'poseidon'];
 const fighter = (k) => createFighter(k, 1);
 const withChar = (id, fn) => { A.setAbilityCharacter(id); try { return fn(); } finally { A.setAbilityCharacter('dogge'); } };
 
 describe('catálogo', () => {
-  it('uma habilidade para cada um dos 16 personagens, ids únicos, nenhum personagem sobrando', () => {
+  it('uma habilidade para cada um dos 17 personagens, ids únicos, nenhum personagem sobrando', () => {
     assert.deepEqual(Object.keys(A.ABILITIES).sort(), [...PLAYABLE].sort());
     const ids = Object.values(A.ABILITIES).map((a) => a.id);
-    assert.equal(new Set(ids).size, 16);
+    assert.equal(new Set(ids).size, 17);
     for (const [k, a] of Object.entries(A.ABILITIES)) assert.equal(a.characterId, k);
   });
   it('nome, efeito e uso nos 5 idiomas, sem vazio nem travessão', () => {

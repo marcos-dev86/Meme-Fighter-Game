@@ -127,6 +127,11 @@ export const COROA_ENERGY = 20;
 export const TORCIDA_MAX = 4;
 export const TORCIDA_HEAL_PCT = 0.08;
 export const TORCIDA_ENERGY = 20;
+/** Tsunami Real (Rei Poseidon): a maré sobe sozinha, uma onda a cada 7 s (máx 3, a luta toda). Com 3 ondas, o próximo golpe que acerta solta o TSUNAMI: tira mais 10% da vida do oponente, o atordoa por 1,5 s e reinicia a maré. Bloquear não derruba a maré. */
+export const TSUNAMI_MAX = 3;
+export const TSUNAMI_WAVE_MS = 7000;
+export const TSUNAMI_DRAIN_PCT = 0.1;
+export const TSUNAMI_STUN_MS = 1500;
 /** O Peso da Luz (Sahur God): uma vez por luta, ao cair a 30% de vida ou menos, a luz explode: cura 20% da vida máxima, limpa os efeitos ruins, dá 1,2 s de imunidade e 6 s de dano recebido 20% menor. */
 export const PESO_TRIGGER_HP = 0.3;
 export const PESO_HEAL_PCT = 0.2;
@@ -338,6 +343,20 @@ SUPREMES.peso_da_luz = {
   usage: ["Automática, uma vez por luta (dispara sozinha ao cair a 30% de vida).", "Automatic, once per fight (triggers by itself at 30% health).", "Automática, una vez por pelea (se dispara sola al caer al 30% de vida).", "Automatique, une fois par combat (se déclenche seule à 30% de vie).", "自動発動、1戦に1回（体力30%で自動的に発動）。"],
 };
 
+SUPREMES.tsunami_real = {
+  id: 'tsunami_real',
+  characterId: 'poseidon',
+  icon: 'ab_sup_tsunami',
+  name: ["Tsunami Real", "Royal Tsunami", "Tsunami Real", "Tsunami Royal", "王家の大津波"],
+  desc: [
+    "A maré do Rei Poseidon sobe sozinha: uma onda a cada 7 s, até 3 ondas, durante toda a luta. Com 3 ondas, o próximo golpe que acerta solta o Tsunami: tira mais 10% da vida do oponente, o atordoa por 1,5 s e a maré recomeça do zero. Quem luta contra o rei do mar precisa lembrar que a maré sempre volta.",
+    "King Poseidon’s tide rises by itself: one wave every 7 s, up to 3 waves, for the whole fight. With 3 waves, the next hit that lands unleashes the Tsunami: it takes another 10% of the opponent’s health, stuns them for 1.5 s and the tide starts over. Whoever fights the sea king must remember the tide always returns.",
+    "La marea del Rey Poseidón sube sola: una ola cada 7 s, hasta 3 olas, durante toda la pelea. Con 3 olas, el siguiente golpe que acierta desata el Tsunami: quita otro 10% de la vida del rival, lo aturde 1,5 s y la marea empieza de cero. Quien pelea contra el rey del mar debe recordar que la marea siempre vuelve.",
+    "La marée du Roi Poséidon monte toute seule : une vague toutes les 7 s, jusqu’à 3 vagues, pendant tout le combat. Avec 3 vagues, le coup suivant qui touche déchaîne le Tsunami : l’adversaire perd encore 10% de sa vie, il est étourdi 1,5 s et la marée repart de zéro. Qui affronte le roi des mers doit se rappeler que la marée revient toujours.",
+    "ポセイドン王の潮は自然に満ちる。7秒ごとに波が1つ、最大3つまで、戦闘中ずっと。波が3つになると、次に命中する攻撃が大津波を放つ。相手の体力をさらに10%削り、1.5秒気絶させ、潮は最初からやり直しになる。海の王と戦う者は、潮は必ず戻ると覚えておくがいい。",
+  ],
+  usage: ["Automática, em toda luta (a maré sobe com o tempo; basta acertar o golpe com 3 ondas).", "Automatic, in every fight (the tide rises with time; just land a hit with 3 waves).", "Automática, en toda pelea (la marea sube con el tiempo; basta acertar un golpe con 3 olas).", "Automatique, à chaque combat (la marée monte avec le temps ; il suffit de toucher avec 3 vagues).", "自動発動、毎戦（潮は時間で満ちる。波が3つのときに命中させるだけ）。"],
+};
 SUPREMES.coroa_de_brasa = {
   id: 'coroa_de_brasa',
   characterId: 'sahur_evil',
@@ -516,6 +535,17 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
       if (st.stacks === COROA_MAX) return [{ key: 'sup_coroa_ready', color: '255,140,40', sfx: 'charge', banner: true }];
     }
     return [];
+  }
+  if (attacker.supremeId === 'tsunami_real' && st) {
+    if (info.blocked || info.dealt <= 0 || st.stacks < TSUNAMI_MAX) return [];
+    st.stacks = 0;
+    st.idleMs = 0;
+    const d = info.defender;
+    if (d && !d.isKO) {
+      d.health = Math.max(1, d.health - d.maxHealth * TSUNAMI_DRAIN_PCT);
+      d.applyStatus('stun', TSUNAMI_STUN_MS);
+    }
+    return [{ key: 'sup_tsunami_hit', color: '70,170,255', sfx: 'hit_heavy', banner: true }];
   }
   if (attacker.supremeId === 'torcida_da_praca' && st) {
     if (info.blocked || info.dealt <= 0 || st.stacks < TORCIDA_MAX) return [];
@@ -740,6 +770,17 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       st.idleMs = 0;
     }
   }
+  if (f.supremeId === 'tsunami_real' && st.stacks < TSUNAMI_MAX) {
+    st.idleMs += dtMs;
+    while (st.idleMs >= TSUNAMI_WAVE_MS && st.stacks < TSUNAMI_MAX) {
+      st.idleMs -= TSUNAMI_WAVE_MS;
+      st.stacks += 1;
+      if (st.stacks === TSUNAMI_MAX) {
+        st.idleMs = 0;
+        return [{ key: 'sup_tsunami_ready', color: '90,190,255', sfx: 'charge', banner: true }];
+      }
+    }
+  }
   if (f.supremeId === 'coroa_de_brasa' && st.stacks > 0 && st.stacks < COROA_MAX) {
     st.idleMs += dtMs;
     if (st.idleMs >= COROA_WINDOW_MS) {
@@ -784,6 +825,7 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (f.supremeId === 'casa_perdeu') return { current: f.supreme.stacks, max: CASA_MAX, key: 'sup_casa_hud' };
   if (f.supremeId === 'soneca_do_seculo') return { current: f.supreme.stacks, max: SONECA_MAX, key: 'sup_soneca_hud' };
   if (f.supremeId === 'tum_tum_sahur') return { current: f.supreme.stacks, max: TUM_MAX, key: 'sup_tum_hud' };
+  if (f.supremeId === 'tsunami_real') return { current: f.supreme.stacks, max: TSUNAMI_MAX, key: 'sup_tsunami_hud' };
   if (f.supremeId === 'coroa_de_brasa') return { current: f.supreme.stacks, max: COROA_MAX, key: 'sup_coroa_hud' };
   if (f.supremeId === 'torcida_da_praca') return { current: f.supreme.stacks, max: TORCIDA_MAX, key: 'sup_torcida_hud' };
   if (f.supremeId === 'peso_da_luz') return { current: f.supreme.used ? 0 : 1, max: 1, key: 'sup_peso_hud' };

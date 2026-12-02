@@ -14,6 +14,7 @@ import { CARA_TRANQUILO_CAMPAIGN } from './caraTranquilo';
 import { SAHUR_CAMPAIGN } from './sahur';
 import { SAHUR_GOD_CAMPAIGN } from './sahurGod';
 import { SAHUR_EVIL_CAMPAIGN } from './sahurEvil';
+import { POSEIDON_CAMPAIGN } from './poseidon';
 
 /**
  * Todas as campanhas além da do Dogge (que tem os próprios arquivos), por id do personagem. PURO.
@@ -35,6 +36,7 @@ export const CAMPAIGNS: Record<string, CampaignDef> = {
   sahur: SAHUR_CAMPAIGN,
   sahur_god: SAHUR_GOD_CAMPAIGN,
   sahur_evil: SAHUR_EVIL_CAMPAIGN,
+  poseidon: POSEIDON_CAMPAIGN,
 };
 
 export const getCampaign = (id: string | null | undefined): CampaignDef | null => (id && CAMPAIGNS[id]) || null;
