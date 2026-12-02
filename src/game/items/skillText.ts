@@ -266,6 +266,23 @@ const NAMES: Record<string, Five> = {
   sg_f2: ["Irmão Laranja", "Orange Brother", "Hermano Naranja", "Frère Orange", "オレンジの兄弟"],
   sg_f3: ["Irmão Sombrio", "Dark Brother", "Hermano Sombrío", "Frère Sombre", "闇の兄弟"],
   sg_f4: ["O Peso da Luz", "The Weight of Light", "El Peso de la Luz", "Le Poids de la Lumière", "光の重み"],
+  // SAHUR EVIL (coroa de brasa)
+  se_a1: ["Faísca de Vilão", "Villain’s Spark", "Chispa de Villano", "Étincelle de Méchant", "悪役の火花"],
+  se_a2: ["Calor que Fica", "Lingering Heat", "Calor que se Queda", "Chaleur qui Reste", "消えない熱"],
+  se_a3: ["Incêndio de Plantão", "On-Call Blaze", "Incendio de Guardia", "Incendie de Garde", "待機中の大火"],
+  se_b1: ["Soco de Rei", "King’s Punch", "Puñetazo de Rey", "Poing de Roi", "王の拳"],
+  se_b2: ["Mira de Coroa", "Crown Aim", "Puntería de Corona", "Visée de Couronne", "王冠の狙い"],
+  se_b3: ["Decreto Cruel", "Cruel Decree", "Decreto Cruel", "Décret Cruel", "残酷な勅令"],
+  se_c1: ["Capa de Cinza", "Ash Cape", "Capa de Ceniza", "Cape de Cendre", "灰のマント"],
+  se_c2: ["Trono Firme", "Steady Throne", "Trono Firme", "Trône Ferme", "揺るがぬ玉座"],
+  se_c3: ["Pele de Cinzas", "Ashen Skin", "Piel de Cenizas", "Peau de Cendres", "灰の肌"],
+  se_d1: ["Pavio Curto", "Short Fuse", "Mecha Corta", "Mèche Courte", "短い導火線"],
+  se_d2: ["Raiva Boa", "Good Rage", "Rabia Buena", "Bonne Rage", "良い怒り"],
+  se_d3: ["Fuga de Vilão", "Villain’s Exit", "Salida de Villano", "Sortie de Méchant", "悪役の退場"],
+  se_f1: ["Reino de Brasa", "Ember Kingdom", "Reino de Brasa", "Royaume de Braise", "燠火の王国"],
+  se_f2: ["Rei Sozinho", "Lonely King", "Rey Solitario", "Roi Solitaire", "孤独の王"],
+  se_f3: ["Irmão do Meio", "Middle Brother", "Hermano del Medio", "Frère du Milieu", "真ん中の兄弟"],
+  se_f4: ["Coroa de Brasa", "Crown of Embers", "Corona de Brasa", "Couronne de Braise", "燠火の王冠"],
 };
 
 const BRANCHES: Record<string, Five[]> = {
@@ -386,6 +403,14 @@ const BRANCHES: Record<string, Five[]> = {
     ["HALO", "HALO", "HALO", "HALO", "光輪"],
     ["ASAS", "WINGS", "ALAS", "AILES", "翼"],
     ["JUÍZO", "JUDGMENT", "JUICIO", "JUGEMENT", "裁き"],
+    ["", "", "", "", ""],
+    ["PODERES E SUPREMA", "POWERS & SUPREME", "PODERES Y SUPREMA", "POUVOIRS ET SUPRÊME", "特殊技と究極技"],
+  ],
+  sahur_evil: [
+    ["BRASA", "EMBER", "BRASA", "BRAISE", "燠火"],
+    ["COROA", "CROWN", "CORONA", "COURONNE", "王冠"],
+    ["CINZA", "ASH", "CENIZA", "CENDRE", "灰"],
+    ["FÚRIA", "RAGE", "FURIA", "FUREUR", "怒り"],
     ["", "", "", "", ""],
     ["PODERES E SUPREMA", "POWERS & SUPREME", "PODERES Y SUPREMA", "POUVOIRS ET SUPRÊME", "特殊技と究極技"],
   ],

@@ -55,7 +55,7 @@ import { OutdoorNpcs } from '@/game/world/OutdoorNpcs';
 import { BossMarkers } from '@/game/world/BossMarkers';
 import { BOSSES, BOSS_BY_ID, isBossDefeated, type BossDef } from '@/game/state/bossState';
 import { applySkills } from '@/game/items/skills';
-import { applyAbility, healMult, killCoinsMult, killXpMult, lootBonusItem, lootCoins, worldDamageMult, worldReachMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
+import { applyAbility, healMult, killCoinsMult, killXpMult, lootBonusItem, lootCoins, worldDamageMult, worldReachMult, worldAggroMult, worldJumpMult, worldRegenPerSec, worldSpeedMult } from '@/game/story/abilities';
 import { getLearned } from '@/game/state/skillState';
 import { npcPose } from '@/game/world/npcRoutine';
 import { tip } from '@/game/state/tipsState';
@@ -897,6 +897,7 @@ export function WorldScreen() {
     }
     invulnRef.current = Math.max(0, invulnRef.current - dtMs);
     sinceHurtRef.current += dtMs;
+    enemies.aggroMult = worldAggroMult(); // Olhar de Vilão (Sahur Evil): inimigos te notam de menos longe
     const contacts = enemies.update(dtMs, { x: px, y: py }, jumpingRef.current);
     for (const c of contacts) {
       if (invulnRef.current > 0 || fighter.state === 'dash' || fighter.isKO) continue;
@@ -1076,7 +1077,10 @@ export function WorldScreen() {
     if (!isAreaSolid(map, { x: positionRef.current.x, y: positionRef.current.y, width: PLAYER_SIZE.x, height: PLAYER_SIZE.y })) lastSafeRef.current = positionRef.current;
     jumpingRef.current = true;
     setJumpReady(false);
-    jumpY.value = withSequence(withTiming(-JUMP_HEIGHT, { duration: JUMP_MS * 0.42 }), withTiming(0, { duration: JUMP_MS * 0.58 }));
+    const jm = worldJumpMult(); // Pulo de Pipa (Dogge): pulo mais longo e alto, recarga pela metade
+    const jumpMs = JUMP_MS * jm;
+    const jumpH = JUMP_HEIGHT * jm;
+    jumpY.value = withSequence(withTiming(-jumpH, { duration: jumpMs * 0.42 }), withTiming(0, { duration: jumpMs * 0.58 }));
     setTimeout(() => {
       jumpingRef.current = false;
       // pousou dentro de uma pedra/árvore (passou por cima)? vai para o chão livre mais perto, olhando para a frente
@@ -1086,8 +1090,8 @@ export function WorldScreen() {
         playerX.value = land.x;
         playerY.value = land.y;
       }
-    }, JUMP_MS);
-    setTimeout(() => setJumpReady(true), JUMP_MS + JUMP_COOLDOWN_MS);
+    }, jumpMs);
+    setTimeout(() => setJumpReady(true), jumpMs + (jm > 1 ? JUMP_COOLDOWN_MS / 2 : JUMP_COOLDOWN_MS));
   };
   const handleShield = (on: boolean) => {
     if (paused || interior || diveSite || sailRef.current) return;

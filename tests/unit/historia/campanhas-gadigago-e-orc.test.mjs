@@ -288,7 +288,7 @@ describe('painel de personagem (dados)', () => {
       assert.ok(t.skills >= 16);
       assert.ok(t.supreme?.supreme);
     }
-    assert.equal(INFO.treeInfo('sahur_evil'), null);
+    assert.equal(INFO.treeInfo('sea_beast'), null);
   });
 });
 

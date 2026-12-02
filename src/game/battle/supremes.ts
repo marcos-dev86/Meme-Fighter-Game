@@ -117,6 +117,16 @@ export const TUM_MAX = 3;
 export const TUM_WINDOW_MS = 3000;
 export const TUM_DRAIN_PCT = 0.06;
 export const TUM_ENERGY = 25;
+/** Coroa de Brasa (Sahur Evil): cada golpe que acerta um oponente QUEIMANDO acende um espinho da coroa (máx 4; zera após 4 s sem acender). Com 4, o próximo golpe que acerta decreta: tira mais 7% da vida do oponente, reacende a queimadura (5 s) e devolve 20 de energia. */
+export const COROA_MAX = 4;
+export const COROA_WINDOW_MS = 4000;
+export const COROA_DRAIN_PCT = 0.07;
+export const COROA_BURN_MS = 5000;
+export const COROA_ENERGY = 20;
+/** Torcida da Praça (Dogge): cada golpe levado sem bloquear faz a torcida gritar (máx 4). Com 4, o próximo golpe que acerta traz a praça inteira: cura 8% da vida máxima e devolve 20 de energia. */
+export const TORCIDA_MAX = 4;
+export const TORCIDA_HEAL_PCT = 0.08;
+export const TORCIDA_ENERGY = 20;
 /** O Peso da Luz (Sahur God): uma vez por luta, ao cair a 30% de vida ou menos, a luz explode: cura 20% da vida máxima, limpa os efeitos ruins, dá 1,2 s de imunidade e 6 s de dano recebido 20% menor. */
 export const PESO_TRIGGER_HP = 0.3;
 export const PESO_HEAL_PCT = 0.2;
@@ -328,6 +338,35 @@ SUPREMES.peso_da_luz = {
   usage: ["Automática, uma vez por luta (dispara sozinha ao cair a 30% de vida).", "Automatic, once per fight (triggers by itself at 30% health).", "Automática, una vez por pelea (se dispara sola al caer al 30% de vida).", "Automatique, une fois par combat (se déclenche seule à 30% de vie).", "自動発動、1戦に1回（体力30%で自動的に発動）。"],
 };
 
+SUPREMES.coroa_de_brasa = {
+  id: 'coroa_de_brasa',
+  characterId: 'sahur_evil',
+  icon: 'ab_sup_coroa',
+  name: ["Coroa de Brasa", "Crown of Embers", "Corona de Brasa", "Couronne de Braise", "燠火の王冠"],
+  desc: [
+    "Cada golpe do Sahur Evil que acerta um oponente queimando acende um espinho da coroa (máximo 4; zera após 4 s sem acender). Com 4 espinhos, o próximo golpe que acerta decreta: tira mais 7% da vida do oponente, reacende a queimadura por 5 s e devolve 20 de energia. A Brasa no Calor acende o fogo; a coroa cobra o preço.",
+    "Every Sahur Evil hit that lands on a burning opponent lights a spike on the crown (max 4; resets after 4 s without lighting one). With 4 spikes, the next hit that lands decrees: it takes another 7% of the opponent’s health, relights the burn for 5 s and refunds 20 energy. Ember in the Heat lights the fire; the crown collects the price.",
+    "Cada golpe del Sahur Evil que acierta a un rival en llamas enciende una púa de la corona (máximo 4; se reinicia tras 4 s sin encender). Con 4 púas, el siguiente golpe que acierta decreta: quita otro 7% de la vida del rival, reenciende la quemadura 5 s y devuelve 20 de energía. La Brasa en el Calor enciende el fuego; la corona cobra el precio.",
+    "Chaque coup de Sahur Evil qui touche un adversaire en train de brûler allume une pointe de la couronne (max 4 ; remise à zéro après 4 s sans en allumer). Avec 4 pointes, le coup suivant qui touche décrète : l’adversaire perd encore 7% de sa vie, la brûlure se rallume 5 s et 20 d’énergie sont rendus. La Braise dans la Chaleur allume le feu ; la couronne en réclame le prix.",
+    "燃えている相手に攻撃が当たるたびに、冠のトゲが1つ灯る（最大4。4秒間灯さないとリセット）。トゲが4つになると、次に命中する攻撃が勅令を下す。相手の体力をさらに7%削り、火傷を5秒間つけ直し、エネルギー20を返す。熱の燠火が火をつけ、冠が代償を取り立てる。",
+  ],
+  usage: ["Automática, em toda luta (mantenha o oponente queimando e acerte em sequência).", "Automatic, in every fight (keep the opponent burning and hit in sequence).", "Automática, en toda pelea (mantén al rival en llamas y acierta en secuencia).", "Automatique, à chaque combat (garde l’adversaire en feu et enchaîne les coups).", "自動発動、毎戦（相手を燃やし続けて連続で当てる）。"],
+};
+SUPREMES.torcida_da_praca = {
+  id: 'torcida_da_praca',
+  characterId: 'dogge',
+  icon: 'ab_sup_torcida',
+  name: ["Torcida da Praça", "Plaza Crowd", "Hinchada de la Plaza", "Foule de la Place", "広場の声援"],
+  desc: [
+    "Cada golpe que o Dogge leva sem bloquear faz a torcida da praça gritar (máximo 4). Com 4 gritos, o próximo golpe que acerta traz a praça inteira junto: cura 8% da vida máxima e devolve 20 de energia. Quanto mais o Dogge apanha, mais a torcida empurra.",
+    "Every hit Dogge takes without blocking makes the plaza crowd cheer (max 4). With 4 cheers, the next hit that lands brings the whole plaza along: it heals 8% of max health and refunds 20 energy. The more Dogge gets hit, the harder the crowd pushes.",
+    "Cada golpe que Dogge recibe sin bloquear hace gritar a la hinchada de la plaza (máximo 4). Con 4 gritos, el siguiente golpe que acierta trae a toda la plaza: cura el 8% de la vida máxima y devuelve 20 de energía. Cuanto más golpean a Dogge, más empuja la hinchada.",
+    "Chaque coup que Dogge subit sans bloquer fait crier la foule de la place (max 4). Avec 4 cris, le coup suivant qui touche amène toute la place : il soigne 8% de la vie max et rend 20 d’énergie. Plus Dogge encaisse, plus la foule le pousse.",
+    "ガードせずに攻撃を受けるたびに広場の観衆が歓声を上げる（最大4）。歓声が4回たまると、次に命中する攻撃が広場全体を連れてくる。最大体力の8%を回復し、エネルギー20を返す。殴られるほど、観衆が背中を押す。",
+  ],
+  usage: ["Automática, em toda luta (aguente os golpes para juntar a torcida e acerte).", "Automatic, in every fight (take the hits to gather the crowd, then land one).", "Automática, en toda pelea (aguanta los golpes para juntar la hinchada y acierta uno).", "Automatique, à chaque combat (encaisse pour réunir la foule, puis touche).", "自動発動、毎戦（攻撃に耐えて観衆を集め、1発当てる）。"],
+};
+
 export function newSupremeState(): SupremeState {
   return { stacks: 0, idleMs: 0, activeMs: 0, used: false };
 }
@@ -458,6 +497,33 @@ export function supremeAfterHit(attacker: Fighter, info: AfterHit): SupremeEvent
     if (d && !d.isKO) d.health = Math.max(1, d.health - d.maxHealth * TUM_DRAIN_PCT);
     return [{ key: 'sup_tum_hit', color: '255,150,30', sfx: 'hit_heavy', banner: true }];
   }
+  if (attacker.supremeId === 'coroa_de_brasa' && st) {
+    if (info.blocked || info.dealt <= 0) return [];
+    const d = info.defender;
+    if (st.stacks >= COROA_MAX) {
+      st.stacks = 0;
+      st.idleMs = 0;
+      attacker.gainEnergy(COROA_ENERGY);
+      if (d && !d.isKO) {
+        d.health = Math.max(1, d.health - d.maxHealth * COROA_DRAIN_PCT);
+        d.applyStatus('burn', COROA_BURN_MS);
+      }
+      return [{ key: 'sup_coroa_hit', color: '255,120,30', sfx: 'hit_heavy', banner: true }];
+    }
+    if (d && (d.status.burn ?? 0) > 0) {
+      st.stacks += 1;
+      st.idleMs = 0;
+      if (st.stacks === COROA_MAX) return [{ key: 'sup_coroa_ready', color: '255,140,40', sfx: 'charge', banner: true }];
+    }
+    return [];
+  }
+  if (attacker.supremeId === 'torcida_da_praca' && st) {
+    if (info.blocked || info.dealt <= 0 || st.stacks < TORCIDA_MAX) return [];
+    st.stacks = 0;
+    attacker.health = Math.min(attacker.maxHealth, attacker.health + attacker.maxHealth * TORCIDA_HEAL_PCT);
+    attacker.gainEnergy(TORCIDA_ENERGY);
+    return [{ key: 'sup_torcida_hit', color: '255,210,90', sfx: 'levelup', banner: true }];
+  }
   if (attacker.supremeId === 'sombra_sem_nome' && st) {
     if (!info.forced) return [];
     st.stacks = 0;
@@ -547,6 +613,13 @@ export function supremeAfterDamaged(defender: Fighter, info: { dealt: number; bl
     if (!info.blocked && info.dealt > 0) {
       st.stacks = 0;
       st.idleMs = 0;
+    }
+    return [];
+  }
+  if (defender.supremeId === 'torcida_da_praca') {
+    if (!info.blocked && info.dealt > 0 && st.stacks < TORCIDA_MAX) {
+      st.stacks += 1;
+      if (st.stacks === TORCIDA_MAX) return [{ key: 'sup_torcida_ready', color: '255,225,120', sfx: 'charge', banner: true }];
     }
     return [];
   }
@@ -667,6 +740,13 @@ export function tickSupreme(f: Fighter, dtMs: number): SupremeEvent[] {
       st.idleMs = 0;
     }
   }
+  if (f.supremeId === 'coroa_de_brasa' && st.stacks > 0 && st.stacks < COROA_MAX) {
+    st.idleMs += dtMs;
+    if (st.idleMs >= COROA_WINDOW_MS) {
+      st.stacks = 0;
+      st.idleMs = 0;
+    }
+  }
   if (f.supremeId === 'ordem_recusada' && st.activeMs > 0) {
     st.activeMs = Math.max(0, st.activeMs - dtMs);
     f.statusGuardMs = st.activeMs;
@@ -704,6 +784,8 @@ export function supremeHudStacks(f: Fighter): { current: number; max: number; ke
   if (f.supremeId === 'casa_perdeu') return { current: f.supreme.stacks, max: CASA_MAX, key: 'sup_casa_hud' };
   if (f.supremeId === 'soneca_do_seculo') return { current: f.supreme.stacks, max: SONECA_MAX, key: 'sup_soneca_hud' };
   if (f.supremeId === 'tum_tum_sahur') return { current: f.supreme.stacks, max: TUM_MAX, key: 'sup_tum_hud' };
+  if (f.supremeId === 'coroa_de_brasa') return { current: f.supreme.stacks, max: COROA_MAX, key: 'sup_coroa_hud' };
+  if (f.supremeId === 'torcida_da_praca') return { current: f.supreme.stacks, max: TORCIDA_MAX, key: 'sup_torcida_hud' };
   if (f.supremeId === 'peso_da_luz') return { current: f.supreme.used ? 0 : 1, max: 1, key: 'sup_peso_hud' };
   if (f.supremeId === 'erupcao_do_posto') return { current: f.supreme.stacks, max: ERUPCAO_MAX, key: 'sup_erupcao_hud' };
   if (f.supremeId === 'sombra_sem_nome') return { current: f.supreme.stacks, max: SOMBRA_MAX, key: 'sup_sombra_hud' };

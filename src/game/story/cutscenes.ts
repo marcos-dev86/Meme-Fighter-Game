@@ -163,6 +163,16 @@ export const CUTSCENES: CutsceneDef[] = [
   { id: 'sg_end_a', title: 'Final: Os Três Troncos', trigger: { campaignEnding: 'sg_end_a' }, final: true },
   { id: 'sg_end_b', title: 'Final: A Luz Absoluta', trigger: { campaignEnding: 'sg_end_b' }, final: true },
   { id: 'sg_end_c', title: 'Final: O Anjo Caído', trigger: { campaignEnding: 'sg_end_c' }, final: true },
+  { id: 'se_c1_plano', title: 'O Plano Magnífico', trigger: { missions: ['se_plano'] } },
+  { id: 'se_c2_capangas', title: 'Capangas', trigger: { missions: ['se_troll'] } },
+  { id: 'se_c3_provas', title: 'As Provas do Trono', trigger: { missions: ['se_coracao'] } },
+  { id: 'se_c4_anjo', title: 'O Irmão Anjo', trigger: { missions: ['se_irmao'] } },
+  { id: 'se_c5_rebeliao', title: 'A Rebelião', trigger: { missions: ['se_rebeliao'] } },
+  { id: 'se_c6_guardiao', title: 'O Guardião do Trono', trigger: { missions: ['se_tank'] } },
+  { id: 'se_end_a', title: 'Final: Rei por um Dia', trigger: { campaignEnding: 'se_end_a' }, final: true },
+  { id: 'se_end_b', title: 'Final: O Rei Sozinho', trigger: { campaignEnding: 'se_end_b' }, final: true },
+  { id: 'se_end_c', title: 'Final: O Irmão do Meio', trigger: { campaignEnding: 'se_end_c' }, final: true },
+  { id: 'se_end_d', title: 'Final: O Vilão de Plantão', trigger: { campaignEnding: 'se_end_d' }, final: true },
 
   // ---- cutscenes CURTAS por ação (repetíveis) ----
   { id: 'climb_montanha_sobe', title: 'Subindo a montanha', trigger: { event: 'climb:montanha:sobe' }, repeat: true, short: true },

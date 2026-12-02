@@ -15,6 +15,7 @@ import { TROLL_FACE_CAMPAIGN, TROLL_FACE_SPAWN } from './campaigns/trollFace';
 import { CARA_TRANQUILO_CAMPAIGN, CARA_TRANQUILO_SPAWN } from './campaigns/caraTranquilo';
 import { SAHUR_CAMPAIGN, SAHUR_SPAWN } from './campaigns/sahur';
 import { SAHUR_GOD_CAMPAIGN, SAHUR_GOD_SPAWN } from './campaigns/sahurGod';
+import { SAHUR_EVIL_CAMPAIGN, SAHUR_EVIL_SPAWN } from './campaigns/sahurEvil';
 
 /**
  * Story characters. EVERY system that is part of "the story" (missions,
@@ -59,7 +60,7 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     name: 'Dogge',
     fighter: 'dogge',
     missions: DOGGE_MISSIONS,
-    ability: { id: 'dogge_stronk', name: 'Músculos de Meme', description: 'Dogge é o lutador equilibrado do reino: nenhum bônus, nenhum ponto fraco.' },
+    ability: { id: 'segundo_folego', name: 'Segundo Fôlego', description: 'Versus: Segundo Fôlego quando a vida baixa. Exploração: Pulo de Pipa, o pulo do mundo dura e sobe mais e recarrega na metade do tempo.' },
     unlockedByDefault: true,
     // Terminar a história do Dogge libera os personagens com campanha (o lote 1 libera Gadigago e Orc; os próximos lotes acrescentam os seus).
     unlocks: [],
@@ -201,6 +202,16 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: SAHUR_GOD_CAMPAIGN.missions,
     ability: { id: 'luz_restauradora', name: 'Luz Restauradora', description: 'Efeitos de cura têm 40% mais efeito.' },
     spawn: SAHUR_GOD_SPAWN, // no cume da Ilha Gelada
+    unlockedByDefault: false,
+    unlocks: [],
+  },
+  sahur_evil: {
+    id: 'sahur_evil',
+    name: 'Sahur Evil',
+    fighter: 'sahur_evil',
+    missions: SAHUR_EVIL_CAMPAIGN.missions,
+    ability: { id: 'brasa_no_calor', name: 'Brasa no Calor', description: 'Versus: golpes podem queimar. Exploração: Olhar de Vilão, os inimigos do mundo te notam de menos longe.' },
+    spawn: SAHUR_EVIL_SPAWN, // no vulcão, perto do posto do Tank
     unlockedByDefault: false,
     unlocks: [],
   },

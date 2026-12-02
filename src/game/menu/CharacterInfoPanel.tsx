@@ -6,6 +6,7 @@ import { STORY_CHARACTERS } from '@/game/story/characters';
 import { abilityEffect, abilityIcon, abilityName, abilityUsage, mainAbilities, type AbilityDef } from '@/game/story/abilities';
 import { campaignMissionTotal, campaignSecretTotal, characterSummary, characterTagline, pick5, treeInfo } from '@/game/story/characterInfo';
 import { skillName } from '@/game/items/skillText';
+import { SUPREMES } from '@/game/battle/supremes';
 import { ROSTER, useRosterEarned } from '@/game/state/rosterState';
 import { fighterPrice } from '@/game/state/rosterPricing';
 import { BOSS_BY_ID } from '@/game/state/bossState';
@@ -28,6 +29,13 @@ export interface CharacterInfoProps {
  * luta, EXPLORAÇÃO = só no mundo), a árvore individual com a suprema e o progresso da campanha. Usado na seleção de personagem
  * (nova partida) e na tela Status.
  */
+/** Nome da suprema: o da própria suprema quando o nó dela leva outro nome (o último nó da árvore do Dogge se chama Rei da Matilha). */
+function supremeLabel(sk: Parameters<typeof skillName>[0]): string {
+  const eff = sk.effects.find((e) => e.t === 'supreme');
+  const def = eff && eff.t === 'supreme' ? SUPREMES[eff.id] : undefined;
+  return def ? pick5(def.name) : skillName(sk);
+}
+
 export function CharacterInfoPanel({ characterId, locked, progress, secrets, endingSeen, maxHeight }: CharacterInfoProps) {
   const { t } = useI18n();
   const earnedKeys = useRosterEarned() as string[];
@@ -107,7 +115,7 @@ export function CharacterInfoPanel({ characterId, locked, progress, secrets, end
             <View style={styles.supremeRow}>
               <GameIcon name={tree.supreme.icon} size={30} />
               <Text style={styles.supremeText}>
-                {t('char_supreme')}: {skillName(tree.supreme)}
+                {t('char_supreme')}: {supremeLabel(tree.supreme)}
               </Text>
             </View>
           )}

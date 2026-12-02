@@ -1,7 +1,7 @@
 import type { AttackType, Fighter, StatusKind } from '@/game/battle/Fighter';
 import type { IconName } from '@/game/ui/iconRegistry';
-import { attachSupreme } from '@/game/battle/supremes';
-import { DOGKING_TREE, GADIGAGO_TREE, GREEN_DRAGON_TREE, ICE_DRAGON_TREE, MYSTIC_TREE, SHADOW_DRAGON_TREE, TROLL_FACE_TREE, CARA_TRANQUILO_TREE, SAHUR_TREE, SAHUR_GOD_TREE, NINJA_TREE, ORC_TREE, SOLDIER_TREE, TANK_TREE } from './skillTreesCampanhas';
+import { attachSupreme, SUPREMES } from '@/game/battle/supremes';
+import { DOGKING_TREE, GADIGAGO_TREE, GREEN_DRAGON_TREE, ICE_DRAGON_TREE, MYSTIC_TREE, SHADOW_DRAGON_TREE, TROLL_FACE_TREE, CARA_TRANQUILO_TREE, SAHUR_TREE, SAHUR_GOD_TREE, SAHUR_EVIL_TREE, NINJA_TREE, ORC_TREE, SOLDIER_TREE, TANK_TREE } from './skillTreesCampanhas';
 
 /**
  * Árvore de habilidades, uma por personagem jogável (Parte 36), paga com os
@@ -88,6 +88,7 @@ function buildTree(character: string, prefix: string, branches: Row[][], finals:
       tier: i + 1,
       requires: last ? [`${prefix}_f1`, `${prefix}_f2`, `${prefix}_f3`] : [`${prefix}_${letters[f.needs[0]]}5`, `${prefix}_${letters[f.needs[1]]}5`],
       effects: f.effects,
+      ...(f.effects.some((e) => e.t === 'supreme') ? { supreme: true } : {}),
     });
   });
   return { character, skills };
@@ -138,13 +139,13 @@ const DOGGE = buildTree(
     { icon: 'fire', needs: [0, 1], effects: [{ t: 'dmg', mult: 1.08 }, { t: 'taken', mult: 0.92 }, { t: 'proc', kind: 'burn', chance: 0.25, ms: 4000, on: ['strong'] }] },
     { icon: 'swords', needs: [2, 3], effects: [{ t: 'crit', chance: 0.1 }, { t: 'speed', mult: 1.06 }, { t: 'dmg', mult: 1.08 }] },
     { icon: 'skull', needs: [4, 0], effects: [{ t: 'lifesteal', pct: 0.06 }, { t: 'statusDmg', mult: 1.15 }, { t: 'proc', kind: 'burn', chance: 0.15, ms: 4000, on: ['flash'] }] },
-    { icon: 'crown', needs: [0, 0], effects: [{ t: 'dmg', mult: 1.15 }, { t: 'health', add: 40 }, { t: 'regen', perSec: 0.8 }, { t: 'startEnergy', add: 30 }, { t: 'crit', chance: 0.05 }] },
+    { icon: 'crown', needs: [0, 0], effects: [{ t: 'dmg', mult: 1.15 }, { t: 'health', add: 40 }, { t: 'regen', perSec: 0.8 }, { t: 'startEnergy', add: 30 }, { t: 'crit', chance: 0.05 }, { t: 'supreme', id: 'torcida_da_praca' }] },
   ],
 );
 
 
 /** Árvores individuais já entregues; quem ainda não tem a sua usa a do Dogge (treeFor) até a campanha chegar. */
-export const SKILL_TREES: Record<string, SkillTree> = { dogge: DOGGE, gadigago: GADIGAGO_TREE, orc: ORC_TREE, soldier: SOLDIER_TREE, dogking: DOGKING_TREE, tank: TANK_TREE, ninja: NINJA_TREE, mystic: MYSTIC_TREE, green_dragon: GREEN_DRAGON_TREE, ice_dragon: ICE_DRAGON_TREE, shadow_dragon: SHADOW_DRAGON_TREE, troll_face: TROLL_FACE_TREE, cara_tranquilo: CARA_TRANQUILO_TREE, sahur: SAHUR_TREE, sahur_god: SAHUR_GOD_TREE };
+export const SKILL_TREES: Record<string, SkillTree> = { dogge: DOGGE, gadigago: GADIGAGO_TREE, orc: ORC_TREE, soldier: SOLDIER_TREE, dogking: DOGKING_TREE, tank: TANK_TREE, ninja: NINJA_TREE, mystic: MYSTIC_TREE, green_dragon: GREEN_DRAGON_TREE, ice_dragon: ICE_DRAGON_TREE, shadow_dragon: SHADOW_DRAGON_TREE, troll_face: TROLL_FACE_TREE, cara_tranquilo: CARA_TRANQUILO_TREE, sahur: SAHUR_TREE, sahur_god: SAHUR_GOD_TREE, sahur_evil: SAHUR_EVIL_TREE };
 
 /** Quantos ramos (colunas) a árvore tem: 5 nas árvores originais, 4 nas individuais das campanhas. */
 export function treeBranchCount(tree: SkillTree): number {
@@ -239,7 +240,8 @@ export function applySkills(fighter: Fighter, characterId: string, learned: stri
           fighter.startEnergy = Math.min(fighter.maxEnergy, fighter.startEnergy + e.add);
           break;
         case 'supreme':
-          attachSupreme(fighter, e.id); // idempotente: guarda o id no lutador, não soma nada
+          // só o dono da suprema a recebe (quem usa a árvore reserva do Dogge, sem árvore própria, não a leva)
+          if (!SUPREMES[e.id] || SUPREMES[e.id].characterId === characterId) attachSupreme(fighter, e.id); // idempotente: guarda o id no lutador, não soma nada
           break;
       }
     }

@@ -547,3 +547,37 @@ export const SAHUR_GOD_TREE = buildCustomTree({
   ],
   supreme: { icon: 'ab_sup_peso', id: 'peso_da_luz' },
 });
+
+/** SAHUR EVIL, a coroa de brasa: A Brasa (fogo e queimadura) · B Coroa (dano e crítico) · C Cinza (vida e defesa) · D Fúria (energia e passo). */
+export const SAHUR_EVIL_TREE = buildCustomTree({
+  character: 'sahur_evil',
+  prefix: 'se',
+  branches: [
+    [
+      { icon: 'fire', effects: [{ t: 'proc', kind: 'burn', chance: 0.2, ms: 3500, on: ['flash'] }] },
+      { icon: 'sparkle', effects: [{ t: 'statusDmg', mult: 1.12 }] },
+      { icon: 'fire', effects: [{ t: 'proc', kind: 'burn', chance: 0.3, ms: 4500, on: ['strong'] }, { t: 'statusChance', mult: 1.1 }] },
+    ],
+    [
+      { icon: 'swords', effects: [{ t: 'strongdmg', mult: 1.08 }] },
+      { icon: 'ab_crosshair', effects: [{ t: 'crit', chance: 0.06 }] },
+      { icon: 'skull', effects: [{ t: 'dmg', mult: 1.06 }, { t: 'crit', chance: 0, mult: 0.2 }] },
+    ],
+    [
+      { icon: 'tower', effects: [{ t: 'taken', mult: 0.95 }] },
+      { icon: 'heart', effects: [{ t: 'health', add: 25 }] },
+      { icon: 'ab_casca_grossa', effects: [{ t: 'resist', mult: 0.85 }, { t: 'regen', perSec: 0.25 }] },
+    ],
+    [
+      { icon: 'bolt', effects: [{ t: 'startEnergy', add: 15 }] },
+      { icon: 'bolt', effects: [{ t: 'energyGain', mult: 1.15 }] },
+      { icon: 'wind', effects: [{ t: 'speed', mult: 1.04 }, { t: 'dashCd', mult: 0.9 }] },
+    ],
+  ],
+  powers: [
+    { icon: 'fire', needs: [0, 1], effects: [{ t: 'dmg', mult: 1.06 }, { t: 'statusDmg', mult: 1.1 }, { t: 'proc', kind: 'burn', chance: 0.2, ms: 4000, on: ['ultimate'] }] },
+    { icon: 'ab_fury', needs: [1, 2], effects: [{ t: 'crit', chance: 0.05 }, { t: 'taken', mult: 0.94 }, { t: 'health', add: 20 }] },
+    { icon: 'ab_asa', needs: [2, 3], effects: [{ t: 'energyGain', mult: 1.12 }, { t: 'speed', mult: 1.03 }, { t: 'lifesteal', pct: 0.03 }] },
+  ],
+  supreme: { icon: 'ab_sup_coroa', id: 'coroa_de_brasa' },
+});

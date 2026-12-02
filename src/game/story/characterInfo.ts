@@ -13,11 +13,11 @@ const LANG_INDEX: Record<Lang, number> = { pt: 0, en: 1, es: 2, fr: 3, ja: 4 };
 export const pick5 = (f: Five): string => f[LANG_INDEX[getLang()] ?? 0];
 
 const DOGGE_SUMMARY: Five = [
-  'Um cachorro meme comum que vira herói da Meme Island: junta aliados, enfrenta o Rei das Sombras e decide o destino da ilha.',
-  'An ordinary meme dog who becomes the hero of Meme Island: he gathers allies, faces the Shadow King and decides the island’s fate.',
-  'Un perro meme común que se vuelve el héroe de Meme Island: reúne aliados, enfrenta al Rey de las Sombras y decide el destino de la isla.',
-  'Un chien meme ordinaire qui devient le héros de Meme Island : il réunit des alliés, affronte le Roi des Ombres et décide du destin de l’île.',
-  'ごく普通のミーム犬がミームアイランドの英雄になる。仲間を集め、影の王に挑み、島の運命を決める。',
+  'Um cachorro meme comum que vira herói da Meme Island. Junta os fragmentos da inscrição antiga, une as ilhas, ganha a confiança dos moradores e enfrenta o Rei das Sombras. No fim, escolhe o destino da ilha: A Ilha Inteira (união), O Verdadeiro Meme Fighter (glória) ou O Rei das Sombras (poder). No Versus tem o Segundo Fôlego, no mundo o Pulo de Pipa, e a Torcida da Praça como suprema.',
+  'An ordinary meme dog who becomes the hero of Meme Island. He gathers the fragments of the ancient inscription, unites the islands, earns the villagers’ trust and faces the Shadow King. In the end he chooses the island’s fate: The Whole Island (union), The True Meme Fighter (glory) or The Shadow King (power). In Versus he has Second Wind, in the world the Kite Jump, and the Plaza Crowd as his supreme.',
+  'Un perro meme común que se vuelve el héroe de Meme Island. Reúne los fragmentos de la inscripción antigua, une las islas, gana la confianza de los vecinos y enfrenta al Rey de las Sombras. Al final elige el destino de la isla: La Isla Entera (unión), El Verdadero Meme Fighter (gloria) o El Rey de las Sombras (poder). En Versus tiene el Segundo Aliento, en el mundo el Salto de Cometa, y la Hinchada de la Plaza como suprema.',
+  'Un chien meme ordinaire qui devient le héros de Meme Island. Il réunit les fragments de l’inscription ancienne, unit les îles, gagne la confiance des habitants et affronte le Roi des Ombres. À la fin, il choisit le destin de l’île : L’Île Entière (union), Le Vrai Meme Fighter (gloire) ou Le Roi des Ombres (pouvoir). En Versus il a le Second Souffle, dans le monde le Saut de Cerf-volant, et la Foule de la Place comme suprême.',
+  'ごく普通のミーム犬がミームアイランドの英雄になる。古い碑文の断片を集め、島々をつなぎ、住民の信頼を得て、影の王に挑む。結末では島の運命を選ぶ。島まるごと（絆）、真のミームファイター（栄光）、影の王（力）。Versusでは「セカンドウィンド」、ワールドでは「凧ジャンプ」、究極技は「広場の声援」。',
 ];
 const DOGGE_TAGLINE: Five = ['O Herói da Ilha', 'The Island Hero', 'El Héroe de la Isla', 'Le Héros de l’Île', '島の英雄'];
 

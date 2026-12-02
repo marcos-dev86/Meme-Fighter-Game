@@ -211,6 +211,18 @@ export const EXPLORATION_ABILITIES: Record<string, AbilityDef> = {
     effect: ['As missões da história pagam 40% mais moedas (exceto os prêmios dos duelos): tocar na festa rende um bom cachê.', 'Story missions pay 40% more coins (except duel prizes): playing at the party earns a good fee.', 'Las misiones de la historia pagan un 40% más de monedas (excepto los premios de los duelos): tocar en la fiesta deja un buen cachet.', 'Les missions de l’histoire rapportent 40% de pièces en plus (hors prix des duels) : jouer à la fête rapporte un bon cachet.', 'ストーリーミッションの報酬コインが40%増える（決闘の賞金は除く）。祭りで演奏すれば、いい出演料になる。'],
     usage: ['Automática, só no mundo (ao concluir missões; não vale em lutas nem no Versus).', 'Automatic, world only (when completing missions; does not apply in fights or Versus).', 'Automática, solo en el mundo (al completar misiones; no vale en peleas ni en Versus).', 'Automatique, monde seulement (en terminant des missions ; sans effet en combat ni en Versus).', '自動発動、ワールドのみ（ミッション完了時。戦闘とVersusでは無効）。'],
   },
+  sahur_evil: {
+    characterId: 'sahur_evil', id: 'olhar_de_vilao', area: 'world',
+    name: ['Olhar de Vilão', 'Villain’s Glare', 'Mirada de Villano', 'Regard de Méchant', '悪役の眼光'],
+    effect: ['Os inimigos do mundo só te notam a 60% da distância normal: dá para passar por quase todos sem briga.', 'World enemies only notice you from 60% of the usual distance: you can slip past most of them without a fight.', 'Los enemigos del mundo solo te notan a el 60% de la distancia normal: puedes pasar junto a casi todos sin pelea.', 'Les ennemis du monde ne te repèrent qu’à 60% de la distance normale : tu passes presque tous sans combat.', 'ワールドの敵は通常の60%の距離まで近づかないと気づかない。ほとんどの敵とは戦わずに通り抜けられる。'],
+    usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
+  },
+  dogge: {
+    characterId: 'dogge', id: 'pulo_de_pipa', area: 'world',
+    name: ['Pulo de Pipa', 'Kite Jump', 'Salto de Cometa', 'Saut de Cerf-volant', '凧ジャンプ'],
+    effect: ['O pulo do mundo dura e sobe 30% mais, e recarrega na metade do tempo: dá para atravessar mais inimigos por cima.', 'The world jump lasts and rises 30% more, and recharges in half the time: you can hop over more enemies.', 'El salto del mundo dura y sube un 30% más, y se recarga en la mitad del tiempo: puedes saltar sobre más enemigos.', 'Le saut du monde dure et monte 30% de plus, et se recharge en deux fois moins de temps : tu enjambes plus d’ennemis.', 'ワールドのジャンプは30%長く高くなり、再使用までの時間も半分になる。より多くの敵を飛び越えられる。'],
+    usage: ['Automática, só no mundo (não vale em lutas nem no Versus).', 'Automatic, world only (does not apply in fights or Versus).', 'Automática, solo en el mundo (no vale en peleas ni en Versus).', 'Automatique, monde seulement (sans effet en combat ni en Versus).', '自動発動、ワールドのみ（戦闘とVersusでは無効）。'],
+  },
   sahur_god: {
     characterId: 'sahur_god', id: 'halo_radiante', area: 'combat',
     name: ['Halo Radiante', 'Radiant Halo', 'Halo Radiante', 'Halo Rayonnant', '輝く光輪'],
@@ -231,6 +243,7 @@ export const ABILITY_ICONS: Record<string, IconName> = {
   tesouro_do_degelo: 'ab_tesouro_degelo', banquete_sombrio: 'ab_banquete', toque_de_gelo: 'ab_toque_gelo', sede_de_sombra: 'ab_sede_sombra',
   pegadinha_de_sorte: 'ab_pegadinha', cara_de_paisagem: 'ab_paisagem',
   cache_da_festa: 'ab_cache_festa', halo_radiante: 'ab_halo',
+  olhar_de_vilao: 'ab_olhar_vilao', pulo_de_pipa: 'ab_pulo_pipa',
 };
 export function abilityIcon(a: AbilityDef): IconName {
   return ABILITY_ICONS[a.id] ?? 'star';
@@ -385,6 +398,16 @@ export const DAWN_STRIDE_SPEED = 1.1;
 /** Multiplicador da velocidade de caminhada no mundo (Pé de Madrugada, Gadigago). */
 export function worldSpeedMult(): number {
   return hasAbility('pe_de_madrugada') ? DAWN_STRIDE_SPEED : 1;
+}
+export const VILLAIN_AGGRO_MULT = 0.6;
+/** Multiplicador do raio de percepção dos inimigos do mundo (Olhar de Vilão, Sahur Evil). */
+export function worldAggroMult(): number {
+  return hasAbility('olhar_de_vilao') ? VILLAIN_AGGRO_MULT : 1;
+}
+export const KITE_JUMP_MULT = 1.3;
+/** Multiplicador da duração/altura do pulo no mundo (Pulo de Pipa, Dogge). O recarregamento cai pela metade. */
+export function worldJumpMult(): number {
+  return hasAbility('pulo_de_pipa') ? KITE_JUMP_MULT : 1;
 }
 export const BROAD_BACK_WEIGHT = 0.7;
 /** Multiplicador do peso dos itens na mochila (Costas Largas, Orc). Soma com o efeito da mochila equipada. */

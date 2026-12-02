@@ -110,6 +110,8 @@ function rnd(min: number, max: number) {
 
 export class EnemyManager {
   readonly enemies: EnemyInst[] = [];
+  /** Multiplicador do raio em que um inimigo parado nota o jogador (Olhar de Vilão, Sahur Evil). 1 = normal. */
+  aggroMult = 1;
   private slots: (EnemyInst | null)[] = Array.from({ length: POOL }, () => null);
   private handles: (SlotHandle | null)[] = Array.from({ length: POOL }, () => null);
   private listener: ((info: (SlotInfo | null)[]) => void) | null = null;
@@ -288,7 +290,7 @@ export class EnemyManager {
 
       const dist = Math.sqrt(dist2);
       const homeDist = Math.hypot(e.x - e.homeX, e.y - e.homeY);
-      if (e.mode === 'idle' && dist < e.aggro) e.mode = 'chase';
+      if (e.mode === 'idle' && dist < e.aggro * this.aggroMult) e.mode = 'chase';
       else if (e.mode === 'chase' && (dist > e.aggro * 2.2 || homeDist > LEASH)) e.mode = 'idle';
 
       let vx = 0;

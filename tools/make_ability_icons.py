@@ -1009,6 +1009,48 @@ def sup_peso():
     g.px(3, 3, 'W'); g.px(28, 4, 'W'); g.px(4, 28, 'W')
     reg('ab_sup_peso', g)
 
+def olhar_vilao():
+    g = Img(16)
+    # olho de vilão: esclera, íris laranja de brasa, pupila fina e sobrancelha pesada
+    g.poly([(0, 9), (4, 5), (11, 5), (15, 9), (11, 13), (4, 13)], 'W')
+    g.ellipse(5, 6, 10, 12, fill='o'); g.ellipse(6, 7, 9, 11, fill='r'); g.line(7, 6, 7, 12, 'k'); g.line(8, 6, 8, 12, 'k')
+    g.px(9, 7, 'w')
+    g.line(0, 4, 6, 3, 'N'); g.line(6, 3, 14, 5, 'N'); g.line(1, 5, 7, 4, 'N'); g.line(7, 4, 13, 6, 'N')
+    g.line(0, 9, 4, 13, 'D'); g.line(4, 13, 11, 13, 'D'); g.line(11, 13, 15, 9, 'D')
+    reg('ab_olhar_vilao', g)
+
+def pulo_pipa():
+    g = Img(16)
+    # pipa (papagaio) em losango com rabo e linha, subindo
+    g.poly([(8, 0), (14, 5), (8, 11), (2, 5)], 'r'); g.poly([(8, 0), (14, 5), (8, 5)], 'o'); g.poly([(8, 5), (2, 5), (8, 11)], 'y')
+    g.line(8, 0, 8, 11, 'w'); g.line(2, 5, 14, 5, 'w')
+    g.line(8, 11, 6, 13, 'b'); g.px(5, 13, 'b'); g.px(6, 14, 'c'); g.px(7, 15, 'b'); g.px(4, 15, 'b')
+    reg('ab_pulo_pipa', g)
+
+def sup_coroa():
+    g = Img(32)
+    # coroa de ouro em brasa: cinco espinhos com chamas e gema vermelha
+    g.poly([(3, 26), (3, 10), (9, 17), (12, 5), (16, 15), (20, 5), (23, 17), (29, 10), (29, 26)], 'Y')
+    g.poly([(5, 25), (5, 13), (10, 19), (12, 8), (16, 17), (20, 8), (22, 19), (27, 13), (27, 25)], 'y')
+    g.rect(3, 23, 28, 28, 'Y'); g.rect(4, 24, 27, 26, 'o')
+    g.ellipse(13, 18, 18, 23, fill='R'); g.ellipse(14, 19, 17, 22, fill='r'); g.px(15, 19, 'p')
+    for (x, y) in ((12, 2), (20, 2), (3, 7), (29, 7)):
+        g.poly([(x, y + 3), (x - 2, y + 1), (x, y - 2), (x + 2, y + 1)], 'o'); g.px(x, y + 1, 'w')
+    g.rect(3, 28, 28, 29, 'O')
+    reg('ab_sup_coroa', g)
+
+def sup_torcida():
+    g = Img(32)
+    # praça em festa: três cabeças com braços para cima e uma bandeirinha amarela
+    for (cx, col) in ((8, 'o'), (16, 'f'), (24, 't')):
+        g.ellipse(cx - 4, 12, cx + 4, 20, fill=col); g.ellipse(cx - 4, 12, cx + 4, 20, ring='N')
+        g.px(cx - 2, 15, 'k'); g.px(cx + 2, 15, 'k'); g.line(cx - 2, 18, cx + 2, 18, 'R')
+        g.rect(cx - 6, 21, cx + 6, 29, 'b'); g.rect(cx - 6, 21, cx + 6, 22, 'B')
+        g.line(cx - 6, 21, cx - 8, 10, col); g.line(cx + 6, 21, cx + 8, 10, col)
+    g.line(16, 11, 16, 1, 'N'); g.poly([(16, 1), (25, 4), (16, 7)], 'y'); g.px(19, 4, 'r')
+    g.px(2, 4, 'w'); g.px(3, 5, 'y'); g.px(29, 12, 'w'); g.px(1, 14, 'y')
+    reg('ab_sup_torcida', g)
+
 ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, sup_ordem,
          combo, crosshair, notebook, club, pot, soup, boot_march, fury,
          disciplina_ferro, uivo_real, olho_sentinela, rota_real, medalha, osso, pata, sup_veredito, sup_matilha,
@@ -1016,7 +1058,8 @@ ORDER = [soco_certeiro, pe_madrugada, casca_grossa, costas_largas, sup_trofeu, s
          mente_aberta, notas_margens, raizes_firmes, seiva_viva, livro, folha, sup_palavra, sup_replantio,
          toque_gelo, sede_sombra, tesouro_degelo, banquete, floco, lanterna, sup_degelo, sup_convite,
          pegadinha, paisagem, ficha, zzz, sup_casa, sup_soneca,
-         tambor, cache_festa, halo, asa, sup_tum, sup_peso]
+         tambor, cache_festa, halo, asa, sup_tum, sup_peso,
+         olhar_vilao, pulo_pipa, sup_coroa, sup_torcida]
 for f in ORDER:
     f()
 

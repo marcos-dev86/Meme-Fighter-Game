@@ -1,6 +1,6 @@
 import type { Lang } from './translations';
 
-/** Textos das campanhas do Sahur e do Sahur God (ofertas de luta das missões). Mesclado em extraStrings.ts. */
+/** Textos das campanhas do Sahur, do Sahur God e do Sahur Evil (ofertas de luta das missões). Mesclado em extraStrings.ts. */
 export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
   pt: {
     quest_sa_treino_offer: "O Gadigago quer um treino amigável na praça: vence quem aguenta mais. Aceitar?",
@@ -10,6 +10,9 @@ export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
     quest_sg_tambor_offer: "O Sahur, o seu irmão laranja, quer um treino para você aprender a ouvir uma batida. Aceitar?",
     quest_sg_evil_offer: "O Sahur Evil propõe um duelo de treino entre irmãos. Aceitar?",
     quest_sg_dragao_offer: "O Dragão Sombrio, sobrecarregado, perdeu o controle. Aceitar o duelo para segurar a luz?",
+    quest_se_troll_offer: "O Troll Face só aceita ser capanga de quem vencer a pegadinha dele num duelo. Aceitar?",
+    quest_se_irmao_offer: "O Sahur God, o seu irmão anjo, propõe um duelo de treino no Gelo. Aceitar?",
+    quest_se_tank_offer: "O Tank guarda o Trono do Vulcão e não vai sair do lugar. Aceitar o duelo final?",
   },
   en: {
     quest_sa_treino_offer: "Gadigago wants a friendly practice in the square: whoever lasts longer wins. Accept?",
@@ -19,6 +22,9 @@ export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
     quest_sg_tambor_offer: "Sahur, your orange brother, wants a practice so you can learn to hear a beat. Accept?",
     quest_sg_evil_offer: "Sahur Evil proposes a practice duel between brothers. Accept?",
     quest_sg_dragao_offer: "The Shadow Dragon, overwhelmed, lost control. Accept the duel to hold the light?",
+    quest_se_troll_offer: "Troll Face will only be a henchman for whoever beats his prank in a duel. Accept?",
+    quest_se_irmao_offer: "Sahur God, your angel brother, proposes a practice duel on the Ice. Accept?",
+    quest_se_tank_offer: "Tank guards the Volcano Throne and will not budge. Accept the final duel?",
   },
   es: {
     quest_sa_treino_offer: "Gadigago quiere un entrenamiento amistoso en la plaza: gana quien aguante más. ¿Aceptar?",
@@ -28,6 +34,9 @@ export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
     quest_sg_tambor_offer: "Sahur, tu hermano naranja, quiere un entrenamiento para que aprendas a oír un golpe. ¿Aceptar?",
     quest_sg_evil_offer: "Sahur Evil propone un duelo de entrenamiento entre hermanos. ¿Aceptar?",
     quest_sg_dragao_offer: "El Dragón Sombrío, sobrecargado, perdió el control. ¿Aceptar el duelo para sostener la luz?",
+    quest_se_troll_offer: "Troll Face solo será secuaz de quien venza su broma en un duelo. ¿Aceptar?",
+    quest_se_irmao_offer: "Sahur God, tu hermano ángel, propone un duelo de entrenamiento en el Hielo. ¿Aceptar?",
+    quest_se_tank_offer: "Tank guarda el Trono del Volcán y no se moverá. ¿Aceptar el duelo final?",
   },
   fr: {
     quest_sa_treino_offer: "Gadigago veut un entraînement amical sur la place : gagne celui qui tient le plus longtemps. Accepter ?",
@@ -37,6 +46,9 @@ export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
     quest_sg_tambor_offer: "Sahur, ton frère orange, veut un entraînement pour que tu apprennes à entendre une frappe. Accepter ?",
     quest_sg_evil_offer: "Sahur Evil propose un duel d’entraînement entre frères. Accepter ?",
     quest_sg_dragao_offer: "Le Dragon d’Ombre, submergé, a perdu le contrôle. Accepter le duel pour retenir la lumière ?",
+    quest_se_troll_offer: "Troll Face ne sera le sbire que de celui qui bat sa blague en duel. Accepter ?",
+    quest_se_irmao_offer: "Sahur God, ton frère ange, propose un duel d’entraînement sur la Glace. Accepter ?",
+    quest_se_tank_offer: "Tank garde le Trône du Volcan et ne bougera pas. Accepter le duel final ?",
   },
   ja: {
     quest_sa_treino_offer: "ガディゴゴが広場で練習試合をしたがっている。長く耐えたほうの勝ち。受ける？",
@@ -46,5 +58,8 @@ export const STRINGS_SAHUR: Record<Lang, Record<string, string>> = {
     quest_sg_tambor_offer: "オレンジの兄サフールが、拍の聞き方を学ぶための稽古を望んでいる。受ける？",
     quest_sg_evil_offer: "サフール・イービルが兄弟での練習決闘を持ちかけてきた。受ける？",
     quest_sg_dragao_offer: "影のドラゴンは重みに耐えきれず制御を失った。光を支えるために決闘を受ける？",
+    quest_se_troll_offer: "トロールフェイスは、自分のいたずらを決闘で破った者の子分にしかならない。受ける？",
+    quest_se_irmao_offer: "天使の兄サフール・ゴッドが、氷の島で練習の決闘を持ちかけてきた。受ける？",
+    quest_se_tank_offer: "タンクは火山の玉座を守り、一歩も動かない。最後の決闘を受ける？",
   },
 };
