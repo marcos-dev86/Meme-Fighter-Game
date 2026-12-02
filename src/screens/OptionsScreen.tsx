@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
+import { nextComboPreset } from '@/game/juicy/comboManager';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { Slider } from '@/game/menu/Slider';
 import { useI18n, setLang } from '@/game/i18n/i18n';
@@ -14,7 +15,7 @@ import {
   setAmbientVolume,
   setHaptics,
   setTips,
-  setLightMode, setWeatherParticles, setWaveAnimation, setNightDarkening,
+  setLightMode, setComboPreset, setWeatherParticles, setWaveAnimation, setNightDarkening,
   setShortCutscenes,
   setMusicVolume,
   setSfxVolume,
@@ -108,6 +109,11 @@ export function OptionsScreen() {
             />
           </View>
           <Text style={styles.note}>{t('opt_light_mode_note')}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{t('opt_combo_fx')}</Text>
+            <MenuButton compact label={settings.comboPreset === 0 ? t('opt_off') : t(`combo_preset_${settings.comboPreset}`)} variant={settings.comboPreset === 0 ? 'ghost' : 'primary'} onPress={() => setComboPreset(nextComboPreset(settings.comboPreset))} />
+          </View>
+          <Text style={styles.note}>{t('opt_combo_fx_note')}</Text>
           <View style={styles.row}>
             <Text style={styles.label}>{t('opt_weather_particles')}</Text>
             <MenuButton compact label={settings.weatherParticles ? t('opt_on') : t('opt_off')} variant={settings.weatherParticles ? 'primary' : 'ghost'} onPress={() => setWeatherParticles(!settings.weatherParticles)} />

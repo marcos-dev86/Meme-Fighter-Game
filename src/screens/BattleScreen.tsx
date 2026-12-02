@@ -66,6 +66,8 @@ import { SpriteEffect, type EffectName } from '@/game/battle/SpriteEffect';
 import { AuraEffect } from '@/game/battle/AuraEffect';
 import { ShieldGif } from '@/game/battle/ShieldGif';
 import { TapDashDetector } from '@/game/input/tapDash';
+import { ComboManager } from '@/game/juicy/comboManager';
+import { ComboCounter } from '@/game/juicy/ComboCounter';
 
 const ARENA_W = 1280;
 const ARENA_H = 720;
@@ -118,6 +120,8 @@ interface HitCtx {
   targetKey: string;
   /** Feedback das habilidades supremas (banner e partículas); opcional. */
   onSupreme?: (f: Fighter, ev: SupremeEvent[]) => void;
+  /** Golpe CONFIRMADO (acertou; `blocked` = o escudo segurou). Chamado uma vez por golpe: o combo conta por aqui. */
+  onConfirm?: (attacker: Fighter, defender: Fighter, hit: { x: number; y: number; dealt: number; blocked: boolean }) => void;
 }
 
 /** Dano que o último checkHit realmente causou (0 se nenhum). */
@@ -189,6 +193,7 @@ function checkHit(attacker: Fighter, defender: Fighter, ctx: HitCtx, onEffect: (
     const kind = hitKindOf({ blocked, ultimate: isUlt, crit, strong: atkType === 'strong' });
     const hx = (box.x1 + box.x2) / 2;
     const hy = (d.y1 + d.y2) / 2 - 40;
+    ctx.onConfirm?.(attacker, defender, { x: hx, y: hy, dealt, blocked });
     // Efeitos criados DEPOIS do acerto já resolvido: não atrasam golpe, comando nem animação.
     spawnImpact(ctx.fx, { x: hx, y: hy, dir: attacker.facing, kind, light: ctx.light });
     if (dealt > 0) {
@@ -316,6 +321,8 @@ export function BattleScreen() {
   const tapDash1 = useRef(new TapDashDetector<-1 | 1>()).current;
   // Partículas, números de dano e tremor (ver combatFx.ts). Avançam no loop da luta, que já pausa sozinho.
   const fxRef = useRef<FxState>(createFx());
+  /** Combo do jogador (juicy/comboManager.ts): única fonte de verdade do número, dos efeitos e do timer. */
+  const comboRef = useRef(new ComboManager(getSettings().comboPreset, getSettings().lightMode)).current;
 
   const phaseRef = useRef<Phase>('intro');
   const phaseTimerRef = useRef(INTRO_MS);
@@ -363,6 +370,20 @@ export function BattleScreen() {
       }
     }
   };
+  /** Golpe confirmado: o do jogador soma no combo; qualquer dano que o jogador leva (sem bloqueio) encerra o combo. */
+  const confirmCombo = (att: Fighter, def: Fighter, h: { x: number; y: number; dealt: number; blocked: boolean }) => {
+    if (h.blocked || h.dealt <= 0) return;
+    if (att === p1) comboRef.confirmHit({ x: h.x, y: h.y });
+    else if (def === p1) comboRef.breakCombo();
+  };
+  /** Avança o combo no loop da luta (já pausa sozinho) e toca o som quando o número muda de nível de cor. */
+  const stepCombo = (dt: number) => {
+    const st = getSettings();
+    if (comboRef.getPreset() !== st.comboPreset) comboRef.setPreset(st.comboPreset);
+    comboRef.setLight(st.lightMode);
+    comboRef.step(dt);
+    for (const ev of comboRef.drainEvents()) if (ev.kind === 'tier') playSfx('speed_up', { gain: 0.45, minGapMs: 250 });
+  };
   const [granted, setGranted] = useState<Granted | null>(null);
   // Derrota: o jogador pode reviver com Diamond Meme na hora do nocaute que perderia a luta (fase 'downed').
   const account = useAccount();
@@ -377,6 +398,7 @@ export function BattleScreen() {
 
   const startRoundIntro = () => {
     clearFx(fxRef.current); // sem números/partículas do round anterior
+    comboRef.reset();
     phaseRef.current = 'intro';
     phaseTimerRef.current = INTRO_MS;
     fightCallRef.current = false;
@@ -397,6 +419,7 @@ export function BattleScreen() {
   }
 
   const endRound = () => {
+    comboRef.breakCombo();
     phaseRef.current = 'roundEnd';
     phaseTimerRef.current = ROUND_END_MS;
     if (p1.isKO && !p2.isKO) p2.roundsWon++;
@@ -411,6 +434,7 @@ export function BattleScreen() {
   };
 
   const timeUp = () => {
+    comboRef.breakCombo();
     phaseRef.current = 'roundEnd';
     phaseTimerRef.current = ROUND_END_MS;
     if (p1.health > p2.health) p1.roundsWon++;
@@ -565,13 +589,14 @@ export function BattleScreen() {
       }
 
       const gear = getGear(); // equipped weapon/shield (see items/gear.ts)
-      const hitCtx = (targetKey: string): HitCtx => ({ fx: fxRef.current, light: getSettings().lightMode, critLabel: t('battle_crit'), targetKey, onSupreme: showSupreme });
+      const hitCtx = (targetKey: string): HitCtx => ({ fx: fxRef.current, light: getSettings().lightMode, critLabel: t('battle_crit'), targetKey, onSupreme: showSupreme, onConfirm: confirmCombo });
       checkHit(p1, p2, hitCtx('p2'), addEffect, gear.damageMult, gear.critChance);
       lastHitDealt = 0;
       checkHit(p2, p1, hitCtx('p1'), addEffect, gear.guardMult);
       if (lastHitDealt > 0) tookDamage.current = true; // o jogador tomou um golpe
 
       stepFx(fxRef.current, dt, frameScale);
+      stepCombo(dt);
 
       // A vida do jogador volta ao mundo do jeito que estiver quando a luta acabar (ou for abandonada): gravo a cada quadro.
       // Se ele caiu (KO), volta com o piso de derrota em vez de 0 (ver DEFEAT_FLOOR).
@@ -881,6 +906,8 @@ export function BattleScreen() {
             <Text style={[styles.centerText, styles.centerTextRed, { fontSize: banner.length > 34 ? 24 : 38 }]}>{banner}</Text>
           </View>
         )}
+
+        <ComboCounter v={comboRef.visual()} label={t('combo_label')} />
 
         {(() => {
           // Combo da suprema do Gadigago (Troféu da Revanche): contador discreto, só enquanto houver combo.
