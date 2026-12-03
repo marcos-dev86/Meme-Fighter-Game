@@ -22,7 +22,12 @@ import { NPC_SHEET } from '@/game/world/npcSheet';
 import { NpcSprite, hasWalkSheet } from '@/game/world/NpcSprite';
 import { getStoryCharacterId } from '@/game/state/questState';
 import { LevelUpBackdrop } from './LevelUpBackdrop';
-import { getLevelUpGround } from './levelUpScene';
+import { getLevelUpGround, getLevelUpInfo } from './levelUpScene';
+import { LevelUpJuice } from '@/game/juicy/LevelUpJuice';
+import { LU, infoFromState, type LevelUpInfo } from '@/game/juicy/levelUpSequence';
+import { getSettings } from '@/game/state/settingsState';
+import { getXpInfo } from '@/game/state/playerState';
+import { xpToNext } from '@/game/items/levels';
 import { useI18n } from '@/game/i18n/i18n';
 import { beatDuration, type CodeActor, type CodeBeat, type CodeCutscene, type CodeFade, type CodeKey, type CodePose } from './codeCutscenes';
 import { resolveCutsceneText } from './cutsceneText';
@@ -151,8 +156,19 @@ function sampleFade(f: CodeFade[], t: number): number {
   return f[n - 1].a;
 }
 
+/** Dados reais da subida de nível. Se a cena for repetida sem aviso novo, usa o estado atual do jogador (nível, pontos e XP de agora). */
+function resolveLevelUpInfo(): LevelUpInfo {
+  const real = getLevelUpInfo();
+  if (real) return real;
+  const x = getXpInfo();
+  return infoFromState(x.level, x.points, x.xp, x.need, 0, xpToNext(Math.max(1, x.level - 1)));
+}
+
 function BeatView({ beat, lang, name, onTap }: { beat: CodeBeat; lang: string; name: string; onTap: () => void }) {
   const { width, height } = useWindowDimensions();
+  const { t: tr } = useI18n();
+  const luInfo = useMemo(() => (beat.levelUp ? resolveLevelUpInfo() : null), [beat.levelUp]);
+  const light = getSettings().lightMode;
   const dur = beatDuration(beat);
   const text = resolveCutsceneText(beat.text, lang, name, CUTSCENE_TEXTS);
   const speaker = resolveCutsceneText(beat.speaker, lang, name, CUTSCENE_TEXTS);
@@ -200,10 +216,24 @@ function BeatView({ beat, lang, name, onTap }: { beat: CodeBeat; lang: string; n
     if (fx.includes('flash')) flash.value = withSequence(withTiming(0.85, { duration: 60 }), withTiming(0, { duration: 560 }));
     if (fx.includes('shake')) shake.value = withSequence(...Array.from({ length: 10 }, (_, i) => withTiming(i % 2 ? 9 : -9, { duration: 70 })), withTiming(0, { duration: 70 }));
     if (fx.includes('darken')) dark.value = withTiming(0.38, { duration: 600 });
+    // Level Up: a explosão sacode a câmera e dá um flash curto (mais fraco no modo leve); os timeouts são limpos ao sair da cena
+    const burstIds: ReturnType<typeof setTimeout>[] = [];
+    if (beat.levelUp) {
+      burstIds.push(
+        setTimeout(() => {
+          flash.value = withSequence(withTiming(light ? 0.5 : 0.9, { duration: 50 }), withTiming(0, { duration: 400 }));
+          const amp = light ? 4 : 9;
+          shake.value = withSequence(...Array.from({ length: light ? 4 : 8 }, (_, i) => withTiming(i % 2 ? amp : -amp, { duration: 55 })), withTiming(0, { duration: 55 }));
+        }, LU.BURST_AT),
+      );
+    }
     return () => {
+      burstIds.forEach(clearTimeout);
       cancelAnimation(clock);
+      cancelAnimation(shake);
+      cancelAnimation(flash);
     };
-  }, [beat, dur, clock, flash, shake, dark, fade, cut]);
+  }, [beat, dur, clock, flash, shake, dark, fade, cut, light]);
 
   const cam = beat.cam ?? { z0: 1, z1: beat.fx?.includes('zoom') ? 1.14 : 1.05 };
   const bgStyle = useAnimatedStyle(() => {
@@ -251,7 +281,11 @@ function BeatView({ beat, lang, name, onTap }: { beat: CodeBeat; lang: string; n
         <SpriteEffect key={e.id} name={e.name} x={e.x} y={e.y} size={e.size} onDone={() => setEffects((l) => l.filter((q) => q.id !== e.id))} />
       ))}
 
-      {title ? (
+      {luInfo ? (
+        <LevelUpJuice info={luInfo} light={light} labels={{ text: tr('levelup_text'), level: tr('levelup_level'), points: tr('levelup_points'), need: tr('levelup_need'), xp: tr('levelup_xp') }} />
+      ) : null}
+
+      {title && !beat.levelUp ? (
         <Animated.View pointerEvents="none" style={[styles.titleWrap, fadeStyle]}>
           <Text style={styles.title}>{title}</Text>
           {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}

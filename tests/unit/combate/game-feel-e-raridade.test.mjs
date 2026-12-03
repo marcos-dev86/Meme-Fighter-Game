@@ -382,7 +382,7 @@ describe('combatFx: números de dano', () => {
     const fx = fxm.createFx();
     fxm.spawnDamageNumber(fx, { x: 0, y: 0, damage: 12.6, kind: 'normal', targetKey: 'p2' });
     fxm.spawnDamageNumber(fx, { x: 0, y: 0, damage: 0.2, kind: 'normal', targetKey: 'p1' });
-    assert.deepEqual(fx.numbers.map((n) => n.text), ['13', '1']);
+    assert.deepEqual(fx.numbers.map((n) => n.text), ['130', '10']);
   });
 
   it('é vermelho em todos os tipos de golpe', () => {
@@ -401,7 +401,8 @@ describe('combatFx: números de dano', () => {
     assert.ok(s(15, 'block') < s(15, 'normal'));
     for (const d of [1, 10, 40, 999]) for (const k of Object.keys(fxm.KIND_STYLE)) {
       const v = s(d, k);
-      assert.ok(v >= 18 && v <= 60, `${k}/${d}: ${v}`);
+      assert.ok(v >= fxm.DAMAGE_NUMBER_MIN && v <= fxm.DAMAGE_NUMBER_MAX, `${k}/${d}: ${v}`);
+      assert.ok(v >= 30 && v <= 104, 'números de dano maiores que os antigos (18 a 60)');
     }
   });
 

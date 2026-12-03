@@ -3,12 +3,14 @@
 ## Estado
 - **Dogge:** campanha completa no jogo (`story/missionsDogge.ts`, `missionsMar.ts`, `missionsCassino.ts`, 10 escolhas em
   `storyChoices.ts`, 3 finais em `storyEnding.ts` e `screens/EndingScreen.tsx`).
-- **Outros 15 personagens:** a lore e a história de cada um estão escritas (`meme-fighter-historias.zip`: lore do mundo e um
-  arquivo por personagem com 3 atos e final), mas NENHUMA campanha foi ligada ao jogo ainda. Só a habilidade deles já funciona.
-- O restante deste documento é o modelo e o plano para implementá-las, 2 personagens por entrega.
+- **Outros 16 personagens (gadigago, orc, soldier, dogking, tank, ninja, mystic, green_dragon, ice_dragon, shadow_dragon,
+  troll_face, cara_tranquilo, sahur, sahur_god, sahur_evil, poseidon):** todas as campanhas estão ligadas ao jogo, em
+  `story/campaigns/<id>.ts` (missões, diálogos, escolha final) e `<id>Cutscenes.ts` (cenas por código), registradas em
+  `campaigns/registry.ts`. Entregues em 9 lotes; o plano abaixo é o histórico dessa entrega e o modelo para campanhas novas.
+- Limitação conhecida: falas de NPC e de missão das campanhas novas estão só em português; as cutscenes e os finais têm os 5 idiomas.
 
 ## Peças do jogo que as campanhas usam
-- **Registro de personagens** (`story/characters.ts`): `STORY_CHARACTERS` por id. Hoje só o Dogge está nele. Cada entrada tem
+- **Registro de personagens** (`story/characters.ts`): `STORY_CHARACTERS` por id. Contém o Dogge e as 16 campanhas do `campaigns/registry.ts`. Cada entrada tem
   nome, lutador, `unlockedByDefault`, `unlocks`, `spawn`, `ability` e `missions`. `story/allMissions.ts` (`MISSIONS_ALL`) junta as
   missões de todos os registrados; o estado é por personagem (`questState.ts`, `characterId` no save).
 - **Missões** (`story/missionTypes.ts`): `MissionDef` com id único, título, dica, capítulo, `requires`, recompensa (`reward.flag`

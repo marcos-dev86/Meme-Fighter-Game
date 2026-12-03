@@ -120,8 +120,10 @@ export function PauseMenu({ visible, onResume, onSave, onExit }: Props) {
 
 /** The pause button, placed/sized/coloured by the player's saved controls
  * layout ("EDITAR CONTROLES"). Renders nothing if the player removed it. */
-export function PauseButton({ onPress, inert }: { onPress: () => void; inert?: boolean }) {
-  const rect = useButtonRects().pause;
+export function PauseButton({ onPress, inert, offset }: { onPress: () => void; inert?: boolean; offset?: { dx: number; dy: number } }) {
+  const base = useButtonRects().pause;
+  // `offset` desloca o botão sem mexer no layout salvo (a luta usa para sair de cima do cronômetro).
+  const rect = offset ? { ...base, cx: base.cx + offset.dx, cy: base.cy + offset.dy } : base;
   if (rect.layout.hidden && !inert) return null;
   const color = rect.layout.color ?? '#FFD700';
   const k = rect.size / 56;

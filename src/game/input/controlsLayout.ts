@@ -147,6 +147,8 @@ export function useControlsLayout(): ControlsLayout {
 export const BASE_SIZE = 58; // diameter of one small button at scale 1
 export const JUMP_SCALE = 1.36;
 export const PAUSE_BASE = 56;
+/** Só na luta: o pause sai do centro (onde fica o cronômetro da partida) e vai para a direita dele, um pouco mais acima. */
+export const BATTLE_PAUSE_OFFSET = { dx: 76, dy: -18 };
 const DPAD_STEP = 0.86;
 const DPAD_LEFT = 24;
 const DPAD_BOTTOM = 28;

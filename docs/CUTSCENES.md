@@ -17,6 +17,10 @@ digitação.
 | `src/game/story/campaigns/index.ts` | `CODE_CUTSCENES` (por id) e `CUTSCENE_TEXTS` (todas as traduções) |
 | `src/game/story/cutscenes.ts` | registro: ids, títulos e gatilhos (missão, evento, final) |
 
+## Level Up
+A cena `subiu_de_nivel` (curta) ganhou uma sequência por cima, `LevelUpJuice` (veja `docs/EFEITOS.md`): dura `LU.TOTAL` (7,6 s), esconde o
+título simples e usa os dados reais do jogador (`levelUpScene.getLevelUpInfo`).
+
 ## Regras
 - **Apelido do jogador:** nas falas, escreva `{player}`; o player troca pelo apelido da conta (`getAccount().nick`).
   Nunca escreva o nome do personagem para falar com o jogador.

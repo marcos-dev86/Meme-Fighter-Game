@@ -30,6 +30,17 @@ export function getLevelUpGround(): GroundKind {
   return ground;
 }
 
+import type { LevelUpInfo } from '../juicy/levelUpSequence';
+
+let info: LevelUpInfo | null = null;
+/** Dados reais (nível, pontos, XP) da sequência Level Up; o mundo guarda aqui antes de enfileirar a cena. */
+export function setLevelUpInfo(i: LevelUpInfo | null) {
+  info = i;
+}
+export function getLevelUpInfo(): LevelUpInfo | null {
+  return info;
+}
+
 /** [centro da aura, meio, borda escura] de cada personagem de história. */
 export const AURA_COLORS: Record<string, [string, string, string]> = {
   dogge: ['#ffd36b', '#ff9a2e', '#3a1a05'],

@@ -1395,3 +1395,15 @@ Resumo técnico do que mudou (detalhes nos documentos citados).
 6. **Pendências:** campanhas dos 15 outros personagens (`docs/CAMPANHAS.md`), árvore de habilidades própria por personagem,
    mostrar a habilidade na interface, puzzles que usem o pulo, NPCs sólidos dentro de prédios, recuperar as ondas e criaturas das
    cenas do mar, corrigir os testes antigos.
+
+## Revisão de dezembro de 2026: efeitos de sensação e documentação
+- **Efeitos** (`src/game/juicy/`, resumo em `docs/EFEITOS.md`): combo (12 estilos), vida suave, Level Up com dados reais, vitória com estrelas pelo
+  resultado real, ultimate com carga e impacto, número de dano em escala RPG (x10, máximo 999) e pause da luta ao lado do cronômetro. Todos são
+  funções puras do tempo e só apresentação (nenhuma fórmula de dano, tempo de golpe ou balanço mudou); o MODO LEVE simplifica as partículas.
+- **Testes novos**: `combo-juicy`, `vida-suave-e-levelup`, `vitoria-juicy`, `ultimate-juicy` (em `tests/unit/combate/`). A suíte completa continua com
+  as mesmas 5 falhas antigas (`docs/TESTES.md`), sem falha nova.
+- **Documentação corrigida**: README (sem MP4, sem `tools/cutscenes`, sem `PODE_APAGAR.md`, que nunca existiu neste projeto), `docs/CAMPANHAS.md` e
+  `docs/HISTORIA.md` (as 16 campanhas estão no jogo), desbloqueio único em `rosterState` (`profileState.ts` é obsoleto e só lido para migrar contas
+  antigas), slots (3 grátis, até 20 com compras) e `docs/APK_CHECKLIST.md` (conferências manuais dos efeitos).
+- **Limitações**: nada foi medido em aparelho; falas de NPC e de missão das campanhas novas só em português; `tsc` e `check-i18n` ainda acusam os
+  problemas antigos do `ExitConfirmScreen` e de 3 textos `exit_*`.

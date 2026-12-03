@@ -9,6 +9,7 @@ import { ARMORS } from '@/game/items/armorDefs';
 import { playSfx } from '@/game/audio/audioManager';
 import { haptic } from '@/game/audio/haptics';
 import { noteLevel } from '@/game/account/accountState';
+import type { LevelUpInfo } from '@/game/juicy/levelUpSequence';
 
 /**
  * Coins/inventory need to survive navigating between screens (world ->
@@ -70,6 +71,8 @@ const state: PlayerState = {
 };
 /** Latest level reached that the world hasn't announced yet (toast "NÍVEL N!"). */
 let levelNotice: number | null = null;
+/** Dados reais do(s) nível(is) subido(s) desde o último aviso, para a sequência Level Up (efeitos). Não entra no save. */
+let levelUpInfo: LevelUpInfo | null = null;
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
@@ -164,6 +167,7 @@ export function restorePlayerState(data: {
   state.armors = Array.from(new Set((data.armors ?? []).filter((a) => ARMORS[a])));
   state.armorId = data.armorId && state.armors.includes(data.armorId) ? data.armorId : null;
   levelNotice = null;
+  levelUpInfo = null;
   noteLevel(state.level); // conquistas de nível valem para a conta, não só para este save
   notify();
 }
@@ -184,6 +188,7 @@ export function resetPlayerState() {
   state.armorId = null;
   setBagEffects(bagEffectsOf(DEFAULT_BAG));
   levelNotice = null;
+  levelUpInfo = null;
   notify();
 }
 
@@ -300,6 +305,10 @@ export function addXp(amount: number): number {
   if (amount <= 0) return 0;
   let gained = 0;
   if (state.level >= MAX_PLAYER_LEVEL) return 0;
+  const lvlBefore = state.level;
+  const pointsBefore = state.statPoints;
+  const needFrom = xpToNext(state.level);
+  const xpFracBefore = needFrom > 0 ? Math.min(1, state.xp / needFrom) : 0;
   state.xp += Math.round(amount * getBagEffects().xpMult);
   while (state.level < MAX_PLAYER_LEVEL && state.xp >= xpToNext(state.level)) {
     state.xp -= xpToNext(state.level);
@@ -311,6 +320,17 @@ export function addXp(amount: number): number {
   if (gained > 0) {
     noteLevel(state.level);
     levelNotice = state.level;
+    // Se o aviso anterior ainda não foi mostrado, a sequência parte do nível em que ele começou (nada se perde).
+    levelUpInfo = {
+      fromLevel: levelUpInfo ? levelUpInfo.fromLevel : lvlBefore,
+      toLevel: state.level,
+      pointsBefore: levelUpInfo ? levelUpInfo.pointsBefore : pointsBefore,
+      pointsAfter: state.statPoints,
+      needFrom: levelUpInfo ? levelUpInfo.needFrom : needFrom,
+      needTo: xpToNext(state.level),
+      xpBefore: levelUpInfo ? levelUpInfo.xpBefore : xpFracBefore,
+      xpAfter: state.level >= MAX_PLAYER_LEVEL ? 1 : Math.min(1, state.xp / Math.max(1, xpToNext(state.level))),
+    };
     playSfx('levelup');
     haptic('success');
   }
@@ -333,6 +353,13 @@ export function takeLevelNotice(): number | null {
   const n = levelNotice;
   levelNotice = null;
   return n;
+}
+
+/** Quem mostra a sequência de Level Up pega os dados reais aqui (uma vez; null se não houve subida nova). */
+export function takeLevelUpInfo(): LevelUpInfo | null {
+  const i = levelUpInfo;
+  levelUpInfo = null;
+  return i;
 }
 
 /** Puts an inventory item in a slot (or empties it with null). An item

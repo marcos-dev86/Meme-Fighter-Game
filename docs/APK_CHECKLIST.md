@@ -26,7 +26,7 @@ Conferido contra `app.json`, `eas.json` e `package.json` deste repositório.
 2. **Tamanho:** os assets somam ~46 MB (áudio ~31 MB, sprites ~5 MB, cenários ~1 MB); as cutscenes não têm mais vídeos (eram ~76 MB), então o APK ficou bem menor. Conferir o tamanho depois do primeiro build.
 3. **Testar num aparelho Android de verdade** (nada disso foi testado fora do navegador): cutscenes por código (movimento suave, fala, pular, skin e chapéu aparecendo, apelido nas falas, cena de subir de nível em chãos diferentes), partículas dos fundos de menu e o pulo sobre pedras e inimigos,
    áudio (música, sons e os ambientes por região, dia/noite e transições), vibração, toque duplo para dash, seleção do Versus com dois toques, tela VS,
-   desempenho da luta e do mundo em aparelho fraco (com as opções gráficas), pausa e retomada, salvar/carregar os 3 slots.
+   desempenho da luta e do mundo em aparelho fraco (com as opções gráficas), pausa e retomada, salvar/carregar os slots (3 grátis e os comprados), os efeitos de sensação (combo, vida suave, Level Up, vitória com confete e fogos, ultimate com flash e tremor; veja `docs/EFEITOS.md`) com e sem MODO LEVE, o botão de pause ao lado do cronômetro em telas estreitas e a vibração dos golpes fortes.
 4. **Script `lint`:** `package.json` tem `"lint": "expo lint"`, mas não há ESLint nas dependências. Rode `npx expo lint` uma vez (ele oferece instalar)
    ou remova o script.
 5. **Versão e ícones:** confira `version`, o ícone (`assets/images/icon.png`) e a tela de abertura (`splash-icon.png`) antes de publicar.

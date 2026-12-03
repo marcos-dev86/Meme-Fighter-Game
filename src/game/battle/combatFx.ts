@@ -62,7 +62,7 @@ export const MAX_PARTICLES = 56;
 export const MAX_PARTICLES_LIGHT = 28;
 export const MAX_NUMBERS = 8;
 /** Quanto o número de dano sobe até sumir (px da arena). */
-export const NUMBER_RISE_PX = 56;
+export const NUMBER_RISE_PX = 72;
 export const SHAKE_MS = 140;
 
 export interface KindStyle {
@@ -91,7 +91,7 @@ export const KIND_STYLE: Record<HitKind, KindStyle> = {
   normal: { sparks: 6, sparkSpeed: 3, sparkColor: '255,225,90', flashColor: '255,255,255', flashSize: 52, flashMs: 90, shake: 0, react: 0.7, numScale: 1, numColor: '#ff4545', numLife: 900 },
   strong: { sparks: 10, sparkSpeed: 4.2, sparkColor: '255,170,60', flashColor: '255,236,170', flashSize: 84, flashMs: 110, shake: 3, react: 1.1, numScale: 1.2, numColor: '#ff3030', numLife: 950 },
   crit: { sparks: 14, sparkSpeed: 5.2, sparkColor: '255,70,70', flashColor: '255,214,70', flashSize: 118, flashMs: 130, shake: 5, react: 1.4, numScale: 1.45, numColor: '#ff1f1f', numLife: 1150 },
-  ult: { sparks: 16, sparkSpeed: 5.8, sparkColor: '255,140,30', flashColor: '255,190,90', flashSize: 150, flashMs: 150, shake: 7, react: 1.6, numScale: 1.35, numColor: '#ff2a2a', numLife: 1100 },
+  ult: { sparks: 26, sparkSpeed: 7.2, sparkColor: '255,140,30', flashColor: '255,190,90', flashSize: 230, flashMs: 190, shake: 10, react: 2.2, numScale: 1.6, numColor: '#ff2a2a', numLife: 1300 },
   block: { sparks: 5, sparkSpeed: 2.6, sparkColor: '90,205,255', flashColor: '150,225,255', flashSize: 60, flashMs: 90, shake: 0, react: 0.4, numScale: 0.8, numColor: '#c94c4c', numLife: 800 },
 };
 
@@ -168,10 +168,25 @@ export function spawnBurst(fx: FxState, o: { x: number; y: number; count: number
   }
 }
 
+/**
+ * Número de dano na ESCALA DE RPG: cada ponto de vida tirado de verdade aparece como 10 (um golpe de 13 de vida mostra 130),
+ * limitado a 999. É só apresentação: a vida e as fórmulas continuam as mesmas, e quanto mais forte o golpe (mais força, crítico,
+ * ultimate) maior o número.
+ */
+export const DAMAGE_DISPLAY_SCALE = 10;
+export const DAMAGE_DISPLAY_MAX = 999;
+export function displayDamage(realDamage: number): number {
+  return Math.min(DAMAGE_DISPLAY_MAX, Math.max(1, Math.round(realDamage)) * DAMAGE_DISPLAY_SCALE);
+}
+
+/** Limites do texto do número de dano (px). Antes 18 a 60; os números ficaram cerca de 60% maiores para ler melhor em celular. */
+export const DAMAGE_NUMBER_MIN = 30;
+export const DAMAGE_NUMBER_MAX = 104;
+
 /** Tamanho do texto do número de dano: cresce com o dano e com a intensidade do golpe. */
 export function damageNumberSize(damage: number, kind: HitKind): number {
-  const base = 20 + Math.min(damage, 40) * 0.7;
-  return clamp(base * KIND_STYLE[kind].numScale, 18, 60);
+  const base = 34 + Math.min(damage, 40) * 1.1;
+  return clamp(base * KIND_STYLE[kind].numScale, DAMAGE_NUMBER_MIN, DAMAGE_NUMBER_MAX);
 }
 
 /**
@@ -191,7 +206,7 @@ export function spawnDamageNumber(fx: FxState, o: { x: number; y: number; damage
     id: fx.nextId++,
     x: o.x + dx,
     y: o.y + dy,
-    text: String(Math.max(1, Math.round(o.damage))),
+    text: String(displayDamage(o.damage)),
     size: damageNumberSize(o.damage, o.kind),
     color: s.numColor,
     life: s.numLife,

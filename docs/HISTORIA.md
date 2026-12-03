@@ -55,7 +55,7 @@ Sete da Sorte (777 no caça-níquel), A Luz do Breno, O Respeito do Sigma, O Due
 ## Os outros personagens (modo história de cada um)
 O mundo é o mesmo, mas cada um dos 16 lutadores jogáveis deve ter a sua história: três atos e um final com escolha, num mundo
 próprio por save e por personagem. Referência: `meme-fighter-historias.zip` (lore do mundo e um arquivo por personagem) e
-`docs/CAMPANHAS.md` (como implementar). Estado: só o Dogge está no jogo; as outras campanhas serão entregues 2 por vez.
+`docs/CAMPANHAS.md` (como implementar). Estado: o Dogge e mais 16 campanhas estão no jogo (`story/campaigns/`). Desbloquear personagens é um sistema só (`rosterState`): liberar na história, comprar com diamantes; vale no Versus e na história.
 
 Mudanças de narrativa que valem para todos:
 - O NPC `rival` da praça é o Gadigago na campanha do Dogge e do Orc, e o **Dogge** na campanha do Gadigago.

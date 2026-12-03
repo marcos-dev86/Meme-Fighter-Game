@@ -68,7 +68,7 @@ import { CasinoInterior } from '@/game/world/CasinoInterior';
 import { PauseButton, PauseMenu } from '@/game/menu/PauseMenu';
 import { isWorldFrozen, setGamePaused } from '@/game/state/pauseState';
 import { setWorldPosition } from '@/game/state/worldPosition';
-import { groundFromTile, setLevelUpGround } from '@/game/story/levelUpScene';
+import { groundFromTile, setLevelUpGround, setLevelUpInfo } from '@/game/story/levelUpScene';
 import { createFighter, Fighter } from '@/game/battle/Fighter';
 import { FAINT_HP, getStoryHp, setStoryHp } from '@/game/state/healthState';
 import { applyArmorRegen } from '@/game/items/armor';
@@ -106,7 +106,7 @@ import { getSession } from '@/game/state/session';
 import { MissionHud } from '@/game/world/MissionHud';
 import { router, useIsFocused } from 'expo-router';
 import { CURRENCY_ABBR, ITEMS, itemName, applyItemEffect, needsTarget, itemEffectName } from '@/game/items/itemDefs';
-import { addCoins, addItem, bagRoomFor, consumeEquippedItem, getEquippedItems, isCollected, markCollected, usePlayerState, getUpgradeLevels, addXp, takeLevelNotice } from '@/game/state/playerState';
+import { addCoins, addItem, bagRoomFor, consumeEquippedItem, getEquippedItems, isCollected, markCollected, usePlayerState, getUpgradeLevels, addXp, takeLevelNotice, takeLevelUpInfo } from '@/game/state/playerState';
 import { applyUpgrades, upgradeSpeedMult } from '@/game/items/upgrades';
 import { useI18n } from '@/game/i18n/i18n';
 import type { Direction, PlayerState } from '@/types/game';
@@ -446,6 +446,7 @@ export function WorldScreen() {
         missionToastQueue.current.unshift(`NÍVEL ${lvl}! +1 ponto de status`);
         // chão da cena de nível: o tipo de bloco onde o jogador está (ou o fundo do mar, se estiver mergulhado)
         setLevelUpGround(groundFromTile(getWorldTile(Math.floor(positionRef.current.x), Math.floor(positionRef.current.y)), diveStartRef.current !== null));
+        setLevelUpInfo(takeLevelUpInfo()); // dados reais para a sequência Level Up (efeitos)
         queueShortEvent('level:up'); // toca quando o mundo estiver livre (não durante batalha)
       }
       const next = missionToastQueue.current.shift();
