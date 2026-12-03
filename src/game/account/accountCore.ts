@@ -94,6 +94,18 @@ export function bump(a: Account, stat: string, n = 1): Account {
 export function setMax(a: Account, stat: string, v: number): Account {
   return (a.stats[stat] ?? 0) >= v ? a : { ...a, stats: { ...a.stats, [stat]: v } };
 }
+/** Aplica uma lista de contadores de uma vez ('add' soma, 'max' guarda o maior). */
+export function applyStatUpdates(a: Account, ups: { key: string; value: number; mode: 'add' | 'max' }[]): Account {
+  return ups.reduce((acc, u) => (u.mode === 'max' ? setMax(acc, u.key, u.value) : bump(acc, u.key, u.value)), a);
+}
+
+/** Sequência de vitórias seguidas (luta de história, chefe, torre ou VERSUS contra a CPU): ganhou soma, perdeu zera. */
+export function winStreak(a: Account, won: boolean): Account {
+  if (!won) return a.stats.win_streak ? { ...a, stats: { ...a.stats, win_streak: 0 } } : a;
+  const cur = (a.stats.win_streak ?? 0) + 1;
+  return setMax({ ...a, stats: { ...a.stats, win_streak: cur } }, 'win_streak_best', cur);
+}
+
 export function addToSet(a: Account, set: SetName, id: string): Account {
   const cur = getSet(a, set);
   if (cur.includes(id)) return a;

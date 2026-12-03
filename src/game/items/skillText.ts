@@ -283,23 +283,23 @@ const NAMES: Record<string, Five> = {
   se_f2: ["Rei Sozinho", "Lonely King", "Rey Solitario", "Roi Solitaire", "孤独の王"],
   se_f3: ["Irmão do Meio", "Middle Brother", "Hermano del Medio", "Frère du Milieu", "真ん中の兄弟"],
   se_f4: ["Coroa de Brasa", "Crown of Embers", "Corona de Brasa", "Couronne de Braise", "燠火の王冠"],
-  // REI POSEIDON (a maré do rei)
+  // KUROSHIO (o ninja das marés)
   po_a1: ["Maré Enchendo", "Rising Tide", "Marea Subiendo", "Marée Montante", "満ちる潮"],
   po_a2: ["Escudo de Espuma", "Foam Shield", "Escudo de Espuma", "Bouclier d’Écume", "泡の盾"],
   po_a3: ["Maré Cheia", "Full Tide", "Marea Llena", "Marée Pleine", "満潮"],
-  po_b1: ["Golpe de Tridente", "Trident Strike", "Golpe de Tridente", "Coup de Trident", "三叉槍の一撃"],
+  po_b1: ["Golpe de Kunai", "Kunai Strike", "Golpe de Kunai", "Coup de Kunai", "苦無の一撃"],
   po_b2: ["Mira Abissal", "Abyssal Aim", "Puntería Abisal", "Visée Abyssale", "深淵の狙い"],
   po_b3: ["Fúria das Ondas", "Fury of the Waves", "Furia de las Olas", "Fureur des Vagues", "波の怒り"],
   po_c1: ["Coração de Coral", "Coral Heart", "Corazón de Coral", "Cœur de Corail", "珊瑚の心"],
-  po_c2: ["Escamas Reais", "Royal Scales", "Escamas Reales", "Écailles Royales", "王家の鱗"],
+  po_c2: ["Armadura de Escamas", "Scale Armor", "Armadura de Escamas", "Armure d’Écailles", "鱗の鎧"],
   po_c3: ["Pele de Abismo", "Abyss Skin", "Piel de Abismo", "Peau d’Abysse", "深海の肌"],
   po_d1: ["Nado Veloz", "Swift Swim", "Nado Veloz", "Nage Rapide", "速い泳ぎ"],
   po_d2: ["Correnteza", "Current", "Corriente", "Courant", "海流"],
   po_d3: ["Cura da Maré", "Tide Healing", "Sanación de la Marea", "Soin de la Marée", "潮の癒やし"],
-  po_f1: ["Coroa de Pérolas", "Pearl Crown", "Corona de Perlas", "Couronne de Perles", "真珠の冠"],
-  po_f2: ["Trono do Abismo", "Abyss Throne", "Trono del Abismo", "Trône de l’Abysse", "深淵の玉座"],
-  po_f3: ["Rei das Correntes", "King of Currents", "Rey de las Corrientes", "Roi des Courants", "海流の王"],
-  po_f4: ["Tsunami Real", "Royal Tsunami", "Tsunami Real", "Tsunami Royal", "王家の大津波"],
+  po_f1: ["Bandana de Pérolas", "Pearl Headband", "Bandana de Perlas", "Bandeau de Perles", "真珠の鉢巻"],
+  po_f2: ["Toca do Abismo", "Abyss Den", "Guarida del Abismo", "Repaire de l’Abysse", "深淵の隠れ家"],
+  po_f3: ["Mestre das Correntes", "Master of Currents", "Maestro de las Corrientes", "Maître des Courants", "海流の師"],
+  po_f4: ["Corrente Negra", "Black Current", "Corriente Negra", "Courant Noir", "黒潮の奔流"],
 };
 
 const BRANCHES: Record<string, Five[]> = {
@@ -433,7 +433,7 @@ const BRANCHES: Record<string, Five[]> = {
   ],
   poseidon: [
     ["MARÉ", "TIDE", "MAREA", "MARÉE", "潮"],
-    ["TRIDENTE", "TRIDENT", "TRIDENTE", "TRIDENT", "三叉槍"],
+    ["KUNAI", "KUNAI", "KUNAI", "KUNAI", "苦無"],
     ["ABISSAL", "ABYSSAL", "ABISAL", "ABYSSAL", "深淵"],
     ["CORRENTEZA", "CURRENT", "CORRIENTE", "COURANT", "海流"],
     ["", "", "", "", ""],

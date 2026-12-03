@@ -7,6 +7,7 @@ import { nextComboPreset } from '@/game/juicy/comboManager';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { Slider } from '@/game/menu/Slider';
 import { useI18n, setLang } from '@/game/i18n/i18n';
+import { noteStat } from '@/game/account/accountState';
 import { LANGUAGE_NAMES, type Lang } from '@/game/i18n/translations';
 import {
   AUTOSAVE_INTERVALS,
@@ -177,7 +178,7 @@ export function OptionsScreen() {
         <View style={styles.col}>
           <View style={styles.langGrid}>
             {LANGS.map((l) => (
-              <Pressable key={l} onPress={() => setLang(l)} style={[styles.chip, lang === l && styles.chipActive]}>
+              <Pressable key={l} onPress={() => { if (l !== lang) noteStat('lang_changes'); setLang(l); }} style={[styles.chip, lang === l && styles.chipActive]}>
                 <Text style={[styles.chipText, lang === l && styles.chipTextActive]}>{LANGUAGE_NAMES[l]}</Text>
               </Pressable>
             ))}

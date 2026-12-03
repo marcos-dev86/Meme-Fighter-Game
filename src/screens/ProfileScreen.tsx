@@ -177,20 +177,21 @@ function AchievementsTab({ lang }: { lang: string }) {
         contentContainerStyle={{ paddingBottom: 70, gap: 6 }}
         renderItem={({ item: a }) => {
           const got = acc.achievements[a.id] !== undefined;
-          const prog = got ? null : condProgress(acc, a.cond);
+          const prog = got || a.secret ? null : condProgress(acc, a.cond);
           const color = RARITY_COLOR[a.rarity];
           const soon = a.needsStory && !STORY_CHARACTERS[a.needsStory];
+          const hidden = !!a.secret && !got; // secreta ainda não conseguida: nada de título, descrição, ícone ou progresso
           return (
             <View style={[styles.achRow, got && { borderColor: color }]} testID={`ach-${a.id}`}>
               <View style={[styles.achIcon, { borderColor: color, backgroundColor: got ? color + '55' : '#2a2a2a' }]}>
-                <AchievementIcon id={a.id} size={32} dim={!got} />
+                {hidden ? <Text style={styles.secretMark}>?</Text> : <AchievementIcon id={a.id} size={32} dim={!got} />}
                 {!got && <Text style={styles.lock}>🔒</Text>}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.achTitle, !got && { color: '#bbb' }]} numberOfLines={1}>
-                  {achTitle(a, lang)}
+                  {hidden ? t('ach_secret_title') : achTitle(a, lang)}
                 </Text>
-                <Text style={styles.achDesc}>{achDesc(a, lang)}</Text>
+                <Text style={styles.achDesc}>{hidden ? t('ach_secret_hint') : achDesc(a, lang)}</Text>
                 {soon && !got && <Text style={styles.soon}>{t('ach_story_soon')}</Text>}
                 {prog && (
                   <View style={styles.progRow}>
@@ -365,6 +366,7 @@ const styles = StyleSheet.create({
   achRow: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 10, borderWidth: 2, borderColor: 'transparent', padding: 8 },
   achIcon: { width: 46, height: 46, borderRadius: 10, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   lock: { position: 'absolute', right: -4, bottom: -4, fontSize: 12 },
+  secretMark: { color: '#bbb', fontSize: 22, fontWeight: '900' },
   achTitle: { color: '#fff', fontWeight: '900', fontSize: 14 },
   achDesc: { color: '#d8cba4', fontSize: 11, fontWeight: '600' },
   soon: { color: '#ff9f5a', fontSize: 10, fontWeight: '700', marginTop: 2 },

@@ -24,7 +24,7 @@ const STORY = CS.CUTSCENES.filter((c) => !c.short);
 const SHORT = CS.CUTSCENES.filter((c) => c.short);
 
 describe('registro das cutscenes', () => {
-  it('tem 151 itens: 135 de história (13 + 8 do mar + 3 finais do Dogge + 111 das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Dragão Verde, Dragão de Gelo, Dragão Sombrio, Troll Face, Cara Tranquilo, Sahur, Sahur God, Sahur Evil e Rei Poseidon) + 16 curtas por ação, ids únicos', () => {
+  it('tem 151 itens: 135 de história (13 + 8 do mar + 3 finais do Dogge + 111 das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Dragão Verde, Dragão de Gelo, Dragão Sombrio, Troll Face, Cara Tranquilo, Sahur, Sahur God, Sahur Evil e Kuroshio) + 16 curtas por ação, ids únicos', () => {
     assert.equal(CS.CUTSCENES.length, 151);
     assert.equal(STORY.length, 135);
     assert.equal(SHORT.length, 16);

@@ -1,6 +1,6 @@
 /**
- * Lote 9 das campanhas: Rei Poseidon ("O Rei das Profundezas"), com Maior Fôlego debaixo d'Água (Exploração, dentro do sistema de
- * mergulho), Maré Contrária (Versus), a suprema Tsunami Real, a árvore própria, as missões secretas ligadas às paredes do mar,
+ * Lote 9 das campanhas: Kuroshio (id poseidon, "O Ninja das Marés"), com Maior Fôlego debaixo d'Água (Exploração, dentro do sistema de
+ * mergulho), Maré Contrária (Versus), a suprema Corrente Negra, a árvore própria, as missões secretas ligadas às paredes do mar,
  * ícones, cutscenes e textos. Os testes genéricos de estrutura rodam em campanhas-gadigago-e-orc.test.mjs.
  *   node tests/unit/historia/campanhas-poseidon.test.mjs
  */
@@ -51,7 +51,7 @@ const walkable = (x, y) => {
 const fighter = (k) => createFighter(k, 1);
 const camp = REG.CAMPAIGNS.poseidon;
 
-describe('Rei Poseidon: O Rei das Profundezas', () => {
+describe('Kuroshio: O Ninja das Marés', () => {
   it('tem 15 missões principais (a 15ª é a final), 4 secretas, 1 escolha e 3 finais', () => {
     assert.equal(camp.missions.filter((m) => !m.secret && !m.branch).length, 15);
     assert.equal(camp.missions.filter((m) => m.final).length, 1);
@@ -104,7 +104,7 @@ describe('Rei Poseidon: O Rei das Profundezas', () => {
   });
 });
 
-describe('secretas do Poseidon: as paredes secretas do mar', () => {
+describe('secretas do Kuroshio: as paredes secretas do mar', () => {
   it('cada parede revela a missão secreta certa, sem apagar a do mar', () => {
     assert.deepEqual(SITES.POSEIDON_SECRET_OF_WALL, { h_cabine: 'po_sec_cabine', h_ruinas: 'po_sec_ruinas', h_atlantis: 'po_sec_coracao', h_abismo: 'po_sec_abismo' });
     Q.resetQuestState('poseidon');
@@ -126,7 +126,7 @@ describe('secretas do Poseidon: as paredes secretas do mar', () => {
 });
 
 describe('Maior Fôlego debaixo d’Água (Exploração) e Maré Contrária (Versus)', () => {
-  it('Poseidon tem uma habilidade de cada categoria, em ids diferentes', () => {
+  it('Kuroshio tem uma habilidade de cada categoria, em ids diferentes', () => {
     const m = A.mainAbilities('poseidon');
     assert.equal(m.exploration.id, 'maior_folego');
     assert.equal(m.versus.id, 'mare_contraria');
@@ -134,7 +134,7 @@ describe('Maior Fôlego debaixo d’Água (Exploração) e Maré Contrária (Ver
     assert.equal(A.abilityKind(m.exploration), 'exploration');
     assert.notEqual(A.abilityIcon(m.versus), A.abilityIcon(m.exploration));
   });
-  it('Maior Fôlego: +26 s de ar, 30% menos gasto, 50% mais recuperação, só com o Poseidon', () => {
+  it('Maior Fôlego: +26 s de ar, 30% menos gasto, 50% mais recuperação, só com o Kuroshio', () => {
     assert.deepEqual({ ...A.DEEP_BREATH }, { capacitySec: 26, drainMult: 0.7, regenMult: 1.5 });
     A.setAbilityCharacter('dogge');
     assert.equal(A.diveBreathAbilityMods(), undefined);
@@ -184,8 +184,8 @@ describe('Maior Fôlego debaixo d’Água (Exploração) e Maré Contrária (Ver
   });
 });
 
-describe('árvore e suprema Tsunami Real', () => {
-  it('árvore própria: 47 pontos, 16 habilidades, nomes nos 5 idiomas e a Tsunami Real no último nó', () => {
+describe('árvore e suprema Corrente Negra', () => {
+  it('árvore própria: 47 pontos, 16 habilidades, nomes nos 5 idiomas e a Corrente Negra no último nó', () => {
     const t = SKI.SKILL_TREES.poseidon;
     assert.equal(t.skills.length, 16);
     assert.equal(t.skills.reduce((a, s) => a + s.cost, 0), 47);
@@ -194,7 +194,7 @@ describe('árvore e suprema Tsunami Real', () => {
     assert.notEqual(SKT.branchName('poseidon', 0), SKT.branchName('dogge', 0));
     for (const s of t.skills) { const n = SKT.skillName(s); assert.ok(n && n !== s.id, `nome de ${s.id}`); }
   });
-  it('catálogo: Tsunami Real é exclusiva do Poseidon, com ícone, textos e uso nos 5 idiomas', () => {
+  it('catálogo: a suprema Corrente Negra (tsunami_real) é exclusiva do Kuroshio, com ícone, textos e uso nos 5 idiomas', () => {
     const s = SUP.SUPREMES.tsunami_real;
     assert.equal(s.characterId, 'poseidon');
     assert.ok(ICON_SOURCES[s.icon]);
@@ -203,7 +203,7 @@ describe('árvore e suprema Tsunami Real', () => {
       for (const t of s[f]) { assert.ok(t.length > 2); assert.doesNotMatch(t, DASH); }
     }
   });
-  it('só o Poseidon recebe a suprema pela árvore dele', () => {
+  it('só o Kuroshio recebe a suprema pela árvore dele', () => {
     const f = fighter('poseidon');
     SKI.applySkills(f, 'poseidon', SKI.SKILL_TREES.poseidon.skills.map((x) => x.id));
     assert.equal(f.supremeId, 'tsunami_real');
@@ -259,7 +259,7 @@ describe('painel, textos, ícones e cutscenes do lote 9', () => {
     }
     assert.match(INFO.characterSummary('poseidon')[0], /Leviatã/);
   });
-  it('Poseidon tem 9 cutscenes (6 de história e 3 finais), uma por final e todas com texto nos 5 idiomas', () => {
+  it('Kuroshio tem 9 cutscenes (6 de história e 3 finais), uma por final e todas com texto nos 5 idiomas', () => {
     const po = CS.CUTSCENES.filter((c) => c.id.startsWith('po_'));
     assert.equal(po.length, 9);
     assert.equal(po.filter((c) => c.final).length, 3);

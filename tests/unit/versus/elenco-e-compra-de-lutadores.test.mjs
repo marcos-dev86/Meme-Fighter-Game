@@ -151,7 +151,7 @@ describe('sem o rótulo "TEM"', () => {
   });
 });
 
-describe('Rei Poseidon (personagem subaquático): liberado pelo Sea Beast, comprado com diamantes', () => {
+describe('Kuroshio (ninja dos mares, personagem subaquático): liberado pelo Sea Beast, comprado com diamantes', () => {
   it('é do elenco, com sprites reais, busto de perfil e preço pelos atributos', () => {
     assert.ok(R.ROSTER.some((r) => r.key === 'poseidon' && r.unlock.kind === 'boss' && r.unlock.bossId === 'boss_sea_beast'));
     const Sprites = require('../../../src/game/battle/sprites.ts');
@@ -179,7 +179,7 @@ describe('Rei Poseidon (personagem subaquático): liberado pelo Sea Beast, compr
   });
   it('a dica de como liberá-lo cita o Sea Beast', () => {
     const t = (k) => ({ roster_hint_boss: 'Derrote {name} na história.', roster_hint_tower: 'x', roster_hint_pay: 'Compre.' }[k]);
-    assert.match(T.rosterTipText(T.rosterTipId('poseidon'), t), /Rei Poseidon: Derrote Sea Beast/);
+    assert.match(T.rosterTipText(T.rosterTipId('poseidon'), t), /Kuroshio: Derrote Sea Beast/);
   });
   it('o Sea Beast em si NÃO é jogável (só chefe)', () => {
     assert.ok(!R.ROSTER.some((r) => r.key === 'sea_beast'));

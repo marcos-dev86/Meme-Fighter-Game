@@ -4,7 +4,7 @@
 - **Dogge:** campanha completa no jogo (`story/missionsDogge.ts`, `missionsMar.ts`, `missionsCassino.ts`, 10 escolhas em
   `storyChoices.ts`, 3 finais em `storyEnding.ts` e `screens/EndingScreen.tsx`).
 - **Outros 16 personagens (gadigago, orc, soldier, dogking, tank, ninja, mystic, green_dragon, ice_dragon, shadow_dragon,
-  troll_face, cara_tranquilo, sahur, sahur_god, sahur_evil, poseidon):** todas as campanhas estão ligadas ao jogo, em
+  troll_face, cara_tranquilo, sahur, sahur_god, sahur_evil, poseidon, que é o KUROSHIO, o Ninja das Marés):** todas as campanhas estão ligadas ao jogo, em
   `story/campaigns/<id>.ts` (missões, diálogos, escolha final) e `<id>Cutscenes.ts` (cenas por código), registradas em
   `campaigns/registry.ts`. Entregues em 9 lotes; o plano abaixo é o histórico dessa entrega e o modelo para campanhas novas.
 - Limitação conhecida: falas de NPC e de missão das campanhas novas estão só em português; as cutscenes e os finais têm os 5 idiomas.

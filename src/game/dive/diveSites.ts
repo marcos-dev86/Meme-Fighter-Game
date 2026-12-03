@@ -237,7 +237,7 @@ export const SECRET_MISSION_OF_WALL: Record<string, string> = {
   h_abismo: 'sec_mar_abismo',
 };
 
-/** Parede secreta -> missão secreta da campanha do Rei Poseidon (revela "???" na lista dele, além da missão secreta do mar). */
+/** Parede secreta -> missão secreta da campanha do Kuroshio (revela "???" na lista dele, além da missão secreta do mar). */
 export const POSEIDON_SECRET_OF_WALL: Record<string, string> = {
   h_cabine: 'po_sec_cabine',
   h_ruinas: 'po_sec_ruinas',

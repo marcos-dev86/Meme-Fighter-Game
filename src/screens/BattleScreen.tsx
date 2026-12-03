@@ -36,7 +36,8 @@ import { armorBreathOf } from '@/game/items/armorDefs';
 import { FIGHTER_NAME } from '@/game/state/rosterState';
 import { clearDamageCause, describeDeath, lastDamageCause, noteDamage } from '@/game/account/deathCause';
 import { REVIVE_COST, currentDeathFee, payDeathFee, payRevive } from '@/game/account/deathRules';
-import { noteFightLost, noteFightWon, noteVersusCpuWin, useAccount } from '@/game/account/accountState';
+import { noteFightLost, noteFightResult, noteFightWon, noteStat, noteVersusCpuWin, useAccount } from '@/game/account/accountState';
+import { FightTally, fightStatUpdates } from '@/game/account/fightTally';
 import { requestRespawn } from '@/game/state/checkpointState';
 import { getStoryHp, setStoryHp, storyHpAfterFight, usesStoryHp } from '@/game/state/healthState';
 import { applyArmorRegen } from '@/game/items/armor';
@@ -347,9 +348,13 @@ export function BattleScreen() {
   const [phase, setPhase] = useState<Phase>('intro');
   const [paused, setPaused] = useState(false);
   const tookDamage = useRef(false);
+  /** Placar da luta para as conquistas (account/fightTally.ts): só LÊ o que a luta resolveu. */
+  const tallyRef = useRef(new FightTally());
+  const statsDoneRef = useRef(false);
   // Pausa de verdade: silencia efeitos/ambientes e congela animações; a batalha congela o mundo por baixo.
   useEffect(() => {
     setGamePaused(paused);
+    if (paused) noteStat('pauses'); // conquista secreta "Preciso de um Tempo"
   }, [paused]);
   useEffect(() => {
     setBattleOpen(true);
@@ -386,6 +391,7 @@ export function BattleScreen() {
   /** Confirmação de golpe: alimenta o combo e, se foi um ultimate que acertou de verdade, dispara o impacto juicy. */
   const confirmHit = (att: Fighter, def: Fighter, h: { x: number; y: number; dealt: number; blocked: boolean }) => {
     confirmCombo(att, def, h);
+    tallyRef.current.hit({ byPlayer: att === p1, dealt: h.dealt, blocked: h.blocked, attack: att.currentAttack?.type });
     if (att.currentAttack?.type === 'ultimate' && !h.blocked && h.dealt > 0) {
       ultRef.impact(h.x, h.y);
       const light = getSettings().lightMode;
@@ -478,12 +484,14 @@ export function BattleScreen() {
     comboRef.breakCombo();
     phaseRef.current = 'roundEnd';
     phaseTimerRef.current = ROUND_END_MS;
+    const wonBefore = p1.roundsWon;
     if (p1.isKO && !p2.isKO) p2.roundsWon++;
     else if (p2.isKO && !p1.isKO) p1.roundsWon++;
     else if (roundNumberRef.current >= 5) {
       if (Math.random() < 0.5) p1.roundsWon++;
       else p2.roundsWon++;
     }
+    tallyRef.current.roundEnded({ playerWon: p1.roundsWon > wonBefore, byTime: false });
     setPhase('roundEnd');
     setRoundEndReason('ko');
     setWins({ p1: p1.roundsWon, p2: p2.roundsWon });
@@ -493,12 +501,14 @@ export function BattleScreen() {
     comboRef.breakCombo();
     phaseRef.current = 'roundEnd';
     phaseTimerRef.current = ROUND_END_MS;
+    const wonBefore = p1.roundsWon;
     if (p1.health > p2.health) p1.roundsWon++;
     else if (p2.health > p1.health) p2.roundsWon++;
     else if (roundNumberRef.current >= 5) {
       if (Math.random() < 0.5) p1.roundsWon++;
       else p2.roundsWon++;
     }
+    tallyRef.current.roundEnded({ playerWon: p1.roundsWon > wonBefore, byTime: true });
     setPhase('roundEnd');
     setRoundEndReason('time');
     setWins({ p1: p1.roundsWon, p2: p2.roundsWon });
@@ -525,6 +535,7 @@ export function BattleScreen() {
     }
 
     if (phaseRef.current === 'fight') {
+      tallyRef.current.tick(dt);
       roundTimerRef.current -= dt;
       if (roundTimerRef.current <= 0) {
         roundTimerRef.current = 0;
@@ -703,6 +714,12 @@ export function BattleScreen() {
           if (p1.roundsWon <= p2.roundsWon && chargesFee && !feeRef.current) {
             feeRef.current = true;
             setFeePaid(payDeathFee()); // taxa de derrota em Meme Coins (o saldo pode ficar negativo)
+          }
+          // Conquistas de combate: contadores do placar desta partida (história, chefe, torre ou VERSUS contra a CPU; nunca treino).
+          if (!statsDoneRef.current && !params.training && (setup.kind !== 'free' || p2IsCpu)) {
+            statsDoneRef.current = true;
+            const won = p1.roundsWon > p2.roundsWon;
+            noteFightResult(fightStatUpdates(tallyRef.current, { won, hpPct: Math.max(0, p1.health / p1.maxHealth), kind: setup.kind, difficulty, hour: new Date().getHours() }), won);
           }
           if (p1.roundsWon <= p2.roundsWon && setup.kind !== 'free') noteFightLost();
           if (setup.kind === 'free' && p2IsCpu && p1.roundsWon > p2.roundsWon && !versusCountedRef.current) {
@@ -889,6 +906,9 @@ export function BattleScreen() {
   };
 
   const startRematch = () => {
+    tallyRef.current = new FightTally();
+    statsDoneRef.current = false;
+    noteStat('rematches');
     feeRef.current = false;
     setFeePaid(null);
     p1.roundsWon = 0;

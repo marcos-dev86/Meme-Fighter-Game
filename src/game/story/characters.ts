@@ -218,7 +218,7 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
   },
   poseidon: {
     id: 'poseidon',
-    name: 'Rei Poseidon',
+    name: 'Kuroshio',
     fighter: 'poseidon',
     missions: POSEIDON_CAMPAIGN.missions,
     ability: { id: 'maior_folego', name: 'Maior Fôlego debaixo d’Água', description: 'Versus: Maré Contrária, bloquear devolve energia. Exploração: Maior Fôlego, o ar do mergulho dura muito mais.' },

@@ -335,7 +335,7 @@ export const POKER_ULT_TAKEN_MULT = 0.7;
 export const HALO_BLOCK_HEAL = 0.03;
 export const PARTY_COIN_MULT = 1.4;
 export const TIDE_BLOCK_ENERGY = 10;
-/** Maior Fôlego debaixo d'Água (Rei Poseidon): ar extra, gasto menor e recuperação maior no mergulho. */
+/** Maior Fôlego debaixo d'Água (Kuroshio): ar extra, gasto menor e recuperação maior no mergulho. */
 export const DEEP_BREATH = { capacitySec: 26, drainMult: 0.7, regenMult: 1.5 } as const;
 
 function applyCombatEffect(f: Fighter, id: string): void {

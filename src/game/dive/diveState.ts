@@ -230,7 +230,7 @@ export function noteCrossing(crossingId?: string) {
 /** Efeitos de fôlego de agora: armadura equipada + elixir ativo. */
 export function currentBreathMods(): BreathMods {
   const buff = data.buff && data.buff.msLeft > 0 ? { drainMult: data.buff.drainMult } : undefined;
-  // Maior Fôlego (Rei Poseidon) soma com a armadura e com o elixir: capacidade soma, os multiplicadores se multiplicam.
+  // Maior Fôlego (Kuroshio) soma com a armadura e com o elixir: capacidade soma, os multiplicadores se multiplicam.
   return combineMods(combineMods(armorBreathOf(getEquippedArmorId()), buff), diveBreathAbilityMods()) ?? NO_BREATH_MODS;
 }
 /** O tempo do elixir só passa dentro do mergulho. */

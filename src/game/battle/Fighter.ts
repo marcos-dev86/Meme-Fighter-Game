@@ -205,7 +205,7 @@ export class Fighter {
   ultTakenMult = 1;
   /** Halo Radiante (Sahur God): fração da vida máxima curada a cada golpe BLOQUEADO com o escudo (0 = nunca). */
   blockHealPct = 0;
-  /** Energia devolvida a cada golpe bloqueado (Maré Contrária, Rei Poseidon). */
+  /** Energia devolvida a cada golpe bloqueado (Maré Contrária, Kuroshio). */
   blockEnergy = 0;
   /** Quanto mais forte é a queimadura que ESTE lutador causa (1 = normal). */
   burnDotMult = 1;
@@ -800,8 +800,8 @@ export function createFighter(characterKey: CharacterKey, idleAspect: number): F
     return f;
   }
   if (characterKey === 'poseidon') {
-    // REI POSEIDON: o personagem subaquático do pacote do mar, jogável no Versus (libera ao vencer o Sea Beast, compra com diamantes).
-    const f = new Fighter('Rei Poseidon', 'poseidon');
+    // KUROSHIO (id poseidon): o ninja dos mares, personagem subaquático do pacote do mar, jogável no Versus (libera ao vencer o Sea Beast, compra com diamantes).
+    const f = new Fighter('Kuroshio', 'poseidon');
     f.drawWidth = 160; f.speed = 4.6; f.dashSpeed = 18; f.strongDamage = 21; f.flashDamage = 12; f.ultimateDamage = 38;
     f.maxHealth = 150; f.health = 150; f.idleAspect = idleAspect; f.ultEffectWidth = f.drawWidth * 1.5;
     f.hasPhases = true; f.statusDurationMult = 0.5; f.immune = ['freeze'];

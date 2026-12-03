@@ -1407,3 +1407,20 @@ Resumo técnico do que mudou (detalhes nos documentos citados).
   antigas), slots (3 grátis, até 20 com compras) e `docs/APK_CHECKLIST.md` (conferências manuais dos efeitos).
 - **Limitações**: nada foi medido em aparelho; falas de NPC e de missão das campanhas novas só em português; `tsc` e `check-i18n` ainda acusam os
   problemas antigos do `ExitConfirmScreen` e de 3 textos `exit_*`.
+
+## Revisão de dezembro de 2026, Parte 5: Kuroshio e conquistas de combate
+- **Rei Poseidon virou KUROSHIO, o Ninja das Marés** ("kuroshio" é a corrente negra do Japão; o personagem é visualmente um ninja). O id interno
+  continua `poseidon` (saves, sprites, testes). Mudaram os nomes em elenco, avatar, Fighter, Dogge, habilidades (Golpe de Kunai, Armadura de
+  Escamas, Bandana de Pérolas, Toca do Abismo, Mestre das Correntes, suprema **Corrente Negra**, id `tsunami_real`) e a campanha inteira
+  (`campaigns/poseidon.ts` e `poseidonCutscenes.ts`): sem rei, coroa, tridente nem súditos; agora é um clã da Maré Negra, kunai, sombra e maré.
+  Os finais viraram O MAR DE TODOS, O MAR SELADO e O MESTRE DAS MARÉS. Estrutura (ids, flags, ordem das missões) intacta.
+- **42 conquistas novas** (136 no total, cada uma com ícone próprio em `tools/ach/icons_f.py`): combo (5/10/20/30/50), vitória perfeita, sequência de vitórias,
+  250/500 vitórias, golpes acertados, defesas, ultimates, virada, no limite, relâmpago, varrida, golpe final de ultimate, vitória no tempo, derrotas, VERSUS,
+  missões, diamantes e a história do Kuroshio. **11 são secretas** (`secret: true`, ids `sec_*`): título, descrição, ícone e progresso só aparecem depois
+  de conseguidas (a lista mostra "???").
+- **Placar da luta** (`account/fightTally.ts`, puro): a tela de batalha só avisa golpes e fim de round; no fim da partida
+  `fightStatUpdates` devolve os contadores e `noteFightResult` grava tudo numa atualização só (inclui a sequência de vitórias). Conta história, chefe, torre e
+  VERSUS contra a CPU; **nunca treino nem VERSUS entre pessoas**. Não altera dano, vida nem balanceamento.
+- Textos das conquistas novas em pt/en/es/fr/ja (`account/achievementTexts.ts`); as 94 antigas continuam em pt/en (caem para o inglês).
+- **Teste novo**: `tests/unit/conta/conquistas-combate-e-secretas.test.mjs` (18).
+- **Limitações**: nada medido em aparelho; "sem dano" ignora dano de status (queimadura, veneno); contagem de pausas e de trocas de idioma conta cada toque.

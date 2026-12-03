@@ -21,12 +21,12 @@ OUT = os.path.join(ROOT, 'assets', 'achievements')
 S = 16
 
 from ach.kit import ICONS, OUTLINE, render  # noqa: E402
-from ach import icons_a, icons_b, icons_c, icons_d, icons_e  # noqa: E402,F401  (registram os desenhos)
+from ach import icons_a, icons_b, icons_c, icons_d, icons_e, icons_f  # noqa: E402,F401  (registram os desenhos)
 
 
 def ids_from_defs():
     src = open(os.path.join(ROOT, 'src/game/account/achievementDefs.ts'), encoding='utf-8').read()
-    ids = re.findall(r"^\s*A\('([a-z0-9_]+)'", src, re.M)
+    ids = re.findall(r"^\s*[AS]\('([a-z0-9_]+)'", src, re.M)
     gen = re.search(r"STORY_CLEAR_ROSTER", src)
     return ids
 

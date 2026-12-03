@@ -8,6 +8,7 @@
  */
 import type { Rarity } from '@/game/items/rarity';
 import { COSMETICS } from '@/game/cosmetics/cosmeticDefs';
+import { ACH_EXTRA } from './achievementTexts';
 
 export type SetName = 'bosses' | 'islands' | 'clears' | 'fighters' | 'cosmetics' | 'avatars' | 'backgrounds' | 'frames';
 
@@ -25,11 +26,16 @@ export interface AchievementDef {
   cond: Cond;
   /** personagem da história exigido (a conquista só pode ser obtida quando ele for jogável na história) */
   needsStory?: string;
+  /** Conquista SECRETA: título, descrição e ícone ficam escondidos ("???") até ela ser conseguida. */
+  secret?: boolean;
 }
 
 const A = (id: string, rarity: Rarity, tp: string, dp: string, te: string, de: string, cond: Cond, needsStory?: string): AchievementDef => ({
   id, rarity, title: { pt: tp, en: te }, desc: { pt: dp, en: de }, cond, needsStory,
 });
+
+/** Conquista SECRETA: igual à A(), mas só se revela depois de conseguida (ver ProfileScreen). */
+const S = (id: string, rarity: Rarity, tp: string, dp: string, te: string, de: string, cond: Cond): AchievementDef => ({ ...A(id, rarity, tp, dp, te, de, cond), secret: true });
 
 /** lutadores do elenco que terão história própria (ids de lutador == ids de personagem da história) */
 export const STORY_CLEAR_ROSTER = [
@@ -145,13 +151,58 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   A('sea_deep', 'rare', 'PRESSÃO NÃO É COM EU', 'Passe 120 segundos na zona profunda.', 'PRESSURE? NOT ME', 'Spend 120 seconds in the deep zone.', { stat: 'dive_deep_sec', gte: 120 }),
   A('sea_whale', 'epic', 'PERGUNTA EXISTENCIAL', 'Converse com a Baleia Filósofa.', 'EXISTENTIAL QUESTION', 'Talk to the Philosopher Whale.', { stat: 'dive_help_whale', gte: 1 }),
   A('sea_secret_items', 'epic', 'COLECIONADOR SECRETO', 'Ache 3 itens Secret no fundo do mar.', 'SECRET COLLECTOR', 'Find 3 Secret items underwater.', { stat: 'dive_secret_items', gte: 3 }),
+  // ───── Parte 5: combate (combo, perfeita, sequência, defesa, ultimate), missões, e as SECRETAS (ver achievementTexts.ts para es/fr/ja) ─────
+  A('combo_5', 'common', 'COMBINHA', 'Acerte 5 golpes seguidos sem levar dano.', 'WARM-UP COMBO', 'Land 5 hits in a row without taking damage.', { stat: 'best_combo', gte: 5 }),
+  A('combo_10', 'uncommon', 'MÃO PESADA', 'Faça um combo de 10 golpes.', 'HEAVY HANDS', 'Land a 10 hit combo.', { stat: 'best_combo', gte: 10 }),
+  A('combo_20', 'rare', 'NÃO PARA MAIS', 'Faça um combo de 20 golpes.', 'UNSTOPPABLE', 'Land a 20 hit combo.', { stat: 'best_combo', gte: 20 }),
+  A('combo_30', 'epic', 'LIQUIDIFICADOR', 'Faça um combo de 30 golpes.', 'BLENDER', 'Land a 30 hit combo.', { stat: 'best_combo', gte: 30 }),
+  A('combo_50', 'legendary', 'COMBO INFINITO', 'Faça um combo de 50 golpes.', 'INFINITE COMBO', 'Land a 50 hit combo.', { stat: 'best_combo', gte: 50 }),
+  A('perfect_1', 'rare', 'VITÓRIA PERFEITA', 'Vença uma luta sem levar nenhum dano.', 'PERFECT VICTORY', 'Win a fight without taking any damage.', { stat: 'perfect_wins', gte: 1 }),
+  A('perfect_10', 'epic', 'INTOCÁVEL', 'Faça 10 vitórias perfeitas.', 'UNTOUCHABLE', 'Get 10 perfect victories.', { stat: 'perfect_wins', gte: 10 }),
+  A('streak_5', 'uncommon', 'EM CHAMAS', 'Vença 5 lutas seguidas.', 'ON FIRE', 'Win 5 fights in a row.', { stat: 'win_streak_best', gte: 5 }),
+  A('streak_10', 'rare', 'RODOU SEM FREIO', 'Vença 10 lutas seguidas.', 'RAMPAGE', 'Win 10 fights in a row.', { stat: 'win_streak_best', gte: 10 }),
+  A('streak_25', 'epic', 'SEQUÊNCIA LENDÁRIA', 'Vença 25 lutas seguidas.', 'LEGENDARY STREAK', 'Win 25 fights in a row.', { stat: 'win_streak_best', gte: 25 }),
+  A('wins_250', 'epic', 'MÁQUINA DE VENCER', 'Vença 250 lutas.', 'WINNING MACHINE', 'Win 250 fights.', { stat: 'fights_won', gte: 250 }),
+  A('wins_500', 'legendary', 'LENDA DO RINGUE', 'Vença 500 lutas.', 'RING LEGEND', 'Win 500 fights.', { stat: 'fights_won', gte: 500 }),
+  A('hits_500', 'uncommon', 'SOCA, SOCA, SOCA', 'Acerte 500 golpes no total.', 'PUNCH PUNCH PUNCH', 'Land 500 hits in total.', { stat: 'hits_landed', gte: 500 }),
+  A('hits_5000', 'epic', 'CHUVA DE GOLPES', 'Acerte 5000 golpes no total.', 'HAIL OF BLOWS', 'Land 5000 hits in total.', { stat: 'hits_landed', gte: 5000 }),
+  A('blocks_100', 'uncommon', 'PAREDÃO', 'Bloqueie 100 golpes com o escudo.', 'THE WALL', 'Block 100 hits with the shield.', { stat: 'blocks_total', gte: 100 }),
+  A('ults_10', 'uncommon', 'SUPER IMPACTO', 'Acerte 10 ultimates.', 'SUPER IMPACT', 'Land 10 ultimates.', { stat: 'ults_landed', gte: 10 }),
+  A('ults_50', 'rare', 'FIM DO SHOW', 'Acerte 50 ultimates.', 'SHOW’S OVER', 'Land 50 ultimates.', { stat: 'ults_landed', gte: 50 }),
+  A('comeback', 'rare', 'VIRADA ÉPICA', 'Vença uma luta depois de perder o primeiro round.', 'EPIC COMEBACK', 'Win a fight after losing the first round.', { stat: 'comeback_wins', gte: 1 }),
+  A('clutch', 'epic', 'NO LIMITE', 'Vença uma luta terminando com 10% de vida ou menos.', 'ON THE EDGE', 'Win a fight ending with 10% health or less.', { stat: 'clutch_wins', gte: 1 }),
+  A('quick', 'uncommon', 'RELÂMPAGO', 'Vença uma luta em menos de 40 segundos.', 'LIGHTNING', 'Win a fight in under 40 seconds.', { stat: 'quick_wins', gte: 1 }),
+  A('sweep', 'common', 'VARRIDA', 'Vença uma luta sem perder nenhum round.', 'CLEAN SWEEP', 'Win a fight without losing a round.', { stat: 'sweep_wins', gte: 1 }),
+  A('finisher_ult', 'rare', 'GOLPE DE MESTRE', 'Termine uma luta com um ultimate.', 'MASTER STROKE', 'Finish a fight with an ultimate.', { stat: 'ult_finishers', gte: 1 }),
+  A('timeout_win', 'uncommon', 'NA BASE DO TEMPO', 'Vença um round no tempo, sem nocaute.', 'BEATING THE CLOCK', 'Win a round on time, without a knockout.', { stat: 'rounds_won_by_time', gte: 1 }),
+  A('lose_10', 'common', 'TREINO É TREINO', 'Perca 10 lutas da história, de chefe ou da torre.', 'PRACTICE IS PRACTICE', 'Lose 10 story, boss or tower fights.', { stat: 'fights_lost', gte: 10 }),
+  A('lose_50', 'uncommon', 'ELE NÃO DESISTE', 'Perca 50 lutas e continue tentando.', 'HE NEVER QUITS', 'Lose 50 fights and keep trying.', { stat: 'fights_lost', gte: 50 }),
+  A('versus_100', 'epic', 'REI DO FLIPERAMA', 'Vença 100 lutas do VERSUS contra a CPU.', 'ARCADE KING', 'Win 100 VERSUS fights against the CPU.', { stat: 'versus_wins', gte: 100 }),
+  A('missions_10', 'common', 'FAZ-TUDO', 'Conclua 10 missões.', 'ERRAND RUNNER', 'Complete 10 missions.', { stat: 'missions_done', gte: 10 }),
+  A('missions_50', 'uncommon', 'HERÓI DE ALUGUEL', 'Conclua 50 missões.', 'HERO FOR HIRE', 'Complete 50 missions.', { stat: 'missions_done', gte: 50 }),
+  A('missions_150', 'rare', 'CIDADÃO HONORÁRIO', 'Conclua 150 missões.', 'HONORARY CITIZEN', 'Complete 150 missions.', { stat: 'missions_done', gte: 150 }),
+  A('diamonds_1000', 'epic', 'RICO DE VERDADE', 'Ganhe 1000 Diamond Memes no total.', 'PROPERLY RICH', 'Earn 1000 Diamond Memes in total.', { stat: 'diamonds_earned', gte: 1000 }),
+  A('story_poseidon', 'epic', 'NINJA DAS MARÉS', 'Zere o modo história com o Kuroshio.', 'NINJA OF THE TIDES', 'Finish the story mode with Kuroshio.', { has: 'poseidon', in: 'clears' }),
+  S('sec_night', 'rare', 'CORUJA DA MADRUGADA', 'Lute entre meia-noite e as 5 da manhã.', 'NIGHT OWL', 'Fight between midnight and 5 AM.', { stat: 'night_fights', gte: 1 }),
+  S('sec_pause', 'uncommon', 'PRECISO DE UM TEMPO', 'Pause o jogo 25 vezes durante lutas.', 'I NEED A MINUTE', 'Pause the game 25 times during fights.', { stat: 'pauses', gte: 25 }),
+  S('sec_1hp', 'legendary', 'UM FIO DE VIDA', 'Vença uma luta com 2% de vida ou menos.', 'BY A THREAD', 'Win a fight with 2% health or less.', { stat: 'clutch_1pct', gte: 1 }),
+  S('sec_flawless3', 'legendary', 'CAÇADOR SEM ARRANHÃO', 'Derrote 3 chefes sem levar dano.', 'SCRATCHLESS HUNTER', 'Defeat 3 bosses without taking damage.', { stat: 'flawless_bosses', gte: 3 }),
+  S('sec_wall', 'epic', 'MURO DE PEDRA', 'Bloqueie 20 golpes em uma única luta.', 'STONE WALL', 'Block 20 hits in a single fight.', { stat: 'max_blocks_fight', gte: 20 }),
+  S('sec_triple_ult', 'epic', 'TRIPLO SUPER', 'Acerte 3 ultimates em uma única luta.', 'TRIPLE SUPER', 'Land 3 ultimates in a single fight.', { stat: 'max_ults_fight', gte: 3 }),
+  S('sec_glory', 'legendary', 'GLÓRIA ABSOLUTA', 'Termine uma luta com um ultimate sem ter levado nenhum dano.', 'ABSOLUTE GLORY', 'Finish a fight with an ultimate without taking any damage.', { stat: 'perfect_ult_finishers', gte: 1 }),
+  S('sec_hardcore_perfect', 'legendary', 'NEM O HARDCORE TE ALCANÇA', 'Vença o VERSUS no Hardcore sem levar dano.', 'HARDCORE CAN’T TOUCH YOU', 'Win VERSUS on Hardcore without taking damage.', { stat: 'hardcore_perfect_wins', gte: 1 }),
+  S('sec_rematch', 'uncommon', 'MAIS UMA!', 'Peça revanche 5 vezes.', 'ONE MORE!', 'Ask for a rematch 5 times.', { stat: 'rematches', gte: 5 }),
+  S('sec_polyglot', 'uncommon', 'POLIGLOTA', 'Troque o idioma do jogo 4 vezes.', 'POLYGLOT', 'Change the game language 4 times.', { stat: 'lang_changes', gte: 4 }),
+  S('sec_seabeast_flawless', 'legendary', 'A SOMBRA NÃO TOCA O NINJA', 'Derrote o Sea Beast sem levar dano.', 'THE SHADOW CAN’T TOUCH THE NINJA', 'Defeat the Sea Beast without taking damage.', { stat: 'flawless_boss_sea_beast', gte: 1 }),
 ];
 
 export const ACH_BY_ID: Record<string, AchievementDef> = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
 
 export function achTitle(a: AchievementDef, lang: string): string {
-  return lang === 'pt' ? a.title.pt : a.title.en;
+  if (lang === 'pt') return a.title.pt;
+  return ACH_EXTRA[a.id]?.[lang]?.[0] ?? a.title.en;
 }
 export function achDesc(a: AchievementDef, lang: string): string {
-  return lang === 'pt' ? a.desc.pt : a.desc.en;
+  if (lang === 'pt') return a.desc.pt;
+  return ACH_EXTRA[a.id]?.[lang]?.[1] ?? a.desc.en;
 }

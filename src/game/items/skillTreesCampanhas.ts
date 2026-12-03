@@ -582,7 +582,7 @@ export const SAHUR_EVIL_TREE = buildCustomTree({
   supreme: { icon: 'ab_sup_coroa', id: 'coroa_de_brasa' },
 });
 
-/** REI POSEIDON, a maré do rei: A Maré (energia e escudo) · B Tridente (golpes fortes e crítico) · C Abissal (vida e defesa) · D Correnteza (passo e cura). */
+/** KUROSHIO, o ninja das marés: A Maré (energia e escudo) · B Kunai (golpes fortes e crítico) · C Abissal (vida e defesa) · D Correnteza (passo e cura). */
 export const POSEIDON_TREE = buildCustomTree({
   character: 'poseidon',
   prefix: 'po',

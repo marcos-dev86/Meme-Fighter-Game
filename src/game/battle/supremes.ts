@@ -127,7 +127,7 @@ export const COROA_ENERGY = 20;
 export const TORCIDA_MAX = 4;
 export const TORCIDA_HEAL_PCT = 0.08;
 export const TORCIDA_ENERGY = 20;
-/** Tsunami Real (Rei Poseidon): a maré sobe sozinha, uma onda a cada 7 s (máx 3, a luta toda). Com 3 ondas, o próximo golpe que acerta solta o TSUNAMI: tira mais 10% da vida do oponente, o atordoa por 1,5 s e reinicia a maré. Bloquear não derruba a maré. */
+/** Corrente Negra (Kuroshio, id tsunami_real): a maré sobe sozinha, uma onda a cada 7 s (máx 3, a luta toda). Com 3 ondas, o próximo golpe que acerta solta o TSUNAMI: tira mais 10% da vida do oponente, o atordoa por 1,5 s e reinicia a maré. Bloquear não derruba a maré. */
 export const TSUNAMI_MAX = 3;
 export const TSUNAMI_WAVE_MS = 7000;
 export const TSUNAMI_DRAIN_PCT = 0.1;
@@ -347,13 +347,13 @@ SUPREMES.tsunami_real = {
   id: 'tsunami_real',
   characterId: 'poseidon',
   icon: 'ab_sup_tsunami',
-  name: ["Tsunami Real", "Royal Tsunami", "Tsunami Real", "Tsunami Royal", "王家の大津波"],
+  name: ["Corrente Negra", "Black Current", "Corriente Negra", "Courant Noir", "黒潮の奔流"],
   desc: [
-    "A maré do Rei Poseidon sobe sozinha: uma onda a cada 7 s, até 3 ondas, durante toda a luta. Com 3 ondas, o próximo golpe que acerta solta o Tsunami: tira mais 10% da vida do oponente, o atordoa por 1,5 s e a maré recomeça do zero. Quem luta contra o rei do mar precisa lembrar que a maré sempre volta.",
-    "King Poseidon’s tide rises by itself: one wave every 7 s, up to 3 waves, for the whole fight. With 3 waves, the next hit that lands unleashes the Tsunami: it takes another 10% of the opponent’s health, stuns them for 1.5 s and the tide starts over. Whoever fights the sea king must remember the tide always returns.",
-    "La marea del Rey Poseidón sube sola: una ola cada 7 s, hasta 3 olas, durante toda la pelea. Con 3 olas, el siguiente golpe que acierta desata el Tsunami: quita otro 10% de la vida del rival, lo aturde 1,5 s y la marea empieza de cero. Quien pelea contra el rey del mar debe recordar que la marea siempre vuelve.",
-    "La marée du Roi Poséidon monte toute seule : une vague toutes les 7 s, jusqu’à 3 vagues, pendant tout le combat. Avec 3 vagues, le coup suivant qui touche déchaîne le Tsunami : l’adversaire perd encore 10% de sa vie, il est étourdi 1,5 s et la marée repart de zéro. Qui affronte le roi des mers doit se rappeler que la marée revient toujours.",
-    "ポセイドン王の潮は自然に満ちる。7秒ごとに波が1つ、最大3つまで、戦闘中ずっと。波が3つになると、次に命中する攻撃が大津波を放つ。相手の体力をさらに10%削り、1.5秒気絶させ、潮は最初からやり直しになる。海の王と戦う者は、潮は必ず戻ると覚えておくがいい。",
+    "A maré do Kuroshio sobe sozinha: uma onda a cada 7 s, até 3 ondas, durante toda a luta. Com 3 ondas, o próximo golpe que acerta solta o Tsunami: tira mais 10% da vida do oponente, o atordoa por 1,5 s e a maré recomeça do zero. Quem luta contra o ninja dos mares precisa lembrar que a maré sempre volta, e que ela não faz barulho.",
+    "Kuroshio’s tide rises by itself: one wave every 7 s, up to 3 waves, for the whole fight. With 3 waves, the next hit that lands unleashes the Tsunami: it takes another 10% of the opponent’s health, stuns them for 1.5 s and the tide starts over. Whoever fights the ninja of the seas must remember the tide always returns, and it makes no sound.",
+    "La marea de Kuroshio sube sola: una ola cada 7 s, hasta 3 olas, durante toda la pelea. Con 3 olas, el siguiente golpe que acierta desata el Tsunami: quita otro 10% de la vida del rival, lo aturde 1,5 s y la marea empieza de cero. Quien pelea contra el ninja de los mares debe recordar que la marea siempre vuelve, y no hace ruido.",
+    "La marée de Kuroshio monte toute seule : une vague toutes les 7 s, jusqu’à 3 vagues, pendant tout le combat. Avec 3 vagues, le coup suivant qui touche déchaîne le Tsunami : l’adversaire perd encore 10% de sa vie, il est étourdi 1,5 s et la marée repart de zéro. Qui affronte le ninja des mers doit se rappeler que la marée revient toujours, sans un bruit.",
+    "クロシオの潮は自然に満ちる。7秒ごとに波が1つ、最大3つまで、戦闘中ずっと。波が3つになると、次に命中する攻撃が大津波を放つ。相手の体力をさらに10%削り、1.5秒気絶させ、潮は最初からやり直しになる。海の忍と戦う者は、潮は必ず戻り、音もなく満ちると覚えておくがいい。",
   ],
   usage: ["Automática, em toda luta (a maré sobe com o tempo; basta acertar o golpe com 3 ondas).", "Automatic, in every fight (the tide rises with time; just land a hit with 3 waves).", "Automática, en toda pelea (la marea sube con el tiempo; basta acertar un golpe con 3 olas).", "Automatique, à chaque combat (la marée monte avec le temps ; il suffit de toucher avec 3 vagues).", "自動発動、毎戦（潮は時間で満ちる。波が3つのときに命中させるだけ）。"],
 };

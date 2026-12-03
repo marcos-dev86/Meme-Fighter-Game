@@ -45,7 +45,7 @@ export const ROSTER: RosterEntry[] = [
 /** Nomes (em português, como no resto dos nomes de personagens) para avisos de desbloqueio. */
 export const FIGHTER_NAME: Record<string, string> = {
   dogge: 'Dogge', gadigago: 'Gadigago', orc: 'Orc', soldier: 'Soldado', dogking: 'Rei dos Cães', tank: 'Tanque',
-  poseidon: 'Rei Poseidon', ninja: 'Ninja', mystic: 'Místico', green_dragon: 'Dragão da Floresta', ice_dragon: 'Dragão do Gelo', shadow_dragon: 'Dragão Sombrio',
+  poseidon: 'Kuroshio', ninja: 'Ninja', mystic: 'Místico', green_dragon: 'Dragão da Floresta', ice_dragon: 'Dragão do Gelo', shadow_dragon: 'Dragão Sombrio',
   troll_face: 'Troll Face', cara_tranquilo: 'Cara Tranquilo', sahur: 'Sahur', sahur_god: 'Sahur God', sahur_evil: 'Sahur Evil',
 };
 

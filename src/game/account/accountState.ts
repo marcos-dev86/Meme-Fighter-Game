@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { migrateLegacyIds } from '@/game/state/legacyIds';
 import {
-  addToSet, bump, buyAvatar as coreBuyAvatar, buyBackground as coreBuyBg, buyFrame as coreBuyFrame, cleanNick, emptyAccount, evaluateAchievements,
+  addToSet, applyStatUpdates, winStreak, bump, buyAvatar as coreBuyAvatar, buyBackground as coreBuyBg, buyFrame as coreBuyFrame, cleanNick, emptyAccount, evaluateAchievements,
   grantDiamonds as coreGrantDiamonds, grantVersusWin, sanitizeAccount, setAvatar as coreSetAvatar, setBackground as coreSetBg, setFavorite as coreSetFavorite,
   setFrame as coreSetFrame, setMax, spendDiamonds as coreSpendDiamonds, towerFloorDiamonds, buyCoinPack as coreBuyCoinPack, buySlot as coreBuySlot, type Account, type BuyResult, type SlotBuyResult,
 } from './accountCore';
@@ -211,7 +211,7 @@ export function noteBossDefeated(bossId: string, first: boolean, flawless: boole
   const gain = first ? DIAMOND_RATES.bossFirst : 0;
   update((a) => {
     let n = addToSet(a, 'bosses', bossId);
-    if (flawless) n = bump(n, 'flawless_bosses');
+    if (flawless) n = bump(bump(n, 'flawless_bosses'), `flawless_${bossId}`);
     return coreGrantDiamonds(bump(n, 'fights_won'), gain);
   });
   return gain;
@@ -245,6 +245,14 @@ export function noteLevel(level: number) {
  */
 export function noteStat(key: string, value = 1, mode: 'add' | 'max' = 'add') {
   update((a) => (mode === 'max' ? setMax(a, key, value) : bump(a, key, value)));
+}
+
+/**
+ * Fim de uma partida (história, chefe, torre ou VERSUS contra a CPU; nunca treino): grava os contadores do placar da luta
+ * (fightTally.ts) e a sequência de vitórias numa única atualização, então as conquistas são avaliadas uma vez só.
+ */
+export function noteFightResult(updates: { key: string; value: number; mode: 'add' | 'max' }[], won: boolean) {
+  update((a) => winStreak(applyStatUpdates(a, updates), won));
 }
 
 export function noteDeath(inDebt: boolean, causeKey?: string) {
