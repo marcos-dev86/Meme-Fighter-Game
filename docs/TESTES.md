@@ -31,6 +31,9 @@ Os e2e precisam de `npx expo export --platform web --output-dir dist` e Playwrig
 `unit/combate/`: `combo-juicy`, `vida-suave-e-levelup` (vida suave, Level Up, número de dano e pause), `vitoria-juicy` e `ultimate-juicy`
 (veja `docs/EFEITOS.md`). Testam as funções puras do tempo e conferem no código-fonte que as camadas só desenham.
 
+`unit/combate/fight-juice` (Parte 6: hit-stop, câmera, letreiro, quase KO, palavras de combo, sombra, poeira, poses e paletas, mais a ligação na
+tela de batalha) e `unit/hud/contador-de-diamantes` (onde o contador aparece e onde não).
+
 ## Falhas conhecidas (anteriores à revisão de novembro de 2026)
 `unit/combate/revanche` (2), `unit/conta/conta-perfil-e-conquistas` (1), `unit/historia/sahur-vulcao-e-sprites-novos` (1),
 `unit/historia/vida-persistente-armaduras-e-npcs` (1) e `assets/sprites-legados.test.py` (procura `LEGACY_ASPECTS`, que não

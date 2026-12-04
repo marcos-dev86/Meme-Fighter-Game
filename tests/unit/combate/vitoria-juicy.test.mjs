@@ -163,7 +163,7 @@ describe('integração na luta', () => {
   });
   it('o relógio só anda no fim da partida e fora da pausa (o loop já sai antes se pausado)', () => {
     assert.match(b, /else if \(phaseRef\.current === 'matchEnd' && victoryOn\.current\)/);
-    assert.match(b, /useGameLoop\(\(dt\) => \{\s*if \(paused\) return;/);
+    assert.match(b, /useGameLoop\(\(realDt\) => \{\s*if \(paused\) return;/);
   });
   it('os efeitos só desenham: nenhum acesso a vida, dano, XP ou moedas', () => {
     assert.doesNotMatch(fx, /\.health|takeHit|addXp|addCoins|setPhase/);
@@ -178,7 +178,7 @@ describe('integração na luta', () => {
     assert.ok(iBack > 0 && iBack < iP1 && iP1 < iFront);
     assert.ok(iOverlay < iHeader, 'banner e estrelas ficam por cima da tela final');
     assert.match(b, /victory=\{champion === p2 \? vFlip : null\}/);
-    assert.match(b, /transform: \[\{ translateY: victory \? victory\.lift : 0 \}, \{ rotate:/);
+    assert.match(b, /transform: \[\{ translateY: \(victory \? victory\.lift : 0\) \+ charge\.lift \}, \{ rotate:/);
   });
   it('a tela final (título, recompensas, botões) continua lá e clicável depois da sequência', () => {
     assert.match(b, /pointerEvents=\{vt >= 0 && vInfo < 0.5 \? 'none' : 'auto'\}/);

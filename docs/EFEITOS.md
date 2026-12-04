@@ -39,6 +39,24 @@ Carga durante os 300 ms de startup que já existem (cenário escurece, energia c
 verdade (não bloqueado, com dano): flash branco, 2 ondas de choque, zoom, tremor forte, "ULTIMATE!", faíscas extras, número maior e
 dois baques de som e vibração.
 
+## Juice da luta (Parte 6)
+Tudo é apresentação, calculado por funções puras do tempo em `src/game/juicy/fightJuice.ts` e desenhado por `FightJuiceFx.tsx`.
+A única coisa que toca a simulação é a **escala de tempo do quadro** (`TimeScaler`): o loop recebe `realDt`, calcula `dt = realDt * escala`
+e, com escala 0 (hit-stop), só redesenha. Fórmulas de dano, vida e energia não mudam.
+- **Hit-stop** em golpe forte (curto), crítico e ultimate (mais longo); golpe comum e bloqueio não congelam. Teto de 140 ms acumulados.
+- **Câmera lenta** no nocaute: mais longa e mais lenta se for o round final da partida. O fim do round conta em tempo real.
+- **Câmera dinâmica**: leve aproximação no ponto do golpe forte/crítico/ultimate e aproximação no derrubado no nocaute.
+- **Poeira** no pouso e na arrancada, **faíscas** no bloqueio, **sombra** sob cada lutador (encolhe e esmaece no pulo).
+- **Letreiro**: "ROUND n", "ROUND FINAL" (vermelho, quando os dois estão a um round de vencer) e "LUTE!" que estoura com clarão.
+- **Quase KO** (vida do jogador até 20%): borda vermelha pulsando, barra de vida tremendo e vibração leve em batida de coração.
+- **Palavras de combo** nos marcos 5, 10, 20, 30 e 50 (BOM! a LENDÁRIO!) em 5 línguas, lendo o contador de combo que a tela já mostra.
+- **Ultimate pronto**: barra de energia pulsa e brilha, com som e vibração uma vez ao encher.
+- **Ultimate por personagem**: paleta própria (brilho, núcleo, anéis, texto, explosão) para os 18 e **pose de carga** própria
+  (agacha, sobe, expande ou treme) durante os 300 ms de startup que já existem.
+- **MODO LEVE** reduz tudo pela metade e simplifica partículas. A opção separada de reduzir tremor e clarão chega na Parte 8 (`reduce`).
+- **Contador de diamantes fixo** (`src/game/hud/`): cápsula azul no canto superior direito de todas as telas, menos luta, tutorial, mapa da
+  história (que mantém o contador de sempre, intocado), cinemáticas, final e editor de controles.
+
 ## Número de dano
 Cada ponto de vida tirado de verdade aparece como 10 (um golpe de 13 mostra 130), no máximo 999 (`displayDamage`). O tamanho do texto
 cresce com o dano e o tipo de golpe (30 a 104 px). Quanto mais força, crítico ou ultimate, maior o número.

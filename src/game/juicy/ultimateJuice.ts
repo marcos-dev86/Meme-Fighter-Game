@@ -1,4 +1,5 @@
 import { clamp01, easeOutCubic, easeOutQuint, lerp } from './ease';
+import { ULT_DEFAULT, type UltPalette } from './ultPalettes';
 
 /**
  * ULTIMATE JUICY: carga com a tela escurecendo e energia convergindo, impacto com flash branco, ondas de choque, zoom,
@@ -46,13 +47,16 @@ export interface UltVisual {
   text: { scale: number; alpha: number; rotate: number } | null;
   /** Tem algo desenhado agora? (para nem montar as camadas quando não há ultimate). */
   active: boolean;
+  /** Cores do elemento de quem está usando o ultimate (ver ultPalettes.ts). */
+  palette: UltPalette;
 }
 
-const IDLE: UltVisual = { dim: 0, charge: null, flash: 0, rings: [], zoom: 1, shakeX: 0, shakeY: 0, text: null, active: false };
+const IDLE: UltVisual = { dim: 0, charge: null, flash: 0, rings: [], zoom: 1, shakeX: 0, shakeY: 0, text: null, active: false, palette: ULT_DEFAULT };
 
 export class UltimateJuice {
   private light: boolean;
   private chargeAt: { x: number; y: number; age: number } | null = null;
+  private palette: UltPalette = ULT_DEFAULT;
   private impactAge = -1;
   private ix = 0;
   private iy = 0;
@@ -81,7 +85,8 @@ export class UltimateJuice {
   }
 
   /** Um lutador entrou no startup do ultimate: começa a carga (só uma vez por golpe) no ponto dado (centro do personagem). */
-  beginCharge(x: number, y: number) {
+  beginCharge(x: number, y: number, palette: UltPalette = ULT_DEFAULT) {
+    this.palette = palette;
     if (this.chargeAt) {
       this.chargeAt.x = x;
       this.chargeAt.y = y;
@@ -97,7 +102,8 @@ export class UltimateJuice {
   }
 
   /** O ultimate acertou de verdade (não bloqueado, com dano): dispara o impacto. */
-  impact(x: number, y: number) {
+  impact(x: number, y: number, palette?: UltPalette) {
+    if (palette) this.palette = palette;
     this.chargeAt = null;
     this.impactAge = 0;
     this.ix = x;
@@ -174,6 +180,6 @@ export class UltimateJuice {
         text = { scale: lerp(UJ.TEXT_START_SCALE, 1, inK), alpha: clamp01(a / 30) * clamp01(outK), rotate: -6 };
       }
     }
-    return { dim, charge, flash, rings, zoom, shakeX, shakeY, text, active: true };
+    return { dim, charge, flash, rings, zoom, shakeX, shakeY, text, active: true, palette: this.palette };
   }
 }

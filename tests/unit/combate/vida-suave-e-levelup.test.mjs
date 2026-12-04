@@ -200,7 +200,7 @@ describe('integração na luta e nas cutscenes', () => {
   it('a barra de vida desenha a posição suave, a cor vem da vida real, e o passo vem logo após a pausa', () => {
     assert.match(b, /import \{ SmoothBar \}/);
     assert.match(b, /width: `\$\{shown \* 100\}%`, backgroundColor: healthColor/);
-    assert.match(b, /useGameLoop\(\(dt\) => \{\s*if \(paused\) return;\s*const frameScale = dt \/ \(1000 \/ 60\);\s*stepDrain\(dt\);/);
+    assert.match(b, /useGameLoop\(\(realDt\) => \{\s*if \(paused\) return;[\s\S]*?const frameScale = dt \/ \(1000 \/ 60\);[\s\S]*?stepDrain\(realDt\);/);
     assert.match(b, /snapDrain\(\);\s*setPhase\('intro'\)/);
     const smooth = read('src/game/juicy/smoothBar.ts');
     assert.doesNotMatch(smooth, /\.health\b|takeHit|addXp/);

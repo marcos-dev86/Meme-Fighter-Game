@@ -6,6 +6,7 @@ import { playMusic } from '@/game/audio/audioManager';
 import { MENU_MUSIC } from '@/game/audio/music';
 import { warmSfx } from '@/game/audio/audioManager';
 import { TipBanner } from '@/game/menu/TipBanner';
+import { DiamondHud } from '@/game/hud/DiamondHud';
 import { AchievementToast } from '@/game/account/AchievementToast';
 import { ShortCutsceneHost } from '@/game/story/ShortCutsceneHost';
 
@@ -49,6 +50,7 @@ export default function RootLayout() {
         <Stack.Screen name="tower" />
         <Stack.Screen name="tutorial" />
       </Stack>
+      <DiamondHud />
       <TipBanner />
       <AchievementToast />
       <ShortCutsceneHost />

@@ -125,6 +125,37 @@ function pushParticle(fx: FxState, p: Particle, light: boolean) {
 }
 
 /**
+ * Poeira de pouso (`dir` = 0, sai para os dois lados) ou de arrancada (`dir` = 1/-1: sai para TRÁS, no lado oposto ao movimento).
+ * Partículas baixas, lentas e com um pouco de gravidade; `strength` (0 a 1) escolhe a quantidade e a velocidade.
+ */
+export function spawnDust(fx: FxState, o: { x: number; y: number; strength: number; dir?: 1 | -1 | 0; light?: boolean; rng?: () => number }) {
+  const rng = o.rng ?? Math.random;
+  const light = !!o.light;
+  const n = Math.max(3, Math.round((4 + 6 * o.strength) * (light ? 0.5 : 1)));
+  const dir = o.dir ?? 0;
+  for (let i = 0; i < n; i++) {
+    const side = dir === 0 ? (i % 2 ? 1 : -1) : -dir;
+    const sp = (1.2 + rng() * 1.6) * (0.7 + o.strength * 0.6);
+    const life = 320 + rng() * 160;
+    pushParticle(fx, { x: o.x + side * rng() * 14, y: o.y, vx: side * sp, vy: -0.4 - rng() * 0.9, life, maxLife: life, color: '214,200,176', size: 10 + rng() * 6, grow: 1.6, gravity: 0.01 }, light);
+  }
+}
+
+/** Faíscas do escudo segurando um golpe: azul-brancas, saem de volta na direção de quem bateu (`dir` = lado para onde o atacante bate). */
+export function spawnBlockSparks(fx: FxState, o: { x: number; y: number; dir: 1 | -1; light?: boolean; rng?: () => number }) {
+  const rng = o.rng ?? Math.random;
+  const light = !!o.light;
+  const n = light ? 5 : 10;
+  const back = o.dir > 0 ? Math.PI : 0;
+  for (let i = 0; i < n; i++) {
+    const a = back + (rng() * 2 - 1) * (Math.PI * 0.45);
+    const sp = 4 + rng() * 4;
+    const life = 200 + rng() * 120;
+    pushParticle(fx, { x: o.x, y: o.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.3, life, maxLife: life, color: i % 3 === 0 ? '255,255,255' : '160,215,255', size: 5, grow: 0.3, gravity: 0.1 }, light);
+  }
+}
+
+/**
  * Contato de um golpe: um flash de impacto + faíscas jogadas na direção do
  * golpe (`dir` = lado para onde o atacante bate: 1 = direita, -1 = esquerda).
  */

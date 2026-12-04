@@ -148,10 +148,10 @@ describe('integração', () => {
   });
   it('a carga vem do startup do ultimate de qualquer lutador e o passo roda em todas as fases', () => {
     assert.match(b, /currentAttack\?\.type === 'ultimate' && f\.currentAttack\.phase === 'startup'/);
-    assert.match(b, /stepDrain\(dt\);\s*stepUltimate\(dt\);/);
+    assert.match(b, /stepDrain\(realDt\);\s*stepUltimate\(realDt\);/);
   });
   it('zoom e tremor extra entram no transform da arena; camadas por trás e na frente dos lutadores', () => {
-    assert.match(b, /\(shake\.x \+ uv\.shakeX\) \* scale/);
+    assert.match(b, /\(shake\.x \+ uv\.shakeX(?: \+ cam\.tx)?\) \* scale/);
     assert.match(b, /scale: scale \* uv\.zoom/);
     assert.ok(b.indexOf('<UltimateBackLayer') < b.indexOf('<FighterSprite fighter={p1} withGear'));
     assert.ok(b.indexOf('<UltimateFrontLayer') > b.indexOf('<FighterSprite fighter={p2}'));

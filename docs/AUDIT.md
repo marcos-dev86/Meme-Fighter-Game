@@ -1424,3 +1424,14 @@ Resumo técnico do que mudou (detalhes nos documentos citados).
 - Textos das conquistas novas em pt/en/es/fr/ja (`account/achievementTexts.ts`); as 94 antigas continuam em pt/en (caem para o inglês).
 - **Teste novo**: `tests/unit/conta/conquistas-combate-e-secretas.test.mjs` (18).
 - **Limitações**: nada medido em aparelho; "sem dano" ignora dano de status (queimadura, veneno); contagem de pausas e de trocas de idioma conta cada toque.
+
+## Revisão de dezembro de 2026, Parte 6: juice da luta e contador de diamantes
+- **Novos**: `juicy/fightJuice.ts`, `juicy/FightJuiceFx.tsx`, `juicy/ultPalettes.ts`, `hud/diamondHudRules.ts`, `hud/DiamondHud.tsx`; **alterados**:
+  `BattleScreen.tsx` (loop com `realDt`, ligação dos efeitos), `combatFx.ts` (`spawnDust`, `spawnBlockSparks`), `ultimateJuice.ts` e `UltimateFx.tsx`
+  (paleta por personagem), `_layout.tsx` (contador de diamantes), `stringsJuicy.ts` (palavras de combo e "ROUND FINAL" em 5 línguas).
+- Detalhes em `docs/EFEITOS.md`. Dano, vida e energia intactos; só o tempo do quadro escala no hit-stop e na câmera lenta.
+- **Testes**: `fight-juice` (39) e `contador-de-diamantes` (10). Quatro testes antigos que conferiam o texto exato do loop da batalha
+  (`combo-juicy`, `ultimate-juicy`, `vida-suave-e-levelup`, `vitoria-juicy`) tiveram só a expressão atualizada.
+- **Limitações**: nada medido em aparelho; a opção de acessibilidade (`reduce`) ainda não tem tela de ajuste (Parte 8); o letreiro "ROUND" usa o
+  mesmo espaço da dica de controles e pode encostar nela em telas muito baixas.
+

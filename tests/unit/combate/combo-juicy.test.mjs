@@ -333,7 +333,7 @@ describe('integração na luta e nas Opções', () => {
   const battle = read('src/screens/BattleScreen.tsx');
   it('o combo só é contado no golpe confirmado do jogador (um único ponto) e quebra quando ele é atingido', () => {
     assert.equal((battle.match(/comboRef\.confirmHit\(/g) ?? []).length, 1);
-    assert.match(battle, /ctx\.onConfirm\?\.\(attacker, defender, \{ x: hx, y: hy, dealt, blocked \}\)/);
+    assert.match(battle, /ctx\.onConfirm\?\.\(attacker, defender, \{ x: hx, y: hy, dealt, blocked, kind \}\)/);
     assert.match(battle, /if \(h\.blocked \|\| h\.dealt <= 0\) return;/);
     assert.match(battle, /if \(att === p1\) comboRef\.confirmHit/);
     assert.match(battle, /else if \(def === p1\) comboRef\.breakCombo\(\)/);
