@@ -36,6 +36,8 @@ tela de batalha) e `unit/hud/contador-de-diamantes` (onde o contador aparece e o
 
 `unit/mundo/juice-de-mundo-e-interface` (Parte 7: números flutuantes, faixa de missão, baú por raridade, voo de ícones, contadores rolantes,
 abertura de chefe, critérios de estrela, revanche e sequência, mais a ligação nas telas por leitura do código-fonte).
+`unit/versus/ranking-local-e-dica-de-dificuldade` (14) e `unit/treino/tutorial-treino-replay-e-reduzir-efeitos` (21): Parte 8 (ranking, dica,
+tutorial, lista do treino, replay, reduzir tremor e clarão, vitória sem poluição).
 
 ## Falhas conhecidas (anteriores à revisão de novembro de 2026)
 `unit/combate/revanche` (2), `unit/conta/conta-perfil-e-conquistas` (1), `unit/historia/sahur-vulcao-e-sprites-novos` (1),

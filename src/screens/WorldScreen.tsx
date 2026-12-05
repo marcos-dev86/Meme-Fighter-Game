@@ -1442,7 +1442,7 @@ export function WorldScreen() {
             {heldGear}
           </Animated.View>
         </Animated.View>
-        {settings.weatherParticles && <WeatherLayer width={width} height={height} weather={weather} flashKey={flashKey} paused={paused} intensity={settings.lightMode ? 0.3 : 1} />}
+        {settings.weatherParticles && <WeatherLayer width={width} height={height} weather={weather} flashKey={settings.reduceFx ? 0 : flashKey} paused={paused} intensity={settings.lightMode ? 0.3 : 1} />}
         {settings.nightDarkening && <NightLayer width={width} height={height} cx={width / 2} cy={height / 2 - 10} />}
         <Animated.View pointerEvents="none" style={[worldStyle, { position: 'absolute', left: 0, top: 0 }]}>
           <LightsLayer tileSize={map.tileSize} />

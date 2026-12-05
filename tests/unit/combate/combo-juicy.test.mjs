@@ -345,7 +345,7 @@ describe('integração na luta e nas Opções', () => {
     assert.equal((battle.match(/comboRef\.breakCombo\(\);/g) ?? []).length, 3, 'fim do round (2 caminhos) e jogador atingido');
     assert.match(battle, /stepCombo\(dt\);/);
     assert.ok(battle.indexOf('if (paused) return;') < battle.indexOf('stepCombo(dt);'));
-    assert.match(battle, /<ComboCounter v=\{comboRef\.visual\(\)\}/);
+    assert.match(battle, /<ComboCounter v=\{calmCombo\(comboRef\.visual\(\), reduceFx\)\}/);
   });
   it('o combo não altera dano, vida nem balanceamento (só conta e desenha)', () => {
     const src = read('src/game/juicy/comboManager.ts');
@@ -353,7 +353,7 @@ describe('integração na luta e nas Opções', () => {
   });
   it('a opção salva, tem migração para saves antigos e aparece nas Opções', () => {
     const st = read('src/game/state/settingsState.ts');
-    assert.match(st, /comboPreset: 12 \}/);
+    assert.match(st, /comboPreset: 12, reduceFx: false, fightTutorial: true \}/);
     assert.match(st, /d\.comboPreset >= 0 && d\.comboPreset <= 12/);
     assert.match(st, /export function setComboPreset/);
     const op = read('src/screens/OptionsScreen.tsx');

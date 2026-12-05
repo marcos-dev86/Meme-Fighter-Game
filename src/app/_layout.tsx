@@ -47,6 +47,7 @@ export default function RootLayout() {
         <Stack.Screen name="play" />
         <Stack.Screen name="profile" />
         <Stack.Screen name="versus" />
+        <Stack.Screen name="versus-ranking" />
         <Stack.Screen name="battle" />
         <Stack.Screen name="options" />
         <Stack.Screen name="controls" />

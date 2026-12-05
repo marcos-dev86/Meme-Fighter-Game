@@ -33,10 +33,14 @@ export interface Settings {
   shortCutscenes: boolean;
   /** Efeito do contador de combo na luta (1 a 12, ver juicy/comboManager.ts); 0 = sem contador. */
   comboPreset: number;
+  /** REDUZIR TREMOR E CLARÃO (acessibilidade): sem tremor de tela, sem clarões brancos fortes, sem zoom e hit-stop. Independente do MODO LEVE. */
+  reduceFx: boolean;
+  /** DICAS DA PRIMEIRA LUTA: tutorial curto na luta livre e no treino. Desliga sozinho ao concluir ou pular; dá para religar em Opções. */
+  fightTutorial: boolean;
 }
 
 const KEY = 'meme_fighter_settings_v1';
-let settings: Settings = { autoSave: true, autoSaveSeconds: 30, musicVolume: 0.7, sfxVolume: 0.8, ambientVolume: 0.6, haptics: true, tips: true, lightMode: false, weatherParticles: true, waveAnimation: true, nightDarkening: true, shortCutscenes: true, comboPreset: 12 };
+let settings: Settings = { autoSave: true, autoSaveSeconds: 30, musicVolume: 0.7, sfxVolume: 0.8, ambientVolume: 0.6, haptics: true, tips: true, lightMode: false, weatherParticles: true, waveAnimation: true, nightDarkening: true, shortCutscenes: true, comboPreset: 12, reduceFx: false, fightTutorial: true };
 let loaded = false;
 const listeners = new Set<() => void>();
 
@@ -72,6 +76,10 @@ async function loadOnce() {
         nightDarkening: d.nightDarkening !== false,
         // saves antigos não têm a opção: entram com o efeito completo (preset 12)
         comboPreset: typeof d.comboPreset === 'number' && d.comboPreset >= 0 && d.comboPreset <= 12 ? Math.round(d.comboPreset) : 12,
+        // saves antigos não têm a opção: entram com os efeitos como sempre foram
+        reduceFx: d.reduceFx === true,
+        // quem já tinha o arquivo de opções (jogador antigo) não recebe o tutorial sozinho; instalação nova sim
+        fightTutorial: d.fightTutorial === true,
       };
       notify();
     }
@@ -160,6 +168,18 @@ export function setShortCutscenes(on: boolean) {
 
 export function setComboPreset(id: number) {
   settings = { ...settings, comboPreset: Math.min(12, Math.max(0, Math.round(id))) };
+  notify();
+  void persist();
+}
+
+export function setReduceFx(on: boolean) {
+  settings = { ...settings, reduceFx: on };
+  notify();
+  void persist();
+}
+
+export function setFightTutorial(on: boolean) {
+  settings = { ...settings, fightTutorial: on };
   notify();
   void persist();
 }

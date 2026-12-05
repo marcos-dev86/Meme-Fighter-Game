@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GameIcon } from '@/game/ui/GameIcon';
-import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { getPlayingMusic, playMusic, playSfx } from '@/game/audio/audioManager';
@@ -59,7 +59,7 @@ import { CapeLayer, HatLayer, getBodySprite, canWearCosmetics, preloadBodySprite
 import { getEquipped } from '@/game/state/cosmeticsState';
 import { BattleSkyOverlay } from '@/game/battle/BattleSkyOverlay';
 import { WeatherLayer } from '@/game/world/WeatherLayer';
-import { getSettings, useSettings } from '@/game/state/settingsState';
+import { getSettings, setFightTutorial, useSettings } from '@/game/state/settingsState';
 import { DPad } from '@/game/input/DPad';
 import { FIGHT_MS, introLabel } from '@/game/versus/versusLogic';
 import { ActionCluster } from '@/game/input/ActionCluster';
@@ -71,6 +71,13 @@ import { ComboManager } from '@/game/juicy/comboManager';
 import { ComboCounter } from '@/game/juicy/ComboCounter';
 import { SmoothBar } from '@/game/juicy/smoothBar';
 import { UltimateJuice } from '@/game/juicy/ultimateJuice';
+import { FightTutorial, actionsFrom } from '@/game/training/fightTutorial';
+import { TrainingLog, kindOfAttack } from '@/game/training/trainingLog';
+import { ReplayBuffer, REPLAY_KO_TAIL_MS, REPLAY_SPEED, applyFighter, snapFighter, type FighterSnap } from '@/game/training/replayBuffer';
+import { ReplayOverlay, TrainingPanel, TutorialPrompt } from '@/game/training/TrainingFx';
+import { adaptiveHint, type DifficultyHint } from '@/game/versus/adaptiveHint';
+import { getVersusRanking, noteVersusMatch } from '@/game/versus/versusRankingState';
+import { calmCamera, calmCombo, calmHitFlash, calmShake, calmUltimate } from '@/game/juicy/reduceFx';
 import { UltimateBackLayer, UltimateFrontLayer } from '@/game/juicy/UltimateFx';
 import { CAM, CameraKick, ComboWords, MotionWatcher, POSE_IDLE, TS, TimeScaler, chargePoseFrame, hitStopMs, isFinalRound, nearKoBeat, nearKoFrame, ultReadyEdge, ultReadyFrame, type JuiceOpts, type PoseFrame } from '@/game/juicy/fightJuice';
 import { AnnounceFlash, ComboWordPop, FighterShadow, NearKoVignette, RoundAnnounce } from '@/game/juicy/FightJuiceFx';
@@ -397,6 +404,7 @@ export function BattleScreen() {
   /** Confirmação de golpe: alimenta o combo e, se foi um ultimate que acertou de verdade, dispara o impacto juicy. */
   const confirmHit = (att: Fighter, def: Fighter, h: { x: number; y: number; dealt: number; blocked: boolean; kind: HitKind }) => {
     confirmCombo(att, def, h);
+    if (isTraining && (h.dealt > 0 || h.blocked)) trainingRef.push({ dealt: att === p1, kind: kindOfAttack(att.currentAttack?.type), rawDamage: h.dealt, crit: h.kind === 'crit', blocked: h.blocked, combo: att === p1 ? comboRef.count : 0 });
     tallyRef.current.hit({ byPlayer: att === p1, dealt: h.dealt, blocked: h.blocked, attack: att.currentAttack?.type });
     const jo = juiceOpts();
     if (att.currentAttack?.type === 'ultimate' && !h.blocked && h.dealt > 0) {
@@ -458,9 +466,43 @@ export function BattleScreen() {
   /** Parte 7: resultado real da vitória (para mostrar os critérios das estrelas) e sequência de vitórias do VERSUS nesta tela. */
   const victoryResultRef = useRef({ roundsLost: 0, hpPct: 1 });
   const streakRef = useRef<VersusStreak | null>(null);
+  /** Parte 8: tutorial da primeira luta, lista do treino, ranking local, dica de dificuldade e replay do golpe final. */
+  const isFreeFight = setup.kind === 'free';
+  const isTraining = isFreeFight && !!params.training;
+  const trainingRef = useRef(new TrainingLog()).current;
+  const tutorialRef = useRef<FightTutorial | null>(isFreeFight && p2IsCpu && getSettings().fightTutorial ? new FightTutorial() : null);
+  const rankDoneRef = useRef(false);
+  const [diffHint, setDiffHint] = useState<DifficultyHint | null>(null);
+  const replayBuf = useRef(new ReplayBuffer<{ p1: FighterSnap; p2: FighterSnap }>()).current;
+  const replayRef = useRef<{ active: boolean; playMs: number; final: { p1: FighterSnap; p2: FighterSnap } | null }>({ active: false, playMs: 0, final: null });
+  const [replaying, setReplaying] = useState(false);
+  /** Tempo desde o nocaute: o replay termina logo depois do golpe final (a janela de 2,2 s não pode ser só a queda). */
+  const koTailRef = useRef(0);
+  const recordReplay = (dtMs: number) => {
+    if (!isFreeFight) return;
+    if (p1.isKO || p2.isKO) koTailRef.current += dtMs;
+    else koTailRef.current = 0;
+    if (koTailRef.current > REPLAY_KO_TAIL_MS) return;
+    replayBuf.push(dtMs, { p1: snapFighter(p1 as never), p2: snapFighter(p2 as never) });
+  };
+  const startReplay = () => {
+    if (!replayBuf.canReplay() || replayRef.current.active) return;
+    replayRef.current = { active: true, playMs: 0, final: { p1: snapFighter(p1 as never), p2: snapFighter(p2 as never) } };
+    clearFx(fxRef.current); // números e partículas do fim da luta não ficam parados por cima do replay
+    setReplaying(true);
+  };
+  const endReplay = () => {
+    const r = replayRef.current;
+    if (r.final) {
+      applyFighter(p1 as never, r.final.p1);
+      applyFighter(p2 as never, r.final.p2);
+    }
+    replayRef.current = { active: false, playMs: 0, final: null };
+    setReplaying(false);
+  };
   useEffect(() => () => setVictoryBanner(false), []); // sair da luta libera o aviso de conquista para o alto da tela
   /** Opções dos efeitos: MODO LEVE simplifica; `reduce` (acessibilidade) liga na Parte 8. */
-  const juiceOpts = (): JuiceOpts => ({ light: getSettings().lightMode, reduce: false });
+  const juiceOpts = (): JuiceOpts => ({ light: getSettings().lightMode, reduce: getSettings().reduceFx });
   // Ultimate juicy: carga, flash, ondas de choque, zoom, tremor e texto. Só apresentação.
   const ultRef = useRef(new UltimateJuice(getSettings().lightMode)).current;
   // Vitória juicy: relógio (ms desde o fim da partida) e estrelas; a vitória é processada uma vez por partida.
@@ -507,6 +549,8 @@ export function BattleScreen() {
 
   const startRoundIntro = () => {
     clearFx(fxRef.current); // sem números/partículas do round anterior
+    replayBuf.clear();
+    koTailRef.current = 0;
     comboRef.reset();
     ultRef.reset();
     timeRef.reset();
@@ -599,6 +643,18 @@ export function BattleScreen() {
     stepDrain(realDt);
     stepUltimate(realDt); // em todas as fases: o flash e o tremor de um ultimate que nocauteia precisam terminar no fim do round
     if (phaseRef.current === 'fight' && !(p1.isKO || p2.isKO)) stepJuiceWorld(prevClock);
+    if (replayRef.current.active) {
+      // Replay do golpe final: só reproduz os quadros gravados em câmera lenta; a simulação e o resultado não andam.
+      const rp = replayRef.current;
+      rp.playMs += realDt * REPLAY_SPEED;
+      const fr = replayBuf.at(rp.playMs);
+      if (fr) {
+        applyFighter(p1 as never, fr.p1);
+        applyFighter(p2 as never, fr.p2);
+      } else endReplay();
+      tick((n) => n + 1);
+      return;
+    }
     if (dt <= 0) {
       // hit-stop: a luta fica parada neste quadro (o contador do round e a simulação não andam), só redesenha.
       tick((n) => n + 1);
@@ -751,6 +807,12 @@ export function BattleScreen() {
 
       stepFx(fxRef.current, dt, frameScale);
       stepCombo(dt);
+      recordReplay(realDt);
+      if (tutorialRef.current && !tutorialRef.current.done && !p1.isKO) {
+        const tr = tutorialRef.current.step(realDt, actionsFrom({ state: p1.state, isGrounded: p1.isGrounded, isShielding: p1.isShielding, isCharging: p1.isCharging, attackType: p1.currentAttack?.type ?? null }));
+        if (tr.advanced) playSfx('levelup', { gain: 0.25 });
+        if (tutorialRef.current.done) setFightTutorial(false);
+      }
 
       // A vida do jogador volta ao mundo do jeito que estiver quando a luta acabar (ou for abandonada): gravo a cada quadro.
       // Se ele caiu (KO), volta com o piso de derrota em vez de 0 (ver DEFEAT_FLOOR).
@@ -782,6 +844,7 @@ export function BattleScreen() {
       stepFx(fxRef.current, dt, frameScale);
       p1.tickVisuals(dt); // só os timers de aparência (flash/recuo); a simulação continua parada como antes
       p2.tickVisuals(dt);
+      recordReplay(realDt);
       phaseTimerRef.current -= realDt; // o fim do round conta em tempo real: a câmera lenta do nocaute não alonga a pausa
       if (phaseTimerRef.current <= 0) {
         if (p1.roundsWon >= ROUNDS_TO_WIN || p2.roundsWon >= ROUNDS_TO_WIN) {
@@ -805,6 +868,14 @@ export function BattleScreen() {
           if (p1.roundsWon <= p2.roundsWon && chargesFee && !feeRef.current) {
             feeRef.current = true;
             setFeePaid(payDeathFee()); // taxa de derrota em Meme Coins (o saldo pode ficar negativo)
+          }
+          // RANKING LOCAL do VERSUS: resultado real da partida livre (treino fica de fora). A dica de dificuldade só sugere, nunca troca o nível.
+          if (isFreeFight && !params.training && !rankDoneRef.current && p1.roundsWon !== p2.roundsWon) {
+            rankDoneRef.current = true;
+            const p1Won = p1.roundsWon > p2.roundsWon;
+            void noteVersusMatch({ p1: p1Key, p2: p2Key, mode: p2IsCpu ? 'cpu' : '2p', difficulty: p2IsCpu ? difficulty : null, winner: p1Won ? 'p1' : 'p2', roundsLost: p1Won ? p2.roundsWon : p1.roundsWon, seconds: Math.round(tallyRef.current.fightMs / 1000), streak: streakRef.current?.count }).then(() => {
+              if (p2IsCpu) setDiffHint(adaptiveHint(getVersusRanking().cpuHistory, difficulty));
+            });
           }
           // Conquistas de combate: contadores do placar desta partida (história, chefe, torre ou VERSUS contra a CPU; nunca treino).
           if (!statsDoneRef.current && !params.training && (setup.kind !== 'free' || p2IsCpu)) {
@@ -997,6 +1068,9 @@ export function BattleScreen() {
   };
 
   const startRematch = () => {
+    rankDoneRef.current = false;
+    setDiffHint(null);
+    trainingRef.reset();
     tallyRef.current = new FightTally();
     statsDoneRef.current = false;
     noteStat('rematches');
@@ -1030,12 +1104,13 @@ export function BattleScreen() {
 
   const champion = p1.roundsWon > p2.roundsWon ? p1 : p2;
   // Tremor curto nos golpes fortes (some sozinho em ~140 ms; parado na pausa). Mesmo array de transform sempre.
-  const shake = paused ? { x: 0, y: 0 } : shakeOffset(fxRef.current);
+  const reduceFx = !!settings.reduceFx;
+  const shake = paused ? { x: 0, y: 0 } : calmShake(shakeOffset(fxRef.current), reduceFx);
   const fx = fxRef.current;
   // Vitória juicy (relógio em ms; -1 = sem vitória nesta tela). Tudo abaixo é só desenho: nada daqui muda o resultado.
-  const uv = ultRef.visual();
+  const uv = calmUltimate(ultRef.visual(), reduceFx);
   const jo = juiceOpts();
-  const cam = paused ? { zoom: 1, tx: 0, ty: 0 } : camRef.visual(ARENA_W, ARENA_H);
+  const cam = paused ? { zoom: 1, tx: 0, ty: 0 } : calmCamera(camRef.visual(ARENA_W, ARENA_H), reduceFx);
   const jClock = juiceClockRef.current;
   const p1Pct = Math.max(0, p1.health / p1.maxHealth);
   const nearP1 = phase === 'fight' ? nearKoFrame(p1Pct, jClock, jo) : nearKoFrame(0, jClock, jo);
@@ -1045,7 +1120,7 @@ export function BattleScreen() {
   const announceKind = introFight ? 'fight' : isFinalRound(p1.roundsWon, p2.roundsWon, ROUNDS_TO_WIN) ? 'final' : 'round';
   const announceAge = introFight ? Math.max(0, FIGHT_MS - phaseTimerRef.current) : Math.max(0, INTRO_MS - phaseTimerRef.current);
   const announceText = announceKind === 'fight' ? t('battle_fight') : announceKind === 'final' ? t('battle_final_round') : `${t('battle_round')} ${roundNumber}`;
-  const vt = phase === 'matchEnd' && victoryOn.current ? victoryT.current : -1;
+  const vt = phase === 'matchEnd' && victoryOn.current && !replaying ? victoryT.current : -1;
   const vFlip: FlipFrame | null = vt >= 0 ? flipFrame(vt, champion.facing) : null;
   const vInfo = vt >= 0 ? infoAlpha(vt) : 1;
   const vU = Math.min(width / ARENA_W, height / ARENA_H);
@@ -1112,23 +1187,23 @@ export function BattleScreen() {
         <NearKoVignette alpha={nearP1.vignette} arenaW={ARENA_W} arenaH={ARENA_H} />
         {comboWord && <ComboWordPop v={comboWord} text={t(`combo_word_${comboWord.index + 1}`)} arenaW={ARENA_W} />}
 
-        <View style={styles.hudTop}>
+        {vt < 0 && <View style={styles.hudTop}>
           <HealthBlock fighter={p1} align="left" shown={drainRef.p1.shown} barShake={nearP1.barShake} ultGlow={ultReadyFrame(jClock, jo)} />
           <Text style={[styles.timer, seconds <= 10 && styles.timerLow]}>{seconds}</Text>
           <HealthBlock fighter={p2} align="right" shown={drainRef.p2.shown} barShake={nearP2.barShake} ultGlow={p2IsCpu ? undefined : ultReadyFrame(jClock, jo)} />
-        </View>
-        <View style={styles.roundPips}>
+        </View>}
+        {vt < 0 && <View style={styles.roundPips}>
           <RoundPips wins={p1.roundsWon} total={ROUNDS_TO_WIN} />
           <RoundPips wins={p2.roundsWon} total={ROUNDS_TO_WIN} />
-        </View>
+        </View>}
 
-        {banner && (
+        {banner && vt < 0 && (
           <View pointerEvents="none" style={[styles.centerWrap, { top: 150 }]}>
             <Text style={[styles.centerText, styles.centerTextRed, { fontSize: banner.length > 34 ? 24 : 38 }]}>{banner}</Text>
           </View>
         )}
 
-        <ComboCounter v={comboRef.visual()} label={t('combo_label')} />
+        {vt < 0 && <ComboCounter v={calmCombo(comboRef.visual(), reduceFx)} label={t('combo_label')} />}
 
         {(() => {
           // Combo da suprema do Gadigago (Troféu da Revanche): contador discreto, só enquanto houver combo.
@@ -1214,9 +1289,13 @@ export function BattleScreen() {
         />
       )}
 
-      {phase === 'matchEnd' && (
+      {phase === 'matchEnd' && !replaying && (
         <View style={[styles.overlay, vt >= 0 && { backgroundColor: `rgba(0,0,0,${0.72 * vInfo})`, paddingTop: vHeaderH }]} pointerEvents={vt >= 0 && vInfo < 0.5 ? 'none' : 'auto'}>
           <View style={{ alignItems: 'center', opacity: vInfo }}>
+          {vt >= 0 && (() => {
+            const sc = starCriteria(victoryResultRef.current);
+            return <StarCriteriaStrip c={sc} labels={[t('star_rule_1'), t('star_rule_2'), t('star_rule_3')]} detail={t('star_rules_detail').replace('{n}', String(sc.roundsLost)).replace('{p}', String(sc.hpPercent))} />;
+          })()}
           {isSpecial ? (
             granted ? (
               <>
@@ -1290,13 +1369,22 @@ export function BattleScreen() {
             </>
           ) : (
             <>
-              <Text style={styles.overlayTitle}>{champion.name + ' ' + t('battle_wins_match')}</Text>
+              {/* contra a CPU, com a faixa de VITÓRIA na tela, o campeão é o jogador: repetir o nome só polui */}
+              {(vt < 0 || !p2IsCpu) && <Text style={styles.overlayTitle}>{champion.name + ' ' + t('battle_wins_match')}</Text>}
               {versusGain > 0 && <Text style={styles.questRewardText} testID="versus-diamonds">+{versusGain} 💎 Diamond Meme</Text>}
               <RematchEmphasis streakLabel={streakVisible(streakRef.current) && streakRef.current ? `${streakRef.current.key === 'p1' ? p1.name : p2.name}: ${t('versus_streak').replace('{n}', String(streakRef.current.count))}` : null}>
                 <MenuButton label={t('battle_rematch')} onPress={startRematch} />
               </RematchEmphasis>
-              <View style={{ height: 12 }} />
-              <MenuButton label={t('battle_menu')} variant="ghost" onPress={() => router.push('/')} />
+              {diffHint && (
+                <Pressable onPress={() => router.replace({ pathname: '/battle', params: { ...params, difficulty: diffHint.suggested } } as never)} testID="difficulty-hint" style={styles.hintBox}>
+                  <Text style={styles.hintText}>{t(diffHint.kind === 'easier' ? 'hint_easier' : 'hint_harder').replace('{n}', String(diffHint.streak)).replace('{level}', t(`difficulty_${difficulty}`)).replace('{suggested}', t(`difficulty_${diffHint.suggested}`))}</Text>
+                </Pressable>
+              )}
+              <View style={{ height: 10 }} />
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                {replayBuf.canReplay() && <MenuButton fit variant="ghost" label={t('replay_button')} onPress={startReplay} />}
+                <MenuButton fit label={t('battle_menu')} variant="ghost" onPress={() => router.push('/')} />
+              </View>
             </>
           )}
           </View>
@@ -1304,10 +1392,12 @@ export function BattleScreen() {
       )}
 
       {vt >= 0 && <VictoryHeader t={vt} stars={victoryStarCount.current} label={t('victory_banner')} u={vU} top={vTop} />}
-      {vt >= 0 && (() => {
-        const sc = starCriteria(victoryResultRef.current);
-        return <StarCriteriaStrip c={sc} labels={[t('star_rule_1'), t('star_rule_2'), t('star_rule_3')]} detail={t('star_rules_detail').replace('{n}', String(sc.roundsLost)).replace('{p}', String(sc.hpPercent))} alpha={vInfo} />;
-      })()}
+
+      {tutorialRef.current && !tutorialRef.current.done && phase === 'fight' && !paused && (
+        <TutorialPrompt tutorial={tutorialRef.current} t={t} onSkip={() => { tutorialRef.current?.skip(); setFightTutorial(false); tick((n) => n + 1); }} />
+      )}
+      {isTraining && phase !== 'matchEnd' && !paused && <TrainingPanel log={trainingRef} t={t} onReset={() => { trainingRef.reset(); tick((n) => n + 1); }} />}
+      {replaying && <ReplayOverlay label={t('replay_label')} skipLabel={t('replay_skip')} onSkip={endReplay} />}
 
       {paused && (
         <View style={styles.overlay}>
@@ -1389,7 +1479,7 @@ function FighterSprite({ fighter, withGear, victory, charge = POSE_IDLE }: { fig
   const flicker = fighter.state === 'hurt' && Math.floor(fighter.hitstunTimer / 60) % 2 === 0;
   // Flash branco ao levar golpe: cheio na primeira metade (~65 ms) e some até 130 ms. Só aparência (ver Fighter.hitFlashTimer).
   const flashFrac = fighter.hitFlashTimer / HIT_FLASH_MS;
-  const flashA = fighter.hitFlashTimer > 0 ? fighter.hitFlashPower * (flashFrac > 0.5 ? 1 : flashFrac * 2) : 0;
+  const flashA = calmHitFlash(fighter.hitFlashTimer > 0 ? fighter.hitFlashPower * (flashFrac > 0.5 ? 1 : flashFrac * 2) : 0, !!getSettings().reduceFx);
   // Recuo + amassado do sprite atingido (ancorado nos pés), também só aparência.
   const rv = reactionVisual(fighter.reactPower, fighter.reactTimer, fighter.reactDur, fighter.reactDir);
   // Silhueta do quadro atual: o mesmo recorte do sprite, então o flash/tint acompanha o formato de qualquer lutador (dragões inclusive).
@@ -1589,6 +1679,8 @@ const styles = StyleSheet.create({
   seaHud: { position: 'absolute', left: 16, bottom: 18, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(0,10,30,0.55)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
   seaHudLabel: { color: '#bfe9ff', fontWeight: '800', fontSize: 11 },
   seaBarBg: { width: 110, height: 9, borderRadius: 5, borderWidth: 1, borderColor: '#bfe9ff', backgroundColor: 'rgba(0,0,0,0.6)', overflow: 'hidden' },
+  hintBox: { marginTop: 8, maxWidth: 360, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 12, backgroundColor: 'rgba(6,8,24,0.8)', borderWidth: 2, borderColor: '#26C6DA' },
+  hintText: { color: '#dff7ff', fontSize: 12, fontWeight: '800', textAlign: 'center' },
   overlayTitle: { color: '#FFD700', fontWeight: '800', fontSize: 26, marginBottom: 24, textAlign: 'center', paddingHorizontal: 20 },
   questRewardText: { color: '#fff', fontSize: 15, fontWeight: '600', marginBottom: 20, marginTop: -12 },
 });

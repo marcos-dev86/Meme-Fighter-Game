@@ -1447,3 +1447,11 @@ Resumo técnico do que mudou (detalhes nos documentos citados).
 ## Folha nova do Ninja (dezembro de 2026)
 - `tools/art_src/sheets/ninja.png` trocada; `import_sheets.py` ganhou o recorte `flood` (só o preto ligado à borda vira transparente, buracos
   pequenos viram corpo, idle/retrato usam fechamento maior). 19 quadros regenerados com o corpo opaco; só o vão entre as pernas fica aberto.
+
+## Revisão de dezembro de 2026, Parte 8: acessibilidade, treino, tutorial, replay e ranking
+- **Novos**: `juicy/reduceFx.ts`, `training/{fightTutorial,trainingLog,replayBuffer}.ts`, `training/TrainingFx.tsx`, `versus/{versusRankingRules,versusRankingState,adaptiveHint}.ts`,
+  `screens/VersusRankingScreen.tsx`, `app/versus-ranking.tsx`, `i18n/stringsParte8.ts` (5 línguas). **Alterados**: `settingsState.ts` (`reduceFx`, `fightTutorial`),
+  `OptionsScreen.tsx`, `BattleScreen.tsx`, `VersusScreen.tsx`, `WorldScreen.tsx`, `worldFxStore.ts`, `WorldJuiceFx.tsx`, `AchievementToast.tsx`, `_layout.tsx`, `extraStrings.ts`.
+- Nada altera dano, vida, energia, recompensa ou dificuldade da CPU. A dica de dificuldade só sugere.
+- Os componentes que leem objetos mutáveis (`TutorialPrompt`, `TrainingPanel`) usam `'use no memo'` (o React Compiler guardava o resultado em cache e o painel mostrava totais velhos).
+- **Limitações**: nada medido em aparelho; o replay não refaz partículas nem números de dano (só lutadores); o tutorial só cobre luta livre e treino; ranking só neste aparelho.

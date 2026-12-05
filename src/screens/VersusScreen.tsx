@@ -18,6 +18,8 @@ import { FighterSelect } from '@/game/versus/FighterSelect';
 import { VersusSplash } from '@/game/versus/VersusSplash';
 import { DifficultyPicker } from '@/game/menu/DifficultyPicker';
 import type { Difficulty } from '@/game/state/difficulty';
+import { adaptiveHint } from '@/game/versus/adaptiveHint';
+import { useVersusRanking } from '@/game/versus/versusRankingState';
 
 type Step = 'mode' | 'difficulty' | 'characters' | 'stage' | 'items' | 'splash';
 type Mode = 'cpu' | '2p';
@@ -31,6 +33,9 @@ export function VersusScreen() {
   const [p2, setP2] = useState<CharacterKey>('gadigago');
   const [stageKey, setStageKey] = useState('stage_1');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
+  const ranking = useVersusRanking();
+  // Dica de dificuldade: só sugere (toque para aceitar); nunca troca o nível sozinha.
+  const diffHint = adaptiveHint(ranking.cpuHistory, difficulty);
 
   const chooseMode = (m: Mode) => {
     setMode(m);
@@ -79,6 +84,7 @@ export function VersusScreen() {
         <ButtonColumn>
           <MenuButton label={t('versus_mode_cpu')} onPress={() => chooseMode('cpu')} />
           <MenuButton label={t('versus_mode_2p')} onPress={() => chooseMode('2p')} />
+          <MenuButton label={t('rank_menu')} variant="ghost" onPress={() => router.push('/versus-ranking' as never)} />
         </ButtonColumn>
       </ArtBackdrop>
     );
@@ -89,6 +95,11 @@ export function VersusScreen() {
       <ArtBackdrop scene={SCREEN_SCENE.versus} dim onBack={() => setStep('mode')}>
         <Text style={styles.heading}>{t('difficulty_title')}</Text>
         <DifficultyPicker value={difficulty} onChange={setDifficulty} />
+        {diffHint && !params.skipMode && (
+          <Pressable onPress={() => setDifficulty(diffHint.suggested)} style={styles.hintBox} testID="difficulty-hint">
+            <Text style={styles.hintText}>{t(diffHint.kind === 'easier' ? 'hint_easier' : 'hint_harder').replace('{n}', String(diffHint.streak)).replace('{level}', t(`difficulty_${difficulty}`)).replace('{suggested}', t(`difficulty_${diffHint.suggested}`))}</Text>
+          </Pressable>
+        )}
         <View style={{ height: 24 }} />
         <MenuButton label={t('versus_next_diff')} onPress={() => setStep('characters')} />
       </ArtBackdrop>
@@ -171,6 +182,8 @@ export function VersusScreen() {
 }
 
 const styles = StyleSheet.create({
+  hintBox: { marginTop: 10, maxWidth: 380, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 12, backgroundColor: 'rgba(6,8,24,0.8)', borderWidth: 2, borderColor: '#26C6DA' },
+  hintText: { color: '#dff7ff', fontSize: 12, fontWeight: '800', textAlign: 'center' },
   heading: { color: '#FFD700', fontWeight: '700', fontSize: 18, marginBottom: 20 },
   itemsNote: { color: '#cfd6f5', fontSize: 11, marginBottom: 8, textAlign: 'center', maxWidth: 440 },
   offerRow: { flexDirection: 'row', gap: 10, marginBottom: 10 },

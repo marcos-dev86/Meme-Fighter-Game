@@ -52,9 +52,9 @@ let nextId = 1;
 const targets = new Map<string, RefObject<View | null>[]>();
 let lastTouch: Pt | null = null;
 
-/** Opções dos efeitos: MODO LEVE simplifica; `reduce` (acessibilidade) liga na Parte 8. */
+/** Opções dos efeitos: MODO LEVE simplifica; `reduce` = REDUZIR TREMOR E CLARÃO (Opções > Jogo). */
 export function worldJuiceOpts(): WorldJuiceOpts {
-  return { light: !!getSettings().lightMode, reduce: false };
+  return { light: !!getSettings().lightMode, reduce: !!getSettings().reduceFx };
 }
 
 export function subscribeWorldFx(l: () => void): () => void {

@@ -16,7 +16,7 @@ import {
   setAmbientVolume,
   setHaptics,
   setTips,
-  setLightMode, setComboPreset, setWeatherParticles, setWaveAnimation, setNightDarkening,
+  setLightMode, setReduceFx, setFightTutorial, setComboPreset, setWeatherParticles, setWaveAnimation, setNightDarkening,
   setShortCutscenes,
   setMusicVolume,
   setSfxVolume,
@@ -110,6 +110,16 @@ export function OptionsScreen() {
             />
           </View>
           <Text style={styles.note}>{t('opt_light_mode_note')}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{t('opt_reduce_fx')}</Text>
+            <MenuButton compact label={settings.reduceFx ? t('opt_on') : t('opt_off')} variant={settings.reduceFx ? 'primary' : 'ghost'} onPress={() => setReduceFx(!settings.reduceFx)} />
+          </View>
+          <Text style={styles.note}>{t('opt_reduce_fx_note')}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{t('opt_fight_tutorial')}</Text>
+            <MenuButton compact label={settings.fightTutorial ? t('opt_on') : t('opt_off')} variant={settings.fightTutorial ? 'primary' : 'ghost'} onPress={() => setFightTutorial(!settings.fightTutorial)} />
+          </View>
+          <Text style={styles.note}>{t('opt_fight_tutorial_note')}</Text>
           <View style={styles.row}>
             <Text style={styles.label}>{t('opt_combo_fx')}</Text>
             <MenuButton compact label={settings.comboPreset === 0 ? t('opt_off') : t(`combo_preset_${settings.comboPreset}`)} variant={settings.comboPreset === 0 ? 'ghost' : 'primary'} onPress={() => setComboPreset(nextComboPreset(settings.comboPreset))} />

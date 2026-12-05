@@ -62,15 +62,18 @@ export function AchievementToast() {
           <AchievementIcon id={def.id} size={32} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={[styles.head, { color }]}>
-            {t('ach_toast')} · {t(rarityKey(def.rarity))}
+          <Text style={[styles.head, { color }]} numberOfLines={1}>
+            {lane === 'corner' ? t('ach_toast') : `${t('ach_toast')} · ${t(rarityKey(def.rarity))}`}
           </Text>
           <Text style={styles.title} numberOfLines={1}>
             {achTitle(def, lang)}
           </Text>
-          <Text style={styles.desc} numberOfLines={2}>
-            {achDesc(def, lang)}
-          </Text>
+          {/* no canto (sobre a vitória) só título e prêmio: a descrição truncada era ruído */}
+          {lane !== 'corner' && (
+            <Text style={styles.desc} numberOfLines={2}>
+              {achDesc(def, lang)}
+            </Text>
+          )}
         </View>
         <Text style={styles.reward}>+{DIAMOND_RATES.achievement[def.rarity]} 💎</Text>
       </View>
@@ -81,7 +84,7 @@ export function AchievementToast() {
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 999 },
   card: { flexDirection: 'row', alignItems: 'center', gap: 10, width: 420, maxWidth: '94%', backgroundColor: 'rgba(14,10,4,0.96)', borderWidth: 3, borderRadius: 12, padding: 10 },
-  cardCorner: { width: 250 },
+  cardCorner: { width: 210, padding: 6, gap: 8 },
   icon: { width: 48, height: 48, borderRadius: 10, borderWidth: 3, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.08)' },
   head: { fontSize: 10, fontWeight: '900', letterSpacing: 1 },
   title: { color: '#fff', fontSize: 15, fontWeight: '900' },

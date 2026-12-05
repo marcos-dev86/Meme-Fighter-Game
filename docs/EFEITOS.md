@@ -72,6 +72,26 @@ são os reais que a tela já calculava. MODO LEVE simplifica (menos partículas,
 - **Botões do menu** com resposta ao toque (afunda e som). **Aviso de conquista** em fila, no canto superior direito, sem cobrir o banner de vitória.
 - **Fora desta parte**: transições de cena (a pilha já usa `fade`; transição própria por rota fica para depois).
 
+## Parte 8: acessibilidade, treino, tutorial, replay e ranking
+- **REDUZIR TREMOR E CLARÃO** (Opções > Jogo, `settings.reduceFx`, independente do MODO LEVE). `juicy/reduceFx.ts` acalma o que as camadas desenham:
+  sem tremor de tela, sem clarão branco forte (o do golpe fica em 22%), sem zoom do ultimate, sem câmera e sem hit-stop (já lidos por `reduce`
+  em `fightJuice.ts`/`worldJuice.ts`), e o relâmpago do mundo não pisca. O número do combo e o resultado da luta não mudam.
+- **Tutorial da primeira luta** (`training/fightTutorial.ts`): 6 dicas (mover, pular, FLASH, escudo, FORTE, AURA) na luta livre contra a CPU e no
+  treino. Cada uma avança quando o lutador REALMENTE faz a ação (lida do estado, qualquer controle). Só orienta: dá para pular, desliga sozinho ao
+  concluir e se religa em Opções > Jogo > DICAS DA LUTA. Jogador antigo (arquivo de opções já existente) não recebe sozinho.
+- **Modo treino** (`training/trainingLog.ts`, `TrainingFx.tsx`): painel no canto superior esquerdo com os 3 golpes mais novos (tipo, dano mostrado,
+  CRÍTICO/BLOQUEADO, combo) e 5 totais (soma, acertos, maior, sequência, sofrido), com ZERAR. Só leitura da confirmação de golpe.
+- **Replay do golpe final** (`training/replayBuffer.ts`): guarda os últimos 2,2 s reais (posição e pose dos dois lutadores), pára de gravar 0,7 s depois do
+  nocaute e reproduz a 0,5x sobre a luta já decidida, sem rodar a simulação; ao acabar (ou PULAR) o estado final volta. Botão VER REPLAY na vitória do VERSUS.
+- **Ranking local do VERSUS** (`versus/versusRankingRules.ts`, `versusRankingState.ts`, tela `VersusRankingScreen`): vitórias, derrotas, vitórias
+  perfeitas e aproveitamento por lutador, maior sequência, vitória mais rápida e últimas partidas. Só neste aparelho; contra a CPU conta só o lado
+  humano; treino, história, chefe e torre ficam de fora. Acesso: VERSUS > CLASSIFICAÇÃO.
+- **Dica de dificuldade** (`versus/adaptiveHint.ts`): 3 derrotas seguidas no nível sugerem o de baixo; 4 vitórias, o de cima. Só sugere (toque do jogador);
+  aparece ao escolher a dificuldade e no fim da luta contra a CPU. Nunca troca o nível sozinha.
+- **Vitória sem poluição** (844x390 e 1280x720): somem barras de vida, cronômetro, pontos de round, combo e aviso enquanto a vitória está na tela (voltam no
+  replay); os critérios das estrelas viram UMA linha dentro da coluna e só quando falta estrela; "X VENCEU A LUTA!" não repete a faixa contra a CPU; o aviso
+  de conquista no canto mostra só título e prêmio.
+
 ## Número de dano
 Cada ponto de vida tirado de verdade aparece como 10 (um golpe de 13 mostra 130), no máximo 999 (`displayDamage`). O tamanho do texto
 cresce com o dano e o tipo de golpe (30 a 104 px). Quanto mais força, crítico ou ultimate, maior o número.

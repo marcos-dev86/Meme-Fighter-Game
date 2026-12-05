@@ -168,15 +168,15 @@ export function BossIntroPanel({ age, name, title, hpPct, opts }: { age: number;
 }
 
 /** Critérios das estrelas, com os números reais da luta e cada linha marcada (conseguida ou não). */
-export function StarCriteriaStrip({ c, labels, detail, alpha }: { c: StarCriteria; labels: [string, string, string]; detail: string; alpha: number }) {
+export function StarCriteriaStrip({ c, labels, detail }: { c: StarCriteria; labels: [string, string, string]; detail: string }) {
+  // Uma linha só, e só quando falta estrela: mostra a PRÓXIMA regra que não foi cumprida e os números reais da luta.
+  // Com as 3 estrelas não aparece nada (as estrelas grandes já dizem tudo). Fica dentro da coluna da vitória, nunca solta no canto.
+  const missed = c.rows.find((r) => !r.met);
+  if (!missed) return null;
+  const i = c.rows.indexOf(missed);
   return (
-    <View pointerEvents="none" style={[styles.stars, { opacity: alpha }]} testID="star-criteria">
-      {c.rows.map((r, i) => (
-        <View key={r.key} style={[styles.starRow, r.met && styles.starRowOn]} testID={r.met ? 'star-rule-met' : 'star-rule-missed'}>
-          <Text style={[styles.starMark, { color: r.met ? '#ffd23f' : '#8a8f96' }]}>{'★'.repeat(r.stars)}</Text>
-          <Text style={[styles.starText, !r.met && { color: '#9aa0a6' }]}>{`${labels[i]}  ${r.met ? '✓' : '✗'}`}</Text>
-        </View>
-      ))}
+    <View style={styles.starHint} testID="star-criteria">
+      <Text style={styles.starText} numberOfLines={2}>{`${'★'.repeat(missed.stars)}  ${labels[i]}`}</Text>
       <Text style={styles.starDetail}>{detail}</Text>
     </View>
   );
@@ -216,12 +216,8 @@ const styles = StyleSheet.create({
   bossName: { color: '#ff4040', fontSize: 52, lineHeight: 58, fontWeight: '900', letterSpacing: 5, textShadowColor: '#000', textShadowOffset: { width: 4, height: 4 }, textShadowRadius: 6 },
   bossTitle: { color: '#ffd23f', fontSize: 22, fontWeight: '800', letterSpacing: 3, textShadowColor: '#000', textShadowOffset: { width: 2, height: 2 }, textShadowRadius: 4 },
   bossBar: { width: 420, height: 14, marginTop: 8, backgroundColor: 'rgba(0,0,0,0.6)', borderWidth: 2, borderColor: '#fff', borderRadius: 7, overflow: 'hidden' },
-  // canto superior esquerdo, abaixo da barra de vida: nunca cobre os botoes da vitoria (REVANCHE/MENU) nem os lutadores, mesmo em 844x390
-  stars: { position: 'absolute', left: 8, top: 62, maxWidth: 230, alignItems: 'flex-start', gap: 2 },
-  starRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 1, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.55)' },
-  starRowOn: { backgroundColor: 'rgba(60,44,0,0.75)' },
-  starMark: { fontSize: 11, fontWeight: '900', width: 40, textAlign: 'left' },
-  starText: { color: '#fff', fontSize: 10, fontWeight: '800', flexShrink: 1 },
-  starDetail: { color: '#d8cba4', fontSize: 10, fontWeight: '700', backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: 8, borderRadius: 8 },
+  starHint: { alignItems: 'center', gap: 1, maxWidth: 380, marginBottom: 8 },
+  starText: { color: '#ffe9a0', fontSize: 11, fontWeight: '800', textAlign: 'center' },
+  starDetail: { color: '#d8cba4', fontSize: 11, fontWeight: '700', textAlign: 'center' },
   streak: { color: '#ff9a3c', fontSize: 18, fontWeight: '900', letterSpacing: 2, marginBottom: 6, textShadowColor: '#000', textShadowOffset: { width: 2, height: 2 }, textShadowRadius: 4 },
 });
