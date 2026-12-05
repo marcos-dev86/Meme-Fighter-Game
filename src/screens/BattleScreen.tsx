@@ -75,6 +75,9 @@ import { UltimateBackLayer, UltimateFrontLayer } from '@/game/juicy/UltimateFx';
 import { CAM, CameraKick, ComboWords, MotionWatcher, POSE_IDLE, TS, TimeScaler, chargePoseFrame, hitStopMs, isFinalRound, nearKoBeat, nearKoFrame, ultReadyEdge, ultReadyFrame, type JuiceOpts, type PoseFrame } from '@/game/juicy/fightJuice';
 import { AnnounceFlash, ComboWordPop, FighterShadow, NearKoVignette, RoundAnnounce } from '@/game/juicy/FightJuiceFx';
 import { ultPaletteFor } from '@/game/juicy/ultPalettes';
+import { BossIntroPanel, RematchEmphasis, StarCriteriaStrip } from '@/game/juicy/WorldJuiceFx';
+import { nextVersusStreak, starCriteria, streakVisible, type VersusStreak } from '@/game/juicy/worldJuice';
+import { setVictoryBanner } from '@/game/juicy/worldFxStore';
 import { VictoryBackLayer, VictoryFrontLayer, VictoryHeader } from '@/game/juicy/VictoryFx';
 import { flipFrame, infoAlpha, victoryCues, victoryStars, type FlipFrame } from '@/game/juicy/victorySequence';
 
@@ -452,6 +455,10 @@ export function BattleScreen() {
   /** Relógio do juice em ms reais (pulsos do quase-KO e do ultimate pronto). */
   const juiceClockRef = useRef(0);
   const ultFullRef = useRef(false);
+  /** Parte 7: resultado real da vitória (para mostrar os critérios das estrelas) e sequência de vitórias do VERSUS nesta tela. */
+  const victoryResultRef = useRef({ roundsLost: 0, hpPct: 1 });
+  const streakRef = useRef<VersusStreak | null>(null);
+  useEffect(() => () => setVictoryBanner(false), []); // sair da luta libera o aviso de conquista para o alto da tela
   /** Opções dos efeitos: MODO LEVE simplifica; `reduce` (acessibilidade) liga na Parte 8. */
   const juiceOpts = (): JuiceOpts => ({ light: getSettings().lightMode, reduce: false });
   // Ultimate juicy: carga, flash, ondas de choque, zoom, tremor e texto. Só apresentação.
@@ -508,6 +515,7 @@ export function BattleScreen() {
     motionRef.p1.reset();
     motionRef.p2.reset();
     ultFullRef.current = false;
+    setVictoryBanner(false);
     victoryOn.current = false; // revanche / novo round: a próxima vitória começa a sequência do zero
     victoryT.current = 0;
     phaseRef.current = 'intro';
@@ -787,6 +795,12 @@ export function BattleScreen() {
             victoryOn.current = true;
             victoryT.current = 0;
             victoryStarCount.current = victoryStars({ won: true, hpPct: Math.max(0, win.health / win.maxHealth), roundsLost: lose.roundsWon });
+            victoryResultRef.current = { roundsLost: lose.roundsWon, hpPct: Math.max(0, win.health / win.maxHealth) };
+            setVictoryBanner(true); // o aviso de conquista desce para a base da tela enquanto a faixa de vitória está no alto
+          }
+          // Sequência de vitórias do VERSUS (revanches seguidas nesta tela). Só lê o resultado; não vale para treino, história nem chefe.
+          if (setup.kind === 'free' && !params.training && p1.roundsWon !== p2.roundsWon) {
+            streakRef.current = nextVersusStreak(streakRef.current, p1.roundsWon > p2.roundsWon ? 'p1' : 'p2');
           }
           if (p1.roundsWon <= p2.roundsWon && chargesFee && !feeRef.current) {
             feeRef.current = true;
@@ -1154,7 +1168,9 @@ export function BattleScreen() {
                 {t('tower_floor')} {setup.floor}
               </Text>
             )}
-            {(setup.bossFight || (setup.kind === 'quest' && !!setup.title)) && <Text style={[styles.centerTextGold, styles.centerTextRed]}>{(setup.title ?? p2.name).toUpperCase()}</Text>}
+            {(setup.bossFight || (setup.kind === 'quest' && !!setup.title)) && (
+              <BossIntroPanel age={Math.max(0, INTRO_MS - phaseTimerRef.current)} name={p2.name} title={setup.title && setup.title !== p2.name ? setup.title : undefined} hpPct={Math.max(0, p2.health / p2.maxHealth)} opts={jo} />
+            )}
             {setup.kind === 'tower' ? (
               <Text style={styles.centerText} testID="battle-intro-label">
                 {''}
@@ -1276,7 +1292,9 @@ export function BattleScreen() {
             <>
               <Text style={styles.overlayTitle}>{champion.name + ' ' + t('battle_wins_match')}</Text>
               {versusGain > 0 && <Text style={styles.questRewardText} testID="versus-diamonds">+{versusGain} 💎 Diamond Meme</Text>}
-              <MenuButton label={t('battle_rematch')} onPress={startRematch} />
+              <RematchEmphasis streakLabel={streakVisible(streakRef.current) && streakRef.current ? `${streakRef.current.key === 'p1' ? p1.name : p2.name}: ${t('versus_streak').replace('{n}', String(streakRef.current.count))}` : null}>
+                <MenuButton label={t('battle_rematch')} onPress={startRematch} />
+              </RematchEmphasis>
               <View style={{ height: 12 }} />
               <MenuButton label={t('battle_menu')} variant="ghost" onPress={() => router.push('/')} />
             </>
@@ -1286,6 +1304,10 @@ export function BattleScreen() {
       )}
 
       {vt >= 0 && <VictoryHeader t={vt} stars={victoryStarCount.current} label={t('victory_banner')} u={vU} top={vTop} />}
+      {vt >= 0 && (() => {
+        const sc = starCriteria(victoryResultRef.current);
+        return <StarCriteriaStrip c={sc} labels={[t('star_rule_1'), t('star_rule_2'), t('star_rule_3')]} detail={t('star_rules_detail').replace('{n}', String(sc.roundsLost)).replace('{p}', String(sc.hpPercent))} alpha={vInfo} />;
+      })()}
 
       {paused && (
         <View style={styles.overlay}>

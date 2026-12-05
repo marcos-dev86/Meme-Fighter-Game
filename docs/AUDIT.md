@@ -1435,3 +1435,15 @@ Resumo técnico do que mudou (detalhes nos documentos citados).
 - **Limitações**: nada medido em aparelho; a opção de acessibilidade (`reduce`) ainda não tem tela de ajuste (Parte 8); o letreiro "ROUND" usa o
   mesmo espaço da dica de controles e pode encostar nela em telas muito baixas.
 
+## Revisão de dezembro de 2026, Parte 7: juice do mundo e da interface
+- **Novos**: `juicy/worldJuice.ts`, `juicy/worldFxStore.ts`, `juicy/WorldJuiceFx.tsx`; **alterados**: `WorldScreen.tsx`, `StoryHudParts.tsx`
+  (cápsula de moeda), `ShopOverlay.tsx`, `InventoryScreen.tsx`, `FighterSelect.tsx`, `MenuButton.tsx`, `AchievementToast.tsx` (faixa no canto),
+  `_layout.tsx`, `BattleScreen.tsx` (abertura de chefe, critérios de estrela, revanche), `stringsJuicy.ts` (5 línguas).
+- Detalhes em `docs/EFEITOS.md`. Ganhos, preços, XP e dano intactos.
+- **Testes**: `juice-de-mundo-e-interface` (42). `pausa-e-timers` passou a isentar `worldFxStore.ts` (laço de módulo que para sozinho, como `audioManager`).
+  Suíte completa: só as 5 falhas antigas (`revanche`, `conta-perfil-e-conquistas`, `sahur-vulcao-e-sprites-novos`, `vida-persistente-armaduras-e-npcs`, `idiomas`).
+- **Limitações**: nada medido em aparelho; transição de cena própria não feita; `reduce` ainda sem tela (Parte 8).
+
+## Folha nova do Ninja (dezembro de 2026)
+- `tools/art_src/sheets/ninja.png` trocada; `import_sheets.py` ganhou o recorte `flood` (só o preto ligado à borda vira transparente, buracos
+  pequenos viram corpo, idle/retrato usam fechamento maior). 19 quadros regenerados com o corpo opaco; só o vão entre as pernas fica aberto.

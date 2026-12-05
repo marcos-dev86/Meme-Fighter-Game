@@ -67,7 +67,7 @@ LEGACY_FLIGHT = {
 # a +-40 px dali (so age se o bloco realmente atravessa esse x). hurt = indice, na linha 3, do quadro levando golpe
 # (nas folhas tipo A ele nao tem quadro proprio na linha 2; e o quadro com marcas de impacto/tombado da linha 3).
 SHEET_CFG = {
-    'ninja': {'dark': True, 'hints': [(1, 1135), (2, 1010), (2, 1265)], 'hurt': 1},
+    'ninja': {'dark': True, 'flood': True, 'flood_pose': {'idle': 0.17, 'portrait': 0.17}, 'hints': [(1, 1135), (2, 1010), (2, 1265)], 'hurt': 1},
     'troll_face': {'hints': [(1, 1128), (2, 975), (2, 1225)], 'hurt': 2},
     'sahur_evil': {'hints': [(1, 1150), (2, 985), (2, 1227)], 'hurt': 0},
     'sahur_god': {'hints': [(1, 1165)], 'hurt': 3},
@@ -272,7 +272,7 @@ def assign(name, layout, rows, cfg=None):
 # ----------------------------------------------------------------------------- recorte
 
 
-def key_pixels(rgb, region, additive, dark=False):
+def key_pixels(rgb, region, additive, dark=False, flood=False):
     """RGBA do recorte: corpo = mascara dura preenchida (contorno escuro incluso); luz = alfa pelo brilho."""
     p = rgb.astype(np.float32)
     s = p.sum(2)
@@ -285,6 +285,8 @@ def key_pixels(rgb, region, additive, dark=False):
         out[a < 0.04] = 0
         out[~region] = 0
         return out
+    if flood:
+        return key_flood(p, region, FLOOD_CLOSE_FRAC if flood is True else float(flood))
     hard = (s > (46 if dark else 120)) & region
     # sombra do chao (roxa escura, azul >= vermelho) fica de fora; o contorno preto do desenho continua
     shadow = (p[..., 2] >= p[..., 0]) & (mx <= 60) & (s > 40)
@@ -299,6 +301,51 @@ def key_pixels(rgb, region, additive, dark=False):
     out = np.dstack([col, a * 255]).astype(np.uint8)
     out[(a < 0.04)] = 0
     out[~region] = 0
+    return out
+
+
+FLOOD_CLOSE_FRAC = float(os.environ.get('NINJA_CLOSE', '0.055'))  # raio do fechamento = fracao da altura do quadro
+FLOOD_HOLE_FRAC = float(os.environ.get('NINJA_HOLE', '0.04'))  # buracos ate 4% da area do corpo viram corpo
+FLOOD_BG_SUM = 5  # fundo preto da folha (soma R+G+B ate 5; o ruido do fundo fica em 0 ou 1 por canal): so o que esta LIGADO a borda do recorte vira transparente
+
+
+def key_flood(p, region, frac):
+    """Recorte para personagens quase pretos (Ninja): o fundo e o preto que se liga a BORDA do recorte, nao "tudo que e escuro".
+    Partes escuras do corpo (capa, botas, buracos entre o corpo e a capa) ficam OPACAS; so o preto aberto para fora some.
+    A sombra elíptica do chao desenhada na folha continua em todos os quadros; o contorno preto de 1 px e mantido."""
+    s = p.sum(2)
+    mx = p.max(2)
+    h, w = s.shape
+    shadow = np.zeros_like(region)  # a sombra do chao desenhada na folha do Ninja FICA em todos os quadros (como na folha anterior): so o preto aberto some
+    # partes escuras do corpo (dobra da capa, virilha) tem a MESMA cor do fundo: fecha as frestas finas entre os pixels de desenho
+    # (fechamento com disco de FLOOD_CLOSE_FRAC x altura do quadro) antes de decidir o que e fundo, e depois preenche o que ficou cercado
+    hard = (s > FLOOD_BG_SUM) & region & ~shadow
+    r = max(4, int(round(h * frac)))
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    disk = (xx * xx + yy * yy) <= r * r
+    pad = r + 2
+    closed = ndi.binary_closing(np.pad(hard, pad), structure=disk)[pad:-pad, pad:-pad] | hard
+    # a mascara `region` (da segmentacao) so cobre o que NAO e preto: o miolo preto do corpo fica de fora dela. Fecho a mascara com o mesmo disco
+    # e preencho os buracos para o corpo escuro continuar dentro do quadro (sem isso o idle/retrato, quase pretos, ficam so o contorno)
+    region_big = ndi.binary_fill_holes(ndi.binary_closing(np.pad(region, pad), structure=disk)[pad:-pad, pad:-pad] | region) if frac > FLOOD_CLOSE_FRAC else region
+    open_ = ~closed | ~region_big | shadow
+    lab2, n2 = ndi.label(open_)
+    edge = np.unique(np.concatenate([lab2[0, :], lab2[-1, :], lab2[:, 0], lab2[:, -1]]))
+    bg = np.isin(lab2, edge[edge > 0])
+    body = ~bg & region_big
+    body = ndi.binary_fill_holes(body) & region_big & ~shadow
+    # buracos pequenos dentro do corpo (virilha, dobra da capa: preto igual ao fundo) viram corpo; so os vaos grandes (entre as pernas) ficam abertos
+    holes = ndi.binary_fill_holes(body) & ~body & ~shadow
+    hl, hn = ndi.label(holes)
+    if hn:
+        hs = ndi.sum(holes, hl, range(1, hn + 1))
+        small = [i + 1 for i, sz in enumerate(hs) if sz <= FLOOD_HOLE_FRAC * body.sum()]
+        body = body | np.isin(hl, small)
+    # contorno preto de 1 px em volta do corpo (a folha o traz sobre o fundo preto: sem isto a silhueta fica "mordida")
+    rim = ndi.binary_dilation(body, iterations=1) & region_big & ~shadow
+    a = np.where(rim, 255, 0)
+    out = np.dstack([np.clip(p, 0, 255), a]).astype(np.uint8)
+    out[a == 0] = 0
     return out
 
 
@@ -324,11 +371,11 @@ def feet_cx(a):
     return (g[0] + g[1]) / 2.0
 
 
-def cut(rgb, lab, comp, additive, dark=False):
+def cut(rgb, lab, comp, additive, dark=False, flood=False):
     region = np.isin(lab, comp['labels'])
     region = ndi.binary_dilation(region, iterations=2)
     sub = (slice(comp['y0'], comp['y1']), slice(comp['x0'], comp['x1']))
-    a = key_pixels(rgb[sub], region[sub], additive, dark)
+    a = key_pixels(rgb[sub], region[sub], additive, dark, flood)
     # tira poeira solta: so fica o maior pedaco e o que encosta nele
     m = a[..., 3] > 30
     l2, n = ndi.label(ndi.binary_dilation(m, iterations=5))
@@ -400,7 +447,7 @@ def build(name, key, layout, log):
     slots = assign(name, layout, rows, cfg)
     raw = {}
     for pose, comp in slots.items():
-        raw[pose] = cut(rgb, lab, comp, pose in ADDITIVE, cfg.get('dark', False))
+        raw[pose] = cut(rgb, lab, comp, pose in ADDITIVE, cfg.get('dark', False), (cfg.get('flood_pose', {}).get(pose, cfg.get('flood', False))))
     if name in SUPPLEMENT:
         add_supplement(name, raw, SUPPLEMENT[name], log)
     if layout == 'dragon':

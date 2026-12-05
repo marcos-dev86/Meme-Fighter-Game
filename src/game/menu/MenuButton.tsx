@@ -1,6 +1,9 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useRef } from 'react';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { playSfx } from '@/game/audio/audioManager';
+import { haptic } from '@/game/audio/haptics';
+import { PRESS, pressScale } from '@/game/juicy/worldJuice';
+import { worldJuiceOpts } from '@/game/juicy/worldFxStore';
 
 interface Props {
   label: string;
@@ -28,11 +31,21 @@ const PALETTE = {
  */
 export function MenuButton({ label, onPress, variant = 'primary', disabled, compact, fit }: Props) {
   const colors = PALETTE[variant];
+  // Feedback de toque (Parte 7): o botão afunda um pouco ao apertar, volta com mola ao soltar, vibra de leve e toca o som ao confirmar.
+  const scale = useRef(new Animated.Value(1)).current;
+  const press = (down: boolean) => {
+    if (disabled) return;
+    Animated.timing(scale, { toValue: pressScale(down, worldJuiceOpts()), duration: down ? PRESS.DOWN_MS : PRESS.UP_MS, useNativeDriver: Platform.OS !== 'web' }).start();
+  };
   return (
+    <Animated.View style={{ transform: [{ scale }], alignSelf: fit ? 'stretch' : undefined }} testID="menu-button">
     <View style={[styles.shade, { backgroundColor: colors.shade }, compact && styles.shadeCompact, fit && styles.shadeFit, disabled && styles.disabled]}>
       <Pressable
+        onPressIn={() => press(true)}
+        onPressOut={() => press(false)}
         onPress={disabled ? undefined : () => {
           playSfx(variant === 'danger' ? 'ui_back' : 'ui_confirm');
+          haptic('light');
           onPress();
         }}
         style={({ pressed }) => [
@@ -45,6 +58,7 @@ export function MenuButton({ label, onPress, variant = 'primary', disabled, comp
         <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
       </Pressable>
     </View>
+    </Animated.View>
   );
 }
 

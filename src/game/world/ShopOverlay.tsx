@@ -14,6 +14,8 @@ import { GameIcon } from '@/game/ui/GameIcon';
 import { getTotalMs, useTimeOfDay } from '@/game/state/timeState';
 import { tip } from '@/game/state/tipsState';
 import { MenuButton } from '@/game/menu/MenuButton';
+import { RollingText, useFlyTarget } from '@/game/juicy/WorldJuiceFx';
+import { flyIcon } from '@/game/juicy/worldFxStore';
 import { useI18n } from '@/game/i18n/i18n';
 
 interface Props {
@@ -34,6 +36,9 @@ interface Props {
 
 export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bags = PLAZA_BAGS, armors = PLAZA_ARMORS, shopKey = 'plaza_shop', vendor }: Props) {
   const { t } = useI18n();
+  const coinRef = useFlyTarget('coin');
+  /** Juice (Parte 7): a moeda sai do contador e voa até o botão apertado. Só apresentação. */
+  const payFly = () => flyIcon(<GameIcon name="coin" size={26} />, 'coin', { reverse: true });
   const { coins, inventory } = usePlayerState();
   const [message, setMessage] = useState<string | null>(null);
   const { night } = useTimeOfDay(); // re-renders as the clock runs: the countdown and the stock follow it
@@ -59,6 +64,7 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
       addItem(itemId, 1);
       reportPurchase(itemId);
       playSfx('coin');
+      payFly();
       setMessage(`${t('shop_bought')} ${item.name}!`);
     } else {
       playSfx('ui_denied');
@@ -78,6 +84,7 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
       markFlashBought(shopKey, o);
       reportPurchase(o.itemId);
       playSfx('coin');
+      payFly();
       setMessage(`${t('shop_bought')} ${ITEMS[o.itemId].name}!`);
     } else {
       playSfx('ui_denied');
@@ -91,6 +98,7 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
     if (spendCoins(shopPrice(bag.price))) {
       giveBag(bagId);
       playSfx('coin');
+      payFly();
       setMessage(`${t('bag_got')} ${bag.name}!`);
     } else {
       playSfx('ui_denied');
@@ -104,6 +112,7 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
     if (spendCoins(shopPrice(a.price))) {
       giveArmor(armorId);
       playSfx('coin');
+      payFly();
       setMessage(`${t('armor_got')} ${a.name}!`);
     } else {
       playSfx('ui_denied');
@@ -115,9 +124,9 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
     <View style={styles.root}>
       <View style={styles.header}>
         <Text style={styles.title}>{title ?? t('shop_title')}</Text>
-        <Text style={styles.coins}>
-          {coins} {CURRENCY_ABBR}
-        </Text>
+        <View ref={coinRef}>
+          <RollingText value={coins} format={(n) => `${n} ${CURRENCY_ABBR}`} style={styles.coins} testID="shop-coins" />
+        </View>
       </View>
 
       <View style={styles.cycleRow}>

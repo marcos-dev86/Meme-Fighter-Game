@@ -43,6 +43,10 @@ import { canClimbCliff } from '@/game/world/cliff';
 import { FerryOverlay } from '@/game/world/FerryOverlay';
 import { DiveOverlay } from '@/game/dive/DiveOverlay';
 import { CurrencyPill, HudBar } from '@/game/hud/StoryHudParts';
+import { WorldPops } from '@/game/juicy/WorldJuiceFx';
+import { popChest, popNumber, showMissionBanner } from '@/game/juicy/worldFxStore';
+import { lootToastColor } from '@/game/juicy/worldJuice';
+import { RARITY_COLOR } from '@/game/items/rarity';
 import { siegeWavesFor, startSiege } from '@/game/story/siege';
 import { islandNear, nearestSeaStart } from '@/game/dive/seaWorld';
 import { type IslandId } from '@/game/state/islandState';
@@ -251,6 +255,7 @@ export function WorldScreen() {
   const [bossOffer, setBossOffer] = useState<BossDef | null>(null);
   const [questOffer, setQuestOffer] = useState<{ npc: NpcDef; questId: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [toastColor, setToastColor] = useState<string | undefined>(undefined);
   const [, forcePickupRefresh] = useState(0);
 
   // Save system (see docs/AUDIT.md + saveState.ts): `booting` gates both
@@ -432,11 +437,8 @@ export function WorldScreen() {
         if (encNow && encNow.gate === def.id) missionToastQueue.current.push(t('rival_appeared'));
         if (enemies.refreshElites((d) => getQuestStatus(d.gate) === 'completed').length > 0) missionToastQueue.current.push(t('elite_appeared'));
       }
-      const bits = [def.title];
-      if (reward.coins) bits.push(`+${reward.coins} ${CURRENCY_ABBR}`);
-      if (reward.xp) bits.push(`+${reward.xp} XP`);
-      if (reward.diamonds) bits.push(`+${reward.diamonds} 💎`);
-      missionToastQueue.current.push(bits.join('  '));
+      // Faixa dourada de MISSÃO CONCLUÍDA (Parte 7): título e recompensas reais, uma de cada vez. Substitui o aviso de texto simples.
+      if (!bootingRef.current) showMissionBanner({ title: def.title, coins: reward.coins || undefined, xp: reward.xp || undefined, diamonds: reward.diamonds || undefined });
     });
     // Item received / next step of a multi-step mission.
     const offNotice = onQuestNotice((text) => missionToastQueue.current.push(text));
@@ -536,8 +538,9 @@ export function WorldScreen() {
     }
   };
 
-  const showToast = (text: string) => {
+  const showToast = (text: string, color?: string) => {
     setToast(text);
+    setToastColor(color);
     setTimeout(() => setToast(null), 2000);
   };
   const showToastRef = useRef(showToast);
@@ -856,14 +859,19 @@ export function WorldScreen() {
         if (pickup.chest) playShortCutscene('chest:open');
         playSfx(pickup.coins ? 'coin' : 'use_item');
         haptic(pickup.coins ? 'light' : 'medium');
+        // Juice (Parte 7): número flutuante no ponto da coleta e, no baú, estouro na cor da raridade do que saiu. Só apresentação.
+        const popRarity = pickup.itemId && !pickup.coins ? ITEMS[pickup.itemId]?.rarity : undefined;
         if (pickup.coins) {
           const got = lootCoins(pickup.coins); // Mão Leve (Ninja): +35% de moedas
           addCoins(got);
           showToast(`+${got} ${CURRENCY_ABBR}`);
+          popNumber(pxk, pyk, `+${got}`, 'coin');
         } else if (pickup.itemId) {
           addItem(pickup.itemId, 1);
-          showToast(itemName(pickup.itemId));
+          showToast(itemName(pickup.itemId), lootToastColor(popRarity));
+          popNumber(pxk, pyk, `+1 ${itemName(pickup.itemId)}`, 'item', popRarity ? RARITY_COLOR[popRarity] : undefined);
         }
+        if (pickup.chest) popChest(pxk, pyk, popRarity ?? 'coins');
         if (pickup.chest) {
           // Mão Leve (Ninja): chance de um item raro extra, só se couber na mochila (nunca perde nada).
           const bonus = lootBonusItem();
@@ -1403,6 +1411,8 @@ export function WorldScreen() {
             </View>
           ))}
 
+          <WorldPops />
+
           <Animated.View pointerEvents="none" style={[styles.jumpShadow, shadowStyle, sail && styles.hiddenWhileSailing]} />
 
           {sail && (
@@ -1537,8 +1547,8 @@ export function WorldScreen() {
       )}
 
       {toast && (
-        <View style={styles.toast}>
-          <Text style={styles.toastText}>{toast}</Text>
+        <View style={[styles.toast, toastColor ? { borderColor: toastColor } : null]}>
+          <Text style={[styles.toastText, toastColor ? { color: toastColor } : null]}>{toast}</Text>
         </View>
       )}
 

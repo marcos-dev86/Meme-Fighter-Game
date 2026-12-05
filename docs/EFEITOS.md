@@ -57,6 +57,21 @@ e, com escala 0 (hit-stop), só redesenha. Fórmulas de dano, vida e energia nã
 - **Contador de diamantes fixo** (`src/game/hud/`): cápsula azul no canto superior direito de todas as telas, menos luta, tutorial, mapa da
   história (que mantém o contador de sempre, intocado), cinemáticas, final e editor de controles.
 
+## Juice do mundo e da interface (Parte 7)
+Também só apresentação: funções puras do tempo em `src/game/juicy/worldJuice.ts`, estado de efeitos em `worldFxStore.ts` (laço de 33 ms que
+liga só enquanto há efeito na tela e para sozinho) e desenho em `WorldJuiceFx.tsx`. Nada altera ganho, preço, XP ou dano; os números mostrados
+são os reais que a tela já calculava. MODO LEVE simplifica (menos partículas, sem brilho).
+- **Números flutuantes** no mundo (moedas, diamantes, XP, cura) sobem do ponto do item e esmaecem.
+- **Faixa dourada de missão completa** com recompensas reais e brilho passando.
+- **Baú**: abertura com cor da raridade do item que saiu.
+- **Compra e equipar**: ícone voa do botão até o contador (loja, inventário, seleção de lutadores).
+- **Contadores rolantes** de diamantes, moedas e XP (a soma sobe em vez de trocar de uma vez).
+- **Abertura de chefe**: nome entra da esquerda, título sobe e a barra de vida enche até a vida real.
+- **Vitória**: critérios das 3 estrelas com os números reais da luta, no canto superior esquerdo (não cobre REVANCHE nem MENU, testado em 844x390);
+  botão REVANCHE respira e brilha, com a sequência de vitórias do campeão acima dele.
+- **Botões do menu** com resposta ao toque (afunda e som). **Aviso de conquista** em fila, no canto superior direito, sem cobrir o banner de vitória.
+- **Fora desta parte**: transições de cena (a pilha já usa `fade`; transição própria por rota fica para depois).
+
 ## Número de dano
 Cada ponto de vida tirado de verdade aparece como 10 (um golpe de 13 mostra 130), no máximo 999 (`displayDamage`). O tamanho do texto
 cresce com o dano e o tipo de golpe (30 a 104 px). Quanto mais força, crítico ou ultimate, maior o número.

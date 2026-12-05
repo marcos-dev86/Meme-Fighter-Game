@@ -5,6 +5,8 @@ import { router } from 'expo-router';
 import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
 import { CURRENCY_ABBR, ITEMS, isUsable } from '@/game/items/itemDefs';
+import { useFlyTarget } from '@/game/juicy/WorldJuiceFx';
+import { flyIcon } from '@/game/juicy/worldFxStore';
 import { usePlayerState, equipItem, equipBag, equipArmor, getBagUsage, getOwnedBags, getOwnedArmors, getEquippedArmorId } from '@/game/state/playerState';
 import { ARMORS } from '@/game/items/armorDefs';
 import { BAGS } from '@/game/items/bags';
@@ -37,6 +39,8 @@ const GAP = 4;
 export function InventoryScreen() {
   const { t } = useI18n();
   const { coins, inventory, equipped } = usePlayerState();
+  // Juice (Parte 7): o ícone do item voa do botão apertado até o espaço de equipado.
+  const equipRefs = [useFlyTarget('equip0'), useFlyTarget('equip1')] as const;
   const [selected, setSelected] = useState<string | null>(null);
   const [bagsOpen, setBagsOpen] = useState(false);
   const [bagMsg, setBagMsg] = useState<string | null>(null);
@@ -157,7 +161,7 @@ export function InventoryScreen() {
             const id = equipped[slot];
             const d = id && (inventory[id] ?? 0) > 0 ? ITEMS[id] : null;
             return (
-              <Pressable key={slot} style={styles.equipSlot} onPress={() => d && setSelected(d.id)}>
+              <Pressable key={slot} ref={equipRefs[slot]} style={styles.equipSlot} onPress={() => d && setSelected(d.id)}>
                 {d ? <ItemIcon item={d} size={26} /> : <Text style={styles.equipSlotEmpty}>{slot + 1}</Text>}
               </Pressable>
             );
@@ -202,6 +206,7 @@ export function InventoryScreen() {
                       style={[styles.equipBtn, slotOf(selectedDef.id) === slot && styles.equipBtnOn]}
                       onPress={() => {
                         playSfx(slotOf(selectedDef.id) === slot ? 'unequip' : 'equip');
+                        if (slotOf(selectedDef.id) !== slot) flyIcon(<ItemIcon item={selectedDef} size={28} />, `equip${slot}`);
                         equipItem(slot, slotOf(selectedDef.id) === slot ? null : selectedDef.id);
                       }}
                     >

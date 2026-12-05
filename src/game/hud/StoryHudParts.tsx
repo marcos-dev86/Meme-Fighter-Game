@@ -2,6 +2,9 @@ import React from 'react';
 import { Image, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { type AnimatedStyle } from 'react-native-reanimated';
 import { HUD_ART } from './hudArt';
+import { useFlyTarget, useRollingNumber, useWorldFxTick } from '@/game/juicy/WorldJuiceFx';
+import { landPulse } from '@/game/juicy/worldJuice';
+import { worldFx } from '@/game/juicy/worldFxStore';
 
 /**
  * Peças da interface do modo história (layout da imagem de referência):
@@ -23,11 +26,16 @@ export function HudBar({ art, width, height, fillStyle, testID }: { art: 'bar_re
 
 export function CurrencyPill({ kind, value, testID }: { kind: 'coin' | 'gem'; value: number; testID?: string }) {
   const gem = kind === 'gem';
+  // Juice (Parte 7): o número ROLA até o valor real, a cápsula serve de destino dos ícones que voam e dá um pulinho quando um chega.
+  const { shown, tint } = useRollingNumber(value);
+  const ref = useFlyTarget(kind);
+  useWorldFxTick();
+  const pulse = landPulse(worldFx.clock - (worldFx.lastLand[kind] ?? -99999));
   return (
-    <View style={[styles.pill, { backgroundColor: gem ? '#00d9ff' : '#faf600' }]} testID={testID}>
+    <View ref={ref} style={[styles.pill, { backgroundColor: gem ? '#00d9ff' : '#faf600', transform: [{ scale: 1 + 0.18 * pulse }] }]} testID={testID}>
       <Image source={HUD_ART[kind]} resizeMode="contain" style={styles.pillIcon} />
-      <Text style={styles.pillText} numberOfLines={1}>
-        {value > 9999 ? '9999+' : String(value)}
+      <Text style={[styles.pillText, tint === 'up' && styles.pillUp, tint === 'down' && styles.pillDown]} numberOfLines={1}>
+        {shown > 9999 ? '9999+' : String(shown)}
       </Text>
     </View>
   );
@@ -37,5 +45,7 @@ const styles = StyleSheet.create({
   barTrack: { backgroundColor: 'rgba(0,0,0,0.55)', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
   pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', height: 22, minWidth: 74, borderRadius: 11, paddingLeft: 26, paddingRight: 9, marginLeft: 12 },
   pillIcon: { position: 'absolute', left: -12, top: -4, width: 28, height: 28 },
+  pillUp: { color: '#fff7b0' },
+  pillDown: { color: '#ffb0a8' },
   pillText: { color: '#fff', fontWeight: '900', fontSize: 13, textShadowColor: '#000', textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 },
 });

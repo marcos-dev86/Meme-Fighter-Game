@@ -5,6 +5,7 @@ import type { CharacterKey } from '@/game/battle/Fighter';
 import { useI18n } from '@/game/i18n/i18n';
 import { GameIcon } from '@/game/ui/GameIcon';
 import { MenuButton } from '@/game/menu/MenuButton';
+import { flyIcon } from '@/game/juicy/worldFxStore';
 import { getFighterRegistry, type FighterEntry } from './fighterRegistry';
 import { canPick, firstPickable, gridLayout, moveCursor, type Dir } from './versusLogic';
 
@@ -113,6 +114,7 @@ export function FighterSelect({ mode, unlocked, earned, diamonds = 0, priceOf, o
     if (!onBuy || !priceOf) return;
     if (onBuy(hovered.key)) {
       playSfx('ui_confirm');
+      flyIcon(<GameIcon name="gem" size={26} />, 'gem', { reverse: true }); // Parte 7: o diamante sai do contador e chega no botão de compra
       setBuyMsg(t('vs_bought'));
     } else {
       playSfx('ui_denied');

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { View } from 'react-native';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -7,6 +8,8 @@ import { MENU_MUSIC } from '@/game/audio/music';
 import { warmSfx } from '@/game/audio/audioManager';
 import { TipBanner } from '@/game/menu/TipBanner';
 import { DiamondHud } from '@/game/hud/DiamondHud';
+import { WorldFxGlobal } from '@/game/juicy/WorldJuiceFx';
+import { setLastTouch } from '@/game/juicy/worldFxStore';
 import { AchievementToast } from '@/game/account/AchievementToast';
 import { ShortCutsceneHost } from '@/game/story/ShortCutsceneHost';
 
@@ -28,6 +31,14 @@ export default function RootLayout() {
   }, []);
   return (
     <SafeAreaProvider>
+      {/* Guarda o ponto do último toque (sem tomar o toque de ninguém): os ícones que voam saem do botão apertado. */}
+      <View
+        style={{ flex: 1 }}
+        onStartShouldSetResponderCapture={(e) => {
+          setLastTouch(e.nativeEvent.pageX, e.nativeEvent.pageY);
+          return false;
+        }}
+      >
       <StatusBar hidden />
       <Stack screenOptions={{ headerShown: false, animation: 'fade' }}>
         <Stack.Screen name="index" />
@@ -54,6 +65,8 @@ export default function RootLayout() {
       <TipBanner />
       <AchievementToast />
       <ShortCutsceneHost />
+      <WorldFxGlobal />
+      </View>
     </SafeAreaProvider>
   );
 }
