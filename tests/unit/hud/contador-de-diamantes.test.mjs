@@ -53,8 +53,8 @@ describe('estrutura do contador', () => {
   });
   it('fica no canto superior direito respeitando a área segura', () => {
     assert.match(hud, /useSafeAreaInsets/);
-    assert.match(hud, /top: Math\.max\(insets\.top, 0\) \+ 6/);
-    assert.match(hud, /right: Math\.max\(insets\.right, 0\) \+ 12/);
+    assert.match(hud, /diamondHudPlacement\(\{ top: insets\.top, right: insets\.right \}, Platform\.OS !== 'web'\)/);
+    assert.match(hud, /top: place\.top, right: place\.right, transform: \[\{ scale: place\.scale \}\]/);
   });
   it('o pulinho ao mudar de valor usa transform sempre em array e animação nativa', () => {
     assert.match(hud, /transform: \[\{ scale: pop \}\]/);
@@ -63,5 +63,29 @@ describe('estrutura do contador', () => {
   it('o modo história não foi mexido: o HUD do mapa continua com o mesmo contador no mesmo lugar', () => {
     const world = read('src/screens/WorldScreen.tsx');
     assert.match(world, /<CurrencyPill kind="gem" value=\{account\.diamonds\} testID="hud-gems" \/>/);
+  });
+});
+
+describe('posição e tamanho do contador (afastado da barra de status e dos botões do sistema)', () => {
+  it('no aparelho, mesmo com margens seguras 0, deixa folga de topo e de lado e fica maior', () => {
+    const p = R.diamondHudPlacement({ top: 0, right: 0 }, true);
+    assert.equal(p.top, R.DIAMOND_HUD_MIN_TOP + R.DIAMOND_HUD_GAP_TOP);
+    assert.equal(p.right, R.DIAMOND_HUD_MIN_RIGHT + R.DIAMOND_HUD_GAP_RIGHT);
+    assert.ok(p.scale > 1.2);
+  });
+  it('margens seguras maiores que a folga mínima vencem (recorte da câmera, barra de gestos)', () => {
+    const p = R.diamondHudPlacement({ top: 48, right: 60 }, true);
+    assert.equal(p.top, 48 + R.DIAMOND_HUD_GAP_TOP);
+    assert.equal(p.right, 60 + R.DIAMOND_HUD_GAP_RIGHT);
+  });
+  it('na web não inventa barras do sistema, mas continua afastado do canto e maior', () => {
+    const p = R.diamondHudPlacement({ top: 0, right: 0 }, false);
+    assert.equal(p.top, R.DIAMOND_HUD_GAP_TOP);
+    assert.equal(p.right, R.DIAMOND_HUD_GAP_RIGHT);
+    assert.equal(p.scale, R.DIAMOND_HUD_SCALE);
+  });
+  it('valores inválidos nas margens (NaN) não quebram a posição', () => {
+    const p = R.diamondHudPlacement({ top: NaN, right: undefined }, true);
+    assert.ok(Number.isFinite(p.top) && Number.isFinite(p.right));
   });
 });

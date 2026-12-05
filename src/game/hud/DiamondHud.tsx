@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 import { usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAccount } from '@/game/account/accountState';
 import { CurrencyPill } from './StoryHudParts';
-import { diamondHudVisible } from './diamondHudRules';
+import { diamondHudPlacement, diamondHudVisible } from './diamondHudRules';
 
 /**
- * CONTADOR FIXO DE DIAMANTES: mesma cápsula azul do modo história, num lugar sempre igual (canto superior direito) em todas as telas
+ * CONTADOR FIXO DE DIAMANTES: mesma cápsula azul do modo história, num lugar sempre igual (canto superior direito, afastado da barra de status e dos botões do sistema, e maior que a cápsula do mapa) em todas as telas
  * onde faz sentido (ver diamondHudRules.ts: fora da luta, do mapa da história e das cinemáticas). Fica por cima das telas mas NUNCA
  * segura o toque (pointerEvents="none"). Quando o valor muda, a cápsula dá um pulinho para chamar a atenção, sem nenhuma lógica de jogo.
  */
@@ -26,8 +26,9 @@ export function DiamondHud() {
   }, [account.diamonds, pop]);
 
   if (!diamondHudVisible(pathname)) return null;
+  const place = diamondHudPlacement({ top: insets.top, right: insets.right }, Platform.OS !== 'web');
   return (
-    <View pointerEvents="none" style={[styles.wrap, { top: Math.max(insets.top, 0) + 6, right: Math.max(insets.right, 0) + 12 }]} testID="diamond-hud">
+    <View pointerEvents="none" style={[styles.wrap, { top: place.top, right: place.right, transform: [{ scale: place.scale }], transformOrigin: 'top right' }]} testID="diamond-hud">
       <Animated.View style={{ transform: [{ scale: pop }] }}>
         <CurrencyPill kind="gem" value={account.diamonds} testID="diamond-hud-pill" />
       </Animated.View>
