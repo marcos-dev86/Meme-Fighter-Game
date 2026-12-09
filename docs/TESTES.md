@@ -7,7 +7,6 @@ tests/
   _support/              ts-register.cjs (transpila TypeScript no Node) e asset-stub.cjs
   unit/<categoria>/      lógica no Node, arquivos *.test.mjs (node:test)
   e2e/<categoria>/       navegador (Playwright), arquivos *.e2e.mjs
-  assets/                sprites-legados.test.py
 ```
 Categorias de `unit`: combate, habilidades, historia, mundo, cassino, mar, versus, conta, itens, sistema.
 
@@ -39,10 +38,11 @@ abertura de chefe, critérios de estrela, revanche e sequência, mais a ligaçã
 `unit/versus/ranking-local-e-dica-de-dificuldade` (14) e `unit/treino/tutorial-treino-replay-e-reduzir-efeitos` (21): Parte 8 (ranking, dica,
 tutorial, lista do treino, replay, reduzir tremor e clarão, vitória sem poluição).
 
-## Falhas conhecidas (anteriores à revisão de novembro de 2026)
-`unit/combate/revanche` (2), `unit/conta/conta-perfil-e-conquistas` (1), `unit/historia/sahur-vulcao-e-sprites-novos` (1),
-`unit/historia/vida-persistente-armaduras-e-npcs` (1) e `assets/sprites-legados.test.py` (procura `LEGACY_ASPECTS`, que não
-existe mais). São testes desatualizados em relação ao jogo; corrija-os ou apague-os com decisão consciente.
+## Falhas conhecidas
+Nenhuma. Na Parte 9 os testes desatualizados foram resolvidos em favor do comportamento atual do jogo: `unit/combate/revanche` e
+`src/game/state/revanche.ts` foram apagados (a recompensa da 2ª tentativa é igual à da 1ª, como já garante
+`unit/conta/conta-perfil-e-conquistas`), `assets/legacy-sprites`, a cópia antiga da folha do Sahur em `tools/art_src/sheets`, `assets/sprites-v2/ACTIVE.json` (chave liga/desliga sem uso) e o
+`sprites-legados.test.py` saíram, e a tela de saída ganhou seus textos (`exit_question`, `exit_confirm`, `exit_ios_note`).
 
 ## O que os testes NÃO cobrem
 Nada aqui roda em aparelho: sensação do pulo e da movimentação, desempenho das partículas, layout em celulares reais e áudio

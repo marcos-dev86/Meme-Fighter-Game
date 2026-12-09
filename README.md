@@ -23,12 +23,11 @@ transpila o TypeScript na hora):
 ```bash
 npm test                                  # todos os testes de lógica (tests/unit), com resumo por categoria
 node tests/rodar-todos.mjs mar cassino    # só algumas categorias
-python3 tests/assets/sprites-legados.test.py
 ```
 
 | Pasta (tests/unit) | O que cobre |
 | --- | --- |
-| `combate` | dano e crítico, game feel e raridade, revanche, rival e elites, chefe Sea Beast |
+| `combate` | dano e crítico, game feel e raridade, rival e elites, chefe Sea Beast |
 | `habilidades` | as 16 habilidades exclusivas dos personagens (lutador, loja, baús, cura, cassino) |
 | `historia` | interface e movimento, acampamento, Sahur e vulcão, vida persistente e armaduras, cutscenes por código |
 | `cassino` | Troll Face e Cara Tranquilo, cassino gigante |
