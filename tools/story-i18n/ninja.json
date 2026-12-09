@@ -1,0 +1,1136 @@
+{
+  "O Nome Sujo": [
+    "The Dirty Name",
+    "El Nombre Sucio",
+    "Le Nom Sali",
+    "汚された名前"
+  ],
+  "Cartazes de PROCURADO com o seu rosto: sumiu o doce do Pipoca, a caixa de costura da Iracema e a farinha da Marina. Ouça as três vítimas.": [
+    "WANTED posters with your face: Pipoca’s candy, Iracema’s sewing box and Marina’s flour are gone. Hear out the three victims.",
+    "Carteles de SE BUSCA con tu rostro: desaparecieron el dulce de Pipoca, la caja de costura de Iracema y la harina de Marina. Escucha a las tres víctimas.",
+    "Des affiches RECHERCHÉ avec ton visage : le bonbon de Pipoca, la boîte à couture d’Iracema et la farine de Marina ont disparu. Écoute les trois victimes.",
+    "君の顔の手配書が貼られた。ポポカの菓子、イラセマの裁縫箱、マリーナの小麦粉が消えた。被害者の3人から話を聞こう。"
+  ],
+  "Ato 1 · O Nome Sujo": [
+    "Act 1 · The Dirty Name",
+    "Acto 1 · El Nombre Sucio",
+    "Acte 1 · Le Nom Sali",
+    "第1幕 · 汚された名前"
+  ],
+  "Fale com o Pipoca, na praça: o doce dele sumiu.": [
+    "Talk to Pipoca, in the plaza: the candy is gone.",
+    "Habla con Pipoca, en la plaza: desapareció su dulce.",
+    "Parle à Pipoca, sur la place : son bonbon a disparu.",
+    "広場のポポカに話しかけよう。お菓子が消えた。"
+  ],
+  "Sombra! Meu doce sumiu e deixaram um bilhete. Letra de forma, toda quadradinha.": [
+    "Sombra! My candy is gone and they left a note. Block letters, all squared up.",
+    "¡Sombra! Mi dulce desapareció y dejaron una nota. Letra de molde, toda cuadradita.",
+    "Sombra ! Mon bonbon a disparu et ils ont laissé un mot. En lettres bâton, toutes carrées.",
+    "ソンブラ！ わたしのお菓子が消えて、メモが残されてたの。四角い楷書の字だったよ。"
+  ],
+  "Você sempre escreveu em cursiva. Eu sei, eu guardo todos os seus bilhetes numa caixinha.": [
+    "You always wrote in cursive. I know, I keep all your notes in a little box.",
+    "Tú siempre escribiste en cursiva. Lo sé, guardo todas tus notas en una cajita.",
+    "Tu as toujours écrit en cursive. Je le sais, je garde tous tes mots dans une petite boîte.",
+    "ソンブラはいつも筆記体だよね。知ってるよ、ソンブラのメモは全部小さな箱にしまってあるもん。"
+  ],
+  "Dona Iracema perdeu a caixa de costura. Fale com ela.": [
+    "Mrs. Iracema lost her sewing box. Talk to her.",
+    "Doña Iracema perdió su caja de costura. Habla con ella.",
+    "Madame Iracema a perdu sa boîte à couture. Parle-lui.",
+    "イラセマさんが裁縫箱をなくした。話を聞こう。"
+  ],
+  "Levaram a minha caixa de costura, menino. E deixaram um bilhete em letra de forma.": [
+    "They took my sewing box, boy. And left a note in block letters.",
+    "Se llevaron mi caja de costura, muchacho. Y dejaron una nota en letra de molde.",
+    "On a pris ma boîte à couture, mon garçon. Et on a laissé un mot en lettres bâton.",
+    "裁縫箱を持っていかれたんだよ、坊や。それに、楷書の字のメモが残されていたの。"
+  ],
+  "Você nunca levou nada de mim sem devolver dobradinho. Aquilo não foi coisa sua.": [
+    "You never took anything from me without paying it back double. That was not your doing.",
+    "Tú nunca me quitaste nada sin devolvérmelo doble. Eso no fue cosa tuya.",
+    "Tu ne m’as jamais rien pris sans me le rendre au double. Ça, ce n’était pas ton œuvre.",
+    "あんたは私から何か持っていっても、必ず倍にして返してくれた。あれはあんたの仕業じゃないよ。"
+  ],
+  "Marina ficou sem farinha. Ouça o que ela viu.": [
+    "Marina ran out of flour. Hear what she saw.",
+    "Marina se quedó sin harina. Escucha lo que vio.",
+    "Marina n’a plus de farine. Écoute ce qu’elle a vu.",
+    "マリーナの小麦粉が消えた。彼女が見たことを聞こう。"
+  ],
+  "A farinha sumiu na madrugada, e o bilhete estava em letra de forma. Você escreve com laço, eu sei.": [
+    "The flour vanished in the night, and the note was in block letters. You write with loops, I know.",
+    "La harina desapareció de madrugada, y la nota estaba en letra de molde. Tú escribes con lazos, lo sé.",
+    "La farine a disparu dans la nuit, et le mot était en lettres bâton. Toi, tu écris avec des boucles, je le sais.",
+    "小麦粉は夜明け前に消えて、メモは楷書の字だった。あなたは輪を描くように書くでしょ、知ってるわ。"
+  ],
+  "Há um cartaz com o seu rosto na porta da loja. Eu arranquei. Ele voltou.": [
+    "There is a poster with your face on the shop door. I tore it down. It came back.",
+    "Hay un cartel con tu rostro en la puerta de la tienda. Lo arranqué. Volvió.",
+    "Il y a une affiche avec ton visage sur la porte du magasin. Je l’ai arrachée. Elle est revenue.",
+    "店の扉にあなたの顔の手配書が貼ってあったの。剥がしたのに、また貼られたわ。"
+  ],
+  "O Caçador de Recompensa": [
+    "The Bounty Hunter",
+    "El Cazarrecompensas",
+    "Le Chasseur de primes",
+    "賞金稼ぎ"
+  ],
+  "O Gadigago viu o cartaz e quer a recompensa. Ele insiste em resolver isso no punho.": [
+    "Gadigago saw the poster and wants the reward. He insists on settling it with fists.",
+    "Gadigago vio el cartel y quiere la recompensa. Insiste en resolverlo a puñetazos.",
+    "Gadigago a vu l’affiche et veut la prime. Il insiste pour régler ça à coups de poing.",
+    "ガディゴは手配書を見て賞金を狙っている。拳で決着をつけると言って譲らない。"
+  ],
+  "Aí, Sombra! Cartaz novo, recompensa gorda. Vim buscar o que é meu.": [
+    "Hey, Sombra! New poster, fat reward. I came to collect what’s mine.",
+    "¡Ey, Sombra! Cartel nuevo, recompensa gorda. Vine a buscar lo que es mío.",
+    "Eh, Sombra ! Nouvelle affiche, grosse prime. Je viens chercher ce qui est à moi.",
+    "おい、ソンブラ！ 新しい手配書、でかい賞金。俺の取り分をもらいに来たぜ。"
+  ],
+  "Se você é inocente, prova no punho. Se não é, prova também.": [
+    "If you’re innocent, prove it with your fists. If you’re not, prove it too.",
+    "Si eres inocente, pruébalo a puñetazos. Si no lo eres, pruébalo también.",
+    "Si tu es innocent, prouve-le à coups de poing. Si tu ne l’es pas, prouve-le aussi.",
+    "無実なら拳で証明しろ。無実じゃなくても拳で証明しろ。"
+  ],
+  "Vem. Quero ver essa capa se mexer rápido.": [
+    "Come on. I want to see that cape move fast.",
+    "Ven. Quiero ver cómo se mueve rápido esa capa.",
+    "Viens. Je veux voir cette cape bouger vite.",
+    "来いよ。そのマントが速く動くところを見せてもらおう。"
+  ],
+  "Tá bom, tá bom. Você luta limpo demais para quem rouba de verdade. Vou ficar de olho, mas do seu lado.": [
+    "Fine, fine. You fight too clean for someone who really steals. I’ll keep an eye on you, but on your side.",
+    "Está bien, está bien. Peleas demasiado limpio para alguien que roba de verdad. Te vigilaré, pero de tu lado.",
+    "D’accord, d’accord. Tu te bats trop proprement pour un vrai voleur. Je garde un œil sur toi, mais de ton côté.",
+    "わかった、わかったよ。本当に盗む奴にしては、お前は戦い方がきれいすぎる。見張ってはおくが、お前の味方としてだ。"
+  ],
+  "A Ordem de Captura": [
+    "The Capture Order",
+    "La Orden de Captura",
+    "L’Ordre de capture",
+    "逮捕命令"
+  ],
+  "O Capitão Ferro assinou a ordem de captura. Ouça o Capitão, veja o salão do acampamento e fale com o Grosh sobre as pegadas.": [
+    "Captain Ferro signed the capture order. Hear the Captain, check the camp hall and talk to Grosh about the footprints.",
+    "El Capitán Ferro firmó la orden de captura. Escucha al Capitán, mira el salón del campamento y habla con Grosh sobre las huellas.",
+    "Le Capitaine Ferro a signé l’ordre de capture. Écoute le Capitaine, visite la salle du camp et parle à Grosh des empreintes.",
+    "フェロ隊長が逮捕命令に署名した。隊長の話を聞き、野営地の広間を調べ、足跡についてグロッシュに話そう。"
+  ],
+  "Ato 2 · Pegadas Falsas": [
+    "Act 2 · False Footprints",
+    "Acto 2 · Huellas Falsas",
+    "Acte 2 · Fausses empreintes",
+    "第2幕 · 偽の足跡"
+  ],
+  "Fale com o Capitão Ferro, no acampamento da Legião.": [
+    "Talk to Captain Ferro, at the Legion camp.",
+    "Habla con el Capitán Ferro, en el campamento de la Legión.",
+    "Parle au Capitaine Ferro, au campement de la Légion.",
+    "軍団の野営地で、フェロ隊長に話しかけよう。"
+  ],
+  "Sombra. Tenho uma ordem de captura com o seu nome e um bilhete em letra de forma.": [
+    "Sombra. I have a capture order with your name on it and a note in block letters.",
+    "Sombra. Tengo una orden de captura con tu nombre y una nota en letra de molde.",
+    "Sombra. J’ai un ordre de capture à ton nom et un mot en lettres bâton.",
+    "ソンブラ。お前の名前が入った逮捕命令と、楷書の字のメモがある。"
+  ],
+  "Você nunca erra ortografia, eu sei. Isso me incomoda mais do que a ordem.": [
+    "You never make spelling mistakes, I know. That bothers me more than the order.",
+    "Tú nunca cometes faltas de ortografía, lo sé. Eso me molesta más que la orden.",
+    "Tu ne fais jamais de faute d’orthographe, je le sais. Ça me dérange plus que l’ordre.",
+    "お前が綴りを間違えないことは知っている。それが命令よりも気にかかる。"
+  ],
+  "Entre no salão do acampamento: dizem que as pegadas terminam ali.": [
+    "Enter the camp hall: they say the footprints end there.",
+    "Entra al salón del campamento: dicen que las huellas terminan ahí.",
+    "Entre dans la salle du camp : on dit que les empreintes s’arrêtent là.",
+    "野営地の広間に入ろう。足跡はそこで途切れているらしい。"
+  ],
+  "Abra o baú do salão: o ladrão deixou algo para ser achado.": [
+    "Open the hall chest: the thief left something to be found.",
+    "Abre el baúl del salón: el ladrón dejó algo para que lo encuentren.",
+    "Ouvre le coffre de la salle : le voleur a laissé quelque chose à trouver.",
+    "広間の宝箱を開けよう。泥棒が見つけさせたい物を残している。"
+  ],
+  "Mostre as pegadas ao Grosh.": [
+    "Show the footprints to Grosh.",
+    "Muéstrale las huellas a Grosh.",
+    "Montre les empreintes à Grosh.",
+    "足跡をグロッシュに見せよう。"
+  ],
+  "Pegadas fundas, em linha reta, até a porta. Ninguém que se esconde deixa pegada assim.": [
+    "Deep footprints, in a straight line, right to the door. Nobody who is hiding leaves prints like that.",
+    "Huellas hondas, en línea recta, hasta la puerta. Nadie que se esconde deja huellas así.",
+    "Des empreintes profondes, en ligne droite, jusqu’à la porte. Personne qui se cache ne laisse des traces comme ça.",
+    "深い足跡が、まっすぐ扉まで続いてる。隠れてる奴がこんな足跡を残すもんか。"
+  ],
+  "O seu ladrão queria ser achado. Isso eu entendo: eu também só apareço quando é para brigar.": [
+    "Your thief wanted to be found. That I understand: I only show up when it’s time to fight, too.",
+    "Tu ladrón quería que lo encontraran. Eso lo entiendo: yo también solo aparezco cuando toca pelear.",
+    "Ton voleur voulait être trouvé. Ça, je comprends : moi aussi, je ne me montre que pour me battre.",
+    "お前の泥棒は見つかりたかったんだ。それならわかる。俺も戦うときにしか姿を見せないからな。"
+  ],
+  "Os Rastros Plantados": [
+    "The Planted Trails",
+    "Los Rastros Plantados",
+    "Les Pistes plantées",
+    "仕込まれた足跡"
+  ],
+  "Os rastros seguem para a caverna perto da praça. Entre, abra o baú das galerias fundas e converse com o Eremita Tobias.": [
+    "The trails lead to the cave near the plaza. Go in, open the chest in the deep galleries and talk to Hermit Tobias.",
+    "Los rastros siguen hacia la cueva cerca de la plaza. Entra, abre el baúl de las galerías profundas y habla con el Ermitaño Tobias.",
+    "Les pistes mènent à la grotte près de la place. Entre, ouvre le coffre des galeries profondes et parle à l’Ermite Tobias.",
+    "足跡は広場近くの洞窟へ続いている。中に入り、奥の坑道の宝箱を開けて、隠者トビアスと話そう。"
+  ],
+  "Entre na caverna perto da praça.": [
+    "Enter the cave near the plaza.",
+    "Entra a la cueva cerca de la plaza.",
+    "Entre dans la grotte près de la place.",
+    "広場の近くの洞窟に入ろう。"
+  ],
+  "Desça até a galeria funda e abra o baú: pode haver outro rastro.": [
+    "Go down to the deep gallery and open the chest: there may be another trail.",
+    "Baja hasta la galería profunda y abre el baúl: puede haber otro rastro.",
+    "Descends à la galerie profonde et ouvre le coffre : il y a peut-être une autre piste.",
+    "奥の坑道まで降りて宝箱を開けよう。別の足跡があるかもしれない。"
+  ],
+  "Conte ao Eremita Tobias o que achou.": [
+    "Tell Hermit Tobias what you found.",
+    "Cuéntale al Ermitaño Tobias lo que encontraste.",
+    "Raconte à l’Ermite Tobias ce que tu as trouvé.",
+    "見つけたものを隠者トビアスに伝えよう。"
+  ],
+  "Alguém passou por aqui com bota pesada e fez questão de ser ouvido. Eu ouvi tudo, e não ouvi você.": [
+    "Someone came through here in heavy boots and made sure to be heard. I heard everything, and I didn’t hear you.",
+    "Alguien pasó por aquí con botas pesadas y se aseguró de que lo oyeran. Oí todo, y a ti no te oí.",
+    "Quelqu’un est passé ici avec de lourdes bottes et a tenu à se faire entendre. J’ai tout entendu, et je ne t’ai pas entendu, toi.",
+    "誰かが重いブーツでここを通って、わざと音を立てていった。全部聞こえたが、お前の音は聞こえなかった。"
+  ],
+  "Você anda sem som, rapaz. O que fez barulho aqui carregava um saco e uma risada.": [
+    "You walk without a sound, lad. Whatever made noise here carried a sack and a laugh.",
+    "Tú caminas sin hacer ruido, muchacho. Lo que hizo ruido aquí cargaba un saco y una risa.",
+    "Tu marches sans un bruit, mon garçon. Celui qui a fait du bruit ici portait un sac et un rire.",
+    "お前は音もなく歩くな、若いの。ここで音を立てた奴は、袋と笑い声を抱えていたぞ。"
+  ],
+  "Ferro Contra Sombra": [
+    "Ferro vs. Sombra",
+    "Ferro contra Sombra",
+    "Ferro contre Sombra",
+    "フェロ対ソンブラ"
+  ],
+  "O Capitão Ferro quer fazer a captura do jeito antigo: no duelo. Aceite para ganhar tempo.": [
+    "Captain Ferro wants to make the arrest the old way: in a duel. Accept to buy time.",
+    "El Capitán Ferro quiere hacer la captura a la antigua: en un duelo. Acepta para ganar tiempo.",
+    "Le Capitaine Ferro veut procéder à la capture à l’ancienne : en duel. Accepte pour gagner du temps.",
+    "フェロ隊長は昔ながらの決闘で捕らえたいという。時間稼ぎのため受けよう。"
+  ],
+  "Cumpro ordem de captura do jeito que o regulamento permite: em duelo, com testemunha.": [
+    "I carry out capture orders the way the regulations allow: in a duel, with a witness.",
+    "Cumplo las órdenes de captura como lo permite el reglamento: en duelo, con testigo.",
+    "J’exécute les ordres de capture comme le règlement le permet : en duel, avec un témoin.",
+    "逮捕命令は規則が許す形で執行する。決闘で、立会人をつけてな。"
+  ],
+  "Se você vencer, eu escrevo no relatório que não o achei. Hoje, pelo menos.": [
+    "If you win, I’ll write in the report that I did not find you. Today, at least.",
+    "Si ganas, escribiré en el informe que no te encontré. Hoy, al menos.",
+    "Si tu gagnes, j’écrirai dans le rapport que je ne t’ai pas trouvé. Aujourd’hui, du moins.",
+    "お前が勝てば、見つけられなかったと報告書に書く。少なくとも今日のところはな。"
+  ],
+  "Em guarda, Sombra. A Legião está olhando.": [
+    "On guard, Sombra. The Legion is watching.",
+    "En guardia, Sombra. La Legión está mirando.",
+    "En garde, Sombra. La Légion regarde.",
+    "構えろ、ソンブラ。軍団が見ているぞ。"
+  ],
+  "Não o achei. Escreva isso, soldado. E Sombra: tente não ser achado por outra pessoa antes de limpar o nome.": [
+    "I did not find him. Write that down, soldier. And Sombra: try not to be found by anyone else before you clear your name.",
+    "No lo encontré. Anota eso, soldado. Y Sombra: procura que nadie más te encuentre antes de limpiar tu nombre.",
+    "Je ne l’ai pas trouvé. Note ça, soldat. Et Sombra : tâche de ne pas être trouvé par quelqu’un d’autre avant d’avoir blanchi ton nom.",
+    "見つけられなかった。そう書いておけ、兵士。それとソンブラ、名前を晴らす前に他の誰かに見つかるなよ。"
+  ],
+  "A Casa Nunca Perde": [
+    "The House Never Loses",
+    "La Casa Nunca Pierde",
+    "La banque ne perd jamais",
+    "胴元は負けない"
+  ],
+  "No cassino, um jogador de capa preta ganha e perde de propósito. Ganhe duas rodadas, ouça o segurança Brutus e procure o Arquivista Sombra.": [
+    "At the casino, a player in a black cape wins and loses on purpose. Win two rounds, hear security guard Brutus and find Archivist Sombra.",
+    "En el casino, un jugador de capa negra gana y pierde a propósito. Gana dos rondas, escucha al guardia Brutus y busca al Archivista Sombra.",
+    "Au casino, un joueur à cape noire gagne et perd exprès. Gagne deux manches, écoute le vigile Brutus et trouve l’Archiviste Sombra.",
+    "カジノで、黒マントの客がわざと勝ち負けを繰り返している。2回勝ち、警備員ブルータスの話を聞き、記録係ソンブラを探そう。"
+  ],
+  "Ato 3 · A Casa Nunca Perde": [
+    "Act 3 · The House Never Loses",
+    "Acto 3 · La Casa Nunca Pierde",
+    "Acte 3 · La banque ne perd jamais",
+    "第3幕 · 胴元は負けない"
+  ],
+  "Ganhe 2 rodadas no cassino para ser levado a sério.": [
+    "Win 2 rounds at the casino to be taken seriously.",
+    "Gana 2 rondas en el casino para que te tomen en serio.",
+    "Gagne 2 manches au casino pour qu’on te prenne au sérieux.",
+    "カジノで2回勝って、一目置かれよう。"
+  ],
+  "Pergunte ao Brutus, o segurança, sobre um jogador de capa preta.": [
+    "Ask Brutus, the security guard, about a player in a black cape.",
+    "Pregunta a Brutus, el guardia, por un jugador de capa negra.",
+    "Demande à Brutus, le vigile, au sujet d’un joueur à cape noire.",
+    "警備員ブルータスに、黒マントの客のことを聞こう。"
+  ],
+  "Capa preta, capuz, perde dinheiro de propósito toda sexta. Ninguém perde assim, só quem lava.": [
+    "Black cape, hood, loses money on purpose every Friday. Nobody loses like that, only someone laundering.",
+    "Capa negra, capucha, pierde dinero a propósito todos los viernes. Nadie pierde así, solo quien lava.",
+    "Cape noire, capuche, perd de l’argent exprès tous les vendredis. Personne ne perd comme ça, sauf celui qui blanchit.",
+    "黒マントにフード、毎週金曜にわざと金を負ける。あんな負け方をするのは、金を洗ってる奴だけです。"
+  ],
+  "Vi o sujeito rindo na saída. Quem rouba de verdade não ri na saída, Sombra.": [
+    "I saw the guy laughing on the way out. Whoever really steals doesn’t laugh on the way out, Sombra.",
+    "Vi al sujeto riéndose a la salida. Quien roba de verdad no se ríe a la salida, Sombra.",
+    "J’ai vu le type rire à la sortie. Un vrai voleur ne rit pas en sortant, Sombra.",
+    "出口で、あいつが笑ってるのを見ました。本当に盗む奴は出口で笑ったりしませんよ、ソンブラ。"
+  ],
+  "O Arquivista Sombra guarda os livros do cassino. Peça o nome do comprador.": [
+    "Archivist Sombra keeps the casino’s books. Ask for the buyer’s name.",
+    "El Archivista Sombra guarda los libros del casino. Pídele el nombre del comprador.",
+    "L’Archiviste Sombra tient les livres du casino. Demande-lui le nom de l’acheteur.",
+    "記録係ソンブラがカジノの帳簿を管理している。買い手の名前を聞こう。"
+  ],
+  "Anoto tudo: as perdas são pagas por uma única conta, e a conta tem dono.": [
+    "I write everything down: the losses are paid from a single account, and the account has an owner.",
+    "Anoto todo: las pérdidas se pagan desde una sola cuenta, y la cuenta tiene dueño.",
+    "Je note tout : les pertes sont payées par un seul compte, et ce compte a un propriétaire.",
+    "全部記録してます。損失は一つの口座から支払われていて、その口座には持ち主がいます。"
+  ],
+  "O Mercador da Madrugada. Ele compra o que o ladrão leva e paga o ladrão com fichas que parecem perdidas.": [
+    "The Midnight Merchant. He buys what the thief takes and pays the thief in chips that look lost.",
+    "El Mercader de la Madrugada. Compra lo que el ladrón se lleva y le paga con fichas que parecen perdidas.",
+    "Le Marchand de l’Aube. Il achète ce que le voleur prend et le paie avec des jetons qui semblent perdus.",
+    "夜明けの商人です。泥棒が盗んだ物を買い取り、負けたように見せかけたチップで泥棒に支払っています。"
+  ],
+  "O Mago Sorte": [
+    "Mago Sorte",
+    "El Mago Suerte",
+    "Mago Chance",
+    "運の魔術師"
+  ],
+  "O Mago Sorte também lucrava com a lavagem. Ele aceita explicar só depois de um duelo de mesa.": [
+    "Mago Sorte also profited from the laundering. He will only explain after a table duel.",
+    "El Mago Suerte también lucraba con el lavado. Solo lo explicará tras un duelo de mesa.",
+    "Mago Chance profitait aussi du blanchiment. Il n’explique qu’après un duel de table.",
+    "運の魔術師も洗浄で儲けていた。卓上の決闘の後でなければ話さないという。"
+  ],
+  "Abracadabra! A ficha sumiu, o ladrão também. Quer saber como? Vença a minha última mágica.": [
+    "Abracadabra! The chip vanished, and so did the thief. Want to know how? Beat my final trick.",
+    "¡Abracadabra! La ficha desapareció, y el ladrón también. ¿Quieres saber cómo? Vence mi última magia.",
+    "Abracadabra ! Le jeton a disparu, le voleur aussi. Tu veux savoir comment ? Bats mon dernier tour.",
+    "アブラカダブラ！ チップは消え、泥棒も消えた。どうやってか知りたいかい？ 私の最後の手品に勝ってみせたまえ。"
+  ],
+  "Se ganhar, eu conto de onde vem o dinheiro que não tem dono.": [
+    "If you win, I’ll tell you where the money with no owner comes from.",
+    "Si ganas, te cuento de dónde viene el dinero sin dueño.",
+    "Si tu gagnes, je te dirai d’où vient l’argent sans propriétaire.",
+    "勝てたら、持ち主のいない金がどこから来るのか教えよう。"
+  ],
+  "Atenção, atenção: agora você me vê, agora você me perde.": [
+    "Attention, attention: now you see me, now you lose me.",
+    "Atención, atención: ahora me ves, ahora me pierdes.",
+    "Attention, attention : maintenant tu me vois, maintenant tu me perds.",
+    "さあ、ご注目。今は見えて、次の瞬間には見失う。"
+  ],
+  "Ora, ora. Os pagamentos saem de um cofre que alguém abastece no vulcão, sob a lua cheia. Fornecedor, não ladrão: assim ele diz.": [
+    "Well, well. The payments come from a vault someone fills at the volcano, under the full moon. A supplier, not a thief: that’s what he says.",
+    "Vaya, vaya. Los pagos salen de una caja fuerte que alguien abastece en el volcán, bajo la luna llena. Proveedor, no ladrón: eso dice él.",
+    "Tiens, tiens. Les paiements sortent d’un coffre que quelqu’un alimente au volcan, sous la pleine lune. Un fournisseur, pas un voleur : c’est ce qu’il dit.",
+    "おやおや。支払いは、満月の夜に火山で誰かが補充する金庫から出ている。泥棒ではなく仕入れ屋だ、と本人は言っているがね。"
+  ],
+  "A Bandeja Derretida": [
+    "The Melted Tray",
+    "La Bandeja Derretida",
+    "Le Plateau fondu",
+    "溶けた盆"
+  ],
+  "No vulcão, a bandeja de um roubo derreteu na forja. Fale com o ferreiro Brasa na vila de fogo.": [
+    "At the volcano, a stolen tray melted in the forge. Talk to the blacksmith Brasa in the fire village.",
+    "En el volcán, la bandeja de un robo se derritió en la forja. Habla con el herrero Brasa en la aldea de fuego.",
+    "Au volcan, le plateau d’un vol a fondu dans la forge. Parle au forgeron Brasa, au village du feu.",
+    "火山で、盗まれた盆が鍛冶場で溶かされた。炎の村の鍛冶屋ブラサに話を聞こう。"
+  ],
+  "Ato 4 · Fogo, Gelo e Sombra": [
+    "Act 4 · Fire, Ice and Shadow",
+    "Acto 4 · Fuego, Hielo y Sombra",
+    "Acte 4 · Feu, glace et ombre",
+    "第4幕 · 火と氷と影"
+  ],
+  "Fale com o Brasa, o ferreiro da vila de fogo, no vulcão.": [
+    "Talk to Brasa, the blacksmith of the fire village, at the volcano.",
+    "Habla con Brasa, el herrero de la aldea de fuego, en el volcán.",
+    "Parle à Brasa, le forgeron du village du feu, au volcan.",
+    "火山の炎の村の鍛冶屋、ブラサに話しかけよう。"
+  ],
+  "Veio uma bandeja de prata para derreter, sem dono e sem pergunta. Dava pra ver o cabo, de costura da Iracema.": [
+    "A silver tray came in to be melted, no owner and no questions. You could still see the handle, from Iracema’s sewing.",
+    "Llegó una bandeja de plata para derretir, sin dueño y sin preguntas. Se veía el mango, de la costura de Iracema.",
+    "Un plateau en argent est arrivé à fondre, sans propriétaire et sans questions. On voyait encore la poignée, de la couture d’Iracema.",
+    "持ち主も詮索もなしで、溶かしてくれと銀の盆が来た。取っ手が見えたが、イラセマの裁縫道具のだった。"
+  ],
+  "Quem trouxe pagou em fichas do cassino. Pesado, rindo, de capa comprida demais.": [
+    "Whoever brought it paid in casino chips. Heavy, laughing, cape too long.",
+    "Quien la trajo pagó con fichas del casino. Pesado, riéndose, con una capa demasiado larga.",
+    "Celui qui l’a apportée a payé en jetons de casino. Lourd, rieur, avec une cape trop longue.",
+    "持ってきた奴はカジノのチップで払った。重そうな足取りで、笑っていて、マントが長すぎた。"
+  ],
+  "Pegadas Leves": [
+    "Light Footprints",
+    "Huellas Ligeras",
+    "Empreintes légères",
+    "軽い足跡"
+  ],
+  "As pegadas leves na Ilha Gelada não são suas. Pegue o barco e fale com a alpinista.": [
+    "The light footprints on Ice Island are not yours. Take the boat and talk to the climber.",
+    "Las huellas ligeras en la Isla Helada no son tuyas. Toma el barco y habla con la alpinista.",
+    "Les empreintes légères sur l’Île Glacée ne sont pas les tiennes. Prends le bateau et parle à l’alpiniste.",
+    "氷の島の軽い足跡は君のものではない。船に乗って、登山家に話を聞こう。"
+  ],
+  "Procure a alpinista, ao pé do penhasco gelado.": [
+    "Look for the climber, at the foot of the icy cliff.",
+    "Busca a la alpinista, al pie del acantilado helado.",
+    "Cherche l’alpiniste, au pied de la falaise glacée.",
+    "凍てついた崖のふもとにいる登山家を探そう。"
+  ],
+  "Pegadas leves na neve, de alguém que queria parecer silencioso e não sabe como. Isso é cópia, não é o original.": [
+    "Light prints in the snow, from someone who wanted to look silent and doesn’t know how. That’s a copy, not the original.",
+    "Huellas ligeras en la nieve, de alguien que quería parecer silencioso y no sabe cómo. Eso es una copia, no el original.",
+    "Des empreintes légères dans la neige, de quelqu’un qui voulait paraître silencieux sans savoir comment. C’est une copie, pas l’original.",
+    "雪の上の軽い足跡。静かに見せたいのに、やり方を知らない誰かのね。それは偽物で、本物じゃないわ。"
+  ],
+  "O original não deixa pegada nenhuma. Eu sei porque tentei seguir você uma vez.": [
+    "The original leaves no print at all. I know because I tried to follow you once.",
+    "El original no deja ninguna huella. Lo sé porque una vez intenté seguirte.",
+    "L’original ne laisse aucune trace. Je le sais parce que j’ai essayé de te suivre une fois.",
+    "本物は足跡を一つも残さない。わかるのは、前にあなたを追いかけてみたことがあるから。"
+  ],
+  "Quem Não Tem Sombra": [
+    "Who Has No Shadow",
+    "Quien No Tiene Sombra",
+    "Celui qui n’a pas d’ombre",
+    "影のない者"
+  ],
+  "Nas Trevas, alguém que não tem sombra deixou rastros. Ouça a Violeta e o Breno.": [
+    "On the Dark Isle, someone with no shadow left tracks. Hear Violeta and Breno.",
+    "En las Tinieblas, alguien sin sombra dejó rastros. Escucha a Violeta y a Breno.",
+    "Aux Ténèbres, quelqu’un sans ombre a laissé des traces. Écoute Violeta et Breno.",
+    "闇の島に、影のない者が痕跡を残した。ヴィオレタとブレノの話を聞こう。"
+  ],
+  "Fale com a Violeta, no canto noroeste do mapa.": [
+    "Talk to Violeta, in the northwest corner of the map.",
+    "Habla con Violeta, en la esquina noroeste del mapa.",
+    "Parle à Violeta, dans le coin nord-ouest de la carte.",
+    "地図の北西の隅にいるヴィオレタに話しかけよう。"
+  ],
+  "Alguém passou por aqui sem sombra. Quem some sem sombra quer ser lembrado como fantasma.": [
+    "Someone came through here with no shadow. Whoever vanishes without a shadow wants to be remembered as a ghost.",
+    "Alguien pasó por aquí sin sombra. Quien desaparece sin sombra quiere que lo recuerden como un fantasma.",
+    "Quelqu’un est passé ici sans ombre. Celui qui disparaît sans ombre veut qu’on se souvienne de lui comme d’un fantôme.",
+    "影のない誰かがここを通った。影なしで消える者は、幽霊として記憶されたいのよ。"
+  ],
+  "Você tem sombra. Pequena, mas tem. O Breno sabe quem não tem.": [
+    "You have a shadow. A small one, but you do. Breno knows who doesn’t.",
+    "Tú tienes sombra. Pequeña, pero la tienes. Breno sabe quién no.",
+    "Toi, tu as une ombre. Petite, mais tu en as une. Breno sait qui n’en a pas.",
+    "あなたには影がある。小さいけれど、ちゃんとあるわ。影がないのが誰か、ブレノは知ってる。"
+  ],
+  "Fale com o Breno, nas Trevas.": [
+    "Talk to Breno, on the Dark Isle.",
+    "Habla con Breno, en las Tinieblas.",
+    "Parle à Breno, aux Ténèbres.",
+    "闇の島のブレノに話しかけよう。"
+  ],
+  "O sujeito de capa comprida tinha uma sombra emprestada, de pano. Eu notei porque eu tenho a minha, de verdade.": [
+    "The guy in the long cape had a borrowed shadow, made of cloth. I noticed because I have mine, a real one.",
+    "El sujeto de capa larga tenía una sombra prestada, de tela. Lo noté porque yo tengo la mía, una de verdad.",
+    "Le type à la longue cape avait une ombre empruntée, en tissu. Je l’ai remarqué parce que j’ai la mienne, une vraie.",
+    "長いマントの男は借り物の影を持っていた。布でできた影だ。僕には本物の影があるから気づいたんだ。"
+  ],
+  "Ele só quer ser respeitado. Ouvi isso dele, baixinho, no escuro.": [
+    "He just wants to be respected. I heard him say it, softly, in the dark.",
+    "Solo quiere que lo respeten. Se lo oí decir, bajito, en la oscuridad.",
+    "Il veut juste qu’on le respecte. Je l’ai entendu le dire, tout bas, dans le noir.",
+    "あいつはただ尊敬されたいだけなんだ。暗闇で、小声でそう言ってるのを聞いたよ。"
+  ],
+  "A Coroa que Sumiu": [
+    "The Vanished Crown",
+    "La Corona que Desapareció",
+    "La Couronne disparue",
+    "消えた冠"
+  ],
+  "O Rei dos Cães o acusa de roubar a coroa. Vá à Ilha dos Cães.": [
+    "The Dog King accuses you of stealing the crown. Go to Dog Island.",
+    "El Rey de los Perros te acusa de robar la corona. Ve a la Isla de los Perros.",
+    "Le Roi des Chiens t’accuse d’avoir volé la couronne. Va sur l’Île des Chiens.",
+    "犬の王が、冠を盗んだと君を責めている。ドッグ島へ向かおう。"
+  ],
+  "Ato 5 · Máscara Contra Máscara": [
+    "Act 5 · Mask Against Mask",
+    "Acto 5 · Máscara contra máscara",
+    "Acte 5 · Masque contre masque",
+    "第5幕 · マスク対マスク"
+  ],
+  "Acusado Diante do Rei": [
+    "Accused Before the King",
+    "Acusado ante el Rey",
+    "Accusé devant le Roi",
+    "王の前の被告"
+  ],
+  "O Rei dos Cães só ouve a sua defesa depois de um duelo diante da matilha.": [
+    "The Dog King will only hear your defense after a duel before the pack.",
+    "El Rey de los Perros solo oirá tu defensa tras un duelo ante la manada.",
+    "Le Roi des Chiens n’écoutera ta défense qu’après un duel devant la meute.",
+    "犬の王は、群れの前での決闘の後でしか弁明を聞かない。"
+  ],
+  "Alguém levou um osso de ouro da minha mesa e deixou um bilhete assinado \"Sombra\". Majestade não gosta de ser roubada.": [
+    "Someone took a golden bone from my table and left a note signed \"Sombra\". Majesty does not like being robbed.",
+    "Alguien se llevó un hueso de oro de mi mesa y dejó una nota firmada \"Sombra\". Su Majestad no tolera que la roben.",
+    "Quelqu’un a pris un os en or sur ma table et laissé un mot signé « Sombra ». Sa Majesté n’aime pas être volée.",
+    "誰かが私の食卓から金の骨を持ち去り、「ソンブラ」と署名したメモを残した。王は盗まれるのが嫌いだ。"
+  ],
+  "Prove a sua inocência no punho, ladrão.": [
+    "Prove your innocence with your fists, thief.",
+    "Prueba tu inocencia a puñetazos, ladrón.",
+    "Prouve ton innocence à coups de poing, voleur.",
+    "拳で無実を証明してみせろ、泥棒。"
+  ],
+  "Em guarda. A matilha está vendo e não perdoa.": [
+    "On guard. The pack is watching and does not forgive.",
+    "En guardia. La manada está mirando y no perdona.",
+    "En garde. La meute regarde et ne pardonne pas.",
+    "構えろ。群れが見ている、容赦はないぞ。"
+  ],
+  "Hmpf. Quem rouba não luta olhando nos olhos. Está livre da minha acusação. Vá atrás de quem usou o seu nome.": [
+    "Hmpf. Whoever steals does not fight looking you in the eye. You are free of my accusation. Go after whoever used your name.",
+    "Hmpf. Quien roba no pelea mirando a los ojos. Quedas libre de mi acusación. Ve tras quien usó tu nombre.",
+    "Hmpf. Celui qui vole ne se bat pas en te regardant dans les yeux. Tu es libre de mon accusation. Va retrouver celui qui a utilisé ton nom.",
+    "ふん。盗人は目を見て戦ったりしない。お前への疑いは晴れた。お前の名を使った奴を追え。"
+  ],
+  "A Oferta do Mercador": [
+    "The Merchant’s Offer",
+    "La Oferta del Mercader",
+    "L’Offre du Marchand",
+    "商人の申し出"
+  ],
+  "O Mercador da Madrugada, na praça, oferece apresentar o fornecedor. Aceite e vá ao encontro, sob a lua cheia, no vulcão.": [
+    "The Midnight Merchant, in the plaza, offers to introduce the supplier. Accept and meet him under the full moon, at the volcano.",
+    "El Mercader de la Madrugada, en la plaza, ofrece presentarte al proveedor. Acepta y ve al encuentro, bajo la luna llena, en el volcán.",
+    "Le Marchand de l’Aube, sur la place, propose de te présenter le fournisseur. Accepte et rejoins-le sous la pleine lune, au volcan.",
+    "広場の夜明けの商人が、仕入れ屋を紹介すると言う。受けて、満月の下、火山で会おう。"
+  ],
+  "Fale com o Mercador da Madrugada, na praça. Ele fica a noite inteira por lá.": [
+    "Talk to the Midnight Merchant, in the plaza. He stays there all night.",
+    "Habla con el Mercader de la Madrugada, en la plaza. Se queda allí toda la noche.",
+    "Parle au Marchand de l’Aube, sur la place. Il y reste toute la nuit.",
+    "広場の夜明けの商人に話しかけよう。彼は一晩中そこにいる。"
+  ],
+  "Sombra, Sombra. Procurado, cansado, com o nome sujo. Posso ajudar: conheço o fornecedor de tudo que sumiu.": [
+    "Sombra, Sombra. Wanted, tired, name dirty. I can help: I know the supplier of everything that vanished.",
+    "Sombra, Sombra. Buscado, cansado, con el nombre sucio. Puedo ayudar: conozco al proveedor de todo lo que desapareció.",
+    "Sombra, Sombra. Recherché, fatigué, le nom sali. Je peux t’aider : je connais le fournisseur de tout ce qui a disparu.",
+    "ソンブラさん、ソンブラさん。お尋ね者で、お疲れで、名前は泥まみれ。お力になれますよ。消えた物すべての仕入れ先を知っていますので。"
+  ],
+  "Na lua cheia, no vulcão. Venha só, sem capa de reserva. Ele é tímido.": [
+    "At the full moon, at the volcano. Come alone, no spare cape. He is shy.",
+    "En luna llena, en el volcán. Ven solo, sin capa de repuesto. Es tímido.",
+    "À la pleine lune, au volcan. Viens seul, sans cape de rechange. Il est timide.",
+    "満月の夜、火山で。お一人で、予備のマントはなしでどうぞ。恥ずかしがり屋なので。"
+  ],
+  "Vá ao ponto de encontro, no alto do vulcão.": [
+    "Go to the meeting point, at the top of the volcano.",
+    "Ve al punto de encuentro, en lo alto del volcán.",
+    "Va au point de rendez-vous, au sommet du volcan.",
+    "火山の頂上にある待ち合わせ場所へ向かおう。"
+  ],
+  "Máscara Contra Máscara": [
+    "Mask Against Mask",
+    "Máscara contra máscara",
+    "Masque contre masque",
+    "マスク対マスク"
+  ],
+  "O fornecedor está de capa preta, no vulcão, sob a lua cheia. Fale com ele: é hora de arrancar a máscara.": [
+    "The supplier is in a black cape, at the volcano, under the full moon. Talk to him: time to rip off the mask.",
+    "El proveedor está de capa negra, en el volcán, bajo la luna llena. Habla con él: es hora de arrancarle la máscara.",
+    "Le fournisseur est en cape noire, au volcan, sous la pleine lune. Parle-lui : il est temps d’arracher le masque.",
+    "仕入れ屋は黒マントで、満月の下の火山にいる。話しかけよう。仮面を剥ぐ時だ。"
+  ],
+  "Ato 6 · O Último Furto": [
+    "Act 6 · The Last Theft",
+    "Acto 6 · El Último Hurto",
+    "Acte 6 · Le Dernier Vol",
+    "第6幕 · 最後の盗み"
+  ],
+  "Hehe. Você veio. Sabe o que é ser você? Todo mundo fala o seu nome e ninguém conhece o seu rosto.": [
+    "Hehe. You came. Know what it’s like to be you? Everyone says your name and nobody knows your face.",
+    "Jeje. Viniste. ¿Sabes lo que es ser tú? Todos dicen tu nombre y nadie conoce tu rostro.",
+    "Héhé. Tu es venu. Tu sais ce que c’est, d’être toi ? Tout le monde dit ton nom et personne ne connaît ton visage.",
+    "へへ。来たな。お前でいるってどういうことか知ってるか？ みんながお前の名前を口にするのに、誰もお前の顔を知らないのさ。"
+  ],
+  "Eu só quero ver como é. Mas hoje a sua capa fica comigo.": [
+    "I just want to see what it’s like. But today your cape stays with me.",
+    "Solo quiero ver cómo es. Pero hoy tu capa se queda conmigo.",
+    "Je veux juste voir ce que ça fait. Mais aujourd’hui, ta cape reste avec moi.",
+    "どんな気分か見てみたいだけさ。でも今日は、お前のマントは俺がもらう。"
+  ],
+  "Vem, Sombra. Agora você vai ver o que é ser respeitado.": [
+    "Come on, Sombra. Now you’ll see what being respected is like.",
+    "Ven, Sombra. Ahora vas a ver lo que es que te respeten.",
+    "Viens, Sombra. Tu vas voir ce que c’est, d’être respecté.",
+    "来いよ、ソンブラ。尊敬されるってのがどういうことか、見せてやる。"
+  ],
+  "Tá bom, tá bom... a máscara rolou. Eu só queria ser respeitado por um dia.": [
+    "Fine, fine... the mask rolled off. I only wanted to be respected for one day.",
+    "Está bien, está bien... la máscara rodó. Yo solo quería que me respetaran por un día.",
+    "D’accord, d’accord... le masque a roulé. Je voulais juste être respecté pendant un jour.",
+    "わかった、わかったよ... 仮面が落ちちまった。一日だけでいいから、尊敬されたかったんだ。"
+  ],
+  "Furtado de Volta": [
+    "Stolen Back",
+    "Hurtado de Vuelta",
+    "Volé en retour",
+    "盗み返し"
+  ],
+  "Devolva tudo em segredo: o doce do Pipoca, a farinha da Marina e a caixa de costura da Iracema. Sem assinar.": [
+    "Return everything in secret: Pipoca’s candy, Marina’s flour and Iracema’s sewing box. Do not sign.",
+    "Devuelve todo en secreto: el dulce de Pipoca, la harina de Marina y la caja de costura de Iracema. Sin firmar.",
+    "Rends tout en secret : le bonbon de Pipoca, la farine de Marina et la boîte à couture d’Iracema. Sans signer.",
+    "こっそり全部返そう。ポポカの菓子、マリーナの小麦粉、イラセマの裁縫箱。署名はなしで。"
+  ],
+  "Devolva o doce ao Pipoca, na praça.": [
+    "Return the candy to Pipoca, in the plaza.",
+    "Devuelve el dulce a Pipoca, en la plaza.",
+    "Rends le bonbon à Pipoca, sur la place.",
+    "広場のポポカに菓子を返そう。"
+  ],
+  "O doce voltou! E não tem bilhete. Mas tem o seu jeito de dobrar o papel.": [
+    "The candy is back! And there’s no note. But it has your way of folding paper.",
+    "¡El dulce volvió! Y no hay nota. Pero tiene tu forma de doblar el papel.",
+    "Le bonbon est revenu ! Et il n’y a pas de mot. Mais il y a ta façon de plier le papier.",
+    "お菓子が戻ってきた！ メモはないけど、紙の折り方がソンブラのだよ。"
+  ],
+  "Eu juro que não vi nada. Meus olhos estavam fechados. Muito fechados.": [
+    "I swear I saw nothing. My eyes were closed. Very closed.",
+    "Juro que no vi nada. Tenía los ojos cerrados. Muy cerrados.",
+    "Je jure que je n’ai rien vu. J’avais les yeux fermés. Très fermés.",
+    "誓って何も見てないよ。目を閉じてたもん。ぎゅっと閉じてた。"
+  ],
+  "Devolva a farinha à Marina.": [
+    "Return the flour to Marina.",
+    "Devuelve la harina a Marina.",
+    "Rends la farine à Marina.",
+    "小麦粉をマリーナに返そう。"
+  ],
+  "A farinha apareceu na prateleira, sem ninguém ter entrado. Já arranquei o cartaz da porta.": [
+    "The flour showed up on the shelf, with nobody coming in. I already tore the poster off the door.",
+    "La harina apareció en el estante, sin que nadie entrara. Ya arranqué el cartel de la puerta.",
+    "La farine est apparue sur l’étagère, sans que personne soit entré. J’ai déjà arraché l’affiche de la porte.",
+    "誰も入ってこないのに、小麦粉が棚に戻ってたわ。扉の手配書はもう剥がしたの。"
+  ],
+  "Se encontrar o ladrão, diga que ele esqueceu o saco. Cheio.": [
+    "If you find the thief, tell him he forgot the sack. Full.",
+    "Si encuentras al ladrón, dile que olvidó el saco. Lleno.",
+    "Si tu trouves le voleur, dis-lui qu’il a oublié son sac. Plein.",
+    "泥棒に会ったら伝えておいて。袋を忘れてるわよって。中身は満杯のまま。"
+  ],
+  "Devolva a caixa de costura à Dona Iracema.": [
+    "Return the sewing box to Mrs. Iracema.",
+    "Devuelve la caja de costura a Doña Iracema.",
+    "Rends la boîte à couture à Madame Iracema.",
+    "裁縫箱をイラセマさんに返そう。"
+  ],
+  "A minha caixa, na porta, com um bilhete: \"Furtado de volta\". Em cursiva, com laço.": [
+    "My box, at the door, with a note: \"Stolen back\". In cursive, with loops.",
+    "Mi caja, en la puerta, con una nota: \"Hurtado de vuelta\". En cursiva, con lazos.",
+    "Ma boîte, devant la porte, avec un mot : « Volé en retour ». En cursive, avec des boucles.",
+    "私の箱が戸口にあって、メモが添えてあったよ。「盗み返した」って。筆記体で、輪を描くようにね。"
+  ],
+  "Você sempre foi um menino bom, mesmo sem mostrar o rosto.": [
+    "You were always a good boy, even without showing your face.",
+    "Siempre fuiste un buen muchacho, aun sin mostrar el rostro.",
+    "Tu as toujours été un bon garçon, même sans montrer ton visage.",
+    "あんたはいつだっていい子だったよ。顔を見せなくてもね。"
+  ],
+  "Meme Fighter": [
+    "Meme Fighter",
+    "Meme Fighter",
+    "Meme Fighter",
+    "ミームファイター"
+  ],
+  "Fale com o Vovô Bento, na praça, e decida como a história do impostor será contada.": [
+    "Talk to Grandpa Bento, in the plaza, and decide how the impostor’s story will be told.",
+    "Habla con el Abuelo Bento, en la plaza, y decide cómo se contará la historia del impostor.",
+    "Parle à Papi Bento, sur la place, et décide comment l’histoire de l’imposteur sera racontée.",
+    "広場のベント爺さんと話し、偽者の物語をどう語り継ぐか決めよう。"
+  ],
+  "O Bilhete em Cursiva": [
+    "The Cursive Note",
+    "La Nota en Cursiva",
+    "Le Mot en cursive",
+    "筆記体のメモ"
+  ],
+  "O Vovô Bento disse que nunca recebeu um bilhete seu. Fale com ele.": [
+    "Grandpa Bento said he never got a note from you. Talk to him.",
+    "El Abuelo Bento dijo que nunca recibió una nota tuya. Habla con él.",
+    "Papi Bento a dit qu’il n’avait jamais reçu de mot de toi. Parle-lui.",
+    "ベント爺さんは、君からメモをもらったことがないと言った。話しかけよう。"
+  ],
+  "Segredos do Ninja": [
+    "Ninja’s Secrets",
+    "Secretos del Ninja",
+    "Secrets du Ninja",
+    "ニンジャの秘密"
+  ],
+  "Treine a mão leve: derrote 5 monstros antes de escrever o bilhete.": [
+    "Train a light hand: defeat 5 monsters before writing the note.",
+    "Entrena la mano ligera: derrota a 5 monstruos antes de escribir la nota.",
+    "Entraîne ta main légère : bats 5 monstres avant d’écrire le mot.",
+    "軽い手を鍛えよう。メモを書く前にモンスターを5体倒そう。"
+  ],
+  "Entregue ao Vovô Bento o bilhete em cursiva.": [
+    "Give Grandpa Bento the cursive note.",
+    "Entrega al Abuelo Bento la nota en cursiva.",
+    "Remets à Papi Bento le mot en cursive.",
+    "ベント爺さんに筆記体のメモを渡そう。"
+  ],
+  "Um bilhete para mim? \"Obrigado pelo chá.\" Em cursiva! Guardo junto com os outros.": [
+    "A note for me? \"Thank you for the tea.\" In cursive! I’ll keep it with the others.",
+    "¿Una nota para mí? \"Gracias por el té.\" ¡En cursiva! La guardo con las otras.",
+    "Un mot pour moi ? « Merci pour le thé. » En cursive ! Je le range avec les autres.",
+    "わしにメモじゃと？ 「お茶をありがとう」か。筆記体で！ ほかのと一緒にしまっておこう。"
+  ],
+  "Quando um ladrão agradece, a lenda ganha um parágrafo bonito.": [
+    "When a thief says thank you, the legend gets a lovely paragraph.",
+    "Cuando un ladrón da las gracias, la leyenda gana un párrafo precioso.",
+    "Quand un voleur dit merci, la légende gagne un joli paragraphe.",
+    "泥棒が礼を言うと、伝説にきれいな一節が加わるのう。"
+  ],
+  "As Duas Regras do Gaspar": [
+    "Gaspar’s Two Rules",
+    "Las Dos Reglas de Gaspar",
+    "Les Deux Règles de Gaspar",
+    "ガスパルの二つの掟"
+  ],
+  "O Mestre Gaspar, na guilda, quer lembrar duas regras ao seu aluno. Entre na guilda e fale com ele.": [
+    "Master Gaspar, at the guild, wants to remind his student of two rules. Enter the guild and talk to him.",
+    "El Maestro Gaspar, en el gremio, quiere recordar dos reglas a su alumno. Entra al gremio y habla con él.",
+    "Maître Gaspar, à la guilde, veut rappeler deux règles à son élève. Entre dans la guilde et parle-lui.",
+    "ギルドのガスパル師匠が、弟子に二つの掟を思い出させたいという。ギルドに入って話そう。"
+  ],
+  "Abra o baú da guilda: é onde o Mestre guardava o seu primeiro punhal.": [
+    "Open the guild chest: it’s where the Master kept your first dagger.",
+    "Abre el baúl del gremio: ahí guardaba el Maestro tu primer puñal.",
+    "Ouvre le coffre de la guilde : c’est là que le Maître gardait ton premier poignard.",
+    "ギルドの宝箱を開けよう。師匠が君の最初の短剣をしまっていた場所だ。"
+  ],
+  "Mostre o punhal ao Mestre Gaspar.": [
+    "Show the dagger to Master Gaspar.",
+    "Muéstrale el puñal al Maestro Gaspar.",
+    "Montre le poignard à Maître Gaspar.",
+    "短剣をガスパル師匠に見せよう。"
+  ],
+  "Primeira regra: só leve de quem sobra. Segunda: nunca deixe assinatura.": [
+    "First rule: only take from those who have plenty. Second: never leave a signature.",
+    "Primera regla: solo lleva de quien le sobra. Segunda: nunca dejes firma.",
+    "Première règle : ne prends qu’à ceux qui ont trop. Seconde : ne laisse jamais de signature.",
+    "第一の掟、余っている者からしか盗むな。第二の掟、署名は決して残すな。"
+  ],
+  "Você quebrou a segunda por vaidade e deu certo. Eu quebrei a primeira por fome e não deu.": [
+    "You broke the second out of vanity and it worked. I broke the first out of hunger and it didn’t.",
+    "Rompiste la segunda por vanidad y funcionó. Yo rompí la primera por hambre y no funcionó.",
+    "Tu as brisé la seconde par vanité, et ça a marché. J’ai brisé la première par faim, et ça n’a pas marché.",
+    "お前は虚栄心から第二の掟を破って、うまくいった。わしは空腹から第一の掟を破って、うまくいかなかった。"
+  ],
+  "O Último Pedaço de Silêncio": [
+    "The Last Piece of Silence",
+    "El Último Pedazo de Silencio",
+    "Le Dernier Morceau de silence",
+    "静けさの最後のひとかけら"
+  ],
+  "O Cara Tranquilo notou que o Ninja nunca faz barulho. Procure por ele.": [
+    "Cara Tranquilo noticed that the Ninja never makes noise. Look for him.",
+    "Cara Tranquilo notó que el Ninja nunca hace ruido. Búscalo.",
+    "Cara Tranquilo a remarqué que le Ninja ne fait jamais de bruit. Va le voir.",
+    "カラ・トランキーロは、ニンジャが決して音を立てないことに気づいた。彼を探そう。"
+  ],
+  "Chegue ao nível 10 para ouvir o silêncio com atenção.": [
+    "Reach level 10 to listen to the silence closely.",
+    "Llega al nivel 10 para escuchar el silencio con atención.",
+    "Atteins le niveau 10 pour écouter le silence avec attention.",
+    "レベル10になって、静けさに耳を澄まそう。"
+  ],
+  "Volte ao Cara Tranquilo.": [
+    "Go back to Cara Tranquilo.",
+    "Vuelve con Cara Tranquilo.",
+    "Retourne voir Cara Tranquilo.",
+    "カラ・トランキーロのところへ戻ろう。"
+  ],
+  "Nível dez e nenhum barulho. Isso é raro. Vou te contar um segredo bem baixinho.": [
+    "Level ten and not a sound. That’s rare. I’ll tell you a secret, very softly.",
+    "Nivel diez y ningún ruido. Eso es raro. Te voy a contar un secreto, bien bajito.",
+    "Niveau dix et pas un bruit. C’est rare. Je vais te confier un secret, tout bas.",
+    "レベル10で、音ひとつ立てない。珍しいな。とっておきの秘密を、そっと教えるよ。"
+  ],
+  "O silêncio da noite sobra. Quem leva um pedaço dele não deixa ninguém sem nada.": [
+    "The night has silence to spare. Whoever takes a piece of it leaves no one with nothing.",
+    "Al silencio de la noche le sobra. Quien se lleva un pedazo no deja a nadie sin nada.",
+    "Le silence de la nuit est en excès. Celui qui en prend un morceau ne laisse personne sans rien.",
+    "夜の静けさは余るほどある。その一片を持っていく者は、誰からも何も奪わない。"
+  ],
+  "*Vovô Bento serve chá na praça e deixa uma xícara vazia na mesa, de frente para o Ninja.*": [
+    "*Grandpa Bento pours tea in the plaza and leaves an empty cup on the table, facing the Ninja.*",
+    "*El Abuelo Bento sirve té en la plaza y deja una taza vacía en la mesa, frente al Ninja.*",
+    "*Papi Bento sert du thé sur la place et laisse une tasse vide sur la table, face au Ninja.*",
+    "*ベント爺さんは広場でお茶を注ぎ、空の湯呑みをニンジャの向かいの卓に置く。*"
+  ],
+  "Sombra, o impostor foi desmascarado e tudo voltou para o lugar. Só falta decidir como essa história vai ser contada.": [
+    "Sombra, the impostor has been unmasked and everything is back in its place. All that’s left is deciding how this story will be told.",
+    "Sombra, el impostor fue desenmascarado y todo volvió a su lugar. Solo falta decidir cómo se contará esta historia.",
+    "Sombra, l’imposteur a été démasqué et tout est revenu à sa place. Il ne reste qu’à décider comment cette histoire sera racontée.",
+    "ソンブラよ、偽者は正体を暴かれ、すべて元の場所に戻った。あとは、この物語をどう語り継ぐかを決めるだけじゃ。"
+  ],
+  "Há três jeitos: devolver o silêncio à noite e sumir, mostrar o rosto diante de todos, ou deixar o Troll Face ir embora e carregar a culpa. Qual é o seu?": [
+    "There are three ways: return the silence to the night and vanish, show your face before everyone, or let Troll Face go and carry the blame. Which is yours?",
+    "Hay tres caminos: devolver el silencio a la noche y desaparecer, mostrar el rostro ante todos, o dejar ir a Troll Face y cargar con la culpa. ¿Cuál es el tuyo?",
+    "Il y a trois façons : rendre le silence à la nuit et disparaître, montrer ton visage devant tous, ou laisser partir Troll Face et porter la faute. Laquelle est la tienne ?",
+    "道は三つある。静けさを夜に返して姿を消すか、皆の前で顔を見せるか、トロールフェイスを逃がして罪を背負うか。お前はどれを選ぶ？"
+  ],
+  "Guardar a máscara do impostor, não deixar prova e arrancar os cartazes em silêncio.": [
+    "Keep the impostor’s mask, leave no proof and tear down the posters in silence.",
+    "Guardar la máscara del impostor, no dejar pruebas y arrancar los carteles en silencio.",
+    "Garder le masque de l’imposteur, ne laisser aucune preuve et arracher les affiches en silence.",
+    "偽者の仮面を預かり、証拠を残さず、手配書を黙って剥がす。"
+  ],
+  "O Ninja pega a máscara, dobra no bolso e arranca os cartazes um a um. Bento sorri sem dizer nada.": [
+    "The Ninja takes the mask, folds it into his pocket and tears down the posters one by one. Bento smiles without a word.",
+    "El Ninja toma la máscara, la dobla en el bolsillo y arranca los carteles uno por uno. Bento sonríe sin decir nada.",
+    "Le Ninja prend le masque, le plie dans sa poche et arrache les affiches une à une. Bento sourit sans rien dire.",
+    "ニンジャは仮面を畳んでポケットに入れ、手配書を一枚ずつ剥がしていく。ベントは何も言わずに微笑む。"
+  ],
+  "Provar a inocência em público, na praça, mostrando o rosto.": [
+    "Prove your innocence in public, in the plaza, showing your face.",
+    "Probar tu inocencia en público, en la plaza, mostrando el rostro.",
+    "Prouver ton innocence en public, sur la place, en montrant ton visage.",
+    "広場で皆の前に顔を見せ、無実を証明する。"
+  ],
+  "O Ninja sobe no banco da praça e abaixa o capuz. A praça inteira vê o rosto dele pela primeira vez.": [
+    "The Ninja climbs onto the plaza bench and lowers his hood. The whole plaza sees his face for the first time.",
+    "El Ninja se sube al banco de la plaza y se baja la capucha. Toda la plaza ve su rostro por primera vez.",
+    "Le Ninja monte sur le banc de la place et baisse sa capuche. La place entière voit son visage pour la première fois.",
+    "ニンジャは広場のベンチに上がり、フードを外す。広場の全員が、初めて彼の顔を目にする。"
+  ],
+  "Deixar o Troll Face fugir e assumir a culpa dos roubos em troca da devolução.": [
+    "Let Troll Face run and take the blame for the thefts in exchange for the return.",
+    "Dejar huir a Troll Face y asumir la culpa de los robos a cambio de la devolución.",
+    "Laisser fuir Troll Face et endosser la faute des vols en échange de la restitution.",
+    "トロールフェイスを逃がし、返却と引き換えに窃盗の罪を引き受ける。"
+  ],
+  "\"Eu levo a culpa\", diz o Ninja. Bento fecha os olhos por um instante e serve a xícara mesmo assim.": [
+    "\"I’ll take the blame,\" says the Ninja. Bento closes his eyes for a moment and pours the cup anyway.",
+    "\"Yo cargo con la culpa\", dice el Ninja. Bento cierra los ojos un instante y sirve la taza de todos modos.",
+    "« J’endosse la faute », dit le Ninja. Bento ferme les yeux un instant et sert quand même la tasse.",
+    "「罪は俺がかぶる」とニンジャは言う。ベントはしばし目を閉じ、それでも湯呑みにお茶を注ぐ。"
+  ],
+  "Comprador de Silêncios": [
+    "Silence Buyer",
+    "Comprador de Silencios",
+    "Acheteur de silences",
+    "沈黙の買い手"
+  ],
+  "Psiu... Eu compro o que ninguém quer admitir que viu. E vendo o que ninguém quer admitir que comprou.": [
+    "Psst... I buy what nobody wants to admit they saw. And I sell what nobody wants to admit they bought.",
+    "Psst... Compro lo que nadie quiere admitir que vio. Y vendo lo que nadie quiere admitir que compró.",
+    "Psst... J’achète ce que personne ne veut admettre avoir vu. Et je vends ce que personne ne veut admettre avoir acheté.",
+    "ちょっと... 見たと認めたくない物を、私は買い取ります。買ったと認めたくない物を、売ります。"
+  ],
+  "Sombra, nossa conversa está em aberto. Passe aqui quando o seu nome estiver mais sujo.": [
+    "Sombra, our conversation is still open. Come by when your name is dirtier.",
+    "Sombra, nuestra conversación sigue abierta. Pasa por aquí cuando tu nombre esté más sucio.",
+    "Sombra, notre conversation reste ouverte. Repasse quand ton nom sera encore plus sali.",
+    "ソンブラさん、私たちの話はまだ途中です。名前がもっと汚れたら、また立ち寄ってください。"
+  ],
+  "Eu guardo todos os bilhetes do Sombra numa caixinha. São todos em cursiva.": [
+    "I keep all of Sombra’s notes in a little box. They are all in cursive.",
+    "Guardo todas las notas de Sombra en una cajita. Todas están en cursiva.",
+    "Je garde tous les mots de Sombra dans une petite boîte. Ils sont tous en cursive.",
+    "ソンブラのメモは全部、小さな箱にしまってあるの。どれも筆記体よ。"
+  ],
+  "Esse com letra de forma eu queimei. Para ninguém achar que foi ele.": [
+    "That one in block letters I burned. So nobody would think it was his.",
+    "Ese con letra de molde lo quemé. Para que nadie piense que fue de él.",
+    "Celui en lettres bâton, je l’ai brûlé. Pour que personne ne croie que c’était lui.",
+    "楷書の字のメモは燃やしちゃった。ソンブラのだと誰にも思われないようにね。"
+  ],
+  "Caçador de Recompensa": [
+    "Bounty Hunter",
+    "Cazarrecompensas",
+    "Chasseur de primes",
+    "賞金稼ぎ"
+  ],
+  "Aí! Cartaz novo, recompensa gorda. Se o Sombra aparecer, me chama.": [
+    "Hey! New poster, fat reward. If Sombra shows up, call me.",
+    "¡Ey! Cartel nuevo, recompensa gorda. Si aparece Sombra, llámame.",
+    "Eh ! Nouvelle affiche, grosse prime. Si Sombra se montre, appelle-moi.",
+    "おい！ 新しい手配書、でかい賞金だ。ソンブラが現れたら俺を呼べ。"
+  ],
+  "Eu estou de olho em cada telhado desta praça.": [
+    "I’m watching every rooftop in this plaza.",
+    "Estoy vigilando cada tejado de esta plaza.",
+    "Je surveille chaque toit de cette place.",
+    "この広場の屋根は、一つ残らず見張ってるぜ。"
+  ],
+  "Comandante da Legião Cinzenta": [
+    "Gray Legion Commander",
+    "Comandante de la Legión Gris",
+    "Commandant de la Légion Grise",
+    "灰色軍団の司令官"
+  ],
+  "Cumpro ordem de captura, mas não gosto de caçar quem devolve o que leva.": [
+    "I carry out capture orders, but I don’t like hunting someone who returns what he takes.",
+    "Cumplo órdenes de captura, pero no me gusta cazar a quien devuelve lo que se lleva.",
+    "J’exécute les ordres de capture, mais je n’aime pas traquer celui qui rend ce qu’il prend.",
+    "逮捕命令は果たすが、盗んだ物を返す相手を狩るのは気が進まん。"
+  ],
+  "Se esbarrar em você, será um acidente de relatório.": [
+    "If I bump into you, it will be a clerical accident.",
+    "Si me topo contigo, será un accidente de informe.",
+    "Si je tombe sur toi, ce sera un accident de rapport.",
+    "もしお前とぶつかったら、報告書上の事故ということにしよう。"
+  ],
+  "Aqui trabalho só entra por boca de quem confia. E eu confio no meu aluno mais teimoso.": [
+    "Work here only comes by word of someone trusted. And I trust my most stubborn student.",
+    "Aquí el trabajo solo entra por boca de alguien de confianza. Y yo confío en mi alumno más terco.",
+    "Ici, le travail n’entre que par la bouche de quelqu’un de confiance. Et je fais confiance à mon élève le plus têtu.",
+    "ここの仕事は、信頼できる者の口利きでしか入らん。そしてわしは、いちばん頑固な弟子を信じとる。"
+  ],
+  "Lembre das duas regras: só leve de quem sobra, nunca deixe assinatura.": [
+    "Remember the two rules: only take from those who have plenty, never leave a signature.",
+    "Recuerda las dos reglas: solo lleva de quien le sobra, nunca dejes firma.",
+    "Souviens-toi des deux règles : ne prends qu’à ceux qui ont trop, ne laisse jamais de signature.",
+    "二つの掟を忘れるな。余っている者からしか盗むな、署名は決して残すな。"
+  ],
+  "Trapaceiro do Cais": [
+    "Dock Cheat",
+    "Tramposo del Muelle",
+    "Tricheur du quai",
+    "埠頭のペテン師"
+  ],
+  "Hehe. Eu só ando por aí. Quem rouba é gente sem imaginação.": [
+    "Hehe. I just wander around. Whoever steals has no imagination.",
+    "Jeje. Yo solo ando por ahí. Quien roba es gente sin imaginación.",
+    "Héhé. Je me promène, c’est tout. Ceux qui volent n’ont aucune imagination.",
+    "へへ。俺はただぶらついてるだけさ。盗む奴なんて、想像力のない連中だよ。"
+  ],
+  "Quer apostar? Eu aceito qualquer moeda, menos a falsa.": [
+    "Wanna bet? I accept any coin, except the fake one.",
+    "¿Quieres apostar? Acepto cualquier moneda, menos la falsa.",
+    "Tu veux parier ? J’accepte toutes les pièces, sauf la fausse.",
+    "賭けるかい？ どんなコインでも受けるぜ、偽物以外はな。"
+  ],
+  "(A barraca está fechada. Sobrou um bilhete: \"Negócio encerrado\".)": [
+    "(The stall is closed. A note is left: \"Business closed\".)",
+    "(El puesto está cerrado. Quedó una nota: \"Negocio cerrado\".)",
+    "(L’étal est fermé. Il reste un mot : « Affaire terminée ».)",
+    "（屋台は閉まっている。メモが一枚残っている。「商売は終わり」）"
+  ],
+  "Soube da lua cheia. O meu fornecedor vai precisar de um novo emprego. Eu também.": [
+    "I heard about the full moon. My supplier will need a new job. So will I.",
+    "Me enteré de la luna llena. Mi proveedor va a necesitar un nuevo empleo. Yo también.",
+    "J’ai entendu parler de la pleine lune. Mon fournisseur va avoir besoin d’un nouvel emploi. Moi aussi.",
+    "満月の件は聞きました。私の仕入れ先には新しい仕事が必要になりますね。私にも。"
+  ],
+  "Quem anda perguntando por mim? Eu sou apenas um comerciante. Vendo o que me trazem.": [
+    "Who’s been asking about me? I’m just a merchant. I sell what I’m brought.",
+    "¿Quién anda preguntando por mí? Yo solo soy un comerciante. Vendo lo que me traen.",
+    "Qui pose des questions sur moi ? Je ne suis qu’un marchand. Je vends ce qu’on m’apporte.",
+    "私のことを嗅ぎ回っているのは誰です？ 私はただの商人。持ち込まれた物を売るだけですよ。"
+  ],
+  "Meu doce voltou, e voltou melhor. Não vi nada. Meus olhos estavam fechados.": [
+    "My candy came back, and better than before. I saw nothing. My eyes were closed.",
+    "Mi dulce volvió, y volvió mejor. No vi nada. Tenía los ojos cerrados.",
+    "Mon bonbon est revenu, et en mieux. Je n’ai rien vu. J’avais les yeux fermés.",
+    "お菓子が戻ってきたよ、前よりおいしくなって。何も見てないよ。目を閉じてたもん。"
+  ],
+  "O doce voltou! Sem assinatura, mas com dobradura de papel que eu conheço.": [
+    "The candy is back! No signature, but with paper folding I know well.",
+    "¡El dulce volvió! Sin firma, pero con un doblez de papel que conozco bien.",
+    "Le bonbon est revenu ! Sans signature, mais avec un pliage de papier que je connais bien.",
+    "お菓子が戻ってきた！ 署名はないけど、見覚えのある紙の折り方だよ。"
+  ],
+  "Se precisar de testemunha, eu aviso que foi um sujeito de capa comprida demais.": [
+    "If you need a witness, I’ll say it was a guy in a cape that was too long.",
+    "Si necesitas un testigo, diré que fue un sujeto de capa demasiado larga.",
+    "Si tu as besoin d’un témoin, je dirai que c’était un type à la cape trop longue.",
+    "証人が必要なら、マントが長すぎる男だったって言うよ。"
+  ],
+  "Foi o menino da lã o tempo todo. Eu devia ter adivinhado pelo laço.": [
+    "It was the wool boy all along. I should have guessed from the loops.",
+    "Fue el niño de la lana todo el tiempo. Debí adivinarlo por los lazos.",
+    "C’était le garçon à la laine depuis le début. J’aurais dû le deviner aux boucles.",
+    "ずっと毛糸の坊やだったんだねえ。輪の書き方で気づくべきだったよ。"
+  ],
+  "Tenho a caixa de costura de volta, e o bilhete: \"Furtado de volta\". Guardei.": [
+    "I have my sewing box back, and the note: \"Stolen back\". I kept it.",
+    "Tengo mi caja de costura de vuelta, y la nota: \"Hurtado de vuelta\". La guardé.",
+    "J’ai retrouvé ma boîte à couture, et le mot : « Volé en retour ». Je l’ai gardé.",
+    "裁縫箱が戻ってきたよ。それにメモも。「盗み返した」ってね。取ってあるよ。"
+  ],
+  "Você nunca levou nada de mim sem devolver dobradinho. Alguém usa o seu nome, menino.": [
+    "You never took anything from me without paying it back double. Someone is using your name, boy.",
+    "Tú nunca me quitaste nada sin devolvérmelo doble. Alguien usa tu nombre, muchacho.",
+    "Tu ne m’as jamais rien pris sans me le rendre au double. Quelqu’un utilise ton nom, mon garçon.",
+    "あんたは私から何か持っていっても、必ず倍にして返してくれた。誰かがあんたの名前を使ってるんだよ、坊や。"
+  ],
+  "A farinha voltou para a prateleira. E eu arranquei o cartaz da porta de vez.": [
+    "The flour is back on the shelf. And I tore the poster off the door for good.",
+    "La harina volvió al estante. Y arranqué el cartel de la puerta para siempre.",
+    "La farine est revenue sur l’étagère. Et j’ai arraché l’affiche de la porte pour de bon.",
+    "小麦粉は棚に戻ったわ。それに、扉の手配書もきっぱり剥がしたの。"
+  ],
+  "Quando o Sombra levava farinha, sempre deixava o dobro de moedas. Isso não é dele.": [
+    "When Sombra took flour, he always left double the coins. That’s not his doing.",
+    "Cuando Sombra se llevaba harina, siempre dejaba el doble de monedas. Eso no es de él.",
+    "Quand Sombra prenait de la farine, il laissait toujours le double en pièces. Ça, ce n’est pas son style.",
+    "ソンブラが小麦粉を持っていくときは、いつも倍のコインを置いていったの。これは彼のやり方じゃないわ。"
+  ],
+  "Hoje a praça dormiu em paz. Um chá para o telhado, também.": [
+    "Today the plaza slept in peace. A cup of tea for the rooftop, too.",
+    "Hoy la plaza durmió en paz. Un té para el tejado también.",
+    "Aujourd’hui, la place a dormi en paix. Un thé pour le toit aussi.",
+    "今夜、広場は安らかに眠った。屋根にもお茶を一杯、供えておこう。"
+  ],
+  "Tudo voltou ao lugar. Falta só decidir como essa história vai ser contada, rapaz.": [
+    "Everything is back in place. All that’s left is deciding how this story will be told, lad.",
+    "Todo volvió a su lugar. Solo falta decidir cómo se contará esta historia, muchacho.",
+    "Tout est revenu à sa place. Il ne reste qu’à décider comment cette histoire sera racontée, mon garçon.",
+    "すべて元の場所に戻った。あとは、この物語をどう語り継ぐか決めるだけじゃ、若いの。"
+  ],
+  "Ouvi dizer que o Sombra anda sumido. Se encontrar, mande lembranças e um bilhete em cursiva.": [
+    "I hear Sombra has gone missing. If you find him, send my regards and a note in cursive.",
+    "Dicen que Sombra anda desaparecido. Si lo encuentras, mándale saludos y una nota en cursiva.",
+    "On dit que Sombra a disparu. Si tu le trouves, transmets-lui mon bonjour et un mot en cursive.",
+    "ソンブラが行方知れずだと聞いた。会ったら、よろしくと筆記体のメモを伝えておくれ。"
+  ],
+  "Fui pedir desculpas ao telhado. Ele ficou quieto. Interpreto como perdão.": [
+    "I went to apologize to the rooftop. It stayed quiet. I take that as forgiveness.",
+    "Fui a pedirle disculpas al tejado. Se quedó callado. Lo interpreto como perdón.",
+    "Je suis allé m’excuser auprès du toit. Il est resté silencieux. Je prends ça pour du pardon.",
+    "屋根に謝りに行ってきた。屋根は黙ってた。許してくれたってことにしとくぜ。"
+  ],
+  "Tá bom, você luta limpo. Vou procurar o falso Sombra por conta própria. Sem recompensa.": [
+    "Fine, you fight clean. I’ll look for the fake Sombra on my own. No reward.",
+    "Está bien, peleas limpio. Buscaré al falso Sombra por mi cuenta. Sin recompensa.",
+    "D’accord, tu te bats proprement. Je chercherai le faux Sombra de mon côté. Sans prime.",
+    "わかった、お前は正々堂々と戦う。偽のソンブラは俺が自分で探す。賞金なしでな。"
+  ],
+  "A ordem de captura foi arquivada. Disse que não o achei. É a única mentira que me orgulha.": [
+    "The capture order has been filed away. I said I did not find you. It’s the only lie I’m proud of.",
+    "La orden de captura fue archivada. Dije que no te encontré. Es la única mentira de la que me enorgullezco.",
+    "L’ordre de capture a été classé. J’ai dit que je ne t’avais pas trouvé. C’est le seul mensonge dont je suis fier.",
+    "逮捕命令は保管庫行きになった。お前は見つからなかったと言ってある。誇れる唯一の嘘だ。"
+  ],
+  "Não o achei. Foi o que escrevi. Continue sendo difícil de achar.": [
+    "I did not find him. That’s what I wrote. Keep being hard to find.",
+    "No lo encontré. Eso fue lo que escribí. Sigue siendo difícil de encontrar.",
+    "Je ne l’ai pas trouvé. C’est ce que j’ai écrit. Continue d’être difficile à trouver.",
+    "見つけられなかった。そう書いておいた。これからも見つけにくい男でいろ。"
+  ],
+  "As pegadas pesadas ainda estão ali, até a porta. Ninguém foge assim. Esse queria ser pego.": [
+    "The heavy footprints are still there, right to the door. Nobody escapes like that. That one wanted to get caught.",
+    "Las huellas pesadas siguen ahí, hasta la puerta. Nadie huye así. Ese quería que lo atraparan.",
+    "Les empreintes lourdes sont toujours là, jusqu’à la porte. Personne ne s’enfuit comme ça. Celui-là voulait se faire prendre.",
+    "重い足跡はまだそこにある、扉までな。あんな逃げ方をする奴はいない。あいつは捕まりたかったんだ。"
+  ],
+  "Quem fez barulho aqui carregava um saco e uma risada. Você nem se ouve respirar, rapaz.": [
+    "Whoever made noise here carried a sack and a laugh. You can’t even hear yourself breathe, lad.",
+    "Quien hizo ruido aquí cargaba un saco y una risa. Tú ni te oyes respirar, muchacho.",
+    "Celui qui a fait du bruit ici portait un sac et un rire. Toi, on ne t’entend même pas respirer, mon garçon.",
+    "ここで音を立てた奴は、袋と笑い声を抱えていた。お前は息をする音すら聞こえんな、若いの。"
+  ],
+  "Soube dos cartazes. Quebrar a segunda regra tem esse preço: alguém copia a sua assinatura.": [
+    "I heard about the posters. Breaking the second rule has that price: someone copies your signature.",
+    "Me enteré de los carteles. Romper la segunda regla tiene ese precio: alguien copia tu firma.",
+    "J’ai entendu parler des affiches. Briser la seconde règle a ce prix : quelqu’un copie ta signature.",
+    "手配書のことは聞いた。第二の掟を破った代償じゃな。誰かが署名を真似るんじゃよ。"
+  ],
+  "Se achar o jogador de capa preta, não me chame. Eu chamo o Brutus que mora aqui dentro.": [
+    "If you find the player in the black cape, don’t call me. I call the Brutus that lives inside me.",
+    "Si encuentras al jugador de capa negra, no me llames. Yo llamo al Brutus que vive aquí dentro.",
+    "Si tu trouves le joueur à cape noire, ne m’appelle pas. J’appelle le Brutus qui vit là-dedans.",
+    "黒マントの客を見つけても、私は呼ばないでください。私の中に住んでるブルータスを呼びますから。"
+  ],
+  "O livro está certo, mas o dono dele não gosta que eu o leia em voz alta.": [
+    "The book is right, but its owner doesn’t like me reading it aloud.",
+    "El libro está en orden, pero a su dueño no le gusta que lo lea en voz alta.",
+    "Le livre est juste, mais son propriétaire n’aime pas que je le lise à voix haute.",
+    "帳簿は合っています。ですが持ち主は、私が声に出して読むのを嫌がるんです。"
+  ],
+  "Perdi a mágica e ganhei respeito. Dizem que é a melhor troca possível.": [
+    "I lost the trick and gained respect. They say it’s the best trade there is.",
+    "Perdí la magia y gané respeto. Dicen que es el mejor trato posible.",
+    "J’ai perdu la magie et gagné du respect. On dit que c’est le meilleur échange possible.",
+    "手品には負けたが、尊敬は手に入れた。最高の取引だと言うではないか。"
+  ],
+  "A bandeja derreteu. O cabo, não: era a costura de uma senhora. Devolvi para a Iracema.": [
+    "The tray melted. The handle didn’t: it was a lady’s sewing. I gave it back to Iracema.",
+    "La bandeja se derritió. El mango no: era la costura de una señora. Se lo devolví a Iracema.",
+    "Le plateau a fondu. La poignée, non : c’était la couture d’une dame. Je l’ai rendue à Iracema.",
+    "盆は溶けた。だが取っ手は溶けなかった。ある婦人の裁縫道具のだったからな。イラセマに返しておいた。"
+  ],
+  "As pegadas leves já sumiram na neve. A cópia nunca aprende a ser original.": [
+    "The light footprints have already vanished in the snow. A copy never learns to be original.",
+    "Las huellas ligeras ya se borraron en la nieve. La copia nunca aprende a ser original.",
+    "Les empreintes légères ont déjà disparu dans la neige. La copie n’apprend jamais à être originale.",
+    "軽い足跡はもう雪に消えたわ。偽物は、本物になる方法を決して学べないのよ。"
+  ],
+  "Quem não tem sombra quer ser fantasma. Quem tem, só quer dormir.": [
+    "Whoever has no shadow wants to be a ghost. Whoever has one just wants to sleep.",
+    "Quien no tiene sombra quiere ser fantasma. Quien la tiene, solo quiere dormir.",
+    "Celui qui n’a pas d’ombre veut être un fantôme. Celui qui en a une veut juste dormir.",
+    "影のない者は幽霊になりたがる。影のある者は、ただ眠りたいだけよ。"
+  ],
+  "Ele só queria ser respeitado. Ouvi isso baixinho, no escuro.": [
+    "He just wanted to be respected. I heard it softly, in the dark.",
+    "Solo quería que lo respetaran. Lo oí bajito, en la oscuridad.",
+    "Il voulait juste qu’on le respecte. Je l’ai entendu tout bas, dans le noir.",
+    "あいつはただ尊敬されたかっただけなんだ。暗闇の中で、小声でそう聞いたよ。"
+  ],
+  "Hmpf. Você luta de frente. Ladrão não faria isso. Está livre da minha acusação.": [
+    "Hmpf. You fight head on. A thief wouldn’t do that. You are free of my accusation.",
+    "Hmpf. Peleas de frente. Un ladrón no haría eso. Quedas libre de mi acusación.",
+    "Hmpf. Tu te bats de front. Un voleur ne ferait pas ça. Tu es libre de mon accusation.",
+    "ふん。お前は正面から戦う。泥棒はそんなことをせん。お前への疑いは晴れた。"
+  ],
+  "(O Troll Face ri baixinho e some entre os caixotes do cais.)": [
+    "(Troll Face chuckles softly and vanishes among the dock crates.)",
+    "(Troll Face se ríe bajito y desaparece entre los cajones del muelle.)",
+    "(Troll Face rit tout bas et disparaît parmi les caisses du quai.)",
+    "（トロールフェイスは小さく笑い、埠頭の木箱の陰に消えた。）"
+  ],
+  "Eu devo uma. Não sei qual, mas devo. Hehe.": [
+    "I owe you one. I don’t know which, but I owe you. Hehe.",
+    "Te debo una. No sé cuál, pero te la debo. Jeje.",
+    "Je te dois une. Je ne sais pas laquelle, mais je te la dois. Héhé.",
+    "借りがあるな。どれのことかは知らないが、借りがある。へへ。"
+  ],
+  "Fala baixo, tá? Eu só queria um dia de respeito. Valeu o nariz roxo.": [
+    "Keep it down, okay? I just wanted one day of respect. The purple nose was worth it.",
+    "Habla bajito, ¿sí? Yo solo quería un día de respeto. Valió la pena la nariz morada.",
+    "Parle bas, d’accord ? Je voulais juste un jour de respect. Le nez violet en valait la peine.",
+    "声を落としてくれよ、な？ 一日だけでいいから、尊敬されたかっただけさ。鼻が紫になったかいはあったぜ。"
+  ],
+  "Hehe. Você veio sozinho. Gosto de quem entende bilhete.": [
+    "Hehe. You came alone. I like people who understand a note.",
+    "Jeje. Viniste solo. Me gusta quien entiende una nota.",
+    "Héhé. Tu es venu seul. J’aime ceux qui comprennent un mot.",
+    "へへ。一人で来たな。メモの意味がわかる奴は好きだぜ。"
+  ]
+}

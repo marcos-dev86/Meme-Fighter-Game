@@ -3,7 +3,7 @@
  *   node tests/rodar-todos.mjs                 todos
  *   node tests/rodar-todos.mjs mar cassino     só essas categorias (nomes das pastas em tests/unit)
  * Os testes de navegador (tests/e2e) precisam de `npx expo export --platform web --output-dir dist` e do Playwright; veja o
- * cabeçalho de cada arquivo. O teste de assets (tests/assets/sprites-legados.test.py) roda com python3.
+ * cabeçalho de cada arquivo.
  */
 import fs from 'node:fs';
 import path from 'node:path';

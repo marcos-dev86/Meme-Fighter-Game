@@ -1,0 +1,1040 @@
+{
+  "Sem Incidentes": [
+    "No Incidents",
+    "Sin incidentes",
+    "Sans incident",
+    "異常なし"
+  ],
+  "A forja do Brasa esfriou de manhã. Entre na forja, fale com o Brasa e com o Espinho.": [
+    "Brasa’s forge went cold this morning. Enter the forge, then talk to Brasa and Espinho.",
+    "La forja de Brasa se enfrió esta mañana. Entra en la forja y habla con Brasa y con Espinho.",
+    "La forge de Brasa a refroidi ce matin. Entre dans la forge, puis parle à Brasa et à Espinho.",
+    "ブラサの鍛冶場が今朝冷えた。鍛冶場に入って、ブラサとエスピーニョと話そう。"
+  ],
+  "Ato 1 · O Posto": [
+    "Act 1 · The Post",
+    "Acto 1 · El Puesto",
+    "Acte 1 · Le Poste",
+    "第1幕 · 持ち場"
+  ],
+  "Entre na forja do Brasa, perto da lava.": [
+    "Enter Brasa’s forge, near the lava.",
+    "Entra en la forja de Brasa, cerca de la lava.",
+    "Entre dans la forge de Brasa, près de la lave.",
+    "溶岩の近くにあるブラサの鍛冶場に入ろう。"
+  ],
+  "Fale com o Brasa, na forja.": [
+    "Talk to Brasa, in the forge.",
+    "Habla con Brasa, en la forja.",
+    "Parle à Brasa, dans la forge.",
+    "鍛冶場でブラサと話そう。"
+  ],
+  "Tank! Amigo! A Chama-Mãe esfriou. A forja amanheceu fria pela primeira vez em cem anos.": [
+    "Tank! Buddy! The Mother Flame has gone cold. The forge woke up cold for the first time in a hundred years.",
+    "¡Tank! ¡Amigo! La Llama Madre se enfrió. La forja amaneció fría por primera vez en cien años.",
+    "Tank ! Mon ami ! La Flamme-Mère a refroidi. La forge s’est réveillée froide pour la première fois en cent ans.",
+    "タンク！ 友よ！ 母なる炎が冷えた。鍛冶場が冷たいまま朝を迎えたのは、百年で初めてだ。"
+  ],
+  "Olha o chão lá fora: uma trilha de cinza fria. Ela sai do vulcão e entra no mar.": [
+    "Look at the ground outside: a trail of cold ash. It leaves the volcano and goes into the sea.",
+    "Mira el suelo allá afuera: un rastro de ceniza fría. Sale del volcán y entra en el mar.",
+    "Regarde le sol dehors : une traînée de cendre froide. Elle sort du volcan et entre dans la mer.",
+    "外の地面を見ろ。冷たい灰の道だ。火山から出て、海へ入っていく。"
+  ],
+  "Fale com o Espinho, perto do posto.": [
+    "Talk to Espinho, near the post.",
+    "Habla con Espinho, cerca del puesto.",
+    "Parle à Espinho, près du poste.",
+    "持ち場の近くでエスピーニョと話そう。"
+  ],
+  "Fiz uma ronda nas rochas. A trilha é fina, reta e fria. Quem passou por aqui sabia exatamente onde pisar.": [
+    "I made a round of the rocks. The trail is thin, straight and cold. Whoever came through here knew exactly where to step.",
+    "Hice una ronda por las rocas. El rastro es fino, recto y frío. Quien pasó por aquí sabía exactamente dónde pisar.",
+    "J’ai fait une ronde sur les rochers. La traînée est fine, droite et froide. Celui qui est passé par ici savait exactement où poser les pieds.",
+    "岩場を見回ってきた。道は細くて、まっすぐで、冷たい。通ったやつは、どこを踏めばいいか正確に知っていた。"
+  ],
+  "Você pode seguir, Tank. Eu fico de olho no vulcão. Espinho de verdade nunca dorme.": [
+    "You can go on, Tank. I’ll keep an eye on the volcano. A real Espinho never sleeps.",
+    "Puedes seguir, Tank. Yo vigilo el volcán. Un Espinho de verdad nunca duerme.",
+    "Tu peux y aller, Tank. Je garde un œil sur le volcan. Un vrai Espinho ne dort jamais.",
+    "行っていいぞ、タンク。火山は俺が見ている。本物のエスピーニョは眠らない。"
+  ],
+  "O Trono Emprestado": [
+    "The Borrowed Throne",
+    "El Trono Prestado",
+    "Le Trône Emprunté",
+    "借り物の玉座"
+  ],
+  "O Sahur Evil acha que o trono do vulcão está livre e se sentou nele. Fale com ele, perto do posto.": [
+    "Sahur Evil thinks the volcano throne is free and sat on it. Talk to him, near the post.",
+    "Sahur Evil cree que el trono del volcán está libre y se sentó en él. Habla con él, cerca del puesto.",
+    "Sahur Evil croit que le trône du volcan est libre et s’y est assis. Parle-lui, près du poste.",
+    "サフール・イービルは火山の玉座が空いていると思って座った。持ち場の近くで話そう。"
+  ],
+  "Ouvi dizer que o guardião vai sair. Eu só vim ver se o trono era confortável. É um pouco duro.": [
+    "I heard the guardian is leaving. I just came to see if the throne was comfortable. It’s a bit hard.",
+    "Oí que el guardián se va. Solo vine a ver si el trono era cómodo. Es un poco duro.",
+    "J’ai entendu dire que le gardien allait partir. Je suis juste venu voir si le trône était confortable. Il est un peu dur.",
+    "番人が出ていくと聞いた。玉座が座り心地いいか見に来ただけだ。ちょっと硬いな。"
+  ],
+  "Se você vai embora, alguém tem que se sentar. Luta comigo: quem ganhar decide quem fica.": [
+    "If you’re leaving, someone has to sit down. Fight me: whoever wins decides who stays.",
+    "Si te vas, alguien tiene que sentarse. Pelea conmigo: quien gane decide quién se queda.",
+    "Si tu t’en vas, quelqu’un doit s’asseoir. Bats-toi contre moi : celui qui gagne décide qui reste.",
+    "お前が出ていくなら、誰かが座らなきゃならない。俺と戦え。勝ったほうが、誰が残るか決める。"
+  ],
+  "Calor, Tank! Vem tirar o dono do banco.": [
+    "It’s hot, Tank! Come kick the owner off his seat.",
+    "¡Qué calor, Tank! Ven a sacar al dueño del asiento.",
+    "Ça chauffe, Tank ! Viens déloger le propriétaire de son siège.",
+    "熱いな、タンク！ 席の持ち主を引きずり下ろしに来い。"
+  ],
+  "Sentei uma vez. Uma vez só. Pode ir, eu cuido de não sentar de novo.": [
+    "I sat once. Only once. Go ahead, I’ll make sure I don’t sit again.",
+    "Me senté una vez. Una sola vez. Puedes irte, yo me cuido de no sentarme otra vez.",
+    "Je me suis assis une fois. Une seule. Tu peux partir, je ferai attention à ne pas me rasseoir.",
+    "座ったのは一回だけ。一回だけだ。行っていい、もう座らないように気をつける。"
+  ],
+  "Quem Fica no Posto": [
+    "Who Stays at the Post",
+    "Quién se Queda en el Puesto",
+    "Qui Reste au Poste",
+    "持ち場に残る者"
+  ],
+  "Antes de sair, passe o posto a alguém. Fale com a Sentinela e vá até o cais do vulcão.": [
+    "Before leaving, hand the post to someone. Talk to the Sentinel and go to the volcano dock.",
+    "Antes de salir, entrega el puesto a alguien. Habla con la Centinela y ve al muelle del volcán.",
+    "Avant de partir, confie le poste à quelqu’un. Parle à la Sentinelle et va au quai du volcan.",
+    "出発の前に、持ち場を誰かに託そう。見張り番と話して、火山の埠頭へ向かおう。"
+  ],
+  "Fale com a Sentinela, no posto do vulcão.": [
+    "Talk to the Sentinel, at the volcano post.",
+    "Habla con la Centinela, en el puesto del volcán.",
+    "Parle à la Sentinelle, au poste du volcan.",
+    "火山の持ち場で見張り番と話そう。"
+  ],
+  "Tank. Dever é ficar. Eu fico. Você vai.": [
+    "Tank. Duty is to stay. I stay. You go.",
+    "Tank. El deber es quedarse. Yo me quedo. Tú te vas.",
+    "Tank. Le devoir est de rester. Je reste. Toi, tu pars.",
+    "タンク。務めとは、そこにいること。私は残る。お前は行け。"
+  ],
+  "Leve o diário. Anotei: \"Saída autorizada. Retorno previsto.\" Ninguém nunca escreveu isso nele.": [
+    "Take the journal. I wrote: \"Departure authorized. Return expected.\" Nobody has ever written that in it.",
+    "Llévate el diario. Anoté: \"Salida autorizada. Regreso previsto.\" Nadie había escrito eso nunca en él.",
+    "Prends le journal. J’ai noté : « Sortie autorisée. Retour prévu. » Personne n’avait jamais écrit ça dedans.",
+    "日誌を持っていけ。「外出許可。帰還予定」と書いておいた。今まで誰も、そんなことは書かなかった。"
+  ],
+  "Siga até o cais do vulcão. Pela primeira vez, o posto fica para trás.": [
+    "Head to the volcano dock. For the first time, the post stays behind.",
+    "Sigue hasta el muelle del volcán. Por primera vez, el puesto queda atrás.",
+    "Rends-toi au quai du volcan. Pour la première fois, le poste reste derrière toi.",
+    "火山の埠頭へ向かおう。初めて、持ち場が後ろになる。"
+  ],
+  "Primeira Travessia": [
+    "First Crossing",
+    "Primera Travesía",
+    "Première Traversée",
+    "初めての航海"
+  ],
+  "Aprenda a usar o barco com o Barqueiro e ouça o Troll Face, que vende passeios no cais.": [
+    "Learn to use the boat from the Ferryman and hear out Troll Face, who sells rides at the dock.",
+    "Aprende a usar el barco con el Barquero y escucha a Troll Face, que vende paseos en el muelle.",
+    "Apprends à utiliser le bateau avec le Passeur et écoute Troll Face, qui vend des balades sur le quai.",
+    "船頭に船の使い方を教わり、埠頭で遊覧を売るトロールフェイスの話を聞こう。"
+  ],
+  "Ato 2 · A Primeira Travessia": [
+    "Act 2 · The First Crossing",
+    "Acto 2 · La Primera Travesía",
+    "Acte 2 · La Première Traversée",
+    "第2幕 · 初めての航海"
+  ],
+  "Fale com o Barqueiro, no cais do vulcão.": [
+    "Talk to the Ferryman, at the volcano dock.",
+    "Habla con el Barquero, en el muelle del volcán.",
+    "Parle au Passeur, sur le quai du volcan.",
+    "火山の埠頭で船頭と話そう。"
+  ],
+  "Primeira vez num barco? Fique sentado, não pise na água e nunca pergunte \"falta muito\".": [
+    "First time on a boat? Stay seated, don’t step in the water and never ask \"are we there yet\".",
+    "¿Primera vez en un barco? Quédate sentado, no pises el agua y nunca preguntes \"falta mucho\".",
+    "Première fois en bateau ? Reste assis, ne marche pas dans l’eau et ne demande jamais « c’est encore loin ».",
+    "船は初めてですか？ 座っていてください。水に足は入れず、「まだ着かないのか」とは絶対に聞かないこと。"
+  ],
+  "Conforme você anda de barco, a água deixa de ser uma parede e vira uma estrada. Eu cobro a passagem, mas é justa.": [
+    "The more you ride a boat, the more the water stops being a wall and becomes a road. I charge for the passage, but it’s fair.",
+    "A medida que navegas, el agua deja de ser una pared y se vuelve un camino. Cobro el pasaje, pero es justo.",
+    "À force de naviguer, l’eau cesse d’être un mur et devient une route. Je fais payer le passage, mais le prix est juste.",
+    "船に乗るほど、水は壁ではなく道になります。運賃はいただきますが、適正価格です。"
+  ],
+  "Fale com o Troll Face, que vende ingressos no cais.": [
+    "Talk to Troll Face, who sells tickets at the dock.",
+    "Habla con Troll Face, que vende entradas en el muelle.",
+    "Parle à Troll Face, qui vend des billets sur le quai.",
+    "埠頭でチケットを売っているトロールフェイスと話そう。"
+  ],
+  "Um ingresso de passeio, grandão! Vista para o mar, cadeira de madeira e uma história para contar.": [
+    "A ride ticket, big guy! Sea view, wooden chair and a story to tell.",
+    "¡Una entrada para el paseo, grandote! Vista al mar, silla de madera y una historia para contar.",
+    "Un billet de balade, mon grand ! Vue sur la mer, chaise en bois et une histoire à raconter.",
+    "遊覧のチケットだよ、大将！ 海の眺めに木の椅子、それに語れる思い出つきだ。"
+  ],
+  "Ah, você não quer passeio. Quer atravessar sem pagar. Hehe. Isso eu vendo mais caro.": [
+    "Ah, you don’t want a ride. You want to cross without paying. Hehe. That one I sell for more.",
+    "Ah, no quieres paseo. Quieres cruzar sin pagar. Jeje. Eso lo vendo más caro.",
+    "Ah, tu ne veux pas de balade. Tu veux traverser sans payer. Hehe. Ça, je le vends plus cher.",
+    "なんだ、遊覧じゃなくてタダで渡りたいのか。ヘヘ。それはもっと高く売るぜ。"
+  ],
+  "O Ingresso do Troll": [
+    "The Troll’s Ticket",
+    "La Entrada del Troll",
+    "Le Billet du Troll",
+    "トロールのチケット"
+  ],
+  "O Troll Face não aceita \"negativo\" como resposta. Resolva com um duelo.": [
+    "Troll Face won’t take \"negative\" for an answer. Settle it with a duel.",
+    "Troll Face no acepta \"negativo\" como respuesta. Resuélvelo con un duelo.",
+    "Troll Face n’accepte pas « négatif » comme réponse. Règle ça par un duel.",
+    "トロールフェイスは「否定」を返事として認めない。決闘で片をつけよう。"
+  ],
+  "Você leva tudo ao pé da letra, né? Então vamos ao pé da letra: o contrato diz que você luta comigo antes de embarcar.": [
+    "You take everything literally, huh? Then let’s go literally: the contract says you fight me before boarding.",
+    "Todo te lo tomas al pie de la letra, ¿no? Pues vamos al pie de la letra: el contrato dice que peleas conmigo antes de embarcar.",
+    "Tu prends tout au pied de la lettre, hein ? Alors allons-y au pied de la lettre : le contrat dit que tu te bats contre moi avant d’embarquer.",
+    "何でも文字どおりに受け取るんだな？ じゃあ文字どおりにいこう。契約書によると、乗る前に俺と戦うことになってる。"
+  ],
+  "Que contrato? O que eu acabei de escrever na areia. Hehe.": [
+    "What contract? The one I just wrote in the sand. Hehe.",
+    "¿Qué contrato? El que acabo de escribir en la arena. Jeje.",
+    "Quel contrat ? Celui que je viens d’écrire dans le sable. Hehe.",
+    "何の契約書かって？ たった今、砂に書いたやつさ。ヘヘ。"
+  ],
+  "Vamos, grandão. Rápido, que o barco não espera.": [
+    "Come on, big guy. Hurry, the boat won’t wait.",
+    "Vamos, grandote. Rápido, que el barco no espera.",
+    "Allez, mon grand. Vite, le bateau n’attend pas.",
+    "さあ来いよ、大将。急げ、船は待ってくれないぜ。"
+  ],
+  "Perdi o ingresso e o contrato. Pelo menos o senhor leu as letras miúdas. Boa viagem.": [
+    "I lost the ticket and the contract. At least you read the fine print, sir. Safe travels.",
+    "Perdí el boleto y el contrato. Al menos leíste la letra chica, jefe. Buen viaje.",
+    "J’ai perdu le billet et le contrat. Au moins, tu as lu les petits caractères, monsieur. Bon voyage.",
+    "チケットも契約書もパーだ。だが、さすが旦那、細かい字までちゃんと読んだな。いい旅を。"
+  ],
+  "A Ilha dos Latidos": [
+    "Isle of Barks",
+    "La Isla de los Ladridos",
+    "L’Île des Aboiements",
+    "吠え声の島"
+  ],
+  "A trilha de cinza fria cruza o mar. Pegue o barco para a Ilha dos Cães.": [
+    "The cold ash trail crosses the sea. Take the boat to Dog Island.",
+    "El rastro de ceniza fría cruza el mar. Toma el barco a la Isla de los Perros.",
+    "La traînée de cendre froide traverse la mer. Prends le bateau pour l’Île des Chiens.",
+    "冷たい灰の道は海を渡っている。船でドッグ島へ向かおう。"
+  ],
+  "Ato 3 · Ordens e Latidos": [
+    "Act 3 · Orders and Barks",
+    "Acto 3 · Órdenes y Ladridos",
+    "Acte 3 · Ordres et Aboiements",
+    "第3幕 · 命令と吠え声"
+  ],
+  "Aprender a Conversar": [
+    "Learning to Chat",
+    "Aprender a Conversar",
+    "Apprendre à Discuter",
+    "会話を学ぶ"
+  ],
+  "O Gadigago, na praça da Ilha Principal, jura que ensina qualquer um a conversar. Fale com ele.": [
+    "Gadigago, in the Main Island plaza, swears he can teach anyone to talk. Talk to him.",
+    "Gadigago, en la plaza de la Isla Principal, jura que enseña a conversar a cualquiera. Habla con él.",
+    "Gadigago, sur la place de l’Île Principale, jure qu’il apprend à n’importe qui à discuter. Parle-lui.",
+    "本島の広場にいるガディゴは、誰にでも会話を教えられると豪語している。話しかけよう。"
+  ],
+  "Tank! Dizem que você só fala em ordem. Eu ensino. Conversa é como luta: um fala, outro responde.": [
+    "Tank! They say you only talk in orders. I can teach you. A conversation is like a fight: one speaks, the other answers.",
+    "¡Tank! Dicen que solo hablas en órdenes. Yo te enseño. La conversación es como una pelea: uno habla, el otro responde.",
+    "Tank ! On dit que tu ne parles qu’en ordres. Moi, je t’apprends. Une conversation, c’est comme un combat : l’un parle, l’autre répond.",
+    "タンク！ お前は命令でしかしゃべらないって聞いたぞ。俺が教えてやる。会話はケンカと同じ。一人が話して、もう一人が返す。"
+  ],
+  "Regra um: se alguém diz \"ponha fogo na conversa\", é figura de linguagem. Não precisa de fósforo.": [
+    "Rule one: if someone says \"set the conversation on fire\", it’s a figure of speech. You don’t need a match.",
+    "Regla uno: si alguien dice \"préndele fuego a la conversación\", es una figura retórica. No hace falta un fósforo.",
+    "Règle numéro un : si quelqu’un dit « mets le feu à la conversation », c’est une figure de style. Pas besoin d’allumette.",
+    "ルールその一。誰かが「会話に火をつけろ」と言っても、それは比喩だ。マッチはいらない。"
+  ],
+  "Conversa de verdade: ataque, resposta, ataque. Vem!": [
+    "A real conversation: attack, answer, attack. Come on!",
+    "Una conversación de verdad: ataque, respuesta, ataque. ¡Ven!",
+    "Une vraie conversation : attaque, réponse, attaque. Viens !",
+    "本物の会話だ。攻撃、返事、攻撃。来い！"
+  ],
+  "Você respondeu \"negativo\" para tudo, mas com sentimento. Para mim já conta como bate-papo.": [
+    "You answered \"negative\" to everything, but with feeling. To me, that already counts as a chat.",
+    "Respondiste \"negativo\" a todo, pero con sentimiento. Para mí ya cuenta como charla.",
+    "Tu as répondu « négatif » à tout, mais avec sentiment. Pour moi, ça compte déjà comme une conversation.",
+    "お前は何にでも「否定」と答えたが、気持ちはこもってた。俺には、もう立派な雑談だ。"
+  ],
+  "Negativo, Capitão": [
+    "Negative, Captain",
+    "Negativo, Capitán",
+    "Négatif, Capitaine",
+    "否定、隊長"
+  ],
+  "O Capitão Ferro, no acampamento da Legião, quer te alistar. Responda do seu jeito.": [
+    "Captain Ferro, at the Legion camp, wants to enlist you. Answer your own way.",
+    "El Capitán Ferro, en el campamento de la Legión, quiere alistarte. Responde a tu manera.",
+    "Le Capitaine Ferro, au campement de la Légion, veut t’enrôler. Réponds à ta façon.",
+    "軍団の野営地で、フェロ隊長がお前を入隊させたがっている。自分らしく答えよう。"
+  ],
+  "Pegue o barco e vá ao acampamento da Legião Cinzenta.": [
+    "Take the boat to the Gray Legion camp.",
+    "Toma el barco y ve al campamento de la Legión Gris.",
+    "Prends le bateau et va au campement de la Légion Grise.",
+    "船で灰色の軍団の野営地へ向かおう。"
+  ],
+  "Fale com o Capitão Ferro, no portão do acampamento.": [
+    "Talk to Captain Ferro, at the camp gate.",
+    "Habla con el Capitán Ferro, en la puerta del campamento.",
+    "Parle au Capitaine Ferro, à la porte du campement.",
+    "野営地の門で、フェロ隊長に話しかけよう。"
+  ],
+  "Um guardião que já sabe ficar de pé! A Legião precisa de gente assim. Alista-se, soldado?": [
+    "A guardian who already knows how to stand tall! The Legion needs people like that. Will you enlist, soldier?",
+    "¡Un guardián que ya sabe mantenerse firme! La Legión necesita gente así. ¿Te alistas, soldado?",
+    "Un gardien qui sait déjà se tenir droit ! La Légion a besoin de gens comme ça. Tu t’enrôles, soldat ?",
+    "もう直立不動を心得た番人か！ 軍団にはそういう人間が必要だ。入隊するか、兵士？"
+  ],
+  "Negativo? Negativo é resposta firme. Anotei como \"pensando no assunto\". O frio do norte tem algo a ver com a sua trilha, Tank.": [
+    "Negative? Negative is a firm answer. I noted it as \"thinking it over\". The cold of the north has something to do with your trail, Tank.",
+    "¿Negativo? Negativo es una respuesta firme. Lo anoté como \"pensándolo\". El frío del norte tiene algo que ver con tu rastro, Tank.",
+    "Négatif ? Négatif, c’est une réponse ferme. Je l’ai noté « réfléchit à la question ». Le froid du nord a un rapport avec ta piste, Tank.",
+    "否定か？ 否定は力強い返事だ。「検討中」と記録しておいた。北の寒さは、お前の追う道と関係があるぞ、タンク。"
+  ],
+  "O Frio do Norte": [
+    "The Cold of the North",
+    "El Frío del Norte",
+    "Le Froid du Nord",
+    "北の寒さ"
+  ],
+  "A trilha de cinza fria agora vira geada. Pegue o barco para a Ilha Gelada.": [
+    "The cold ash trail now turns to frost. Take the boat to Ice Island.",
+    "El rastro de ceniza fría ahora se vuelve escarcha. Toma el barco a la Isla Helada.",
+    "La traînée de cendre froide devient maintenant du givre. Prends le bateau pour l’Île Glacée.",
+    "冷たい灰の道は、今度は霜に変わる。船で氷の島へ向かおう。"
+  ],
+  "Ato 4 · O Frio que Queima": [
+    "Act 4 · The Cold That Burns",
+    "Acto 4 · El Frío que Quema",
+    "Acte 4 · Le Froid qui Brûle",
+    "第4幕 · 焼けるような寒さ"
+  ],
+  "O Mesmo Vazio": [
+    "The Same Emptiness",
+    "El Mismo Vacío",
+    "Le Même Vide",
+    "同じ空虚"
+  ],
+  "A Helga, a alpinista, e o Dragão de Gelo, na montanha, sentem o frio estranho. Ouça os dois.": [
+    "Helga the climber and the Ice Dragon, on the mountain, feel the strange cold. Hear them both.",
+    "Helga, la alpinista, y el Dragón de Hielo, en la montaña, sienten el frío extraño. Escucha a ambos.",
+    "Helga l’alpiniste et le Dragon de Glace, sur la montagne, ressentent ce froid étrange. Écoute-les tous les deux.",
+    "登山家のヘルガと山にいる氷のドラゴンは、奇妙な寒さを感じている。二人の話を聞こう。"
+  ],
+  "Fale com a Helga, ao pé do penhasco gelado.": [
+    "Talk to Helga, at the foot of the icy cliff.",
+    "Habla con Helga, al pie del acantilado helado.",
+    "Parle à Helga, au pied de la falaise glacée.",
+    "凍てついた崖のふもとでヘルガと話そう。"
+  ],
+  "Tank! Do vulcão até aqui? A geada ficou torta: onde antes era fria, agora é fria e vazia.": [
+    "Tank! All the way from the volcano? The frost has gone crooked: where it used to be cold, now it’s cold and empty.",
+    "¡Tank! ¿Desde el volcán hasta aquí? La escarcha se torció: donde antes era fría, ahora es fría y vacía.",
+    "Tank ! Du volcan jusqu’ici ? Le givre a mal tourné : là où il était froid avant, il est maintenant froid et vide.",
+    "タンク！ 火山からここまで来たの？ 霜がおかしくなったのよ。前はただ冷たいだけだったのに、今は冷たくて空っぽ。"
+  ],
+  "Suba até o Dragão de Gelo. Ele sente o mesmo vazio, e não sabe de onde vem.": [
+    "Climb up to the Ice Dragon. He feels the same emptiness, and doesn’t know where it comes from.",
+    "Sube hasta el Dragón de Hielo. Siente el mismo vacío y no sabe de dónde viene.",
+    "Monte jusqu’au Dragon de Glace. Il ressent le même vide, et ne sait pas d’où il vient.",
+    "氷のドラゴンのところへ登って。彼も同じ空虚さを感じているけど、どこから来るのかは分からないの。"
+  ],
+  "Suba até o Dragão de Gelo, na montanha.": [
+    "Climb up to the Ice Dragon, on the mountain.",
+    "Sube hasta el Dragón de Hielo, en la montaña.",
+    "Monte jusqu’au Dragon de Glace, sur la montagne.",
+    "山にいる氷のドラゴンのところへ登ろう。"
+  ],
+  "O frio e o calor são um par, guardião. Quando um some, o outro dói. Eu sinto no peito um buraco do tamanho da sua chama.": [
+    "Cold and heat are a pair, guardian. When one vanishes, the other aches. I feel a hole in my chest the size of your flame.",
+    "El frío y el calor son un par, guardián. Cuando uno desaparece, el otro duele. Siento en el pecho un hueco del tamaño de tu llama.",
+    "Le froid et la chaleur vont de pair, gardien. Quand l’un disparaît, l’autre fait mal. Je sens dans ma poitrine un trou de la taille de ta flamme.",
+    "寒さと熱は対だ、番人よ。片方が消えれば、もう片方が痛む。胸に、お前の炎と同じ大きさの穴が空いている。"
+  ],
+  "Há um ladrão que não rouba coisas: rouba calor. Ele deixa essa cinza fria para trás. O nome dele é Apagão.": [
+    "There is a thief who doesn’t steal things: he steals heat. He leaves this cold ash behind. His name is the Void.",
+    "Hay un ladrón que no roba cosas: roba calor. Deja atrás esta ceniza fría. Su nombre es el Apagón.",
+    "Il existe un voleur qui ne vole pas des objets : il vole la chaleur. Il laisse derrière lui cette cendre froide. Son nom est le Néant.",
+    "物ではなく、熱を盗む泥棒がいる。この冷たい灰は、そいつが残していったものだ。名はアパゴン。"
+  ],
+  "Frio Contra Calor": [
+    "Cold vs. Heat",
+    "Frío contra Calor",
+    "Froid contre Chaleur",
+    "寒さ対熱"
+  ],
+  "O Dragão de Gelo quer saber se o seu calor ainda segura o frio dele. Aceite o duelo.": [
+    "The Ice Dragon wants to know if your heat can still hold his cold. Accept the duel.",
+    "El Dragón de Hielo quiere saber si tu calor aún aguanta su frío. Acepta el duelo.",
+    "Le Dragon de Glace veut savoir si ta chaleur tient encore son froid. Accepte le duel.",
+    "氷のドラゴンは、お前の熱がまだ彼の冷気を受け止められるか知りたがっている。決闘を受けよう。"
+  ],
+  "Antes de seguir, guardião, deixe eu medir. Se o seu calor perdeu a firmeza, o Apagão vai te apagar sem esforço.": [
+    "Before you go on, guardian, let me take your measure. If your heat has lost its firmness, the Void will put you out without effort.",
+    "Antes de seguir, guardián, déjame medirte. Si tu calor perdió firmeza, el Apagón te apagará sin esfuerzo.",
+    "Avant de continuer, gardien, laisse-moi te mesurer. Si ta chaleur a perdu sa fermeté, le Néant t’éteindra sans effort.",
+    "先へ進む前に、番人よ、お前を測らせてもらう。熱の力が弱まっていれば、アパゴンは苦もなくお前を消すだろう。"
+  ],
+  "Pele de rocha contra gelo antigo. Em guarda.": [
+    "Rock skin against ancient ice. On guard.",
+    "Piel de roca contra hielo antiguo. En guardia.",
+    "Peau de roche contre glace ancienne. En garde.",
+    "岩の肌対、太古の氷。構えろ。"
+  ],
+  "Calor contra frio. Sem pressa: o equilíbrio demora.": [
+    "Heat against cold. No rush: balance takes time.",
+    "Calor contra frío. Sin prisa: el equilibrio tarda.",
+    "Chaleur contre froid. Sans hâte : l’équilibre prend du temps.",
+    "熱対寒さ。急ぐな。均衡には時間がかかる。"
+  ],
+  "Firme como rocha, mesmo longe do posto. A trilha continua nas Trevas. Boa sorte, guardião.": [
+    "Solid as a rock, even far from your post. The trail continues on the Dark Isle. Good luck, guardian.",
+    "Firme como roca, incluso lejos del puesto. El rastro continúa en las Tinieblas. Buena suerte, guardián.",
+    "Ferme comme un roc, même loin du poste. La piste continue dans les Ténèbres. Bonne chance, gardien.",
+    "岩のように堅い、持ち場を離れていてもな。道は闇の島へ続いている。幸運を、番人よ。"
+  ],
+  "Onde a Luz Termina": [
+    "Where the Light Ends",
+    "Donde la Luz Termina",
+    "Où la Lumière s’Arrête",
+    "光の途切れる場所"
+  ],
+  "A cinza fria termina na Ilha das Trevas. Pegue o barco.": [
+    "The cold ash ends on the Dark Isle. Take the boat.",
+    "La ceniza fría termina en la Isla de las Tinieblas. Toma el barco.",
+    "La cendre froide s’arrête sur l’Île des Ténèbres. Prends le bateau.",
+    "冷たい灰は闇の島で途切れる。船で向かおう。"
+  ],
+  "Ato 5 · Onde a Luz Termina": [
+    "Act 5 · Where the Light Ends",
+    "Acto 5 · Donde la Luz Termina",
+    "Acte 5 · Où la Lumière s’Arrête",
+    "第5幕 · 光の途切れる場所"
+  ],
+  "O Dragão Coberto de Cinza": [
+    "The Ash-Covered Dragon",
+    "El Dragón Cubierto de Ceniza",
+    "Le Dragon Couvert de Cendre",
+    "灰をかぶったドラゴン"
+  ],
+  "Fale com a Violeta, limpe 5 monstros da trilha e encontre o Dragão Sombrio, nas Trevas.": [
+    "Talk to Violeta, clear 5 monsters from the trail and find the Shadow Dragon, on the Dark Isle.",
+    "Habla con Violeta, limpia 5 monstruos del rastro y encuentra al Dragón Sombrío, en las Tinieblas.",
+    "Parle à Violeta, élimine 5 monstres de la piste et trouve le Dragon des Ombres, sur l’Île des Ténèbres.",
+    "闇の島でヴィオレタと話し、道のモンスターを5体倒して、影のドラゴンを見つけよう。"
+  ],
+  "Fale com a Violeta, no canto das Trevas.": [
+    "Talk to Violeta, in a corner of the Dark Isle.",
+    "Habla con Violeta, en un rincón de las Tinieblas.",
+    "Parle à Violeta, dans un coin des Ténèbres.",
+    "闇の島の片隅にいるヴィオレタに話しかけよう。"
+  ],
+  "Tank? O guardião do vulcão, longe de casa? A cinza fria passou por aqui, e levou a luz da toca do Dragão Sombrio.": [
+    "Tank? The volcano guardian, far from home? The cold ash came through here, and took the light from the Shadow Dragon’s den.",
+    "¿Tank? ¿El guardián del volcán, lejos de casa? La ceniza fría pasó por aquí y se llevó la luz de la guarida del Dragón Sombrío.",
+    "Tank ? Le gardien du volcan, loin de chez lui ? La cendre froide est passée par ici, et a emporté la lumière de la tanière du Dragon des Ombres.",
+    "タンク？ 火山の番人が、家から遠く離れて？ 冷たい灰がここを通って、影のドラゴンの巣から光を奪っていったの。"
+  ],
+  "Ele está coberto dela, envergonhado. Limpe a trilha dos bichos que a seguem, e depois fale com ele.": [
+    "He’s covered in it, and ashamed. Clear the trail of the critters that follow it, and then talk to him.",
+    "Está cubierto de ella, avergonzado. Limpia el rastro de los bichos que lo siguen y luego habla con él.",
+    "Il en est couvert, honteux. Débarrasse la piste des bestioles qui la suivent, puis parle-lui.",
+    "彼はそれをかぶって、恥ずかしがってるの。道についてくるモンスターを片づけてから、彼と話してあげて。"
+  ],
+  "Derrote 5 monstros para limpar a trilha de cinza.": [
+    "Defeat 5 monsters to clear the ash trail.",
+    "Derrota a 5 monstruos para limpiar el rastro de ceniza.",
+    "Bats 5 monstres pour nettoyer la piste de cendre.",
+    "灰の道を片づけるため、モンスターを5体倒そう。"
+  ],
+  "Fale com o Dragão Sombrio, coberto de cinza.": [
+    "Talk to the Shadow Dragon, covered in ash.",
+    "Habla con el Dragón Sombrío, cubierto de ceniza.",
+    "Parle au Dragon des Ombres, couvert de cendre.",
+    "灰をかぶった影のドラゴンと話そう。"
+  ],
+  "(O dragão tosse uma nuvem de cinza.) Eu estava ocupado. Não sei por quê. Alguém me mandou ficar, e eu fiquei.": [
+    "(The dragon coughs out a cloud of ash.) I was busy. I don’t know why. Someone told me to stay, and I stayed.",
+    "(El dragón tose una nube de ceniza.) Estaba ocupado. No sé por qué. Alguien me mandó quedarme, y me quedé.",
+    "(Le dragon tousse un nuage de cendre.) J’étais occupé. Je ne sais pas pourquoi. Quelqu’un m’a dit de rester, et je suis resté.",
+    "（ドラゴンが咳き込み、灰の雲を吐いた。）忙しかった。理由は分からない。誰かに留まれと言われて、留まった。"
+  ],
+  "Era o Apagão. Ele me enfeitiçou para eu esconder a trilha dele, e agora está voltando ao seu vulcão. Vá, guardião. Por favor.": [
+    "It was the Void. He bewitched me to hide his trail, and now he’s heading back to your volcano. Go, guardian. Please.",
+    "Era el Apagón. Me hechizó para que escondiera su rastro, y ahora vuelve a tu volcán. Ve, guardián. Por favor.",
+    "C’était le Néant. Il m’a ensorcelé pour que je cache sa piste, et maintenant il retourne à ton volcan. Va, gardien. S’il te plaît.",
+    "アパゴンだった。奴は私に呪いをかけて自分の道を隠させ、今は君の火山へ戻っていく。行け、番人。頼む。"
+  ],
+  "Volta ao Posto": [
+    "Back to the Post",
+    "Vuelta al Puesto",
+    "Retour au Poste",
+    "持ち場へ戻る"
+  ],
+  "O Apagão vai atrás da Chama-Mãe. Volte ao posto do vulcão e fale com a Sentinela.": [
+    "The Void is going after the Mother Flame. Return to the volcano post and talk to the Sentinel.",
+    "El Apagón va tras la Llama Madre. Vuelve al puesto del volcán y habla con la Centinela.",
+    "Le Néant en veut à la Flamme-Mère. Retourne au poste du volcan et parle à la Sentinelle.",
+    "アパゴンは母なる炎を狙っている。火山の持ち場へ戻り、見張り番と話そう。"
+  ],
+  "Ato 6 · O Último Turno": [
+    "Act 6 · The Last Shift",
+    "Acto 6 · El Último Turno",
+    "Acte 6 · Le Dernier Quart",
+    "第6幕 · 最後の当番"
+  ],
+  "Pegue o barco de volta e chegue ao posto do vulcão.": [
+    "Take the boat back and reach the volcano post.",
+    "Toma el barco de regreso y llega al puesto del volcán.",
+    "Reprends le bateau et rejoins le poste du volcan.",
+    "船で戻って、火山の持ち場にたどり着こう。"
+  ],
+  "Fale com a Sentinela, no posto.": [
+    "Talk to the Sentinel, at the post.",
+    "Habla con la Centinela, en el puesto.",
+    "Parle à la Sentinelle, au poste.",
+    "持ち場で見張り番と話そう。"
+  ],
+  "Tank. Voltou antes do previsto. Sem incidentes, exceto um: um vulto parado diante da forja.": [
+    "Tank. You’re back earlier than expected. No incidents, except one: a figure standing in front of the forge.",
+    "Tank. Volviste antes de lo previsto. Sin incidentes, salvo uno: una silueta parada frente a la forja.",
+    "Tank. Tu es revenu plus tôt que prévu. Sans incident, sauf un : une silhouette immobile devant la forge.",
+    "タンク。予定より早く戻ったな。異常なし、ただし一つを除いて。鍛冶場の前に人影が立っている。"
+  ],
+  "Ele não ataca. Ele apaga. A chama já está do tamanho de uma vela.": [
+    "It doesn’t attack. It puts out. The flame is already the size of a candle.",
+    "No ataca. Apaga. La llama ya es del tamaño de una vela.",
+    "Elle n’attaque pas. Elle éteint. La flamme a déjà la taille d’une bougie.",
+    "攻撃はしない。消すだけだ。炎はもうろうそくほどの大きさだ。"
+  ],
+  "O Último Turno": [
+    "The Last Shift",
+    "El Último Turno",
+    "Le Dernier Quart",
+    "最後の当番"
+  ],
+  "O Apagão está diante da forja, com a Chama-Mãe quase apagada. Fale com ele.": [
+    "The Void stands before the forge, with the Mother Flame almost out. Talk to him.",
+    "El Apagón está ante la forja, con la Llama Madre casi apagada. Habla con él.",
+    "Le Néant se tient devant la forge, la Flamme-Mère presque éteinte. Parle-lui.",
+    "アパゴンは鍛冶場の前にいて、母なる炎はほとんど消えかけている。話しかけよう。"
+  ],
+  "Todo posto acaba. Eu só chego primeiro. Você guardou a chama por cem anos e não percebeu que ela sempre quis descansar.": [
+    "Every post ends. I just arrive first. You guarded the flame for a hundred years and never noticed it always wanted to rest.",
+    "Todo puesto termina. Yo solo llego primero. Guardaste la llama cien años y no notaste que siempre quiso descansar.",
+    "Tout poste finit. J’arrive simplement le premier. Tu as gardé la flamme cent ans sans voir qu’elle a toujours voulu se reposer.",
+    "どんな持ち場もいつか終わる。私は先に来るだけだ。君は百年炎を守ったが、炎がずっと休みたがっていたことには気づかなかった。"
+  ],
+  "Fique, guardião. Ou lute. Dos dois jeitos, o turno acaba.": [
+    "Stay, guardian. Or fight. Either way, the shift ends.",
+    "Quédate, guardián. O pelea. De cualquier modo, el turno termina.",
+    "Reste, gardien. Ou bats-toi. Dans les deux cas, le quart se termine.",
+    "留まれ、番人。あるいは戦え。どちらにせよ、当番は終わる。"
+  ],
+  "O seu turno acaba agora, guardião.": [
+    "Your shift ends now, guardian.",
+    "Tu turno termina ahora, guardián.",
+    "Ton quart se termine maintenant, gardien.",
+    "君の当番は今、終わる、番人。"
+  ],
+  "(O Apagão recua, cinza e fumaça no ar.) Você aguentou o meu frio. Ninguém antes aguentou.": [
+    "(The Void retreats, ash and smoke in the air.) You withstood my cold. No one ever has before.",
+    "(El Apagón retrocede, ceniza y humo en el aire.) Aguantaste mi frío. Nadie antes lo había aguantado.",
+    "(Le Néant recule, cendre et fumée dans l’air.) Tu as résisté à mon froid. Personne avant toi n’y avait résisté.",
+    "（アパゴンが退く。灰と煙が宙に舞う。）君は私の冷たさに耐えた。今まで誰も耐えられなかった。"
+  ],
+  "Meme Fighter": [
+    "Meme Fighter",
+    "Meme Fighter",
+    "Meme Fighter",
+    "ミームファイター"
+  ],
+  "O Apagão recua para dentro da cinza, e o Dragão Sombrio chega ao posto. Fale com ele e decida como termina o turno.": [
+    "The Void retreats into the ash, and the Shadow Dragon arrives at the post. Talk to him and decide how the shift ends.",
+    "El Apagón retrocede dentro de la ceniza y el Dragón Sombrío llega al puesto. Habla con él y decide cómo termina el turno.",
+    "Le Néant recule dans la cendre, et le Dragon des Ombres arrive au poste. Parle-lui et décide comment le quart se termine.",
+    "アパゴンは灰の中へ退き、影のドラゴンが持ち場に着く。彼と話して、当番の終わり方を決めよう。"
+  ],
+  "Quanto Falta?": [
+    "How Much Longer?",
+    "¿Cuánto Falta?",
+    "Il Reste Combien ?",
+    "あとどれくらい？"
+  ],
+  "O Cara Tranquilo, perto do posto, quer perguntar uma coisa que ninguém nunca perguntou ao Tank.": [
+    "Cara Tranquilo, near the post, wants to ask something nobody has ever asked Tank.",
+    "Cara Tranquilo, cerca del puesto, quiere preguntar algo que nadie le ha preguntado nunca a Tank.",
+    "Cara Tranquilo, près du poste, veut poser une question que personne n’a jamais posée à Tank.",
+    "持ち場の近くのカラ・トランキーロが、誰もタンクに聞いたことのないことを聞きたがっている。"
+  ],
+  "Segredos do Tank": [
+    "Tank’s Secrets",
+    "Secretos de Tank",
+    "Secrets de Tank",
+    "タンクの秘密"
+  ],
+  "Chegue ao nível 6 para aguentar a pergunta.": [
+    "Reach level 6 to handle the question.",
+    "Llega al nivel 6 para aguantar la pregunta.",
+    "Atteins le niveau 6 pour encaisser la question.",
+    "質問に耐えるため、レベル6に到達しよう。"
+  ],
+  "Volte ao Cara Tranquilo, perto do posto.": [
+    "Go back to Cara Tranquilo, near the post.",
+    "Vuelve con Cara Tranquilo, cerca del puesto.",
+    "Retourne voir Cara Tranquilo, près du poste.",
+    "持ち場の近くのカラ・トランキーロのところへ戻ろう。"
+  ],
+  "Tank, tranquilo? Posso fazer a pergunta proibida? Quanto falta para o fim do turno?": [
+    "Tank, chill? Can I ask the forbidden question? How much longer until the end of the shift?",
+    "Tank, ¿tranquilo? ¿Puedo hacer la pregunta prohibida? ¿Cuánto falta para el fin del turno?",
+    "Tank, tranquille ? Je peux poser la question interdite ? Il reste combien avant la fin du quart ?",
+    "タンク、落ち着いてる？ 禁断の質問をしてもいい？ 当番が終わるまで、あとどれくらい？"
+  ],
+  "Você não respondeu. Esse é o segredo do posto: ninguém conta os minutos, só os dias. \"Sem incidentes.\"": [
+    "You didn’t answer. That’s the secret of the post: nobody counts the minutes, only the days. \"No incidents.\"",
+    "No respondiste. Ese es el secreto del puesto: nadie cuenta los minutos, solo los días. \"Sin incidentes.\"",
+    "Tu n’as pas répondu. C’est le secret du poste : personne ne compte les minutes, seulement les jours. « Sans incident. »",
+    "答えなかったね。それが持ち場の秘密だよ。誰も分は数えない、数えるのは日だけ。「異常なし」。"
+  ],
+  "O Lustre da Forja": [
+    "The Forge Chandelier",
+    "La Lámpara de la Forja",
+    "Le Lustre de la Forge",
+    "鍛冶場のシャンデリア"
+  ],
+  "A Marina, da loja da praça, guarda o lustre de uma forja esquecida. Fale com ela.": [
+    "Marina, from the plaza shop, keeps the chandelier of a forgotten forge. Talk to her.",
+    "Marina, de la tienda de la plaza, guarda la lámpara de una forja olvidada. Habla con ella.",
+    "Marina, de la boutique de la place, garde le lustre d’une forge oubliée. Parle-lui.",
+    "広場の店のマリーナが、忘れられた鍛冶場のシャンデリアを預かっている。話しかけよう。"
+  ],
+  "Derrote 6 monstros para limpar a estrada até a loja.": [
+    "Defeat 6 monsters to clear the road to the shop.",
+    "Derrota a 6 monstruos para despejar el camino a la tienda.",
+    "Bats 6 monstres pour dégager la route jusqu’à la boutique.",
+    "店までの道を空けるため、モンスターを6体倒そう。"
+  ],
+  "Volte à Marina, na loja da praça.": [
+    "Go back to Marina, at the plaza shop.",
+    "Vuelve con Marina, en la tienda de la plaza.",
+    "Retourne voir Marina, à la boutique de la place.",
+    "広場の店のマリーナのところへ戻ろう。"
+  ],
+  "Tank! Um guarda de vulcão na minha loja. Aqui está o lustre, que o Brasa me pediu para guardar: \"para quando a Chama-Mãe voltar\".": [
+    "Tank! A volcano guard in my shop. Here is the chandelier Brasa asked me to keep: \"for when the Mother Flame returns\".",
+    "¡Tank! Un guardia de volcán en mi tienda. Aquí está la lámpara que Brasa me pidió guardar: \"para cuando la Llama Madre vuelva\".",
+    "Tank ! Un garde de volcan dans ma boutique. Voici le lustre que Brasa m’a demandé de garder : « pour quand la Flamme-Mère reviendra ».",
+    "タンク！ 火山の番人が私の店に来るなんて。これがブラサに預かってと頼まれたシャンデリアよ。「母なる炎が戻るときのために」って。"
+  ],
+  "Ele escreveu uma carta junto: \"Se o Tank ler, a forja está esperando por ele. Não por ordem. Por amizade.\"": [
+    "He included a letter: \"If Tank reads this, the forge is waiting for him. Not by order. Out of friendship.\"",
+    "Escribió una carta junto: \"Si Tank la lee, la forja lo está esperando. No por orden. Por amistad.\"",
+    "Il a joint une lettre : « Si Tank la lit, la forge l’attend. Pas par ordre. Par amitié. »",
+    "手紙も添えてあったわ。「タンクが読むなら、鍛冶場は彼を待っている。命令ではなく、友情で」。"
+  ],
+  "A Ordem do Gato": [
+    "The Cat’s Order",
+    "La Orden del Gato",
+    "L’Ordre du Chat",
+    "猫の命令"
+  ],
+  "O Gato Bocão, no acampamento, gritou a noite toda. Leve um agrado a ele, com a ajuda do Capitão.": [
+    "Gato Bocão, at the camp, yelled all night. Bring him a treat, with the Captain’s help.",
+    "Gato Bocão, en el campamento, gritó toda la noche. Llévale un detalle, con la ayuda del Capitán.",
+    "Gato Bocão, au campement, a crié toute la nuit. Apporte-lui une gâterie, avec l’aide du Capitaine.",
+    "野営地のガト・ボカオンが一晩中叫んでいた。隊長の力を借りて、ごほうびを届けよう。"
+  ],
+  "Peça ao Capitão Ferro uma coxa de frango para o Gato Bocão.": [
+    "Ask Captain Ferro for a chicken drumstick for Gato Bocão.",
+    "Pide al Capitán Ferro un muslo de pollo para Gato Bocão.",
+    "Demande au Capitaine Ferro une cuisse de poulet pour Gato Bocão.",
+    "フェロ隊長に、ガト・ボカオン用のチキンの骨付き肉をもらおう。"
+  ],
+  "Uma coxa para o gato? Eu daria uma ordem, mas ele não obedece a ordens. Obedece a coxas. Tome.": [
+    "A drumstick for the cat? I would give an order, but he doesn’t obey orders. He obeys drumsticks. Here.",
+    "¿Un muslo para el gato? Daría una orden, pero él no obedece órdenes. Obedece muslos. Toma.",
+    "Une cuisse pour le chat ? Je donnerais bien un ordre, mais il n’obéit pas aux ordres. Il obéit aux cuisses. Tiens.",
+    "猫に骨付き肉だと？ 命令を出したいところだが、あいつは命令には従わん。肉に従うのだ。ほら。"
+  ],
+  "Diga a ele que é \"ração de reserva\". Ele aceita tudo que tem nome oficial.": [
+    "Tell him it’s \"reserve rations\". He accepts anything with an official name.",
+    "Dile que es \"ración de reserva\". Acepta todo lo que tiene nombre oficial.",
+    "Dis-lui que ce sont des « rations de réserve ». Il accepte tout ce qui porte un nom officiel.",
+    "「予備の糧食」だと伝えろ。公式な名前がついていれば、何でも受け取る。"
+  ],
+  "Entregue a coxa ao Gato Bocão.": [
+    "Give the drumstick to Gato Bocão.",
+    "Entrega el muslo a Gato Bocão.",
+    "Donne la cuisse à Gato Bocão.",
+    "ガト・ボカオンに骨付き肉を渡そう。"
+  ],
+  "AAAAAH! (ele pega a coxa, olha o Tank, e fica em posição de sentido por um segundo)": [
+    "AAAAAH! (he grabs the drumstick, looks at Tank, and stands at attention for a second)",
+    "¡AAAAAH! (agarra el muslo, mira a Tank y se pone firmes por un segundo)",
+    "AAAAAH ! (il attrape la cuisse, regarde Tank et se met au garde-à-vous une seconde)",
+    "アアアアーッ！（骨付き肉をつかみ、タンクを見て、一秒だけ直立不動になる）"
+  ],
+  "Ele larga uma moeda no seu pé: \"pagamento do guarda da porta\". Nunca ninguém o guardou tão bem.": [
+    "He drops a coin at your feet: \"payment for the door guard\". Nobody ever guarded him so well.",
+    "Deja caer una moneda a tus pies: \"pago del guardia de la puerta\". Nadie lo había cuidado tan bien.",
+    "Il laisse tomber une pièce à tes pieds : « paiement du garde de la porte ». Personne ne l’avait jamais si bien gardé.",
+    "足元にコインを落とした。「門番への報酬」。これほど見事に彼を守った者はいない。"
+  ],
+  "*O Apagão se desfaz em cinza fria. O Dragão Sombrio chega ao posto, ainda coberto de poeira, e se coloca entre vocês e o vulto que recua.*": [
+    "*The Void dissolves into cold ash. The Shadow Dragon arrives at the post, still covered in dust, and steps between you and the retreating figure.*",
+    "*El Apagón se deshace en ceniza fría. El Dragón Sombrío llega al puesto, aún cubierto de polvo, y se interpone entre ustedes y la silueta que retrocede.*",
+    "*Le Néant se défait en cendre froide. Le Dragon des Ombres arrive au poste, encore couvert de poussière, et se place entre vous et la silhouette qui recule.*",
+    "*アパゴンは冷たい灰となって崩れる。影のドラゴンは、まだ埃をかぶったまま持ち場に着き、お前たちと、退いていく人影の間に立つ。*"
+  ],
+  "Guardião. Ele ainda está em mim, preso na minha sombra. Se você bater de novo com tudo, ele some, mas eu me apago junto.": [
+    "Guardian. He’s still in me, trapped in my shadow. If you strike again with everything, he’ll vanish, but I’ll go out with him.",
+    "Guardián. Todavía está en mí, atrapado en mi sombra. Si golpeas otra vez con todo, desaparece, pero yo me apago con él.",
+    "Gardien. Il est encore en moi, prisonnier de mon ombre. Si tu frappes encore de toutes tes forces, il disparaît, mais je m’éteins avec lui.",
+    "番人よ。彼はまだ私の中にいる。私の影に囚われている。もう一度全力で殴れば彼は消えるが、私も一緒に消えてしまう。"
+  ],
+  "O que o Tank faz: ouve um dragão que só estava ocupado, ou termina o turno do jeito que um guardião aprendeu?": [
+    "What does Tank do: listen to a dragon who was only busy, or end the shift the way a guardian learned to?",
+    "¿Qué hace Tank: escucha a un dragón que solo estaba ocupado, o termina el turno como aprendió un guardián?",
+    "Que fait Tank : écouter un dragon qui était juste occupé, ou finir le quart comme un gardien l’a appris ?",
+    "タンクはどうする？ ただ忙しかっただけのドラゴンの話を聞くか、番人として教わったやり方で当番を終わらせるか？"
+  ],
+  "Baixar a guarda, ouvir o Dragão Sombrio e deixar o Apagão se desfazer sem ferir ninguém.": [
+    "Lower your guard, listen to the Shadow Dragon and let the Void dissolve without hurting anyone.",
+    "Bajar la guardia, escuchar al Dragón Sombrío y dejar que el Apagón se deshaga sin herir a nadie.",
+    "Baisser sa garde, écouter le Dragon des Ombres et laisser le Néant se dissoudre sans blesser personne.",
+    "構えを解き、影のドラゴンの話を聞いて、誰も傷つけずにアパゴンが消えるのを待つ。"
+  ],
+  "\"Dever não é lugar. É promessa\", diz o Tank, e baixa a guarda. O dragão respira fundo, a cinza se solta dele em uma nuvem, e a Chama-Mãe sobe da forja.": [
+    "\"Duty is not a place. It is a promise,\" says Tank, and lowers his guard. The dragon breathes deep, the ash comes off him in a cloud, and the Mother Flame rises from the forge.",
+    "\"El deber no es un lugar. Es una promesa\", dice Tank, y baja la guardia. El dragón respira hondo, la ceniza se desprende de él en una nube y la Llama Madre sube de la forja.",
+    "« Le devoir n’est pas un lieu. C’est une promesse », dit Tank, et il baisse sa garde. Le dragon respire profondément, la cendre se détache de lui en un nuage, et la Flamme-Mère monte de la forge.",
+    "「務めとは場所ではなく、約束だ」とタンクは言い、構えを解いた。ドラゴンは深く息をつき、灰が雲のように剥がれ落ち、母なる炎が鍛冶場から立ち上る。"
+  ],
+  "Apagar o Apagão pela força, sem ouvir ninguém.": [
+    "Put out the Void by force, without listening to anyone.",
+    "Apagar al Apagón por la fuerza, sin escuchar a nadie.",
+    "Éteindre le Néant par la force, sans écouter personne.",
+    "誰の話も聞かず、力ずくでアパゴンを消す。"
+  ],
+  "O Tank bate com tudo, uma vez só. O Apagão some, a chama volta, mas o dragão cai de lado, sem luz. O Tank o carrega para o posto, em silêncio.": [
+    "Tank strikes with everything, just once. The Void vanishes, the flame returns, but the dragon falls on his side, lightless. Tank carries him to the post, in silence.",
+    "Tank golpea con todo, una sola vez. El Apagón desaparece, la llama vuelve, pero el dragón cae de costado, sin luz. Tank lo carga hasta el puesto, en silencio.",
+    "Tank frappe de toutes ses forces, une seule fois. Le Néant disparaît, la flamme revient, mais le dragon tombe sur le côté, sans lumière. Tank le porte jusqu’au poste, en silence.",
+    "タンクは全力で一撃だけ殴る。アパゴンは消え、炎は戻るが、ドラゴンは光を失って横に倒れる。タンクは黙って彼を持ち場まで運ぶ。"
+  ],
+  "Sentinela": [
+    "Sentinel",
+    "Centinela",
+    "Sentinelle",
+    "見張り番"
+  ],
+  "Guarda do Posto": [
+    "Post Guard",
+    "Guardia del Puesto",
+    "Garde du Poste",
+    "持ち場の番人"
+  ],
+  "Dever é ficar. Eu fico. Sem incidentes.": [
+    "Duty is to stay. I stay. No incidents.",
+    "El deber es quedarse. Yo me quedo. Sin incidentes.",
+    "Le devoir est de rester. Je reste. Sans incident.",
+    "務めとは、そこにいること。私は残る。異常なし。"
+  ],
+  "O diário está em dia. Uma linha por dia, como manda o regulamento.": [
+    "The journal is up to date. One line per day, as the regulations say.",
+    "El diario está al día. Una línea por día, como manda el reglamento.",
+    "Le journal est à jour. Une ligne par jour, comme le veut le règlement.",
+    "日誌は最新だ。規則どおり、一日一行。"
+  ],
+  "Amigo, a forja amanheceu fria. Eu continuo martelando, por teimosia.": [
+    "Buddy, the forge woke up cold. I keep hammering, out of stubbornness.",
+    "Amigo, la forja amaneció fría. Sigo martillando, por terquedad.",
+    "Mon ami, la forge s’est réveillée froide. Je continue de marteler, par entêtement.",
+    "友よ、鍛冶場が冷たいまま朝を迎えた。意地で、俺はまだ槌を振るってる。"
+  ],
+  "Quando a Chama-Mãe voltar, eu faço algo bacana para você. Prometo.": [
+    "When the Mother Flame returns, I’ll make something cool for you. I promise.",
+    "Cuando la Llama Madre vuelva, te haré algo genial. Lo prometo.",
+    "Quand la Flamme-Mère reviendra, je te ferai un truc chouette. Promis.",
+    "母なる炎が戻ったら、お前に何かいいものを作ってやる。約束だ。"
+  ],
+  "Sahur Evil": [
+    "Sahur Evil",
+    "Sahur Evil",
+    "Sahur Evil",
+    "サフール・イービル"
+  ],
+  "Pretendente ao Trono do Vulcão": [
+    "Volcano Throne Claimant",
+    "Aspirante al Trono del Volcán",
+    "Prétendant au Trône du Volcan",
+    "火山の玉座の志願者"
+  ],
+  "O trono do vulcão está livre? Eu sento só para testar.": [
+    "Is the volcano throne free? I’ll just sit to test it.",
+    "¿Está libre el trono del volcán? Me siento solo para probarlo.",
+    "Le trône du volcan est libre ? Je m’assieds juste pour tester.",
+    "火山の玉座は空いてるのか？ ちょっと座って試すだけだ。"
+  ],
+  "Vigiar é entediante. Sentar é bem melhor.": [
+    "Keeping watch is boring. Sitting is much better.",
+    "Vigilar es aburrido. Sentarse es mucho mejor.",
+    "Faire le guet, c’est ennuyeux. S’asseoir, c’est bien mieux.",
+    "見張りは退屈だ。座るほうがずっといい。"
+  ],
+  "Aí, cheguei primeiro de novo!": [
+    "Hey, I got here first again!",
+    "¡Ey, llegué primero otra vez!",
+    "Eh, je suis arrivé le premier, encore !",
+    "よう、また俺が先に着いたぜ！"
+  ],
+  "Vim treinar na praça. Se quer lutar, é só falar.": [
+    "I came to train in the plaza. If you want to fight, just say so.",
+    "Vine a entrenar a la plaza. Si quieres pelear, solo dilo.",
+    "Je suis venu m’entraîner sur la place. Si tu veux te battre, dis-le.",
+    "広場で練習しに来たんだ。戦いたいなら、言ってくれ。"
+  ],
+  "Dragão de Gelo": [
+    "Ice Dragon",
+    "Dragón de Hielo",
+    "Dragon de Glace",
+    "氷のドラゴン"
+  ],
+  "Guardião do Norte": [
+    "Guardian of the North",
+    "Guardián del Norte",
+    "Gardien du Nord",
+    "北の番人"
+  ],
+  "Eu sinto o frio vazio, guardião. É como se alguém tivesse roubado o calor do mundo.": [
+    "I feel the empty cold, guardian. It’s as if someone had stolen the world’s heat.",
+    "Siento el frío vacío, guardián. Es como si alguien hubiera robado el calor del mundo.",
+    "Je sens le froid vide, gardien. C’est comme si quelqu’un avait volé la chaleur du monde.",
+    "空っぽの寒さを感じる、番人よ。誰かが世界の熱を盗んだかのようだ。"
+  ],
+  "Você e eu somos o mesmo problema visto de lados opostos.": [
+    "You and I are the same problem seen from opposite sides.",
+    "Tú y yo somos el mismo problema visto desde lados opuestos.",
+    "Toi et moi, nous sommes le même problème vu de côtés opposés.",
+    "お前と私は、反対側から見た同じ問題だ。"
+  ],
+  "Dragão Sombrio": [
+    "Shadow Dragon",
+    "Dragón Sombrío",
+    "Dragon des Ombres",
+    "影のドラゴン"
+  ],
+  "Coberto de Cinza": [
+    "Covered in Ash",
+    "Cubierto de Ceniza",
+    "Couvert de Cendre",
+    "灰まみれ"
+  ],
+  "(O dragão tosse uma nuvem de cinza.) Desculpe. Eu estava ocupado.": [
+    "(The dragon coughs out a cloud of ash.) Sorry. I was busy.",
+    "(El dragón tose una nube de ceniza.) Perdón. Estaba ocupado.",
+    "(Le dragon tousse un nuage de cendre.) Désolé. J’étais occupé.",
+    "（ドラゴンが咳き込み、灰の雲を吐いた。）すまない。忙しかったんだ。"
+  ],
+  "Não sei por que fiquei. Alguém mandou, e eu obedeci.": [
+    "I don’t know why I stayed. Someone ordered it, and I obeyed.",
+    "No sé por qué me quedé. Alguien lo ordenó y obedecí.",
+    "Je ne sais pas pourquoi je suis resté. Quelqu’un l’a ordonné, et j’ai obéi.",
+    "なぜ留まったのか分からない。誰かに命じられて、従った。"
+  ],
+  "Guardião. Eu cheguei até o seu posto, mesmo coberto de poeira.": [
+    "Guardian. I made it all the way to your post, even covered in dust.",
+    "Guardián. Llegué hasta tu puesto, aun cubierto de polvo.",
+    "Gardien. Je suis arrivé jusqu’à ton poste, même couvert de poussière.",
+    "番人よ。埃をかぶったままでも、君の持ち場までたどり着いた。"
+  ],
+  "Se você me ouvir, o Apagão se desfaz. Se não, ele leva a minha luz junto.": [
+    "If you listen to me, the Void dissolves. If not, it takes my light with it.",
+    "Si me escuchas, el Apagón se deshace. Si no, se lleva mi luz con él.",
+    "Si tu m’écoutes, le Néant se dissout. Sinon, il emporte ma lumière avec lui.",
+    "私の話を聞けば、アパゴンは消える。聞かなければ、私の光まで持っていかれる。"
+  ],
+  "O posto está de pé, o vulcão aceso e o Tank de volta. Hoje vou escrever duas linhas no diário.": [
+    "The post is standing, the volcano is lit and Tank is back. Today I’ll write two lines in the journal.",
+    "El puesto está en pie, el volcán encendido y Tank de vuelta. Hoy voy a escribir dos líneas en el diario.",
+    "Le poste tient bon, le volcan est allumé et Tank est de retour. Aujourd’hui, j’écrirai deux lignes dans le journal.",
+    "持ち場は無事、火山には火が灯り、タンクも戻った。今日は日誌に二行書こう。"
+  ],
+  "O vulcão tem um guarda e um doente. Os dois estão sem incidentes. O diário tem uma linha nova hoje.": [
+    "The volcano has a guard and a patient. Both are incident-free. The journal has a new line today.",
+    "El volcán tiene un guardia y un enfermo. Los dos están sin incidentes. El diario tiene una línea nueva hoy.",
+    "Le volcan a un gardien et un malade. Les deux sont sans incident. Le journal a une nouvelle ligne aujourd’hui.",
+    "火山には番人と病人がいる。二人とも異常なし。今日、日誌に新しい行が増えた。"
+  ],
+  "Fique tranquilo, Tank. O posto está de pé. Vá resolver o que tem que resolver.": [
+    "Don’t worry, Tank. The post is standing. Go handle what you have to handle.",
+    "Tranquilo, Tank. El puesto está en pie. Ve a resolver lo que tengas que resolver.",
+    "Sois tranquille, Tank. Le poste tient bon. Va régler ce que tu as à régler.",
+    "安心しろ、タンク。持ち場は無事だ。やるべきことをやってこい。"
+  ],
+  "A chama voltou! Eu chorei fumaça por uma hora. Tank, você vai ganhar o presente mais bonito que eu já forjei.": [
+    "The flame is back! I cried smoke for an hour. Tank, you’re getting the most beautiful gift I ever forged.",
+    "¡La llama volvió! Lloré humo durante una hora. Tank, vas a recibir el regalo más bonito que he forjado.",
+    "La flamme est revenue ! J’ai pleuré de la fumée pendant une heure. Tank, tu vas recevoir le plus beau cadeau que j’aie jamais forgé.",
+    "炎が戻った！ 俺は一時間、煙の涙を流した。タンク、今まで鍛えた中で一番きれいな贈り物をやるぞ。"
+  ],
+  "A forja acendeu, mas o clima está pesado. Fiz uma cama de palha para o dragão. Foi o que eu soube fazer.": [
+    "The forge is lit, but the mood is heavy. I made a straw bed for the dragon. It was all I knew how to do.",
+    "La forja se encendió, pero el ambiente está pesado. Hice una cama de paja para el dragón. Fue lo que supe hacer.",
+    "La forge est allumée, mais l’ambiance est lourde. J’ai fait un lit de paille pour le dragon. C’est tout ce que j’ai su faire.",
+    "鍛冶場に火は入ったが、空気は重い。ドラゴンに藁のベッドを作った。それしかできなかった。"
+  ],
+  "Siga a trilha, Tank. Eu mantenho o fogo da brasa e as esperanças.": [
+    "Follow the trail, Tank. I’ll keep the embers burning, and our hopes too.",
+    "Sigue el rastro, Tank. Yo mantengo el fuego de la brasa y las esperanzas.",
+    "Suis la piste, Tank. Moi, je garde le feu de la braise et l’espoir.",
+    "道を追え、タンク。俺は熾火と希望を絶やさないでおく。"
+  ],
+  "Aplaudi com os espinhos e furei três pessoas. Foi uma festa e tanto.": [
+    "I applauded with my spikes and poked three people. It was quite a party.",
+    "Aplaudí con las espinas y pinché a tres personas. Fue toda una fiesta.",
+    "J’ai applaudi avec mes épines et piqué trois personnes. C’était une sacrée fête.",
+    "棘で拍手して、三人を刺してしまった。なかなかの祭りだった。"
+  ],
+  "Vá, Tank. Espinho de verdade nunca dorme. Eu olho o vulcão.": [
+    "Go, Tank. A real Espinho never sleeps. I’ll watch the volcano.",
+    "Ve, Tank. Un Espinho de verdad nunca duerme. Yo vigilo el volcán.",
+    "Va, Tank. Un vrai Espinho ne dort jamais. Je surveille le volcan.",
+    "行け、タンク。本物のエスピーニョは眠らない。火山は俺が見ている。"
+  ],
+  "Sentei uma vez. Uma vez só. O Tank perdoou, e eu ainda estou surpreso.": [
+    "I sat once. Only once. Tank forgave me, and I’m still surprised.",
+    "Me senté una vez. Una sola vez. Tank me perdonó, y todavía estoy sorprendido.",
+    "Je me suis assis une fois. Une seule. Tank m’a pardonné, et j’en suis encore surpris.",
+    "座ったのは一回だけ。一回だけだ。タンクは許してくれて、俺はまだ驚いてる。"
+  ],
+  "O trono é do posto. Eu só venho olhar. De longe.": [
+    "The throne belongs to the post. I only come to look. From far away.",
+    "El trono es del puesto. Yo solo vengo a mirar. De lejos.",
+    "Le trône appartient au poste. Je viens juste le regarder. De loin.",
+    "玉座は持ち場のものだ。俺は見に来るだけ。遠くからな。"
+  ],
+  "A água é uma estrada, grandão. Só não pergunte se falta muito.": [
+    "The water is a road, big guy. Just don’t ask if we’re almost there.",
+    "El agua es un camino, grandote. Solo no preguntes si falta mucho.",
+    "L’eau est une route, mon grand. Seulement, ne demande pas si c’est encore loin.",
+    "水は道ですよ、大将。ただ、「まだ着かないのか」とは聞かないでくださいね。"
+  ],
+  "Leu as letras miúdas e ainda me venceu. Vou vender \"ingressos negativos\" para você, só de brincadeira.": [
+    "You read the fine print and still beat me. I’ll sell you \"negative tickets\", just as a joke.",
+    "Leíste la letra chica y aun así me ganaste. Te voy a vender \"entradas negativas\", solo de broma.",
+    "Tu as lu les petits caractères et tu m’as quand même battu. Je vais te vendre des « billets négatifs », juste pour rire.",
+    "細かい字を読んだうえに、俺にまで勝つとはな。お前には「否定チケット」を売ってやるよ、冗談でな。"
+  ],
+  "O Tank respondeu \"negativo\" com sentimento. Eu vou colocar isso nas minhas lições.": [
+    "Tank answered \"negative\" with feeling. I’m putting that in my lessons.",
+    "Tank respondió \"negativo\" con sentimiento. Voy a poner eso en mis lecciones.",
+    "Tank a répondu « négatif » avec sentiment. Je vais mettre ça dans mes leçons.",
+    "タンクは気持ちを込めて「否定」と答えた。それは俺の授業に入れるぜ。"
+  ],
+  "O Tank disse \"negativo\", e eu anotei como \"pensando no assunto\". A Legião espera.": [
+    "Tank said \"negative\", and I noted it as \"thinking it over\". The Legion waits.",
+    "Tank dijo \"negativo\", y lo anoté como \"pensándolo\". La Legión espera.",
+    "Tank a dit « négatif », et je l’ai noté « réfléchit à la question ». La Légion attend.",
+    "タンクは「否定」と言った。私は「検討中」と記録した。軍団は待っている。"
+  ],
+  "Cuidado, Tank. A geada ficou torta, e eu odeio quando o gelo faz isso.": [
+    "Careful, Tank. The frost has gone crooked, and I hate it when ice does that.",
+    "Cuidado, Tank. La escarcha se torció, y odio cuando el hielo hace eso.",
+    "Fais attention, Tank. Le givre a mal tourné, et je déteste quand la glace fait ça.",
+    "気をつけて、タンク。霜がおかしくなってる。氷がこうなるの、大嫌いなの。"
+  ],
+  "O vazio passou. Eu sinto o seu calor daqui, guardião. É como uma boa lareira.": [
+    "The emptiness has passed. I can feel your warmth from here, guardian. It’s like a good fireplace.",
+    "El vacío pasó. Siento tu calor desde aquí, guardián. Es como una buena chimenea.",
+    "Le vide est passé. Je sens ta chaleur d’ici, gardien. C’est comme une bonne cheminée.",
+    "空虚は去った。ここからでもお前の熱を感じる、番人よ。良い暖炉のようだ。"
+  ],
+  "Firme como rocha, mesmo longe do posto. Vá às Trevas. A trilha termina lá.": [
+    "Solid as a rock, even far from your post. Go to the Dark Isle. The trail ends there.",
+    "Firme como roca, incluso lejos del puesto. Ve a las Tinieblas. El rastro termina allá.",
+    "Ferme comme un roc, même loin du poste. Va dans les Ténèbres. La piste s’arrête là.",
+    "岩のように堅い、持ち場を離れていてもな。闇の島へ行け。道はそこで終わる。"
+  ],
+  "Ele está melhor, Tank. A cinza saiu do dragão como poeira de tapete velho.": [
+    "He’s better, Tank. The ash came off the dragon like dust from an old rug.",
+    "Está mejor, Tank. La ceniza salió del dragón como el polvo de una alfombra vieja.",
+    "Il va mieux, Tank. La cendre est partie du dragon comme la poussière d’un vieux tapis.",
+    "彼はよくなったわ、タンク。灰は古い絨毯のほこりみたいに、ドラゴンから落ちたの。"
+  ],
+  "(O dragão acena para o Tank, sem a capa de cinza.) Obrigado por vir.": [
+    "(The dragon waves to Tank, without the ash cloak.) Thank you for coming.",
+    "(El dragón saluda a Tank, sin la capa de ceniza.) Gracias por venir.",
+    "(Le dragon fait signe à Tank, sans sa cape de cendre.) Merci d’être venu.",
+    "（ドラゴンは灰のマントなしで、タンクに手を振った。）来てくれて、ありがとう。"
+  ],
+  "Vá ao vulcão, guardião. O Apagão vai atrás da Chama-Mãe.": [
+    "Go to the volcano, guardian. The Void is going after the Mother Flame.",
+    "Ve al volcán, guardián. El Apagón va tras la Llama Madre.",
+    "Va au volcan, gardien. Le Néant en veut à la Flamme-Mère.",
+    "火山へ行け、番人。アパゴンは母なる炎を追っている。"
+  ],
+  "Crá! Ouvi o dragão tossir a noite inteira. Era um som triste, de quem foi enganado.": [
+    "Caw! I heard the dragon cough all night. It was a sad sound, the sound of someone who was tricked.",
+    "¡Cuá! Oí al dragón toser toda la noche. Era un sonido triste, de alguien que fue engañado.",
+    "Croâ ! J’ai entendu le dragon tousser toute la nuit. C’était un son triste, celui de quelqu’un qui s’est fait duper.",
+    "カァ！ ドラゴンが一晩中咳をしているのを聞いた。だまされた者の、悲しい音だった。"
+  ],
+  "Tranquilo, Tank. Quanto falta? Já faltou. Agora é só viver o turno seguinte.": [
+    "Easy, Tank. How much longer? It’s already passed. Now you just live the next shift.",
+    "Tranquilo, Tank. ¿Cuánto falta? Ya faltó. Ahora solo toca vivir el turno siguiente.",
+    "Tranquille, Tank. Il reste combien ? C’est déjà passé. Maintenant, il suffit de vivre le quart suivant.",
+    "落ち着いて、タンク。あとどれくらい？ もう過ぎたよ。あとは次の当番を生きるだけ。"
+  ],
+  "AAAAAH! (ele bate continência com a pata, e logo desmancha a pose)": [
+    "AAAAAH! (he salutes with his paw, then drops the pose)",
+    "¡AAAAAH! (hace la venia con la pata y enseguida deshace la pose)",
+    "AAAAAH ! (il fait le salut militaire de la patte, puis défait aussitôt la pose)",
+    "アアアアーッ！（前足で敬礼して、すぐにポーズを崩す）"
+  ],
+  "Tank, o lustre vai bem na forja do Brasa. Diga a ele que eu mandei beijo.": [
+    "Tank, the chandelier looks great in Brasa’s forge. Tell him I sent a kiss.",
+    "Tank, la lámpara queda muy bien en la forja de Brasa. Dile que le mandé un beso.",
+    "Tank, le lustre va très bien dans la forge de Brasa. Dis-lui que je lui envoie un bisou.",
+    "タンク、シャンデリアはブラサの鍛冶場によく似合うわ。私が投げキッスしてたって伝えてね。"
+  ],
+  "(O vulto recua para dentro da cinza fria, sem pressa e sem palavras.)": [
+    "(The figure retreats into the cold ash, unhurried and wordless.)",
+    "(La silueta retrocede hacia la ceniza fría, sin prisa y sin palabras.)",
+    "(La silhouette recule dans la cendre froide, sans hâte et sans un mot.)",
+    "（人影は冷たい灰の中へ退いていく。急ぐこともなく、言葉もなく。）"
+  ],
+  "(O dragão respira baixo, deitado na palha do posto, sem luz nos olhos.)": [
+    "(The dragon breathes softly, lying on the straw at the post, no light in his eyes.)",
+    "(El dragón respira bajo, acostado en la paja del puesto, sin luz en los ojos.)",
+    "(Le dragon respire doucement, couché sur la paille du poste, sans lumière dans les yeux.)",
+    "（ドラゴンは持ち場の藁の上に横たわり、かすかに息をしている。目に光はない。）"
+  ],
+  "Eu ouvi o fogo voltar. É o som mais bonito do mundo.": [
+    "I heard the fire return. It’s the most beautiful sound in the world.",
+    "Oí volver el fuego. Es el sonido más bonito del mundo.",
+    "J’ai entendu le feu revenir. C’est le plus beau son du monde.",
+    "炎が戻る音を聞いた。世界でいちばん美しい音だ。"
+  ]
+}

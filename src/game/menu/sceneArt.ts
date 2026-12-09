@@ -76,6 +76,7 @@ export const SCREEN_SCENE = {
   profile: 'trio',
   tutorial: 'battle',
   controls: 'ice',
+  exit: 'sunset',
 } as const satisfies Record<string, SceneKey>;
 
 export const RAIL_SCREENS: ReadonlyArray<keyof typeof SCREEN_SCENE> = ['home', 'play', 'options', 'credits', 'status', 'progress'];
