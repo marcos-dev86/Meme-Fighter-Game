@@ -321,7 +321,7 @@ describe('ligação nas telas', () => {
     assert.match(world, /popNumber\(pxk, pyk,/);
     assert.match(world, /popChest\(pxk, pyk, popRarity \?\? 'coins'\)/);
     assert.match(world, /<WorldPops \/>/);
-    assert.match(world, /showMissionBanner\(\{ title: def\.title/);
+    assert.match(world, /showMissionBanner\(\{ title: trStory\(def\.title\)/);
     assert.match(world, /lootToastColor\(popRarity\)/);
   });
   it('as coletas continuam gravando do mesmo jeito (o juice só vem depois)', () => {

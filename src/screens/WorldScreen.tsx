@@ -113,6 +113,7 @@ import { CURRENCY_ABBR, ITEMS, itemName, applyItemEffect, needsTarget, itemEffec
 import { addCoins, addItem, bagRoomFor, consumeEquippedItem, getEquippedItems, isCollected, markCollected, usePlayerState, getUpgradeLevels, addXp, takeLevelNotice, takeLevelUpInfo } from '@/game/state/playerState';
 import { applyUpgrades, upgradeSpeedMult } from '@/game/items/upgrades';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 import type { Direction, PlayerState } from '@/types/game';
 
 /** O corpo do jogador agora vem de getBodySprite (pose + skin); a caminhada tem 3 quadros. */
@@ -438,7 +439,7 @@ export function WorldScreen() {
         if (enemies.refreshElites((d) => getQuestStatus(d.gate) === 'completed').length > 0) missionToastQueue.current.push(t('elite_appeared'));
       }
       // Faixa dourada de MISSÃO CONCLUÍDA (Parte 7): título e recompensas reais, uma de cada vez. Substitui o aviso de texto simples.
-      if (!bootingRef.current) showMissionBanner({ title: def.title, coins: reward.coins || undefined, xp: reward.xp || undefined, diamonds: reward.diamonds || undefined });
+      if (!bootingRef.current) showMissionBanner({ title: trStory(def.title), coins: reward.coins || undefined, xp: reward.xp || undefined, diamonds: reward.diamonds || undefined });
     });
     // Item received / next step of a multi-step mission.
     const offNotice = onQuestNotice((text) => missionToastQueue.current.push(text));
@@ -452,7 +453,7 @@ export function WorldScreen() {
         queueShortEvent('level:up'); // toca quando o mundo estiver livre (não durante batalha)
       }
       const next = missionToastQueue.current.shift();
-      if (next) showToastRef.current(next);
+      if (next) showToastRef.current(trStory(next));
     }, 2300);
     return () => {
       off();

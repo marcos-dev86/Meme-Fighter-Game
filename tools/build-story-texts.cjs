@@ -7,10 +7,22 @@ const srcDir = path.join(root, 'tools/story-i18n');
 const outDir = path.join(root, 'src/game/story/texts');
 fs.mkdirSync(outDir, { recursive: true });
 const groups = {};
+// O texto em português é a chave de TODAS as campanhas juntas: o mesmo texto não pode ter duas traduções diferentes.
+const owner = {};
+const conflicts = [];
 for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.json')).sort()) {
   const id = f.split('.')[0];
   const data = JSON.parse(fs.readFileSync(path.join(srcDir, f), 'utf8'));
+  for (const [k, v] of Object.entries(data)) {
+    const prev = owner[k];
+    if (prev && JSON.stringify(prev.v) !== JSON.stringify(v)) conflicts.push(`${JSON.stringify(k)}: ${prev.id} x ${id}`);
+    else owner[k] = { id, v };
+  }
   groups[id] = Object.assign(groups[id] || {}, data);
+}
+if (conflicts.length) {
+  console.error(`ERRO: ${conflicts.length} texto(s) com traduções diferentes entre campanhas (use a mesma tradução em todas):\n  ${conflicts.join('\n  ')}`);
+  process.exit(1);
 }
 const camel = (id) => id.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
 const upper = (id) => id.toUpperCase();

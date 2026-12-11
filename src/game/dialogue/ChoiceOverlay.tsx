@@ -8,6 +8,7 @@ import { NPC_SHEET } from '@/game/world/npcSheet';
 import { getSprite } from '@/game/battle/sprites';
 import { applyChoice, type ChoiceDef } from '@/game/story/storyChoices';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 
 interface Props {
   npc: NpcDef;
@@ -64,19 +65,19 @@ export function ChoiceOverlay({ npc, choice, onFinish }: Props) {
       <View style={styles.box}>
         <View style={[styles.portrait, { backgroundColor: NPC_KIND_COLOR[npc.kind] }]}>{portrait}</View>
         <View style={styles.textArea}>
-          <Text style={styles.name}>{npc.name}</Text>
+          <Text style={styles.name}>{trStory(npc.name)}</Text>
           {phase === 'pick' ? (
             <ScrollView style={{ maxHeight: 150 }} contentContainerStyle={{ gap: 6 }} showsVerticalScrollIndicator>
               <Text style={styles.question}>{t('choice_prompt')}</Text>
               {choice.options.map((o) => (
                 <Pressable key={o.id} style={styles.option} onPress={() => pick(o.id)}>
-                  <Text style={styles.optionText}>{o.label}</Text>
+                  <Text style={styles.optionText}>{trStory(o.label)}</Text>
                 </Pressable>
               ))}
             </ScrollView>
           ) : (
             <>
-              <Text style={styles.line}>{lines[idx]}</Text>
+              <Text style={styles.line}>{trStory(lines[idx])}</Text>
               {phase === 'result' && isLast && outcome.info.length > 0 && <Text style={styles.reward}>{outcome.info.join(' · ')}</Text>}
             </>
           )}

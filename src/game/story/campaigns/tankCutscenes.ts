@@ -7,7 +7,7 @@ import { L, act, lengthen, card, fig, me, npc, poses, say, walk } from './cutsce
  * `fig('shadow_dragon')`. Todo texto é [pt, en, es, fr, ja]. Sem travessão.
  */
 const P = '{player}';
-const BRASA = L('Brasa', 'Brasa', 'Brasa', 'Brasa', 'ブラザ');
+const BRASA = L('Brasa', 'Brasa', 'Brasa', 'Brasa', 'ブラサ');
 const SENTINELA = L('Sentinela', 'Sentinel', 'Centinela', 'Sentinelle', '見張り番');
 const APAGAO = L('Apagão', 'The Void', 'El Apagón', 'Le Néant', 'アパゴン');
 const DRAGAO = L('Dragão Sombrio', 'Shadow Dragon', 'Dragón Sombrío', 'Dragon des Ombres', '影のドラゴン');

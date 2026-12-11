@@ -10,7 +10,7 @@ const P = '{player}';
 const VIOLETA = L('Violeta', 'Violeta', 'Violeta', 'Violette', 'ヴィオレタ');
 const BRENO = L('Breno', 'Breno', 'Breno', 'Breno', 'ブレノ');
 const HOODED = L('Encapuzado Misterioso', 'Mysterious Hooded One', 'Encapuchado Misterioso', 'Capuchonné Mystérieux', '謎の頭巾の男');
-const PIPOCA = L('Pipoca', 'Pipoca', 'Pipoca', 'Pipoca', 'ピポカ');
+const PIPOCA = L('Pipoca', 'Pipoca', 'Pipoca', 'Pipoca', 'ポポカ');
 const CORVAO = L('Corvão', 'Corvão', 'Corvão', 'Corvão', 'コルヴァオ');
 
 /** Ato 1: três suspiros antes do café. */

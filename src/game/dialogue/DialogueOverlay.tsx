@@ -6,6 +6,7 @@ import { CharacterMarker } from '@/game/world/CharacterMarker';
 import { NPC_SHEET } from '@/game/world/npcSheet';
 import { getSprite } from '@/game/battle/sprites';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 
 interface Props {
   npc: NpcDef;
@@ -40,9 +41,9 @@ export function DialogueOverlay({ npc, onFinish }: Props) {
           )}
         </View>
         <View style={styles.textArea}>
-          <Text style={styles.name}>{npc.name}</Text>
-          <Text style={styles.role}>{npc.role}</Text>
-          <Text style={styles.line}>{line}</Text>
+          <Text style={styles.name}>{trStory(npc.name)}</Text>
+          <Text style={styles.role}>{trStory(npc.role)}</Text>
+          <Text style={styles.line}>{trStory(line)}</Text>
         </View>
       </View>
       <Text style={styles.hint}>{isLast ? t('dialogue_close') : t('dialogue_continue')}</Text>

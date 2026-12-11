@@ -9,6 +9,7 @@ import { useProgress } from '@/game/state/progressState';
 import { GameIcon, IconLabel } from '@/game/ui/GameIcon';
 import type { IconName } from '@/game/ui/iconRegistry';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 
 const ICON: Record<string, IconName> = { battle: 'swords', discover: 'question', collect: 'sparkle', talk: 'bubble', quest: 'compass', deliver: 'parcel' };
 
@@ -47,7 +48,7 @@ export function MissionsScreen() {
           const visible = ch.items.some((m) => m.available || m.done);
           return (
             <View key={ch.name} style={styles.chapter}>
-              <Text style={[styles.chapterName, !visible && styles.dim]}>{visible ? ch.name : '???'}</Text>
+              <Text style={[styles.chapterName, !visible && styles.dim]}>{visible ? trStory(ch.name) : '???'}</Text>
               {ch.items.map(({ def, done: isDone, available, current, progress, hint }) => {
                 // Missões secretas ainda não descobertas aparecem como "???" (sem pista do que são).
                 const shown = (isDone || available) && isMissionRevealed(def);
@@ -56,11 +57,11 @@ export function MissionsScreen() {
                     <GameIcon name={isDone ? 'check' : shown ? ICON[def.type] ?? 'question' : 'lock'} size={18} />
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.mTitle, !shown && styles.dim]} numberOfLines={1}>
-                        {shown ? def.title : def.secret ? '???' : t('missions_locked')}
+                        {shown ? trStory(def.title) : def.secret ? '???' : t('missions_locked')}
                       </Text>
                       {shown && !isDone && (
                         <Text style={styles.mHint} numberOfLines={2}>
-                          {hint}
+                          {trStory(hint)}
                         </Text>
                       )}
                     </View>

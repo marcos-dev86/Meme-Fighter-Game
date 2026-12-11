@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStoryLines } from '@/game/story/storyText';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ export function QuestOfferPrompt({ title, onAccept, onDecline }: Props) {
   return (
     <View style={styles.root}>
       <View style={styles.card}>
-        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.title}>{trStoryLines(title)}</Text>
         <View style={styles.row}>
           <MenuButton fit label={t('quest_accept')} onPress={onAccept} />
           <MenuButton fit compact label={t('quest_decline')} variant="ghost" onPress={onDecline} />

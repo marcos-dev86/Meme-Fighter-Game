@@ -3,17 +3,20 @@ import { IconLabel } from '@/game/ui/GameIcon';
 import type { IconName } from '@/game/ui/iconRegistry';
 import { StyleSheet, Text, View } from 'react-native';
 import { useCurrentMission } from '@/game/state/questState';
+import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 
 const TYPE_ICON: Record<string, IconName> = { quest: 'compass', deliver: 'parcel', battle: 'swords', discover: 'question', collect: 'sparkle', talk: 'bubble' };
 
 export function MissionHud({ top, left = 12 }: { top: number; left?: number }) {
+  useI18n(); // re-renderiza ao trocar o idioma (títulos e dicas vêm de trStory)
   const mission = useCurrentMission();
   if (!mission || mission.status === 'completed') return null;
 
   return (
     <View style={[styles.root, { top, left }]} pointerEvents="none">
       <IconLabel icon={TYPE_ICON[mission.type] ?? 'question'} size={14} textStyle={styles.title} numberOfLines={1}>
-        {mission.title}
+        {trStory(mission.title)}
       </IconLabel>
       {mission.progress.total > 1 ? (
         <Text style={styles.progress}>
@@ -27,7 +30,7 @@ export function MissionHud({ top, left = 12 }: { top: number; left?: number }) {
        * robust than nudging `top`, since it holds regardless of how long
        * a future mission's hint text ends up being. */}
       <Text style={styles.hint} numberOfLines={1} ellipsizeMode="tail">
-        {mission.hint}
+        {trStory(mission.hint)}
       </Text>
     </View>
   );

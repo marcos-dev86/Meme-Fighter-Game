@@ -23,6 +23,7 @@ import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { useI18n } from '@/game/i18n/i18n';
+import { trStory } from '@/game/story/storyText';
 import { playSfx } from '@/game/audio/audioManager';
 import { hash2 } from './overworld';
 import { NPCS } from './npcs';
@@ -423,7 +424,7 @@ export function CasinoInterior({ onExit }: Props) {
             setDialogueIdx(nearNpc);
           }}
         >
-          <Text style={styles.interactLabel}>{t('interact_talk')} · {nearbyNpc.name}</Text>
+          <Text style={styles.interactLabel}>{t('interact_talk')} · {trStory(nearbyNpc.name)}</Text>
         </Pressable>
       )}
 

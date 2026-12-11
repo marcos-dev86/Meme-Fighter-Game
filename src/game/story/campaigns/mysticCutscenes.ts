@@ -10,7 +10,7 @@ const P = '{player}';
 const DISCIPLE = L('Discípulo', 'Disciple', 'Discípulo', 'Disciple', '弟子');
 const SHADOW = L('Dragão Sombrio', 'Shadow Dragon', 'Dragón Sombrío', 'Dragon des Ombres', '影のドラゴン');
 const TOURIST = L('Turista Perdido', 'Lost Tourist', 'Turista Perdido', 'Touriste Perdu', '迷子の旅人');
-const BENTO = L('Vovô Bento', 'Grandpa Bento', 'Abuelo Bento', 'Papi Bento', 'ベントじいさん');
+const BENTO = L('Vovô Bento', 'Grandpa Bento', 'Abuelo Bento', 'Papi Bento', 'ベント爺さん');
 
 /** Ato 1: as margens do livro. */
 const C1: CodeCutscene = {
