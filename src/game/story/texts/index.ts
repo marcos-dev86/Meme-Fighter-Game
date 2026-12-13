@@ -7,6 +7,7 @@ import { ICE_DRAGON_STORY_TEXTS } from './iceDragon';
 import { MYSTIC_STORY_TEXTS } from './mystic';
 import { NINJA_STORY_TEXTS } from './ninja';
 import { ORC_STORY_TEXTS } from './orc';
+import { POSEIDON_STORY_TEXTS } from './poseidon';
 import { SAHUR_STORY_TEXTS } from './sahur';
 import { SAHUR_EVIL_STORY_TEXTS } from './sahurEvil';
 import { SAHUR_GOD_STORY_TEXTS } from './sahurGod';
@@ -26,6 +27,7 @@ export const STORY_TEXTS: CutsceneTexts = Object.assign(
   MYSTIC_STORY_TEXTS,
   NINJA_STORY_TEXTS,
   ORC_STORY_TEXTS,
+  POSEIDON_STORY_TEXTS,
   SAHUR_STORY_TEXTS,
   SAHUR_EVIL_STORY_TEXTS,
   SAHUR_GOD_STORY_TEXTS,

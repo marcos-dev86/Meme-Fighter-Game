@@ -255,7 +255,7 @@ export const STRINGS_CAMPANHAS: Record<Lang, Record<string, string>> = {
     quest_gad_dogge_offer: 'ドッゲが観客なしで広場での練習再戦を望んでいる。受ける？',
     quest_gad_fa_offer: '夜明けの商人、あなたの最大のファンが戦いたがっている。受ける？',
     quest_orc_treino_offer: 'グロッシュが見回りの前に手合わせしたいそうだ。受ける？',
-    quest_orc_gadigago_offer: 'ガディゴが今、戦いたがっている。あなたの拳が考えているか知りたいのだ。受ける？',
+    quest_orc_gadigago_offer: 'ガディゴゴが今、戦いたがっている。あなたの拳が考えているか知りたいのだ。受ける？',
     quest_orc_tank_offer: 'タンクが軍服を脱いだ者を試したいそうだ。決闘を受ける？',
     quest_orc_espiao_offer: 'トビアスがフードを脱いだ。彼は軍団のスパイだ。証拠をかけて戦う？',
     quest_orc_duelo_offer: 'フェロ隊長が部隊の前で除隊の決闘を受けて立つ。受ける？',
