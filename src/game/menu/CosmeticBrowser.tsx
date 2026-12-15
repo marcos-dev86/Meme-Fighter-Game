@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CosmeticPreview } from '@/game/cosmetics/CosmeticLayers';
 import { COSMETICS, COSMETIC_BY_ID, COSMETIC_SLOTS, type CosmeticDef, type CosmeticSlot } from '@/game/cosmetics/cosmeticDefs';
@@ -12,6 +12,8 @@ import { playSfx } from '@/game/audio/audioManager';
 import { haptic } from '@/game/audio/haptics';
 import { useI18n } from '@/game/i18n/i18n';
 import { GameIcon } from '@/game/ui/GameIcon';
+import { BuyButton, PurchaseShell, usePurchaseFeedback } from '@/game/juicy/PurchaseFeedback';
+import { PURCHASE_LOCK_MS } from '@/game/items/purchaseRules';
 
 /**
  * Cosméticos (chapéus, capas e skins). Um só componente para os dois lugares:
@@ -27,6 +29,10 @@ export function CosmeticBrowser({ mode, onClose }: { mode: 'wardrobe' | 'shop'; 
   const [slot, setSlot] = useState<CosmeticSlot>('hat');
   const [sel, setSel] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const { fx, attempt } = usePurchaseFeedback();
+  /** Logo depois de comprar o botão vira "tirar": um toque duplo não pode desfazer o que acabou de vestir. */
+  const boughtAt = useRef(0);
   const charKey = getStoryCharacter(getStoryCharacterId()).fighter;
   const wide = width >= 640;
   // A loja não vende os exclusivos de missão; o guarda-roupa mostra todos (os que faltam ficam trancados).
@@ -43,22 +49,32 @@ export function CosmeticBrowser({ mode, onClose }: { mode: 'wardrobe' | 'shop'; 
     playSfx('ui_hover');
     setMsg(null);
     setSel(d.id);
+    setFailed(false);
   };
   const action = () => {
     if (!selDef) return;
     if (!isOwned(selDef.id)) {
       if (mode !== 'shop') return;
-      if (buyCosmetic(selDef.id)) {
-        equipCosmetic(selDef.slot, selDef.id);
-        playSfx('coin');
-        haptic('success');
-        setMsg(t('cos_bought'));
-      } else {
-        playSfx('ui_denied');
-        setMsg(t('shop_insufficient'));
-      }
+      attempt(`cos_${selDef.id}`, () => {
+        const ok = buyCosmetic(selDef.id);
+        setFailed(!ok);
+        if (ok) {
+          boughtAt.current = Date.now();
+          equipCosmetic(selDef.slot, selDef.id);
+          playSfx('coin');
+          haptic('success');
+          setMsg(t('cos_bought'));
+        } else {
+          playSfx('ui_denied');
+          haptic('warning');
+          setMsg(coins < selDef.price ? `${t('shop_insufficient')} ${t('shop_missing').replace('{n}', `${selDef.price - coins} ${CURRENCY_ABBR}`)}` : t('shop_failed'));
+        }
+        return ok;
+      });
       return;
     }
+    if (Date.now() - boughtAt.current < PURCHASE_LOCK_MS) return;
+    setFailed(false);
     const wearing = equipped[selDef.slot] === selDef.id;
     equipCosmetic(selDef.slot, wearing ? null : selDef.id);
     playSfx(wearing ? 'unequip' : 'equip');
@@ -142,13 +158,15 @@ export function CosmeticBrowser({ mode, onClose }: { mode: 'wardrobe' | 'shop'; 
             ) : (
               <Text style={styles.msg}>{mode === 'shop' ? t('cos_shop_hint') : t('cos_wardrobe_hint')}</Text>
             )}
-            {msg ? <Text style={styles.msgOk}>{msg}</Text> : null}
+            {msg ? <Text style={[styles.msgOk, failed && styles.msgFail]} testID="cos-message">{msg}</Text> : null}
             {selDef && !isOwned(selDef.id) && mode === 'wardrobe' && <Text style={styles.msgWarn}>{selDef.exclusive ? t('cos_exclusive_hint') : t('cos_locked_hint')}</Text>}
             <View style={styles.footRow}>
-              {label && (
-                <Pressable style={[styles.btn, !isOwned(selDef!.id) && !canAfford && styles.btnOff]} onPress={action}>
-                  <Text style={styles.btnText}>{label}</Text>
-                </Pressable>
+              {label && selDef && (
+                <PurchaseShell id={`cos_${selDef.id}`} fx={fx}>
+                  <BuyButton testID={`buy-cos_${selDef.id}`} style={[styles.btn, !isOwned(selDef.id) && !canAfford && styles.btnOff]} onPress={action}>
+                    <Text style={styles.btnText}>{label}</Text>
+                  </BuyButton>
+                </PurchaseShell>
               )}
               {onClose && (
                 <Pressable style={styles.btnGhost} onPress={onClose}>
@@ -188,8 +206,10 @@ const styles = StyleSheet.create({
   footRow: { flexDirection: 'row', gap: 8 },
   msg: { color: '#d8def5', fontSize: 11, fontWeight: '700' },
   msgOk: { color: '#9be89b', fontSize: 11, fontWeight: '800' },
+  msgFail: { color: '#ff8a80' },
   msgWarn: { color: '#ffb39b', fontSize: 10 },
-  btn: { backgroundColor: '#FFD700', borderRadius: 10, paddingVertical: 7, paddingHorizontal: 16 },
+  // largura fixa mínima: ao virar "TIRAR" o botão não encolhe, senão o SAIR DA LOJA desliza para debaixo do dedo
+  btn: { backgroundColor: '#FFD700', borderRadius: 10, paddingVertical: 7, paddingHorizontal: 16, minWidth: 190 },
   btnOff: { opacity: 0.5 },
   btnText: { color: '#1a1200', fontWeight: '900', fontSize: 12, letterSpacing: 1 },
   btnGhost: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', borderRadius: 10, paddingVertical: 7, paddingHorizontal: 14 },

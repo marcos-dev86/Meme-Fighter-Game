@@ -51,3 +51,7 @@ precisam de teste manual (veja `docs/APK_CHECKLIST.md`).
 ## Parte 9: medidor de desempenho
 `unit/sistema/medidor-de-desempenho` (contas e ligação) e `e2e/sistema/medidor-de-desempenho.e2e.mjs` (liga pela tela, mede FPS
 real, confere que cai sob carga, que não cobre os controles e gera capturas com `SHOTS_DIR`). Relatório: `docs/relatorios/PARTE_9.md`.
+
+## ZIP 2: compra nas lojas
+`unit/itens/compra-na-loja` (regras, carteira e mochila reais, oferta relâmpago, save) e `e2e/itens/compra-na-loja.e2e.mjs`
+(cliques reais na loja da praça e na costureira, com capturas via `SHOTS_DIR`). Relatório: `docs/relatorios/ZIP_2.md`.
