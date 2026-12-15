@@ -51,6 +51,9 @@ import { CURRENCY_ABBR, ITEMS, applyItemEffect, itemName, itemEffectName } from 
 import { EquipMenu } from '@/game/items/EquipMenu';
 import { BATTLE_PAUSE_OFFSET, useItemMenuAnchor } from '@/game/input/controlsLayout';
 import { PauseButton } from '@/game/menu/PauseMenu';
+import { BOSS_CINE, bossCineFrame, bossCineImpact, bossCineTotal, bossPresentation } from '@/game/juicy/bossCinematic';
+import { BossCinemaFrame, BossGlow, BossStageDim } from '@/game/juicy/BossCinematicFx';
+import { trStory } from '@/game/story/storyText';
 import { setBattleOpen, setGamePaused } from '@/game/state/pauseState';
 import { captureBattleAmbience } from '@/game/battle/battleContext';
 import { LoadoutMenu } from '@/game/battle/LoadoutMenu';
@@ -346,7 +349,18 @@ export function BattleScreen() {
   const drainRef = useRef({ p1: new SmoothBar(1), p2: new SmoothBar(1) }).current;
 
   const phaseRef = useRef<Phase>('intro');
-  const phaseTimerRef = useRef(INTRO_MS);
+  /** Cena de entrada de chefe (juicy/bossCinematic.ts): só no 1º round, antes do ROUND 1. 0 = luta sem cena. */
+  const cineOptsRef = useRef({ reduce: !!getSettings().reduceFx, light: getSettings().lightMode });
+  const cineTotalRef = useRef(setup.bossFight ? bossCineTotal(cineOptsRef.current) : 0);
+  const phaseTimerRef = useRef(INTRO_MS + cineTotalRef.current);
+  /** Idade da cena neste instante; -1 quando não há cena em andamento. */
+  const cineAge = () => (cineTotalRef.current > 0 && phaseRef.current === 'intro' && phaseTimerRef.current > INTRO_MS ? cineTotalRef.current - (phaseTimerRef.current - INTRO_MS) : -1);
+  const skipCinematic = () => {
+    if (cineAge() < BOSS_CINE.SKIP_AFTER_MS) return;
+    phaseTimerRef.current = INTRO_MS;
+    fxRef.current.shakeLife = 0;
+    tick((n) => n + 1);
+  };
   /** Já tocou o som do "FIGHT!" nesta abertura de round. */
   const fightCallRef = useRef(false);
   const koNotedRef = useRef(false);
@@ -630,6 +644,17 @@ export function BattleScreen() {
     setWins({ p1: p1.roundsWon, p2: p2.roundsWon });
   };
 
+  /** O chefe toca o chão: som, vibração, poeira e tremor (uma vez por luta). */
+  const bossLanding = () => {
+    playSfx('hit_heavy');
+    haptic('heavy');
+    const x = p2.x + p2.drawWidth / 2;
+    const y = p2.y + p2.getReferenceHeight();
+    spawnBurst(fxRef.current, { x, y, count: 20, speed: 8, life: 520, color: '214,188,140', vyBias: -2, light: cineOptsRef.current.light });
+    fxRef.current.shakeAmp = cineOptsRef.current.light ? 6 : 12;
+    fxRef.current.shakeMax = fxRef.current.shakeLife = 260;
+  };
+
   useGameLoop((realDt) => {
     if (paused) return;
     // Relógio do juice: hit-stop e câmera lenta escalam o tempo do quadro (0 = congelado). Os efeitos de apresentação seguem em tempo real.
@@ -662,7 +687,10 @@ export function BattleScreen() {
     }
 
     if (phaseRef.current === 'intro') {
+      const ageBefore = cineAge();
       phaseTimerRef.current -= dt;
+      stepFx(fxRef.current, dt, frameScale); // poeira e tremor da entrada do chefe
+      if (ageBefore >= 0 && bossCineImpact(ageBefore, ageBefore + dt, cineOptsRef.current)) bossLanding();
       if (!fightCallRef.current && introLabel(phaseTimerRef.current) === 'fight') {
         fightCallRef.current = true;
         playSfx('hit_heavy', { gain: 0.6 });
@@ -821,7 +849,7 @@ export function BattleScreen() {
       // Aviso de morte: guarda quem derrubou o jogador (uma vez por nocaute) para a tela de derrota citar o responsável.
       if (p1.isKO && !koNotedRef.current) {
         koNotedRef.current = true;
-        noteDamage(battleDeathCause({ kind: setup.kind, opponentName: FIGHTER_NAME[p2Key] ?? String(p2Key), bossName: setup.boss?.name, lastHurtBy: p1.lastHurtBy, region: p2Key === 'sea_beast' ? DIVE_SITES.abismo.name : undefined }));
+        noteDamage(battleDeathCause({ kind: setup.kind, opponentName: FIGHTER_NAME[p2Key] ?? String(p2Key), bossName: (setup.boss ?? setup.storyBoss)?.name, role: setup.storyBoss ? 'boss' : undefined, lastHurtBy: p1.lastHurtBy, region: p2Key === 'sea_beast' ? DIVE_SITES.abismo.name : undefined }));
       } else if (!p1.isKO) koNotedRef.current = false;
 
       if (reviveEligible && p1.isKO && !p2.isKO && p2.roundsWon + 1 >= ROUNDS_TO_WIN) {
@@ -945,10 +973,16 @@ export function BattleScreen() {
     }
   });
 
+  /** Golpes, pulo, dash, aura e itens só valem com a luta rolando (antes, um toque na abertura saía no "LUTE!"). */
+  const canCommand = () => phaseRef.current === 'fight' && !paused;
+  const command = (fn: () => void) => {
+    if (canCommand()) fn();
+  };
+
   const handleTapDir = (dir: -1 | 1, held: React.MutableRefObject<HeldInput>, tapDash: TapDashDetector<-1 | 1>, fighter: Fighter) => {
     if (dir === -1) held.current.left = true;
     else held.current.right = true;
-    if (tapDash.tap(dir)) fighter.startDash(dir);
+    if (tapDash.tap(dir)) command(() => fighter.startDash(dir));
   };
   const handleReleaseDir = (dir: -1 | 1, held: React.MutableRefObject<HeldInput>) => {
     if (dir === -1) held.current.left = false;
@@ -969,7 +1003,7 @@ export function BattleScreen() {
       if (pressed) handleTapDir(1, held1, tapDash1, p1);
       else handleReleaseDir(1, held1);
     } else if (key === 'up') {
-      if (pressed) p1.jump();
+      if (pressed) command(() => p1.jump());
     } else {
       held1.current.shield = pressed;
     }
@@ -1085,7 +1119,7 @@ export function BattleScreen() {
   };
 
   const handleP1Aura = (pressed: boolean) => {
-    if (pressed) p1.startCharge();
+    if (pressed) command(() => p1.startCharge());
     else p1.stopCharge();
   };
 
@@ -1128,20 +1162,33 @@ export function BattleScreen() {
   const vHeaderH = vTop + Math.max(30, 96 * vU) * 1.12 + Math.max(26, 64 * vU) * 1.15 + 12;
   const vCx = champion.x + champion.drawWidth / 2;
   const vCy = champion.y + champion.getReferenceHeight() / 2;
+  const age = cineAge();
+  const cine = age >= 0 ? bossCineFrame(age, cineOptsRef.current) : null;
+  const boss = bossPresentation({ bossName: (setup.boss ?? setup.storyBoss)?.name, title: setup.title, fighterName: p2.name });
+  const bossName = trStory(boss.name);
+  const bossSubtitle = boss.subtitle ? trStory(boss.subtitle) : undefined;
+  const bossCx = p2.x + p2.drawWidth / 2;
+  const bossCy = p2.y + p2.getReferenceHeight() / 2;
+  // Zoom em direção ao chefe: o ponto focado fica parado na tela (mesma conta da CameraKick).
+  const cineZoom = cine ? 1 + cine.zoom : 1;
+  const cineTx = cine ? (ARENA_W / 2 - bossCx) * cine.zoom : 0;
+  const cineTy = cine ? (ARENA_H / 2 - bossCy) * cine.zoom : 0;
 
   return (
     <View style={styles.root}>
-      <View style={[styles.arena, { width: ARENA_W, height: ARENA_H, transform: [{ translateX: offsetX + (shake.x + uv.shakeX + cam.tx) * scale }, { translateY: offsetY + (shake.y + uv.shakeY + cam.ty) * scale }, { scale: scale * uv.zoom * cam.zoom }] }]}>
+      <View style={[styles.arena, { width: ARENA_W, height: ARENA_H, transform: [{ translateX: offsetX + (shake.x + uv.shakeX + cam.tx) * scale + cineTx * scale }, { translateY: offsetY + (shake.y + uv.shakeY + cam.ty) * scale + cineTy * scale }, { scale: scale * uv.zoom * cam.zoom * cineZoom }] }]}>
         <Image source={stageArt(stageKey, ambience ? stageVariantForLight(ambience.light) : 'day')} resizeMode="cover" style={styles.arenaBg} />
         {/* a hora do dia já vem pintada na arte (dia / entardecer / noite): o véu escuro/laranja não é mais aplicado, só o tom da ilha */}
         {ambience && <BattleSkyOverlay light={1} phase="day" tint={ambience.tint} />}
         {vt >= 0 && <VictoryBackLayer t={vt} light={settings.lightMode} cx={vCx} cy={vCy} arenaW={ARENA_W} arenaH={ARENA_H} />}
         <UltimateBackLayer v={uv} arenaW={ARENA_W} arenaH={ARENA_H} />
+        {cine && <BossStageDim f={cine} />}
+        {cine && <BossGlow f={cine} cx={bossCx} cy={bossCy} size={p2.getReferenceHeight()} friendly={!!setup.boss?.friendly} />}
         {vt < 0 && [p1, p2].map((f, i) => (
           <FighterShadow key={i} cx={f.x + f.drawWidth / 2} feetY={f.y + f.getReferenceHeight()} groundY={groundFeetY} bodyWidth={f.drawWidth * 0.8} />
         ))}
         <FighterSprite fighter={p1} withGear victory={champion === p1 ? vFlip : null} charge={chargePoseOf(p1, jClock, jo)} />
-        <FighterSprite fighter={p2} victory={champion === p2 ? vFlip : null} charge={chargePoseOf(p2, jClock, jo)} />
+        {(!cine || cine.visible) && <FighterSprite fighter={p2} victory={champion === p2 ? vFlip : null} charge={cine ? { lift: cine.lift, shiftX: 0, scaleX: cine.scaleX, scaleY: cine.scaleY } : chargePoseOf(p2, jClock, jo)} />}
         {vt >= 0 && <VictoryFrontLayer t={vt} light={settings.lightMode} cx={vCx} cy={vCy} size={champion.getReferenceHeight() * 0.9} arenaW={ARENA_W} arenaH={ARENA_H} />}
         {ambience && ambience.weather !== 'clear' && settings.weatherParticles && (
           <WeatherLayer width={ARENA_W} height={ARENA_H} weather={ambience.weather} flashKey={0} paused={paused} intensity={settings.lightMode ? 0.25 : 0.55} />
@@ -1187,6 +1234,8 @@ export function BattleScreen() {
         <NearKoVignette alpha={nearP1.vignette} arenaW={ARENA_W} arenaH={ARENA_H} />
         {comboWord && <ComboWordPop v={comboWord} text={t(`combo_word_${comboWord.index + 1}`)} arenaW={ARENA_W} />}
 
+        {/* HUD entra junto com o fim da cena de chefe (fora dela fica parado no lugar) */}
+        <View testID="battle-hud" pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: cine ? cine.hud : 1, transform: [{ translateY: cine ? -40 * (1 - cine.hud) : 0 }] }]}>
         {vt < 0 && <View style={styles.hudTop}>
           <HealthBlock fighter={p1} align="left" shown={drainRef.p1.shown} barShake={nearP1.barShake} ultGlow={ultReadyFrame(jClock, jo)} />
           <Text style={[styles.timer, seconds <= 10 && styles.timerLow]}>{seconds}</Text>
@@ -1196,6 +1245,7 @@ export function BattleScreen() {
           <RoundPips wins={p1.roundsWon} total={ROUNDS_TO_WIN} />
           <RoundPips wins={p2.roundsWon} total={ROUNDS_TO_WIN} />
         </View>}
+        </View>
 
         {banner && vt < 0 && (
           <View pointerEvents="none" style={[styles.centerWrap, { top: 150 }]}>
@@ -1236,15 +1286,16 @@ export function BattleScreen() {
         )}
 
         {introFight && setup.kind !== 'tower' && <AnnounceFlash kind="fight" age={announceAge} opts={jo} arenaW={ARENA_W} arenaH={ARENA_H} />}
-        {phase === 'intro' && (
+        {phase === 'intro' && !cine && (
           <View pointerEvents="none" style={styles.centerWrap}>
             {setup.kind === 'tower' && (
               <Text style={styles.centerTextGold}>
                 {t('tower_floor')} {setup.floor}
               </Text>
             )}
-            {(setup.bossFight || (setup.kind === 'quest' && !!setup.title)) && (
-              <BossIntroPanel age={Math.max(0, INTRO_MS - phaseTimerRef.current)} name={p2.name} title={setup.title && setup.title !== p2.name ? setup.title : undefined} hpPct={Math.max(0, p2.health / p2.maxHealth)} opts={jo} />
+            {/* Rounds seguintes (e ondas sem chefe) mostram o painel junto do ROUND; no 1º round de chefe ele já saiu na cena. */}
+            {(setup.bossFight || (setup.kind === 'quest' && !!setup.title)) && !(setup.bossFight && roundNumber === 1) && (
+              <BossIntroPanel age={Math.max(0, INTRO_MS - phaseTimerRef.current)} name={bossName} title={bossSubtitle} hpPct={Math.max(0, p2.health / p2.maxHealth)} opts={jo} />
             )}
             {setup.kind === 'tower' ? (
               <Text style={styles.centerText} testID="battle-intro-label">
@@ -1272,6 +1323,14 @@ export function BattleScreen() {
           </View>
         )}
       </View>
+
+      {cine && <BossCinemaFrame f={cine} screenH={height} skipLabel={t('boss_cine_skip')} onSkip={skipCinematic} />}
+      {cine && cine.panelAge >= 0 && (
+        // Nome, título e vida do chefe em coordenadas da TELA (não da arena): não treme, não é cortado pelo zoom e cabe em qualquer tamanho.
+        <View pointerEvents="none" testID="boss-cine-panel" style={[styles.cinePanel, { top: height * 0.2, opacity: cine.panelAlpha, transform: [{ scale: Math.min(1, width / 760, height / 480) }] }]}>
+          <BossIntroPanel age={cine.panelAge} name={bossName} title={bossSubtitle} hpPct={Math.max(0, p2.health / p2.maxHealth)} opts={jo} />
+        </View>
+      )}
 
       {(phase === 'fight' || phase === 'intro') && !paused && <PauseButton onPress={() => setPaused(true)} offset={BATTLE_PAUSE_OFFSET} />}
 
@@ -1302,6 +1361,7 @@ export function BattleScreen() {
                 <Text style={styles.overlayTitle}>
                   {setup.kind === 'tower' ? `${t('tower_floor')} ${setup.floor}` : setup.kind === 'rival' ? t('rival_victory') : t('boss_victory')}
                 </Text>
+                {setup.kind === 'boss' && <Text style={styles.bossDown} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
                 <Text style={styles.questRewardText}>
                   {granted.coins > 0 ? `+${granted.coins} ${CURRENCY_ABBR}   ` : ''}
                   {granted.xp > 0 ? `+${granted.xp} XP` : ''}
@@ -1347,6 +1407,7 @@ export function BattleScreen() {
             // (e, se perdeu, renascer no checkpoint e caminhar de volta até a luta).
             <>
               <Text style={styles.overlayTitle}>{siegeNext ? t('siege_wave_cleared').replace('{n}', String(siegeNext.wave - 1)).replace('{total}', String(siegeNext.total)) : questReward !== null ? (params.questId === 'final_meme_fighter' ? t('quest_final_victory') : t('quest_victory')) : (deathText ?? t('quest_defeat'))}</Text>
+              {!siegeNext && questReward !== null && setup.bossFight && <Text style={styles.bossDown} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
               {siegeNext && siegeNext.gifts.length > 0 && <Text style={styles.questRewardText}>{`${t('siege_ally_gift')} ${siegeNext.gifts.join(', ')}`}</Text>}
               {siegeNext && <MenuButton label={t('siege_next')} onPress={() => router.replace({ pathname: '/battle', params: { ...params, siegeWave: String(siegeNext.wave), siegeTotal: String(siegeNext.total) } } as never)} />}
               {!siegeNext && questReward !== null && (
@@ -1413,7 +1474,7 @@ export function BattleScreen() {
         </View>
       )}
 
-      {phase !== 'matchEnd' && !paused && (
+      {phase !== 'matchEnd' && !paused && !cine && (
         // Same two components world/story mode uses, not a look-alike copy
         // - see docs/AUDIT.md ("deixe igual do modo história"). P2's old
         // same-device controls (side="right") don't render any more:
@@ -1422,10 +1483,10 @@ export function BattleScreen() {
         <>
           <DPad onPress={handleP1Dir} />
           <ActionCluster
-            onJump={() => p1.jump()}
-            onStrong={() => p1.startAttack('strong')}
-            onSuper={() => p1.startAttack('ultimate')}
-            onFlash={() => p1.startAttack('flash')}
+            onJump={() => command(() => p1.jump())}
+            onStrong={() => command(() => p1.startAttack('strong'))}
+            onSuper={() => command(() => p1.startAttack('ultimate'))}
+            onFlash={() => command(() => p1.startAttack('flash'))}
             onShieldChange={(v) => (held1.current.shield = v)}
             onAuraChange={handleP1Aura}
             onItemMenu={() => setItemMenuOpen((v) => !v)}
@@ -1635,6 +1696,8 @@ const styles = StyleSheet.create({
   itemToastText: { color: '#FFD700', fontWeight: '800', fontSize: 14 },
   root: { flex: 1, backgroundColor: '#000' },
   arena: { position: 'absolute', left: 0, top: 0 },
+  cinePanel: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  bossDown: { color: '#ff5a4a', fontSize: 16, fontWeight: '900', letterSpacing: 3, marginBottom: 4 },
   arenaBg: { position: 'absolute', left: 0, top: 0, width: ARENA_W, height: ARENA_H },
   fighterBox: { position: 'absolute' },
   dmgWrap: { position: 'absolute', width: 260, alignItems: 'center' },

@@ -152,7 +152,7 @@ export function BossIntroPanel({ age, name, title, hpPct, opts }: { age: number;
   const f = bossIntroFrame(age, opts);
   return (
     <View pointerEvents="none" style={styles.boss} testID="boss-intro">
-      <Text style={[styles.bossName, { opacity: f.nameAlpha, transform: [{ translateX: f.nameX }] }]} testID="boss-intro-name">
+      <Text style={[styles.bossName, name.length > 16 && styles.bossNameLong, { opacity: f.nameAlpha, transform: [{ translateX: f.nameX }] }]} testID="boss-intro-name">
         {name.toUpperCase()}
       </Text>
       {!!title && (
@@ -214,6 +214,7 @@ const styles = StyleSheet.create({
   flyLayer: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, zIndex: 997 },
   boss: { alignItems: 'center', marginBottom: 6 },
   bossName: { color: '#ff4040', fontSize: 52, lineHeight: 58, fontWeight: '900', letterSpacing: 5, textShadowColor: '#000', textShadowOffset: { width: 4, height: 4 }, textShadowRadius: 6 },
+  bossNameLong: { fontSize: 38, lineHeight: 44, letterSpacing: 3, textAlign: 'center' },
   bossTitle: { color: '#ffd23f', fontSize: 22, fontWeight: '800', letterSpacing: 3, textShadowColor: '#000', textShadowOffset: { width: 2, height: 2 }, textShadowRadius: 4 },
   bossBar: { width: 420, height: 14, marginTop: 8, backgroundColor: 'rgba(0,0,0,0.6)', borderWidth: 2, borderColor: '#fff', borderRadius: 7, overflow: 'hidden' },
   starHint: { alignItems: 'center', gap: 1, maxWidth: 380, marginBottom: 8 },

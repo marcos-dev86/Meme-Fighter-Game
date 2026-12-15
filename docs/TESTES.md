@@ -55,3 +55,8 @@ real, confere que cai sob carga, que não cobre os controles e gera capturas com
 ## ZIP 2: compra nas lojas
 `unit/itens/compra-na-loja` (regras, carteira e mochila reais, oferta relâmpago, save) e `e2e/itens/compra-na-loja.e2e.mjs`
 (cliques reais na loja da praça e na costureira, com capturas via `SHOTS_DIR`). Relatório: `docs/relatorios/ZIP_2.md`.
+
+## ZIP 3: cena de entrada de chefe
+`unit/combate/cena-de-chefe` (linha do tempo, quem ganha cena, nome, bloqueio de comandos na abertura) e
+`e2e/combate/cena-de-chefe.e2e.mjs` (entrada, pular, pausar, sair, reentrada, derrota, vitória e celular, com capturas via `SHOTS_DIR`).
+Relatório: `docs/relatorios/ZIP_3.md`.

@@ -1,7 +1,7 @@
 import type { CharacterKey, StatusProc } from './Fighter';
 import { siegeWaveScale } from '@/game/story/siege';
 import { STAGE_KEYS } from './stages';
-import { BOSS_BY_ID, markBossDefeated, type BossDef } from '@/game/state/bossState';
+import { BOSSES, BOSS_BY_ID, markBossDefeated, type BossDef } from '@/game/state/bossState';
 import { setFlag } from '@/game/state/storyFlags';
 import { FIGHTER_NAME, unlockByEvent } from '@/game/state/rosterState';
 import { addCoins, addItem, addXp, giveArmor, giveBag } from '@/game/state/playerState';
@@ -32,6 +32,8 @@ export interface BattleSetup {
   title?: string;
   floor?: number;
   boss?: BossDef;
+  /** Chefe de história lutado pela missão (só apresentação: nome, música e cena de entrada; prêmios seguem os da missão). */
+  storyBoss?: BossDef;
   /** Aparição especial do rival (1..5), quando for uma. */
   rivalEncounter?: RivalEncounter;
   /** missão de duelo (recompensa e conclusão da missão) */
@@ -135,7 +137,10 @@ export function resolveSetup(p: BattleParams, opts: { questOpponent?: CharacterK
     return { ...base, kind: 'quest', opponent: 'orc', stageKey: p.stageKey || 'stage_2', hpMult: sc.hp, dmgMult: sc.dmg, bossFight: sc.boss, questId: p.questId, title: `ONDA ${w}/${total}` };
   }
   if (p.questId) {
-    return { ...base, kind: 'quest', opponent: opts.questOpponent ?? ((p.p2 as CharacterKey) || 'gadigago'), stageKey: p.stageKey || 'stage_1', bossFight: p.questId === 'final_meme_fighter', questId: p.questId };
+    const opponent = opts.questOpponent ?? ((p.p2 as CharacterKey) || 'gadigago');
+    // Só quando o adversário É o chefe (no cerco do acampamento o Capitão Ferro dá a missão; quem luta são os orcs).
+    const storyBoss = BOSSES.find((b) => b.storyMission === p.questId && b.character === opponent);
+    return { ...base, kind: 'quest', opponent, stageKey: p.stageKey || 'stage_1', bossFight: p.questId === 'final_meme_fighter' || !!storyBoss, questId: p.questId, storyBoss, title: storyBoss?.name };
   }
   return { ...base, kind: 'free', opponent: (p.p2 as CharacterKey) || 'gadigago', stageKey: p.stageKey || 'stage_1' };
 }
