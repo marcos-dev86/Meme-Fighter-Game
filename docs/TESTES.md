@@ -47,3 +47,7 @@ Nenhuma. Na Parte 9 os testes desatualizados foram resolvidos em favor do compor
 ## O que os testes NÃO cobrem
 Nada aqui roda em aparelho: sensação do pulo e da movimentação, desempenho das partículas, layout em celulares reais e áudio
 precisam de teste manual (veja `docs/APK_CHECKLIST.md`).
+
+## Parte 9: medidor de desempenho
+`unit/sistema/medidor-de-desempenho` (contas e ligação) e `e2e/sistema/medidor-de-desempenho.e2e.mjs` (liga pela tela, mede FPS
+real, confere que cai sob carga, que não cobre os controles e gera capturas com `SHOTS_DIR`). Relatório: `docs/relatorios/PARTE_9.md`.

@@ -18,6 +18,7 @@ import {
   setTips,
   setLightMode, setReduceFx, setFightTutorial, setComboPreset, setWeatherParticles, setWaveAnimation, setNightDarkening,
   setShortCutscenes,
+  setShowPerf,
   setMusicVolume,
   setSfxVolume,
   useSettings,
@@ -150,6 +151,11 @@ export function OptionsScreen() {
             />
           </View>
           <Text style={styles.note}>{t('opt_short_cutscenes_note')}</Text>
+          <View style={styles.row}>
+            <Text style={styles.label}>{t('opt_perf_meter')}</Text>
+            <MenuButton compact label={settings.showPerf ? t('opt_on') : t('opt_off')} variant={settings.showPerf ? 'primary' : 'ghost'} onPress={() => setShowPerf(!settings.showPerf)} />
+          </View>
+          <Text style={styles.note}>{t('opt_perf_meter_note')}</Text>
         </View>
       )}
 

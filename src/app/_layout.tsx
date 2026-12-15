@@ -8,6 +8,7 @@ import { MENU_MUSIC } from '@/game/audio/music';
 import { warmSfx } from '@/game/audio/audioManager';
 import { TipBanner } from '@/game/menu/TipBanner';
 import { DiamondHud } from '@/game/hud/DiamondHud';
+import { PerfMeter } from '@/game/perf/PerfMeter';
 import { WorldFxGlobal } from '@/game/juicy/WorldJuiceFx';
 import { setLastTouch } from '@/game/juicy/worldFxStore';
 import { AchievementToast } from '@/game/account/AchievementToast';
@@ -67,6 +68,7 @@ export default function RootLayout() {
       <AchievementToast />
       <ShortCutsceneHost />
       <WorldFxGlobal />
+      <PerfMeter />
       </View>
     </SafeAreaProvider>
   );

@@ -37,10 +37,12 @@ export interface Settings {
   reduceFx: boolean;
   /** DICAS DA PRIMEIRA LUTA: tutorial curto na luta livre e no treino. Desliga sozinho ao concluir ou pular; dá para religar em Opções. */
   fightTutorial: boolean;
+  /** MEDIDOR DE DESEMPENHO: FPS e tempo de quadro no rodapé (perf/PerfMeter.tsx). Desligado de fábrica. */
+  showPerf: boolean;
 }
 
 const KEY = 'meme_fighter_settings_v1';
-let settings: Settings = { autoSave: true, autoSaveSeconds: 30, musicVolume: 0.7, sfxVolume: 0.8, ambientVolume: 0.6, haptics: true, tips: true, lightMode: false, weatherParticles: true, waveAnimation: true, nightDarkening: true, shortCutscenes: true, comboPreset: 12, reduceFx: false, fightTutorial: true };
+let settings: Settings = { autoSave: true, autoSaveSeconds: 30, musicVolume: 0.7, sfxVolume: 0.8, ambientVolume: 0.6, haptics: true, tips: true, showPerf: false, lightMode: false, weatherParticles: true, waveAnimation: true, nightDarkening: true, shortCutscenes: true, comboPreset: 12, reduceFx: false, fightTutorial: true };
 let loaded = false;
 const listeners = new Set<() => void>();
 
@@ -80,6 +82,7 @@ async function loadOnce() {
         reduceFx: d.reduceFx === true,
         // quem já tinha o arquivo de opções (jogador antigo) não recebe o tutorial sozinho; instalação nova sim
         fightTutorial: d.fightTutorial === true,
+        showPerf: d.showPerf === true,
       };
       notify();
     }
@@ -180,6 +183,12 @@ export function setReduceFx(on: boolean) {
 
 export function setFightTutorial(on: boolean) {
   settings = { ...settings, fightTutorial: on };
+  notify();
+  void persist();
+}
+
+export function setShowPerf(on: boolean) {
+  settings = { ...settings, showPerf: on };
   notify();
   void persist();
 }
