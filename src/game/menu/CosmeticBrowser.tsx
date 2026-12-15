@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CosmeticPreview } from '@/game/cosmetics/CosmeticLayers';
 import { COSMETICS, COSMETIC_BY_ID, COSMETIC_SLOTS, type CosmeticDef, type CosmeticSlot } from '@/game/cosmetics/cosmeticDefs';
@@ -99,9 +100,7 @@ export function CosmeticBrowser({ mode, onClose }: { mode: 'wardrobe' | 'shop'; 
       <View style={styles.header}>
         <Text style={styles.title}>{mode === 'shop' ? t('cos_title_shop') : t('cos_title_wardrobe')}</Text>
         {mode === 'shop' && (
-          <Text style={styles.coins}>
-            {coins} {CURRENCY_ABBR}
-          </Text>
+          <CoinBalance value={coins} style={styles.coins} testID="cos-coins" />
         )}
         <Text style={styles.count}>{t('cos_count').replace('{n}', String(ownedCount)).replace('{m}', String(COSMETICS.length))}</Text>
       </View>

@@ -5,6 +5,7 @@ import { HUD_ART } from './hudArt';
 import { useFlyTarget, useRollingNumber, useWorldFxTick } from '@/game/juicy/WorldJuiceFx';
 import { landPulse } from '@/game/juicy/worldJuice';
 import { worldFx } from '@/game/juicy/worldFxStore';
+import { CoinDeltaChip, CoinGlow } from '@/game/juicy/CoinDelta';
 
 /**
  * Peças da interface do modo história (layout da imagem de referência):
@@ -33,6 +34,9 @@ export function CurrencyPill({ kind, value, testID }: { kind: 'coin' | 'gem'; va
   const pulse = landPulse(worldFx.clock - (worldFx.lastLand[kind] ?? -99999));
   return (
     <View ref={ref} style={[styles.pill, { backgroundColor: gem ? '#00d9ff' : '#faf600', transform: [{ scale: 1 + 0.18 * pulse }] }]} testID={testID}>
+      {/* ZIP 4: contorno que acende e "+N / −N" ao lado quando o saldo muda (mesmo valor real que a cápsula mostra) */}
+      <CoinGlow value={value} radius={11} testID={testID ? `${testID}-glow` : undefined} />
+      <CoinDeltaChip value={value} side="left" gap={22} testID={testID ? `${testID}-delta` : undefined} />
       <Image source={HUD_ART[kind]} resizeMode="contain" style={styles.pillIcon} />
       <Text style={[styles.pillText, tint === 'up' && styles.pillUp, tint === 'down' && styles.pillDown]} numberOfLines={1}>
         {shown > 9999 ? '9999+' : String(shown)}

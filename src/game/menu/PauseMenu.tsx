@@ -1,4 +1,5 @@
 import { playSfx } from '@/game/audio/audioManager';
+import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { HUD_ART } from '@/game/hud/hudArt';
 import React, { useState } from 'react';
 import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -73,9 +74,10 @@ export function PauseMenu({ visible, onResume, onSave, onExit }: Props) {
           <Text style={styles.title}>{exchange ? t('exchange_title') : t('pause_title')}</Text>
           {exchange ? (
             <View style={{ alignItems: 'center', gap: 10 }} testID="exchange-panel">
-              <Text style={styles.world}>
-                💎 {account.diamonds}   ·   {coins} MC
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={styles.world}>💎 {account.diamonds}   ·   </Text>
+                <CoinBalance value={coins} style={styles.world} testID="exchange-coins" />
+              </View>
               {COIN_PACKS.map((p) => (
                 <MenuButton key={p.id} label={`${p.diamonds} 💎  →  ${p.coins} MC`} variant="ghost" onPress={() => doExchange(p.id)} disabled={account.diamonds < p.diamonds} />
               ))}

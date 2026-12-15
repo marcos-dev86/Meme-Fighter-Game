@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CURRENCY_ABBR } from '@/game/items/itemDefs';
 import { spendCoins, usePlayerState } from '@/game/state/playerState';
@@ -49,9 +50,9 @@ export function FerryOverlay({ current, onClose, onDepart }: Props) {
   return (
     <View style={styles.root}>
       <Text style={styles.title}>{t('ferry_title')}</Text>
-      <Text style={styles.coins}>
-        {coins} {CURRENCY_ABBR}
-      </Text>
+      <View style={{ marginBottom: 16 }}>
+        <CoinBalance value={coins} style={[styles.coins, { marginBottom: 0 }]} testID="ferry-coins" />
+      </View>
       <ScrollView style={[styles.listScroll, { maxHeight: Math.max(120, height - 190) }]} contentContainerStyle={styles.list}>
         {Object.values(ISLANDS).filter((def) => def.id !== current).map((def) => {
           const unlocked = isIslandUnlocked(def.id);

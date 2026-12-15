@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { GameIcon } from '@/game/ui/GameIcon';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
@@ -68,9 +69,7 @@ export function InventoryScreen() {
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Text style={styles.title}>{t('inventory_title')}</Text>
-          <Text style={styles.coins}>
-            {coins} {CURRENCY_ABBR}
-          </Text>
+          <CoinBalance value={coins} style={styles.coins} testID="inventory-coins" />
         </View>
 
         <Pressable style={[styles.bagBar, { borderColor: RARITY_COLOR[bag.rarity] }]} onPress={() => { setBagsOpen((v) => !v); setBagMsg(null); }}>

@@ -60,3 +60,8 @@ real, confere que cai sob carga, que não cobre os controles e gera capturas com
 `unit/combate/cena-de-chefe` (linha do tempo, quem ganha cena, nome, bloqueio de comandos na abertura) e
 `e2e/combate/cena-de-chefe.e2e.mjs` (entrada, pular, pausar, sair, reentrada, derrota, vitória e celular, com capturas via `SHOTS_DIR`).
 Relatório: `docs/relatorios/ZIP_3.md`.
+
+## ZIP 4: contador de moedas
+`unit/hud/contador-de-moedas` (contas do aviso, quadros, MODO LEVE/REDUZIR TREMOR, saldo real do `playerState`, ligação nas telas) e
+`e2e/hud/contador-de-moedas.e2e.mjs` (ganho pelo câmbio, gasto na loja, soma de mudanças seguidas, HUD = economia = save, recarga e
+tela pequena, com capturas via `SHOTS_DIR`). Relatório: `docs/relatorios/ZIP_4.md`.

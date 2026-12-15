@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { Image as ExpoImage } from 'expo-image';
 import { SCENE_IMAGES } from '@/game/menu/sceneImages';
 import { SceneParticles } from '@/game/menu/SceneParticles';
@@ -440,9 +441,7 @@ export function CasinoOverlay({ onClose, initialGame }: Props) {
         <IconLabel icon="roulette" size={24} gap={8} textStyle={styles.title}>
           {t('casino_title')}
         </IconLabel>
-        <Text style={styles.coins}>
-          {coins} {CURRENCY_ABBR}
-        </Text>
+        <CoinBalance value={coins} style={styles.coins} testID="casino-coins" />
 
         <View style={styles.tabs}>
           {GAMES.map((g) => (

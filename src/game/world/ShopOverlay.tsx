@@ -18,6 +18,7 @@ import { getTotalMs, useTimeOfDay } from '@/game/state/timeState';
 import { tip } from '@/game/state/tipsState';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { RollingText, useFlyTarget } from '@/game/juicy/WorldJuiceFx';
+import { CoinDeltaChip } from '@/game/juicy/CoinDelta';
 import { flyIcon } from '@/game/juicy/worldFxStore';
 import { useI18n } from '@/game/i18n/i18n';
 
@@ -122,6 +123,7 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
         <PurchaseShell id="wallet" fx={fx && !fx.ok ? { ...fx, key: 'wallet' } : null}>
           <View ref={coinRef}>
             <RollingText value={coins} format={(n) => `${n} ${CURRENCY_ABBR}`} style={styles.coins} testID="shop-coins" />
+            <CoinDeltaChip value={coins} testID="shop-coins-delta" />
           </View>
         </PurchaseShell>
       </View>
