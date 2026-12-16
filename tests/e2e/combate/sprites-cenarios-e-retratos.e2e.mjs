@@ -111,7 +111,7 @@ async function main() {
     const { ctx, page, errors, bad } = await openBattle(browser, base, key, p2);
     let a = asp;
     if (a === 'idle') {
-      const b = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'assets', 'sprites-v2', key, 'idle.png'));
+      const b = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'assets', 'sprites-v2', key, 'idle.png'));
       a = b.readUInt32BE(16) / b.readUInt32BE(20);
     }
     const want = dw / a;

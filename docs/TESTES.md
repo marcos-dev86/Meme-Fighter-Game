@@ -69,5 +69,14 @@ tela pequena, com capturas via `SHOTS_DIR`).
 ## ZIP 5: caminhos da história
 `unit/historia/caminhos-da-historia` (15 missões de caminho novas: só existem para quem fez a escolha com aquela opção, cadeia passo a passo,
 recompensa paga uma vez, pontos de final, fala do NPC no passo certo, save e as traduções en, es, fr e ja, inclusive nome e papel dos NPCs) e
-`e2e/historia/caminhos-da-historia.e2e.mjs` (lista de missões e fala do Vovô Bento no mundo, nos 5 idiomas, trocando o idioma pelas opções). As traduções ficam em
+`e2e/historia/caminhos-da-historia.e2e.mjs` (lista de missões e fala do Vovô Bento no mundo, nos 5 idiomas, trocando o idioma pelas opções, e a escolha do Bento criando a missão de caminho). As traduções ficam em
 `tools/story-i18n/dogge.json` e são geradas com `node tools/build-story-texts.cjs`.
+
+## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
+Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
+- `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.
+- `historia/armaduras-e-npcs` (2), `historia/cutscenes` (1) e `versus/selecao-e-tela-vs` (2: a grade agora tem 17 lutadores e a seta para cima cai em outro).
+- `historia/sahur-e-vulcao`: as checagens de quadro de dor e de quadros novos dependem do momento do golpe e falham em lutadores diferentes a cada execução.
+- `combate/game-feel`: as medições em milissegundos (duração do flash, tempo dos números) variam conforme a carga da máquina e a execução passa de 10 minutos. A checagem "botão de pausa encontrado" procura as duas barras douradas, mas o botão hoje é uma imagem (`HUD_ART.pause`), então ela falha também na versão original.
+- `conta/perfil-e-conquistas`: as 28 checagens passam e o script cai logo depois, ao ler `d.player.x` do save, que ainda não tem posição porque o passo de pausar e salvar não achou o botão.
+Os testes `armaduras-e-npcs`, `sahur-e-vulcao` e `sprites-cenarios-e-retratos` liam `assets/` e `src/` a partir da pasta errada depois da reorganização por categoria e foram corrigidos.

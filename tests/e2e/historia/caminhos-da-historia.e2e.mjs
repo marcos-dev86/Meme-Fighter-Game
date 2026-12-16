@@ -129,6 +129,44 @@ for (const code of ['pt', 'en', 'es', 'fr', 'ja']) {
   }
 }
 
+// 3) a escolha de verdade: sem a escolha no save, o Vovô Bento oferece as opções; escolher "campeão" cria a missão de caminho
+{
+  const semEscolha = await page.evaluate((v) => { const d = JSON.parse(v); d.ext.story.choices = {}; d.ext.story.choiceOrder = []; d.playerState.level = 1; return JSON.stringify(d); }, seedSave);
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [SLOT, semEscolha]);
+  await page.goto(`${base}/slots`, { waitUntil: 'load' });
+  await page.getByText('JOGAR', { exact: true }).first().click({ timeout: 30000 });
+  await wait(3500);
+  for (const t of ['DESATIVAR DICAS', 'OK']) {
+    const l = page.getByText(t, { exact: true });
+    if (await l.count()) await l.last().click().catch(() => {});
+  }
+  await nav('/missions');
+  check('sem a escolha feita, a missão de caminho não existe na lista', !(await body()).includes('Treino de Campeão'));
+  await nav('/world');
+  await wait(2500);
+  const talk = page.getByText('FALAR', { exact: true }).first();
+  const box = await talk.boundingBox().catch(() => null);
+  check('botão FALAR aparece ao lado do Vovô Bento (sem escolha feita)', !!box);
+  const opcao = page.getByText('Quero ser o campeão.', { exact: true });
+  for (let i = 0; i < 8 && box; i++) {
+    if (await opcao.count()) break;
+    if (i === 0) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    else await page.mouse.click(640, 640);
+    await wait(700);
+  }
+  await shot('escolha_bento');
+  check('as 3 opções da escolha aparecem', (await opcao.count()) > 0 && (await page.getByText('Quero proteger a vila.', { exact: true }).count()) > 0);
+  if (await opcao.count()) {
+    await opcao.first().click();
+    await wait(800);
+    for (let i = 0; i < 4; i++) { await page.mouse.click(640, 640); await wait(500); }
+  }
+  await nav('/missions');
+  const t3 = await body();
+  await shot('missoes_apos_escolha');
+  check('depois de escolher, a missão de caminho "Treino de Campeão" aparece na lista', t3.includes('Treino de Campeão'), t3.slice(0, 200));
+}
+
 check('sem erros de JavaScript', errors.length === 0, errors.slice(0, 2).join(' | '));
 await browser.close();
 server.close();
