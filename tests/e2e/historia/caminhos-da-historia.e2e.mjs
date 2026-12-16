@@ -29,6 +29,14 @@ const TS = 32;
 const PLAZA = { x: 875, y: 946 };
 const BENTO = { x: PLAZA.x - 8, y: PLAZA.y + 1 };
 const SLOT = 'meme_fighter_slot_1_v2';
+const BASE = {
+  pt: { cap: 'Capítulo 1 · A Praça', titulo: 'Bem-vindo a Meme-Fighter' },
+  en: { cap: 'Chapter 1 · The Plaza', titulo: 'Welcome to Meme-Fighter' },
+  es: { cap: 'Capítulo 1 · La plaza', titulo: 'Bienvenido a Meme-Fighter' },
+  fr: { cap: 'Chapitre 1 · La place', titulo: 'Bienvenue à Meme-Fighter' },
+  ja: { cap: '第1章 · 広場', titulo: 'ミーム・ファイターへようこそ' },
+};
+
 const LANGS = {
   pt: { hub: 'IDIOMA', name: 'Português (BR)', talk: 'FALAR', title: 'Treino de Campeão', chapter: 'Caminhos da História', line: 'Ambição sem treino é só barulho', who: 'Vovô Bento' },
   en: { hub: 'LANGUAGE', name: 'English', talk: 'TALK', title: 'Champion Training', chapter: 'Story Paths', line: 'Ambition without training is just noise', who: 'Grandpa Bento' },
@@ -104,6 +112,8 @@ for (const code of ['pt', 'en', 'es', 'fr', 'ja']) {
   await shot(`missoes_${code}`);
   check(`[${code}] lista de missões mostra a missão de caminho "${L.title}"`, txt.includes(L.title), txt.slice(0, 160));
   check(`[${code}] capítulo "${L.chapter}"`, txt.includes(L.chapter));
+  check(`[${code}] missão base: capítulo 1 "${BASE[code].cap}" e título "${BASE[code].titulo}"`, txt.includes(BASE[code].cap) && txt.includes(BASE[code].titulo), txt.slice(0, 200));
+  if (code !== 'pt') check(`[${code}] missão base: título em português não aparece`, !txt.includes('Bem-vindo a Meme-Fighter') && !txt.includes('Capítulo 1 · A Praça'));
   if (code !== 'pt') check(`[${code}] o título em português não aparece`, !txt.includes('Treino de Campeão'), txt.slice(txt.indexOf('Treino') - 60, txt.indexOf('Treino') + 60));
 
   // mundo: o Vovô Bento diz a fala do passo atual

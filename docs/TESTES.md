@@ -72,6 +72,11 @@ recompensa paga uma vez, pontos de final, fala do NPC no passo certo, save e as 
 `e2e/historia/caminhos-da-historia.e2e.mjs` (lista de missões e fala do Vovô Bento no mundo, nos 5 idiomas, trocando o idioma pelas opções, e a escolha do Bento criando a missão de caminho). As traduções ficam em
 `tools/story-i18n/dogge.json` e são geradas com `node tools/build-story-texts.cjs`.
 
+## ZIP 7: campanha base do Dogge em 5 idiomas
+`unit/i18n/cobertura-dogge` (as 124 missões do Dogge, 15 de caminho incluídas: todo título, dica, capítulo, fala e passo da cadeia tem en, es, fr e ja; ja em escrita japonesa; números, marcadores `{...}` e ausência de travessão conferidos; nada fica igual ao português, salvo nomes como "Meme Fighter"; os arquivos `dogge.json` e `dogge.2.json` batem com as tabelas geradas).
+No navegador, `e2e/historia/caminhos-da-historia.e2e.mjs` também confere o capítulo 1 e a primeira missão base na lista, nos 5 idiomas.
+As traduções ficam em `tools/story-i18n/dogge.2.json`. Nomes e cargos dos NPCs e as escolhas da história ainda estão só em português.
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.
