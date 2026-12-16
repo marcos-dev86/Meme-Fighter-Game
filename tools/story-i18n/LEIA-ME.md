@@ -14,3 +14,6 @@ Projeto: Meme Fighter RPG (Expo/TypeScript). NÃO é repositório git; não faç
 - Preserve !, ?, ..., números e o ponto médio "·". "Ato N · Nome" vira "Act N · ...", "Acto N · ...", "Acte N · ...", "第N幕 · ..." (ja).
 
 Ao terminar, responda em até 3 linhas: quantos textos, se o check deu OK, e dúvidas de termos sem tradução definida.
+
+## Textos da campanha do Dogge
+`dogge.json` guarda as traduções das missões de caminho novas do Dogge (`src/game/story/missionsCaminhos.ts`). Ele não passa por `extract-story-texts.cjs`, que só lê as campanhas do registro: ao criar uma missão ali, acrescente as chaves a esse arquivo e rode `node tools/build-story-texts.cjs`. As missões e falas antigas do Dogge (`missionsDogge.ts`, `missionsStory.ts`, `npcs.ts`) ainda aparecem só em português.

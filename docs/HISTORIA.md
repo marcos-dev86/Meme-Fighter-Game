@@ -45,8 +45,9 @@ Soma de pontos (escolhas + missões secretas/de caminho concluídas); vence o ma
 O final aparece uma vez por save, depois da missão final, e fica salvo.
 
 ## Missões
-Principal: 46 missões em capítulos (revisadas na Parte 38: 9 de enchimento foram juntadas às vizinhas). Mais 6 missões de CAMINHO
-(só existem para quem fez certa escolha) e 10 SECRETAS ("???" até descobrir). As secretas e de caminho são opcionais (não seguram a missão final)
+Principal: 46 missões em capítulos (revisadas na Parte 38: 9 de enchimento foram juntadas às vizinhas). Mais 21 missões de CAMINHO
+(só existem para quem fez certa escolha: 6 em `missionsStory.ts` e 15 em `missionsCaminhos.ts`, cobrindo Bento, Pipoca e Toinho, Crupiê, Capitão Ferro,
+Rei dos Cães, a inscrição da pedra e Breno) e 10 SECRETAS ("???" até descobrir). As secretas e de caminho são opcionais (não seguram a missão final)
 mas contam no progresso: 100% = todas as missões POSSÍVEIS no save.
 Secretas: Cliente da Madrugada (mercador, à noite), Cantiga da Chuva (cantora, na chuva), Tesouro da Igreja (baú ao lado da igreja da praça),
 Sem um Arranhão (vencer um chefe sem tomar golpe; dá o chapéu exclusivo Coroa), Mais Alto na Torre (andar 25), Reunião de Família (as 5 primas),

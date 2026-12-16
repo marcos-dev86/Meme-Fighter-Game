@@ -1,5 +1,6 @@
 import type { CutsceneTexts } from '../cutsceneText';
 import { CARA_TRANQUILO_STORY_TEXTS } from './caraTranquilo';
+import { DOGGE_STORY_TEXTS } from './dogge';
 import { DOGKING_STORY_TEXTS } from './dogking';
 import { GADIGAGO_STORY_TEXTS } from './gadigago';
 import { GREEN_DRAGON_STORY_TEXTS } from './greenDragon';
@@ -20,6 +21,7 @@ import { TROLL_FACE_STORY_TEXTS } from './trollFace';
 export const STORY_TEXTS: CutsceneTexts = Object.assign(
   {} as CutsceneTexts,
   CARA_TRANQUILO_STORY_TEXTS,
+  DOGGE_STORY_TEXTS,
   DOGKING_STORY_TEXTS,
   GADIGAGO_STORY_TEXTS,
   GREEN_DRAGON_STORY_TEXTS,

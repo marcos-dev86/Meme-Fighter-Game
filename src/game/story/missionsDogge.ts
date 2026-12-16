@@ -10,6 +10,7 @@ const FINAL_TITLE = 'Meme Fighter'; // same constant as characters.ts FINAL_MISS
  * Rewards: coins/items here, battle prizes in the objective itself.
  */
 import { STORY_MISSIONS } from './missionsStory';
+import { CAMINHOS_MISSIONS } from './missionsCaminhos';
 
 const CH1 = 'Capítulo 1 · A Praça';
 const CH2 = 'Capítulo 2 · Caverna e Floresta';
@@ -209,5 +210,5 @@ const DOGGE_BASE: MissionDef[] = [
   },
 ];
 
-/** Missões principais + de caminho + secretas (ver missionsStory.ts). */
-export const DOGGE_MISSIONS: MissionDef[] = [...DOGGE_BASE, ...STORY_MISSIONS, ...CASSINO_MISSIONS, ...TRONCOS_MISSIONS, ...MAR_MISSIONS];
+/** Missões principais + de caminho + secretas (ver missionsStory.ts e missionsCaminhos.ts). */
+export const DOGGE_MISSIONS: MissionDef[] = [...DOGGE_BASE, ...STORY_MISSIONS, ...CAMINHOS_MISSIONS, ...CASSINO_MISSIONS, ...TRONCOS_MISSIONS, ...MAR_MISSIONS];

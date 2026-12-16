@@ -50,18 +50,24 @@ precisam de teste manual (veja `docs/APK_CHECKLIST.md`).
 
 ## Parte 9: medidor de desempenho
 `unit/sistema/medidor-de-desempenho` (contas e ligação) e `e2e/sistema/medidor-de-desempenho.e2e.mjs` (liga pela tela, mede FPS
-real, confere que cai sob carga, que não cobre os controles e gera capturas com `SHOTS_DIR`). Relatório: `docs/relatorios/PARTE_9.md`.
+real, confere que cai sob carga, que não cobre os controles e gera capturas com `SHOTS_DIR`).
 
 ## ZIP 2: compra nas lojas
 `unit/itens/compra-na-loja` (regras, carteira e mochila reais, oferta relâmpago, save) e `e2e/itens/compra-na-loja.e2e.mjs`
-(cliques reais na loja da praça e na costureira, com capturas via `SHOTS_DIR`). Relatório: `docs/relatorios/ZIP_2.md`.
+(cliques reais na loja da praça e na costureira, com capturas via `SHOTS_DIR`).
 
 ## ZIP 3: cena de entrada de chefe
 `unit/combate/cena-de-chefe` (linha do tempo, quem ganha cena, nome, bloqueio de comandos na abertura) e
 `e2e/combate/cena-de-chefe.e2e.mjs` (entrada, pular, pausar, sair, reentrada, derrota, vitória e celular, com capturas via `SHOTS_DIR`).
-Relatório: `docs/relatorios/ZIP_3.md`.
+
 
 ## ZIP 4: contador de moedas
 `unit/hud/contador-de-moedas` (contas do aviso, quadros, MODO LEVE/REDUZIR TREMOR, saldo real do `playerState`, ligação nas telas) e
 `e2e/hud/contador-de-moedas.e2e.mjs` (ganho pelo câmbio, gasto na loja, soma de mudanças seguidas, HUD = economia = save, recarga e
-tela pequena, com capturas via `SHOTS_DIR`). Relatório: `docs/relatorios/ZIP_4.md`.
+tela pequena, com capturas via `SHOTS_DIR`).
+
+## ZIP 5: caminhos da história
+`unit/historia/caminhos-da-historia` (15 missões de caminho novas: só existem para quem fez a escolha com aquela opção, cadeia passo a passo,
+recompensa paga uma vez, pontos de final, fala do NPC no passo certo, save e as traduções en, es, fr e ja, inclusive nome e papel dos NPCs) e
+`e2e/historia/caminhos-da-historia.e2e.mjs` (lista de missões e fala do Vovô Bento no mundo, nos 5 idiomas, trocando o idioma pelas opções). As traduções ficam em
+`tools/story-i18n/dogge.json` e são geradas com `node tools/build-story-texts.cjs`.
