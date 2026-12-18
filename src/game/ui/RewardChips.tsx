@@ -2,12 +2,10 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CURRENCY_ABBR } from '@/game/items/itemDefs';
 import { GameIcon } from '@/game/ui/GameIcon';
-import { useI18n } from '@/game/i18n/i18n';
 
 interface Props {
   coins?: number;
   xp?: number;
-  gems?: number;
   /** Itens, mochilas e armaduras achados (nome pronto). */
   loot?: string[];
   /** Lutadores liberados: ganham um selo de destaque próprio. */
@@ -17,11 +15,10 @@ interface Props {
 
 /**
  * Recompensas da vitória em fichas curtas (ícone + número) no lugar de uma linha de texto por prêmio.
- * O que importa de verdade (lutador novo) ganha um selo; o resto fica em uma única fileira.
+ * O lutador liberado ganha um selo só com o nome; os diamantes aparecem à parte, flutuando (FloatingGain.tsx).
  */
-export function RewardChips({ coins = 0, xp = 0, gems = 0, loot = [], unlocks = [], testID }: Props) {
-  const { t } = useI18n();
-  if (coins <= 0 && xp <= 0 && gems <= 0 && loot.length === 0 && unlocks.length === 0) return null;
+export function RewardChips({ coins = 0, xp = 0, loot = [], unlocks = [], testID }: Props) {
+  if (coins <= 0 && xp <= 0 && loot.length === 0 && unlocks.length === 0) return null;
   return (
     <View style={styles.wrap} testID={testID}>
       <View style={styles.row}>
@@ -33,13 +30,7 @@ export function RewardChips({ coins = 0, xp = 0, gems = 0, loot = [], unlocks = 
         )}
         {xp > 0 && (
           <View style={[styles.chip, styles.xp]} testID="reward-xp">
-            <Text style={styles.chipText}>{`+${xp} ${t('victory_xp')}`}</Text>
-          </View>
-        )}
-        {gems > 0 && (
-          <View style={[styles.chip, styles.gem]} testID="versus-diamonds">
-            <GameIcon name="gem" size={16} />
-            <Text style={styles.chipText}>{`+${gems}`}</Text>
+            <Text style={styles.chipText}>{`+${xp} XP`}</Text>
           </View>
         )}
         {loot.map((l) => (
@@ -50,9 +41,7 @@ export function RewardChips({ coins = 0, xp = 0, gems = 0, loot = [], unlocks = 
       </View>
       {unlocks.map((name) => (
         <View key={name} style={styles.unlock} testID="reward-unlock">
-          <Text style={styles.unlockLabel}>{`🔓 ${t('victory_new_fighter')}`}</Text>
-          <Text style={styles.unlockName}>{name}</Text>
-          <Text style={styles.unlockHint}>{t('victory_unlock_hint')}</Text>
+          <Text style={styles.unlockName}>{`🔓 ${name}`}</Text>
         </View>
       ))}
     </View>
@@ -66,10 +55,7 @@ const styles = StyleSheet.create({
   chipText: { color: '#fff', fontWeight: '800', fontSize: 14 },
   coin: { borderColor: '#FFD700' },
   xp: { borderColor: '#7ee081' },
-  gem: { borderColor: '#7fd6ff' },
   loot: { borderColor: '#c9a46a' },
-  unlock: { alignItems: 'center', borderWidth: 2, borderColor: '#FFD700', backgroundColor: 'rgba(255,215,0,0.12)', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 8, gap: 1 },
-  unlockLabel: { color: '#FFD700', fontSize: 11, fontWeight: '900', letterSpacing: 2 },
+  unlock: { alignItems: 'center', borderWidth: 2, borderColor: '#FFD700', backgroundColor: 'rgba(255,215,0,0.12)', borderRadius: 12, paddingHorizontal: 18, paddingVertical: 6 },
   unlockName: { color: '#fff', fontSize: 20, fontWeight: '900' },
-  unlockHint: { color: '#d9c3a0', fontSize: 11, textAlign: 'center' },
 });

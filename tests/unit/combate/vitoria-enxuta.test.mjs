@@ -69,24 +69,30 @@ describe('ligação na tela de vitória', () => {
   const b = read('src/screens/BattleScreen.tsx');
   const chips = read('src/game/ui/RewardChips.tsx');
   it('chefe, torre e rival mostram as fichas, uma vez, com o nome do chefe logo abaixo do título', () => {
-    assert.match(b, /<RewardChips coins=\{granted\.coins\} xp=\{granted\.xp\} gems=\{granted\.gems\} loot=\{granted\.lines\} unlocks=\{granted\.unlocks\}/);
+    assert.match(b, /<RewardChips coins=\{granted\.coins\} xp=\{granted\.xp\} loot=\{granted\.lines\} unlocks=\{granted\.unlocks\}/);
     assert.match(b, /testID="boss-victory-name"/);
+    assert.doesNotMatch(b, /boss_defeated|CHEFE DERROTADO/);
     assert.doesNotMatch(b, /granted\.lines\.map/);
   });
   it('luta da história e versus usam as mesmas fichas', () => {
     assert.match(b, /<RewardChips coins=\{questReward\}/);
-    assert.match(b, /<RewardChips gems=\{versusGain\}/);
+    assert.match(b, /<FloatingGain amount=\{versusGain\} testID="versus-diamonds" \/>/);
+    assert.match(b, /<FloatingGain amount=\{granted\.gems\} testID="versus-diamonds" \/>/);
     assert.doesNotMatch(b, /Diamond Meme<\/Text>/);
   });
-  it('as fichas têm ids para teste e o selo do lutador novo', () => {
-    for (const id of ['reward-coins', 'reward-xp', 'versus-diamonds', 'reward-loot', 'reward-unlock']) assert.ok(chips.includes(`testID="${id}"`), id);
-    assert.ok(chips.includes("t('victory_new_fighter')") && chips.includes("t('victory_unlock_hint')"));
+  it('as fichas têm ids para teste e o selo do lutador novo mostra só o nome', () => {
+    for (const id of ['reward-coins', 'reward-xp', 'reward-loot', 'reward-unlock']) assert.ok(chips.includes(`testID="${id}"`), id);
+    assert.ok(!chips.includes('victory_new_fighter') && !chips.includes('victory_unlock_hint'));
+  });
+  it('os diamantes aparecem como um "+N" flutuando com o ícone, sem texto de explicação', () => {
+    const f = read('src/game/ui/FloatingGain.tsx');
+    assert.ok(f.includes('GameIcon') && f.includes('`+${amount}`'));
+    assert.ok(!/Diamond Meme/i.test(f));
   });
   it('sem prêmio nenhum a ficha não desenha nada', () => {
     assert.match(chips, /return null/);
   });
-  it('os 4 textos novos existem nos 5 idiomas', () => {
-    const s = read('src/game/i18n/stringsVitoria.ts');
-    for (const k of ['victory_new_fighter', 'victory_unlock_hint', 'victory_loot', 'victory_xp']) assert.equal((s.match(new RegExp(`${k}:`, 'g')) || []).length, 5, k);
+  it('as strings da vitória antiga não existem mais', () => {
+    assert.ok(!fs.existsSync(new URL('../../../src/game/i18n/stringsVitoria.ts', import.meta.url)));
   });
 });

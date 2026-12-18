@@ -26,7 +26,6 @@ import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { onQuestNotice, refreshMissions, reportTalk } from '@/game/state/questState';
 import { ShopOverlay } from './ShopOverlay';
-import { BATTLE_STOCK } from '@/game/items/itemDefs';
 import { CasinoOverlay } from './CasinoOverlay';
 import { CosmeticShopOverlay } from './CosmeticShopOverlay';
 import { itemName } from '@/game/items/itemDefs';
@@ -289,6 +288,7 @@ export function InteriorOverlay({ buildingId, onExit }: Props) {
   // (see docs/AUDIT.md: shops stay single-floor, so he stands next to
   // her instead of getting his own floor).
   const npc2 = content?.npcId2 ? npcFor(content.npcId2) : null;
+  const hasShop = template === 'shop' || (floor === 'ground' && !!building?.shop);
   const hasBattleShop = content?.npcId === 'maximilian' || content?.npcId2 === 'maximilian';
   const hasCasino = !!content?.casino;
   const hasCosmetics = !!content?.cosmetics;
@@ -618,9 +618,9 @@ export function InteriorOverlay({ buildingId, onExit }: Props) {
         <MenuButton label={t('pause_exit')} variant="ghost" onPress={onExit} />
       </View>
 
-      {!dialogueOpen && !shopOpen && !battleShopOpen && !casinoOpen && !cosmeticsOpen && (template === 'shop' || hasBattleShop || hasCasino || hasCosmetics) && (
+      {!dialogueOpen && !shopOpen && !battleShopOpen && !casinoOpen && !cosmeticsOpen && (hasShop || hasBattleShop || hasCasino || hasCosmetics) && (
         <View style={[styles.shopRow, { bottom: insets.bottom + 100 }]}>
-          {template === 'shop' && <MenuButton label={t('open_shop')} onPress={() => setShopOpen(true)} />}
+          {hasShop && <MenuButton label={t('open_shop')} onPress={() => setShopOpen(true)} />}
           {hasCasino && <MenuButton label={t('open_casino')} onPress={() => setCasinoOpen(true)} />}
           {hasCosmetics && <MenuButton label={t('open_wardrobe')} variant="ghost" onPress={() => setCosmeticsOpen(true)} />}
           {hasBattleShop && <MenuButton label={t('open_battle_shop')} variant="ghost" onPress={() => setBattleShopOpen(true)} />}
@@ -673,8 +673,8 @@ export function InteriorOverlay({ buildingId, onExit }: Props) {
           }}
         />
       )}
-      {shopOpen && <ShopOverlay vendor={building?.stock ? undefined : 'common'} shopKey={buildingId} stock={building?.stock} bags={building?.stock ? building.bags ?? [] : undefined} armors={building?.stock ? building.armors ?? [] : undefined} title={building?.stock ? building.label.toUpperCase() : undefined} onClose={() => setShopOpen(false)} />}
-      {battleShopOpen && <ShopOverlay vendor="battle" shopKey={`${buildingId}_battle`} stock={BATTLE_STOCK} bags={[]} armors={[]} title={t('shop_title_battle')} onClose={() => setBattleShopOpen(false)} />}
+      {shopOpen && <ShopOverlay profile={building?.shop ?? 'plaza_shop'} onClose={() => setShopOpen(false)} />}
+      {battleShopOpen && <ShopOverlay profile="plaza_shop_battle" onClose={() => setBattleShopOpen(false)} />}
       {casinoOpen && <CasinoOverlay onClose={() => setCasinoOpen(false)} />}
       {cosmeticsOpen && <CosmeticShopOverlay onClose={() => setCosmeticsOpen(false)} />}
     </View>

@@ -1116,6 +1116,7 @@ export function DiveOverlay({ startTile, startDock, fighter, onSurface, onDowned
             setShopNpc(null);
             setConsumables(diveConsumables());
           }}
+          profile={`dive_${shopNpc.id}`}
           stock={shopNpc.shop.stock}
           armors={shopNpc.shop.armors ?? []}
           bags={[]}

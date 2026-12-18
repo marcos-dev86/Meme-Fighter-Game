@@ -1,6 +1,3 @@
-import { GELO_STOCK } from '@/game/items/itemDefs';
-import { GELO_BAGS } from '@/game/items/bags';
-import { GELO_ARMORS } from '@/game/items/armorDefs';
 
 export type InteriorTemplate = 'shop' | 'cozyHome' | 'humbleHome' | 'loft' | 'basement' | 'casino';
 
@@ -31,12 +28,8 @@ export interface BuildingContent {
   npcId?: string;
   npcId2?: string;
   chest?: ChestDef;
-  /** Item ids sold by this building's shop (defaults to the plaza stock). */
-  stock?: string[];
-  /** Bag ids sold by this building's shop (see bags.ts). */
-  bags?: string[];
-  /** Armor ids sold by this building's shop (see armorDefs.ts). */
-  armors?: string[];
+  /** Loja deste prédio: id em shopProfiles.ts (o estoque é sorteado por dia). A loja de template 'shop' sem este campo usa a da praça. */
+  shop?: string;
   /** Opens the casino games (CasinoOverlay) from this building. */
   casino?: boolean;
   /** Costureira: abre a loja de cosméticos (CosmeticShopOverlay) a partir deste prédio. */
@@ -75,6 +68,7 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
     // shop (battle items, both ShopOverlay) are two separate "talk to open" triggers, keyed
     // off npcId/npcId2 in InteriorOverlay, not off the room template.
     npcId2: 'maximilian',
+    shop: 'plaza_shop',
   },
   plaza_house_1: {
     label: 'Casa Vazia',
@@ -101,6 +95,7 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
     label: 'Forja do Brasa',
     template: 'humbleHome',
     npcId: 'brasa',
+    shop: 'loja_vulcao',
     basement: {
       label: 'Depósito da Forja',
       template: 'basement',
@@ -152,6 +147,7 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
     label: 'Forja do Brasa',
     template: 'humbleHome',
     npcId: 'brasa',
+    shop: 'loja_vulcao',
     basement: {
       label: 'Depósito da Forja',
       template: 'basement',
@@ -166,6 +162,7 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
   loja_abandonada: {
     label: 'Loja Abandonada',
     template: 'humbleHome',
+    shop: 'loja_abandonada',
     chest: { id: 'chest_loja_abandonada', coins: 20 },
   },
   casa_vila_1: { label: 'Casa Amarela', template: 'cozyHome', chest: { id: 'chest_casa_vila_1', coins: 25 } },
@@ -212,13 +209,12 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
     label: 'Loja do Gelo',
     template: 'shop',
     npcId: 'mercador_gelo',
-    stock: GELO_STOCK,
-    bags: GELO_BAGS,
-    armors: GELO_ARMORS,
+    shop: 'loja_gelo',
   },
   salao_camp: {
     label: 'Salão do Acampamento',
     template: 'humbleHome',
+    shop: 'salao_camp',
     chest: { id: 'chest_salao_camp', coins: 35 },
   },
 };

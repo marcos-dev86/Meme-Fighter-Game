@@ -170,9 +170,9 @@ describe('armaduras (regeneram vida no mundo e na luta)', () => {
     for (const re of [/export function giveArmor/, /export function equipArmor/, /export function getOwnedArmors/, /armors: \[\.\.\.state\.armors\]/, /state\.armors = Array\.from\(new Set\(\(data\.armors \?\? \[\]\)/, /state\.armorId = null/]) assert.match(p, re);
   });
   it('fontes: lojas (praca e gelo), chefe Sahur Evil e torre andar 40', () => {
-    assert.match(read('src/game/world/buildingContent.ts'), /armors: GELO_ARMORS/);
-    assert.match(read('src/game/world/ShopOverlay.tsx'), /armors = PLAZA_ARMORS/);
-    assert.match(read('src/game/world/InteriorOverlay.tsx'), /armors=\{building\?\.stock \? building\.armors \?\? \[\] : undefined\}/);
+    assert.match(read('src/game/items/shopProfiles.ts'), /armors: GELO_ARMORS/);
+    assert.match(read('src/game/world/ShopOverlay.tsx'), /armors: armorsProp = PLAZA_ARMORS/);
+    assert.match(read('src/game/world/InteriorOverlay.tsx'), /profile=\{building\?\.shop \?\? 'plaza_shop'\}/);
     assert.match(read('src/game/state/bossState.ts'), /id: 'boss_sahur_evil'[^\n]*armor: 'armor_arcane'/);
     assert.match(read('src/game/battle/battleModes.ts'), /f === 40 && claim\('tower_40'\) && giveArmor\('armor_phoenix'\)/);
     for (const k of ['armor_arcane', 'armor_phoenix']) assert.ok(A.ARMORS[k]);

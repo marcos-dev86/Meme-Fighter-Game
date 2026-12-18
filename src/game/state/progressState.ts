@@ -20,7 +20,7 @@ import { WORLD_PICKUPS } from '@/game/world/pickups';
 import { BUILDING_CONTENT } from '@/game/world/buildingContent';
 import { BUILDING_DOORS, WORLD_CHUNKS_H, WORLD_CHUNKS_W, CHUNK_SIZE, getWorldTile } from '@/game/world/worldGen';
 import { ISLANDS, realIslandOf } from './islandState';
-import { SHOP_STOCK, BATTLE_STOCK, GELO_STOCK } from '@/game/items/itemDefs';
+import { allShopItemIds } from '@/game/items/shopProfiles';
 import { UPGRADE_POINT_COSTS, UPGRADE_STATS } from '@/game/items/upgrades';
 import { MAX_PLAYER_LEVEL } from '@/game/items/levels';
 
@@ -122,7 +122,7 @@ export function progressTargets() {
     collectibleIds: getCollectibleIds(),
     islands,
     doors: Object.keys(BUILDING_DOORS),
-    stock: Array.from(new Set([...SHOP_STOCK, ...BATTLE_STOCK, ...GELO_STOCK])),
+    stock: allShopItemIds(),
   };
 }
 
@@ -150,7 +150,7 @@ export function computeProgress(): ProgressInfo {
   const madeChoices = getChoices();
   // as escolhas que existem no mundo deste personagem (10 do Dogge, ou as da campanha dele)
   const myChoices = choicesForCharacter(getStoryCharacterId());
-  const stock = Array.from(new Set([...SHOP_STOCK, ...BATTLE_STOCK, ...GELO_STOCK]));
+  const stock = allShopItemIds();
   const bought = stock.filter((id) => st.boughtItems.includes(id)).length;
 
   // Pesos (soma 100) e justificativa: docs/AUDIT.md, "Barra de platina".

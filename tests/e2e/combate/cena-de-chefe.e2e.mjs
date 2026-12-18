@@ -221,10 +221,11 @@ for (const [url, name] of [['/battle?p1=gadigago&p2Control=cpu&questId=island_bo
   let won = false;
   while (Date.now() - t0 < 120000 && !won) {
     for (const t of ['FORTE', 'FLASH']) await page.getByText(t, { exact: true }).first().click({ timeout: 300, force: true }).catch(() => {});
-    won = /CHEFE DERROTADO/.test((await state(page)).text);
+    won = (await page.getByTestId('boss-victory-name').count()) > 0;
   }
   await page.mouse.up();
-  check('vitória: aparece "CHEFE DERROTADO!" com o nome do chefe', won && /CARA TRANQUILO/.test((await state(page)).text), `${Date.now() - t0}ms`);
+  const winText = (await state(page)).text;
+  check('vitória: mostra só o nome do chefe, sem o título "CHEFE DERROTADO!"', won && /CARA TRANQUILO/.test(winText) && !/CHEFE DERROTADO/.test(winText), `${Date.now() - t0}ms`);
   await page.waitForTimeout(1500);
   await shot(page, '8-vitoria');
   await page.close();

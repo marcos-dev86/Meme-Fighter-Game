@@ -163,6 +163,29 @@ const list: ItemDef[] = [
   def('breno_light', 'Poção da Luz do Breno', 'Brilha sozinha. +30% de velocidade de movimento e dash. Não se vende.', 'dot', undefined, null, { kind: 'speed', mult: 1.3 }),
   def('sigma_coin', 'Moeda do Respeito Sigma', 'Só quem conquistou o respeito da estátua recebe uma. Não compra nada, vale tudo.', 'coin', undefined, null, { kind: 'none' }),
   def('atlantis_heart', 'Coração de Atlântida', 'Bate devagar, uma vez por maré. Guardado por quem nunca precisou subir para respirar.', 'heart', undefined, null, { kind: 'none' }),
+  // ---- Catálogo ampliado das lojas (cada loja sorteia só parte deles por dia, ver shopProfiles.ts / shopMarket.ts)
+  def('strawberry_basket', 'Cesto de Morangos', 'Recupera 30 de vida.', 'it_strawberry_basket', undefined, 18, { kind: 'heal', amount: 30 }),
+  def('chocolate_milk', 'Leite Achocolatado', '+15 de vida e +15 de energia.', 'it_chocolate_milk', undefined, 16, { kind: 'heal', amount: 15 }, { kind: 'energy', amount: 15 }),
+  def('stuffed_bread', 'Pão Recheado', 'Recupera 32 de vida.', 'it_stuffed_bread', undefined, 20, { kind: 'heal', amount: 32 }),
+  def('banana_bunch', 'Cacho de Bananas', '+18 de vida e +15% de velocidade.', 'it_banana_bunch', undefined, 30, { kind: 'heal', amount: 18 }, { kind: 'speed', mult: 1.15 }),
+  def('golden_mushroom', 'Cogumelo Dourado', 'Recupera 45 de energia.', 'it_golden_mushroom', undefined, 30, { kind: 'energy', amount: 45 }),
+  def('royal_honey', 'Mel Real', '+40 de energia e +25 de vida.', 'it_royal_honey', undefined, 55, { kind: 'energy', amount: 40 }, { kind: 'heal', amount: 25 }),
+  def('dark_chocolate', 'Chocolate Amargo', 'Recupera 50 de energia.', 'it_dark_chocolate', undefined, 32, { kind: 'energy', amount: 50 }),
+  def('twin_cherries', 'Cerejas Gêmeas', 'Escudo gasta 45% menos energia.', 'it_twin_cherries', undefined, 52, { kind: 'shieldCost', mult: 0.55 }),
+  def('fire_pepper', 'Pimenta de Fogo', '+25% de dano em todos os golpes.', 'it_fire_pepper', undefined, 48, { kind: 'damage', mult: 1.25 }),
+  def('iron_pumpkin', 'Abóbora de Ferro', 'Você recebe 22% menos dano.', 'it_iron_pumpkin', undefined, 46, { kind: 'guard', mult: 0.78 }),
+  def('soup', 'Sopa Quentinha', 'Recupera 30 de vida e 10 de energia.', 'it_soup', undefined, 22, { kind: 'heal', amount: 30 }, { kind: 'energy', amount: 10 }),
+  def('banquet', 'Banquete Individual', 'Recupera 70 de vida.', 'it_banquet', undefined, 52, { kind: 'heal', amount: 70 }),
+  def('herb_leaf', 'Folha Revigorante', '+14 de vida e +14 de energia.', 'it_herb_leaf', undefined, 12, { kind: 'heal', amount: 14 }, { kind: 'energy', amount: 14 }),
+  def('bone_snack', 'Osso Crocante', 'Recupera 24 de vida.', 'it_bone_snack', undefined, 12, { kind: 'heal', amount: 24 }),
+  def('frost_flake', 'Floco Gelado', 'Você recebe 20% menos dano.', 'it_frost_flake', undefined, 34, { kind: 'guard', mult: 0.8 }),
+  def('cocoa_pot', 'Caldeirão de Cacau', '+40 de vida e +20 de energia.', 'it_cocoa_pot', undefined, 40, { kind: 'heal', amount: 40 }, { kind: 'energy', amount: 20 }),
+  def('ash_tonic', 'Tônico de Cinza', 'Recupera 40 de energia.', 'it_ash_tonic', undefined, 22, { kind: 'energy', amount: 40 }),
+  def('lantern_oil', 'Óleo de Lanterna', '+15% de velocidade de movimento e dash.', 'it_lantern_oil', undefined, 24, { kind: 'speed', mult: 1.15 }),
+  def('w_shuriken', 'Shuriken', 'Arremessa no oponente: 18 de dano (só em luta; o escudo bloqueia).', 'it_w_shuriken', undefined, 22, { kind: 'bomb', amount: 18 }),
+  def('focus_tea', 'Chá de Foco', 'Escudo gasta 20% menos energia.', 'it_focus_tea', undefined, 20, { kind: 'shieldCost', mult: 0.8 }),
+  def('deep_breath_tea', 'Chá do Fôlego', 'Devolve 20 segundos de fôlego no mergulho.', 'it_deep_breath_tea', undefined, 22, { kind: 'breath', seconds: 20 }),
+  def('sea_salad', 'Salada do Mar', 'Devolve 9 segundos de fôlego no mergulho.', 'it_sea_salad', undefined, 11, { kind: 'breath', seconds: 9 }),
 ];
 
 /** rarity + weight (kg) per item id; anything missing stays common / 0.3 kg. */
@@ -183,6 +206,12 @@ const META: Record<string, [Rarity, number]> = {
   wreck_logbook: ['rare', 0.2], tide_compass: ['rare', 0.3], whale_song: ['rare', 0.2], relic_tablet: ['epic', 1], atlantis_key: ['epic', 0.5], beast_tooth: ['epic', 2],
   abyss_pearl: ['secret', 0.1], leviathan_scale: ['secret', 0.3], atlantis_heart: ['secret', 0.5],
   // Itens exclusivos de MISSÃO SECRETA: todos Secret, nenhuma loja vende (regra testada em tests/unit/mar/missoes-do-mar.test.mjs).
+  // Catálogo ampliado das lojas
+  strawberry_basket: ['common', 0.5], chocolate_milk: ['common', 0.3], stuffed_bread: ['uncommon', 0.3], banana_bunch: ['uncommon', 0.6],
+  golden_mushroom: ['uncommon', 0.1], royal_honey: ['rare', 0.4], dark_chocolate: ['uncommon', 0.1], twin_cherries: ['rare', 0.1],
+  fire_pepper: ['rare', 0.1], iron_pumpkin: ['rare', 1.5], soup: ['common', 0.4], banquet: ['rare', 0.9], herb_leaf: ['common', 0.1],
+  bone_snack: ['common', 0.2], frost_flake: ['uncommon', 0.1], cocoa_pot: ['uncommon', 1.2], ash_tonic: ['common', 0.3], lantern_oil: ['uncommon', 0.4],
+  w_shuriken: ['common', 0.2], focus_tea: ['common', 0.2], deep_breath_tea: ['uncommon', 0.3], sea_salad: ['common', 0.2],
   midnight_brew: ['secret', 0.5], rain_elixir: ['secret', 0.5], cousin_stew: ['secret', 0.6], breno_light: ['secret', 0.3], sigma_coin: ['secret', 0.1],
 };
 for (const d of list) {
@@ -197,7 +226,10 @@ export const ITEMS: Record<string, ItemDef> = Object.fromEntries(list.map((d) =>
 
 /** Order the shop shows its stock in. */
 /** Stock of the ice-island shop (the piolet is only sold here). */
-export const GELO_STOCK: string[] = ['piolet', 'potion_hp_s', 'health_potion', 'potion_en_s', 'honey', 'drumstick', 'pumpkin', 'w_shield', 'potion_guard'];
+export const GELO_STOCK: string[] = [
+  'piolet', 'potion_hp_s', 'health_potion', 'potion_en_s', 'honey', 'drumstick', 'pumpkin', 'w_shield', 'potion_guard',
+  'frost_flake', 'cocoa_pot', 'soup', 'banana_bunch',
+];
 
 /** MARINA (praça): itens COMUNS, comidas e poções pequenas/médias. As mochilas ficam nesta mesma loja. */
 export const SHOP_STOCK: string[] = [
@@ -205,6 +237,7 @@ export const SHOP_STOCK: string[] = [
   'potion_en_s', 'energy_shard',
   'strawberry', 'milk', 'bread', 'drumstick', 'banana', 'mushroom', 'chocolate', 'honey',
   'meme_token',
+  'strawberry_basket', 'chocolate_milk', 'stuffed_bread', 'banana_bunch', 'golden_mushroom', 'dark_chocolate', 'soup', 'herb_leaf', 'bone_snack', 'focus_tea',
 ];
 
 /** MAXIMILIAN (praça): itens de BATALHA: armas, escudo, bomba, poções fortes e buffs. */
@@ -212,6 +245,7 @@ export const BATTLE_STOCK: string[] = [
   'w_dagger', 'w_cutlass', 'w_club', 'w_sword', 'w_hammer', 'w_axe', 'w_shield', 'w_bomb',
   'potion_hp_l', 'potion_en_l',
   'energizante', 'potion_guard', 'power_brew', 'chili', 'shield_charm', 'pumpkin',
+  'w_shuriken', 'fire_pepper', 'iron_pumpkin', 'twin_cherries', 'royal_honey',
 ];
 
 export function itemName(id: string): string {

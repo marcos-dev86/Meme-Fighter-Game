@@ -197,7 +197,8 @@ describe('itens e equipamentos de mergulho têm efeito real e raridade certa', (
   });
   it('as lojas vendem o básico, mas não os Secret', () => {
     const { PLAZA_ARMORS } = require('../../../src/game/items/armorDefs.ts');
-    assert.deepEqual(PLAZA_ARMORS, ['armor_leather', 'armor_snorkel', 'armor_wetsuit']);
+    for (const id of ['armor_leather', 'armor_snorkel', 'armor_wetsuit']) assert.ok(PLAZA_ARMORS.includes(id), id);
+    for (const id of PLAZA_ARMORS) assert.notEqual(ARMORS[id].price, null, id);
     for (const id of ['armor_gills', 'armor_leviathan']) assert.equal(ARMORS[id].price, null);
   });
 });

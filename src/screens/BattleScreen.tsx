@@ -90,6 +90,7 @@ import { nextVersusStreak, starCriteria, streakVisible, type VersusStreak } from
 import { setVictoryBanner } from '@/game/juicy/worldFxStore';
 import { VictoryBackLayer, VictoryFrontLayer, VictoryHeader } from '@/game/juicy/VictoryFx';
 import { RewardChips } from '@/game/ui/RewardChips';
+import { FloatingGain } from '@/game/ui/FloatingGain';
 import { flipFrame, infoAlpha, victoryCues, victoryStars, type FlipFrame } from '@/game/juicy/victorySequence';
 
 const ARENA_W = 1280;
@@ -1351,6 +1352,8 @@ export function BattleScreen() {
 
       {phase === 'matchEnd' && !replaying && (
         <View style={[styles.overlay, vt >= 0 && { backgroundColor: `rgba(0,0,0,${0.72 * vInfo})`, paddingTop: vHeaderH }]} pointerEvents={vt >= 0 && vInfo < 0.5 ? 'none' : 'auto'}>
+          {isSpecial && granted && granted.gems > 0 && <FloatingGain amount={granted.gems} testID="versus-diamonds" />}
+          {!isSpecial && !isQuestBattle && versusGain > 0 && <FloatingGain amount={versusGain} testID="versus-diamonds" />}
           <View style={{ alignItems: 'center', opacity: vInfo }}>
           {vt >= 0 && (() => {
             const sc = starCriteria(victoryResultRef.current);
@@ -1359,11 +1362,13 @@ export function BattleScreen() {
           {isSpecial ? (
             granted ? (
               <>
-                <Text style={[styles.overlayTitle, { marginBottom: 6 }]}>
-                  {setup.kind === 'tower' ? `${t('tower_floor')} ${setup.floor}` : setup.kind === 'rival' ? t('rival_victory') : t('boss_victory')}
-                </Text>
-                {setup.kind === 'boss' && <Text style={[styles.bossDown, { marginBottom: 14 }]} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
-                <RewardChips coins={granted.coins} xp={granted.xp} gems={granted.gems} loot={granted.lines} unlocks={granted.unlocks} testID="victory-rewards" />
+                {setup.kind !== 'boss' && (
+                  <Text style={[styles.overlayTitle, { marginBottom: 6 }]}>
+                    {setup.kind === 'tower' ? `${t('tower_floor')} ${setup.floor}` : t('rival_victory')}
+                  </Text>
+                )}
+                {setup.kind === 'boss' && <Text style={[styles.bossDown, { marginBottom: 14, fontSize: 22 }]} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
+                <RewardChips coins={granted.coins} xp={granted.xp} loot={granted.lines} unlocks={granted.unlocks} testID="victory-rewards" />
                 {setup.kind === 'tower' ? (
                   <>
                     <MenuButton label={`${t('tower_next')} ${(setup.floor ?? 1) + 1}`} onPress={nextFloor} />
@@ -1421,7 +1426,7 @@ export function BattleScreen() {
             <>
               {/* contra a CPU, com a faixa de VITÓRIA na tela, o campeão é o jogador: repetir o nome só polui */}
               {(vt < 0 || !p2IsCpu) && <Text style={styles.overlayTitle}>{champion.name + ' ' + t('battle_wins_match')}</Text>}
-              {versusGain > 0 && <RewardChips gems={versusGain} />}
+              
               <RematchEmphasis streakLabel={streakVisible(streakRef.current) && streakRef.current ? `${streakRef.current.key === 'p1' ? p1.name : p2.name}: ${t('versus_streak').replace('{n}', String(streakRef.current.count))}` : null}>
                 <MenuButton label={t('battle_rematch')} onPress={startRematch} />
               </RematchEmphasis>

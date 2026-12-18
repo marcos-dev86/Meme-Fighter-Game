@@ -44,6 +44,66 @@ export const ARMORS: Record<string, ArmorDef> = {
     price: 850,
     effectText: 'Recupera 1 de vida por segundo.',
   },
+  armor_rags: {
+    id: 'armor_rags',
+    name: 'Trapos Remendados',
+    description: 'Retalhos costurados por quem tinha mais boa vontade que linha. Ainda assim, ajudam.',
+    icon: 'ar_rags',
+    rarity: 'common',
+    regenPerSec: 0.2,
+    price: 120,
+    effectText: 'Recupera 0,2 de vida por segundo.',
+  },
+  armor_padded: {
+    id: 'armor_padded',
+    name: 'Gibão Acolchoado',
+    description: 'Camadas de pano e lã. Parece um sofá vestível, e é quase tão confortável quanto.',
+    icon: 'ar_padded',
+    rarity: 'uncommon',
+    regenPerSec: 0.4,
+    price: 240,
+    effectText: 'Recupera 0,4 de vida por segundo.',
+  },
+  armor_chain: {
+    id: 'armor_chain',
+    name: 'Cota de Malha',
+    description: 'Milhares de anéis de ferro que tilintam a cada passo. Impossível andar de fininho.',
+    icon: 'ar_chain',
+    rarity: 'rare',
+    regenPerSec: 0.8,
+    price: 620,
+    effectText: 'Recupera 0,8 de vida por segundo.',
+  },
+  armor_frost: {
+    id: 'armor_frost',
+    name: 'Manto Congelante',
+    description: 'Tecido tramado com fios de gelo que nunca derretem. Por dentro, estranhamente quentinho.',
+    icon: 'ar_frost',
+    rarity: 'rare',
+    regenPerSec: 0.9,
+    price: 700,
+    effectText: 'Recupera 0,9 de vida por segundo.',
+  },
+  armor_ember: {
+    id: 'armor_ember',
+    name: 'Casaco de Brasa',
+    description: 'Forjado perto da lava e ainda morno ao toque. Cura as feridas como quem as sela com fogo.',
+    icon: 'ar_ember',
+    rarity: 'rare',
+    regenPerSec: 1.1,
+    price: 880,
+    effectText: 'Recupera 1,1 de vida por segundo.',
+  },
+  armor_guardian: {
+    id: 'armor_guardian',
+    name: 'Couraça da Guarda',
+    description: 'Placas polidas com o brasão da Legião. Quem a veste não é só protegido, é respeitado.',
+    icon: 'ar_guardian',
+    rarity: 'epic',
+    regenPerSec: 1.5,
+    price: 1500,
+    effectText: 'Recupera 1,5 de vida por segundo.',
+  },
   armor_arcane: {
     id: 'armor_arcane',
     name: 'Manto Arcano',
@@ -121,8 +181,8 @@ export const ARMORS: Record<string, ArmorDef> = {
   },
 };
 
-export const PLAZA_ARMORS = ['armor_leather', 'armor_snorkel', 'armor_wetsuit'];
-export const GELO_ARMORS = ['armor_iron'];
+export const PLAZA_ARMORS = ['armor_leather', 'armor_snorkel', 'armor_wetsuit', 'armor_rags', 'armor_padded'];
+export const GELO_ARMORS = ['armor_iron', 'armor_frost'];
 
 export function armorRegenOf(id: string | null | undefined): number {
   return (id && ARMORS[id]?.regenPerSec) || 0;

@@ -13,7 +13,10 @@ import { BAGS, PLAZA_BAGS } from '@/game/items/bags';
 import { ARMORS, PLAZA_ARMORS } from '@/game/items/armorDefs';
 import { RARITY_COLOR, rarityBg, rarityKey, type Rarity } from '@/game/items/rarity';
 import { shopLore } from '@/game/items/shopLore';
+import { localName } from '@/game/items/itemNames';
 import { armorEffectLines, bagEffectLines, fmtNum, itemEffectLines } from '@/game/items/shopEffects';
+import { SHOP_PROFILES } from '@/game/items/shopProfiles';
+import { marketDayKey, msUntilRenewal, rollShop } from '@/game/items/shopMarket';
 import { buildShopCatalog, categoriesOf, findProduct, packRarity, type Currency, type ShopCategory, type ShopProduct } from '@/game/items/shopCatalog';
 import { playSfx } from '@/game/audio/audioManager';
 import { flashMsLeft, flashOffers, stockFor, type FlashOffer, type Vendor } from '@/game/items/shopCycle';
@@ -43,6 +46,8 @@ interface Props {
   shopKey?: string;
   /** Quem vende: define os itens que só aparecem à noite (Marina = comuns, Maximilian = batalha). */
   vendor?: Vendor;
+  /** Id da loja em shopProfiles.ts: o estoque vira o sorteio do dia e título, vendedor e chave vêm do perfil. */
+  profile?: string;
 }
 
 /** Tudo que um cartão e a ficha precisam saber de um produto, já pronto para desenhar. */
@@ -70,7 +75,7 @@ interface ProductView {
   alt?: { price: number; canAfford: boolean; buy: () => void };
 }
 
-export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bags = PLAZA_BAGS, armors = PLAZA_ARMORS, shopKey = 'plaza_shop', vendor }: Props) {
+export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: titleProp, bags: bagsProp = PLAZA_BAGS, armors: armorsProp = PLAZA_ARMORS, shopKey: shopKeyProp = 'plaza_shop', vendor: vendorProp, profile }: Props) {
   const { t } = useI18n();
   const coinRef = useFlyTarget('coin');
   const gemRef = useFlyTarget('gem');
@@ -80,8 +85,18 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
   const usage = getBagUsage();
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const { night } = useTimeOfDay(); // re-renders as the clock runs: the countdown and the stock follow it
-  const stock = stockFor(baseStock, night, vendor);
   const total = getTotalMs();
+  const prof = profile ? SHOP_PROFILES[profile] : undefined;
+  // Loja com perfil: o estoque é o sorteio do dia (muda à meia-noite). Sem perfil: a lista recebida.
+  const daily = prof ? rollShop(prof, marketDayKey(total)) : null;
+  const baseStock = daily ? daily.items : stockProp;
+  const bags = daily ? daily.bags : bagsProp;
+  const armors = daily ? daily.armors : armorsProp;
+  const shopKey = prof ? prof.id : shopKeyProp;
+  const vendor = prof ? prof.vendor : vendorProp;
+  const title = prof ? t(prof.titleKey) : titleProp;
+  const renewMin = Math.max(1, Math.ceil(msUntilRenewal(total) / 60000));
+  const stock = stockFor(baseStock, night, vendor);
   const flash = flashOffers(shopKey, stock, total);
   const secsLeft = Math.ceil(flashMsLeft(total) / 1000);
   useEffect(() => {
@@ -145,8 +160,8 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
     const gems = p.gems ?? 0;
     const bought = fx?.key === p.key && fx.ok; // mostra "COMPRADO" por um instante em vez de "JÁ TEM"
     if (p.kind === 'item' || p.kind === 'flash' || p.kind === 'gem_item') {
-      const item = ITEMS[p.id];
-      if (!item) return null;
+      const item = { ...ITEMS[p.id], name: localName(p.id, ITEMS[p.id]?.name) };
+      if (!ITEMS[p.id]) return null;
       const offer: FlashOffer | undefined = p.offer;
       const price = p.kind === 'gem_item' ? gems : shopPrice(offer ? offer.price : item.price!);
       const left = offer?.left ?? null;
@@ -174,8 +189,8 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
       };
     }
     if (p.kind === 'bag' || p.kind === 'gem_bag') {
-      const bag = BAGS[p.id];
-      if (!bag) return null;
+      const bag = { ...BAGS[p.id], name: localName(p.id, BAGS[p.id]?.name) };
+      if (!BAGS[p.id]) return null;
       const price = p.kind === 'gem_bag' ? gems : shopPrice(bag.price!);
       return {
         ...base,
@@ -194,8 +209,8 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
       };
     }
     if (p.kind === 'armor' || p.kind === 'gem_armor') {
-      const a = ARMORS[p.id];
-      if (!a) return null;
+      const a = { ...ARMORS[p.id], name: localName(p.id, ARMORS[p.id]?.name) };
+      if (!ARMORS[p.id]) return null;
       const price = p.kind === 'gem_armor' ? gems : shopPrice(a.price!);
       return {
         ...base,
@@ -323,9 +338,14 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
 
       <View style={[styles.cycleRow, { width: gridWidth }]}>
         <GameIcon name={night ? 'moon' : 'sun'} size={14} />
-        <Text style={[styles.cycle, night && styles.cycleNight]} numberOfLines={1}>
+        <Text style={[styles.cycle, night && styles.cycleNight]}>
           {night ? t(vendor === 'battle' ? 'shop_night_battle' : 'shop_night') : t(vendor === 'battle' ? 'shop_day_battle' : 'shop_day')}
         </Text>
+        {prof && (
+          <Text style={styles.renew} testID="shop-renew">
+            {t('shop_renews').replace('{m}', String(renewMin))}
+          </Text>
+        )}
         {flash.length > 0 && (
           <View style={styles.flashTimer}>
             <GameIcon name="bolt" size={13} />
@@ -504,7 +524,8 @@ const styles = StyleSheet.create({
   tabOn: { backgroundColor: WOOD, borderColor: WOOD_LIGHT },
   tabText: { color: '#d9c3a0', fontWeight: '800', fontSize: 12, letterSpacing: 1 },
   tabTextOn: { color: '#fff' },
-  cycleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  renew: { color: '#d9c3a0', fontSize: 11, fontWeight: '700' },
+  cycleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 },
   cycle: { color: '#ffe8bf', fontSize: 11, opacity: 0.85, flexShrink: 1 },
   cycleNight: { color: '#9fb8ff' },
   flashTimer: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },

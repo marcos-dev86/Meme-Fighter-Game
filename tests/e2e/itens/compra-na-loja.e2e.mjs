@@ -140,12 +140,13 @@ try {
   await enter(PLAZA, 3);
   await click('ABRIR LOJA');
   const poor = page.locator('[data-testid^="buy-item_"]').first();
+  const poorPrice = await priceOf(await poor.getAttribute('data-testid'));
   await poor.click();
   await wait(120);
   await shot('04-saldo-insuficiente');
   await wait(700);
   check('saldo insuficiente não cobra', (await coins()) === 3);
-  check('diz quanto falta', (await message()).includes(`Faltam ${price - 3} MC`), await message());
+  check('diz quanto falta', (await message()).includes(`Faltam ${poorPrice - 3} MC`), await message());
 
   // Costureira (cosméticos).
   await enter(SEWING, 2000);

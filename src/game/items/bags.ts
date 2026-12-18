@@ -71,6 +71,54 @@ export const BAGS: Record<string, BagDef> = {
     price: 750,
     effectText: 'Passos Leves: +5% de velocidade ao andar.',
   },
+  bag_pouch: {
+    id: 'bag_pouch',
+    name: 'Bolsa de Cinto',
+    description: 'Pequena e prática: cabe na cintura e sobra pouco espaço, mas sobra.',
+    icon: 'bg_pouch',
+    rarity: 'uncommon',
+    slots: 13,
+    maxWeight: 20,
+    effects: { xpMult: 1.03 },
+    price: 190,
+    effectText: '+3% de XP ganho.',
+  },
+  bag_satchel: {
+    id: 'bag_satchel',
+    name: 'Bolsa de Mensageiro',
+    description: 'Atravessada no peito, balança no ritmo de quem tem pressa.',
+    icon: 'bg_satchel',
+    rarity: 'uncommon',
+    slots: 18,
+    maxWeight: 28,
+    effects: { speedMult: 1.03 },
+    price: 380,
+    effectText: '+3% de velocidade ao andar.',
+  },
+  bag_hiker: {
+    id: 'bag_hiker',
+    name: 'Mochila de Trilha',
+    description: 'Armação de madeira e correias largas: a carga fica distribuída e o ombro agradece.',
+    icon: 'bg_hiker',
+    rarity: 'rare',
+    slots: 26,
+    maxWeight: 46,
+    effects: { weightMult: 0.85 },
+    price: 900,
+    effectText: 'Carga Bem Distribuída: itens pesam 15% menos.',
+  },
+  bag_merchant: {
+    id: 'bag_merchant',
+    name: 'Mochila do Mercador',
+    description: 'Cheia de bolsinhos para trocados e uma balança dobrável escondida no fundo.',
+    icon: 'bg_merchant',
+    rarity: 'rare',
+    slots: 24,
+    maxWeight: 40,
+    effects: { coinMult: 1.08 },
+    price: 950,
+    effectText: '+8% de moedas ganhas.',
+  },
   bag_arcane: {
     id: 'bag_arcane',
     name: 'Mochila Arcana',
@@ -103,5 +151,6 @@ export function bagEffectsOf(id: string): BagEffects {
 }
 
 /** Bags sold in the plaza shop / the ice-island shop. */
-export const PLAZA_BAGS = ['bag_leather'];
-export const GELO_BAGS = ['bag_explorer'];
+export const PLAZA_BAGS = ['bag_leather', 'bag_pouch', 'bag_satchel'];
+export const GELO_BAGS = ['bag_explorer', 'bag_hiker'];
+export const MERCHANT_BAGS = ['bag_merchant', 'bag_pouch', 'bag_satchel'];

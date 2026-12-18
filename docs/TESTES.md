@@ -90,6 +90,18 @@ descrição, ficha com raridade, história e efeitos, compra com moeda e com dia
 Dois testes que liam o código da loja antiga (`unit/itens/compra-na-loja`, `unit/mundo/juice-de-mundo-e-interface`) foram ajustados para a loja nova.
 Com `SHOTS_DIR`, o e2e da vitrine grava as capturas `01-vitrine-itens`, `02-ficha`, `03-premium` e `ficha_<idioma>`.
 
+## ZIP 10: catálogo maior e lojas por mapa com estoque sorteado
+`unit/itens/loja-diaria-por-mapa` (catálogo com pelo menos 58 itens, 10 armaduras e 6 mochilas à venda; ícone, nome e história nos 5 idiomas de cada produto novo;
+perfis de loja de cada mapa com título traduzido; sorteio determinístico por loja, dia e semente do mundo; quantidades respeitadas; itens fixos como o piolet no gelo e a alga
+nas lojas do mar; todo item aparece alguma vez; semente gravada e restaurada pelo save; virada do dia à meia-noite do relógio do jogo e do relógio real).
+`e2e/itens/loja-por-mapa.e2e.mjs` entra pela porta de cada loja (praça, gelo, vulcão, ruínas e acampamento), confere o título, o aviso de renovação e que cada mapa vende uma coisa
+diferente, que sair e voltar no mesmo dia mantém o estoque, que o dia seguinte e outro mundo mudam o estoque e que a compra de um item do dia desconta o preço.
+Com `SHOTS_DIR` grava `10-porta-<mapa>` e `11-loja-<mapa>`.
+`unit/combate/vitoria-enxuta` foi adaptado: o chefe mostra só o nome (sem "CHEFE DERROTADO!"), o lutador liberado aparece só com o nome e os diamantes saem como um "+N" flutuando.
+`e2e/combate/cena-de-chefe` passou a esperar só o nome do chefe na vitória. `unit/conta/platina-metas`, `unit/mar/mergulho` e `unit/historia/vida-persistente-armaduras-e-npcs` passaram a ler as listas das lojas dos perfis.
+Os ícones novos vêm de `tools/make_shop_icons.py` (rodar depois `python3 tools/gen_icon_registry.py`).
+A renovação usa a meia-noite do relógio do jogo; para usar a do relógio do aparelho, troque `SHOP_RENEWAL_MODE` para `'real'` em `src/game/items/shopMarket.ts`.
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.

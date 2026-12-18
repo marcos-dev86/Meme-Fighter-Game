@@ -23,7 +23,8 @@ const P = require('../../../src/game/state/progressState.ts');
 const { totalPointsAt, MAX_PLAYER_LEVEL } = require('../../../src/game/items/levels.ts');
 const { UPGRADE_STATS, UPGRADE_POINT_COSTS } = require('../../../src/game/items/upgrades.ts');
 const { COSMETICS, COSMETIC_PROGRESS_TARGET } = require('../../../src/game/cosmetics/cosmeticDefs.ts');
-const { SHOP_STOCK, BATTLE_STOCK, GELO_STOCK, ITEMS } = require('../../../src/game/items/itemDefs.ts');
+const { ITEMS } = require('../../../src/game/items/itemDefs.ts');
+const { allShopItemIds } = require('../../../src/game/items/shopProfiles.ts');
 const { STORY_CHARACTERS, DEFAULT_CHARACTER_ID } = require('../../../src/game/story/characters.ts');
 
 const fresh = P.computeProgress();
@@ -55,7 +56,7 @@ describe('metas alcançáveis com o conteúdo existente', () => {
     assert.ok(COSMETIC_PROGRESS_TARGET <= COSMETICS.length, `${COSMETIC_PROGRESS_TARGET} > ${COSMETICS.length}`);
   });
   it('loja: todo item da lista existe no catálogo', () => {
-    const stock = [...new Set([...SHOP_STOCK, ...BATTLE_STOCK, ...GELO_STOCK])];
+    const stock = [...new Set(allShopItemIds())];
     assert.equal(cat('shop').total, stock.length);
     for (const id of stock) assert.ok(ITEMS[id], id);
   });
