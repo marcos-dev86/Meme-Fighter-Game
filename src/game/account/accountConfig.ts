@@ -52,6 +52,34 @@ export const COIN_PACKS: CoinPack[] = [
   { id: 'pack_20', diamonds: 20, coins: 2400 },
 ];
 
+/**
+ * Compra direta com diamante: todo produto vendido em Meme Coins também pode ser pago em Diamond Meme na ficha do produto.
+ * O preço em diamante é o preço base (sem desconto de habilidade) dividido por GEM_COIN_VALUE, arredondado para cima, mínimo 1.
+ * Para deixar o diamante mais caro ou mais barato, mude só GEM_COIN_VALUE.
+ */
+export const GEM_COIN_VALUE = 100;
+export function gemPriceFromCoins(baseCoins: number): number {
+  return Math.max(1, Math.ceil(baseCoins / GEM_COIN_VALUE));
+}
+
+/**
+ * PRODUTOS DA LOJA QUE SE COMPRAM SÓ COM DIAMOND MEME (aba PREMIUM). Tudo é item, mochila ou armadura que já existe no jogo:
+ * os itens da noite ficam disponíveis a qualquer hora e a mochila e a armadura arcanas (que também saem de recompensa) podem
+ * ser compradas. Para mudar o preço, ou tirar um produto da aba, mexa só nesta lista. Os pacotes de moedas estão em COIN_PACKS.
+ */
+export interface DiamondGood {
+  kind: 'item' | 'bag' | 'armor';
+  id: string;
+  diamonds: number;
+}
+export const SHOP_DIAMOND_GOODS: readonly DiamondGood[] = [
+  { kind: 'item', id: 'moonshroom', diamonds: 1 },
+  { kind: 'item', id: 'moon_elixir', diamonds: 2 },
+  { kind: 'item', id: 'night_brew', diamonds: 3 },
+  { kind: 'bag', id: 'bag_arcane', diamonds: 60 },
+  { kind: 'armor', id: 'armor_arcane', diamonds: 60 },
+];
+
 /** Preços do perfil, em Diamond Meme. */
 export const PROFILE_PRICES = {
   /** Preço base de cada ícone vem de avatarList.ts (gerado por tools/make_avatars.py, tabela SPECS). Para mudar o preço de um

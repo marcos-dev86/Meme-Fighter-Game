@@ -153,7 +153,9 @@ describe('persistência no save', () => {
 describe('ligação nas lojas', () => {
   it('a loja usa o sistema de compra único e o feedback; o guarda-roupa trava o toque duplo', () => {
     const shop = read('src/game/world/ShopOverlay.tsx');
-    for (const fn of ['purchaseItem', 'purchaseFlash', 'purchaseBag', 'purchaseArmor']) assert.match(shop, new RegExp(`settle\\(${fn}\\(`));
+    for (const fn of ['purchaseItem', 'purchaseFlash', 'purchaseBag', 'purchaseArmor']) assert.match(shop, new RegExp(`${fn}\\(`));
+    assert.match(shop, /attempt\(p\.key, \(\) =>/);
+    assert.match(shop, /settle\(/);
     assert.doesNotMatch(shop, /spendCoins|addItem\(|giveBag\(|giveArmor\(/);
     assert.match(shop, /usePurchaseFeedback\(\)/);
     const cos = read('src/game/menu/CosmeticBrowser.tsx');

@@ -40,6 +40,8 @@ const click = async (text, last = true) => {
 };
 const slotKey = () => page.evaluate(() => Object.keys(localStorage).find((k) => /^meme_fighter_slot_\d+_v2$/.test(k)));
 const save = async () => JSON.parse(await page.evaluate((k) => localStorage.getItem(k), await slotKey()));
+/** Preço em MC lido da carta da vitrine (o botão só diz COMPRAR). */
+const priceOf = async (loc) => parseInt(((await page.getByTestId((await loc.getAttribute('data-testid')).replace('buy-', 'card-')).innerText()).match(/(\d+)\s*MC/) || [])[1], 10);
 const coins = async () => parseInt(await page.getByTestId('shop-coins').innerText(), 10);
 const message = () => page.getByTestId('shop-message').innerText().catch(() => '');
 const dismiss = async () => {
@@ -138,8 +140,8 @@ try {
   await enter(PLAZA, 1200);
   await click('ABRIR LOJA');
   const items = page.locator('[data-testid^="buy-item_"]');
-  const p1 = parseInt(await items.nth(0).innerText(), 10);
-  const p2 = parseInt(await items.nth(1).innerText(), 10);
+  const p1 = await priceOf(items.nth(0));
+  const p2 = await priceOf(items.nth(1));
   await items.nth(0).click();
   await wait(250);
   check(`gasto: aviso "${UP}${p1}" na loja`, (await deltaOf('shop-coins-delta')) === `${UP}${p1}`, await deltaOf('shop-coins-delta'));

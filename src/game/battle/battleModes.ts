@@ -148,12 +148,17 @@ export function resolveSetup(p: BattleParams, opts: { questOpponent?: CharacterK
 export interface Granted {
   coins: number;
   xp: number;
+  /** Diamond Meme ganhos na vitória (só chefe/andar novo). */
+  gems: number;
+  /** Itens, mochilas e armaduras achados (nome já pronto, ex.: "Poção ×2"). */
   lines: string[];
+  /** Nomes dos lutadores liberados para compra. */
+  unlocks: string[];
 }
 
 /** Gives the prizes of a won fight (boss, tower floor, rival). */
 export function grantVictory(s: BattleSetup, hpPct: number, flawless = false): Granted {
-  const g: Granted = { coins: 0, xp: 0, lines: [] };
+  const g: Granted = { coins: 0, xp: 0, gems: 0, lines: [], unlocks: [] };
   const give = (coins0: number, xp0: number) => {
     // recompensa sempre cheia: perder, renascer e tentar de novo não tem desconto
     const coins = Math.max(0, coins0);
@@ -171,9 +176,9 @@ export function grantVictory(s: BattleSetup, hpPct: number, flawless = false): G
     const first = markBossDefeated(s.boss.id);
     // Diamond Meme + conquistas da conta (só a 1ª vitória rende diamantes).
     const dm = noteBossDefeated(s.boss.id, first, flawless);
-    if (dm > 0) g.lines.push(`+${dm} 💎 Diamond Meme`);
+    g.gems += dm;
     // Elenco do VERSUS: o lutador desse chefe é liberado na conta.
-    for (const k of unlockByEvent({ boss: s.boss.id })) g.lines.push(`Lutador liberado para compra com diamantes (vale no VERSUS e na HISTÓRIA): ${FIGHTER_NAME[k] ?? k}`);
+    for (const k of unlockByEvent({ boss: s.boss.id })) g.unlocks.push(FIGHTER_NAME[k] ?? k);
     // Segredo: derrotar um chefe sem tomar nenhum golpe (missão "Sem um Arranhão").
     setFlag('found:sec_sem_arranhao');
     if (flawless) setFlag('flawless_boss');
@@ -209,8 +214,7 @@ export function grantVictory(s: BattleSetup, hpPct: number, flawless = false): G
   } else if (s.kind === 'tower' && s.floor) {
     const f = s.floor;
     floorCleared(f, hpPct);
-    const dm = noteTowerFloor(f); // diamantes só em andar novo
-    if (dm > 0) g.lines.push(`+${dm} 💎 Diamond Meme`);
+    g.gems += noteTowerFloor(f); // diamantes só em andar novo
     give(10 + f * 4 + (f % 5 === 0 ? (10 + f * 4) * 2 : 0), Math.round(25 + f * 8 + f * f * 0.15));
     if (f === 10 && claim('tower_10')) {
       addItem('moon_elixir', 2, true);

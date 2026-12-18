@@ -81,6 +81,15 @@ As traduções das missões ficam em `tools/story-i18n/dogge.2.json`.
 `unit/i18n/cobertura-npcs-dogge` (nome, papel e falas de todos os NPCs do mundo e opções, introdução e resultado das escolhas, em en, es, fr e ja; ja em escrita japonesa; números, marcadores e travessões; só nomes próprios iguais ao português; o nome do NPC bate com o das dicas das missões; os três arquivos `dogge*.json` batem com a tabela gerada) e
 `e2e/historia/npcs-do-dogge.e2e.mjs` (a Iara no mundo: nome, papel e fala padrão nos 5 idiomas, trocando o idioma pelas opções). As traduções ficam em `tools/story-i18n/dogge.3.json`.
 
+## ZIP 9: interface enxuta (loja em vitrine e tela de vitória)
+`unit/itens/vitrine-da-loja` (catálogo por categoria, história e efeitos de cada produto nos 5 idiomas, compra com Diamond Meme, preço em diamante
+convertido do preço em moeda, pacotes de moedas, ligação na tela) e `e2e/itens/vitrine-da-loja.e2e.mjs` (abas e setas, cartão sem raridade escrita nem
+descrição, ficha com raridade, história e efeitos, compra com moeda e com diamante pela ficha, aba PREMIUM, saldo salvo na conta e a ficha nos 5 idiomas).
+`e2e/itens/compra-na-loja` e `e2e/hud/contador-de-moedas` leem o preço no cartão da vitrine (o botão só diz COMPRAR).
+`unit/combate/vitoria-enxuta` (prêmios em campos separados: moedas, XP, diamantes, achados e lutadores liberados; as fichas da tela de vitória).
+Dois testes que liam o código da loja antiga (`unit/itens/compra-na-loja`, `unit/mundo/juice-de-mundo-e-interface`) foram ajustados para a loja nova.
+Com `SHOTS_DIR`, o e2e da vitrine grava as capturas `01-vitrine-itens`, `02-ficha`, `03-premium` e `ficha_<idioma>`.
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.

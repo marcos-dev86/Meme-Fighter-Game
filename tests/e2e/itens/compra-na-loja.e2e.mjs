@@ -41,6 +41,8 @@ const click = async (text, last = true) => {
 const slotKey = () => page.evaluate(() => Object.keys(localStorage).find((k) => /^meme_fighter_slot_\d+_v2$/.test(k)));
 const save = async () => JSON.parse(await page.evaluate((k) => localStorage.getItem(k), await slotKey()));
 const coins = async () => parseInt(await page.getByTestId('shop-coins').innerText(), 10);
+/** Preço em MC lido da própria vitrine (o botão da carta só diz COMPRAR). */
+const priceOf = async (buyId) => parseInt(((await page.getByTestId(buyId.replace('buy-', 'card-')).innerText()).match(/(\d+)\s*MC/) || [])[1], 10);
 const message = () => page.getByTestId('shop-message').innerText().catch(() => '');
 const dismiss = async () => {
   for (const t of ['DESATIVAR DICAS', 'OK']) {
@@ -96,7 +98,7 @@ try {
 
   const first = page.locator('[data-testid^="buy-item_"]').first();
   const id = (await first.getAttribute('data-testid')).replace('buy-item_', '');
-  const price = parseInt(await first.innerText(), 10);
+  const price = await priceOf(`buy-item_${id}`);
   await first.click();
   await wait(120);
   await shot('02-compra-concluida');
@@ -109,10 +111,12 @@ try {
   await wait(1200);
   check('toque duplo compra uma vez só', (await coins()) === 1000 - 2 * price, `${await coins()} MC`);
 
+  await page.getByTestId('shop-tab-bags').click();
+  await wait(400);
   const bag = page.locator('[data-testid^="buy-bag_"]').first();
   await bag.scrollIntoViewIfNeeded();
   const bagId = (await bag.getAttribute('data-testid')).replace('buy-bag_', '');
-  const bagPrice = parseInt(await bag.innerText(), 10);
+  const bagPrice = await priceOf(`buy-bag_${bagId}`);
   const before = await coins();
   await bag.click();
   await wait(1500);

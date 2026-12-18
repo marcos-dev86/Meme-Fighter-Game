@@ -336,8 +336,10 @@ describe('ligação nas telas', () => {
     assert.match(pill, /transform: \[\{ scale: 1 \+ 0\.18 \* pulse \}\]/);
   });
   it('loja, inventário e compra de lutador disparam o ícone que voa só depois de dar certo', () => {
-    assert.equal((shop.match(/payFly\(\);/g) || []).length, 4);
-    assert.match(shop, /flyIcon\(<GameIcon name="coin"/);
+    // a loja nova tem um único ponto de pagamento (settle): o ícone só voa quando a compra deu certo
+    assert.equal((shop.match(/payFly\(currency\);/g) || []).length, 1);
+    assert.match(shop, /if \(result\.ok\) \{[\s\S]*?payFly\(currency\)/);
+    assert.match(shop, /flyIcon\(<GameIcon name=\{currency === 'gem' \? 'gem' : 'coin'\}/);
     assert.match(shop, /<RollingText value=\{coins\}/);
     assert.match(inv, /flyIcon\(<ItemIcon item=\{selectedDef\} size=\{28\} \/>, `equip\$\{slot\}`\)/);
     assert.match(inv, /useFlyTarget\('equip0'\)/);

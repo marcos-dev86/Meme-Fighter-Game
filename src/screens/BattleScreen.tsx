@@ -89,6 +89,7 @@ import { BossIntroPanel, RematchEmphasis, StarCriteriaStrip } from '@/game/juicy
 import { nextVersusStreak, starCriteria, streakVisible, type VersusStreak } from '@/game/juicy/worldJuice';
 import { setVictoryBanner } from '@/game/juicy/worldFxStore';
 import { VictoryBackLayer, VictoryFrontLayer, VictoryHeader } from '@/game/juicy/VictoryFx';
+import { RewardChips } from '@/game/ui/RewardChips';
 import { flipFrame, infoAlpha, victoryCues, victoryStars, type FlipFrame } from '@/game/juicy/victorySequence';
 
 const ARENA_W = 1280;
@@ -1358,19 +1359,11 @@ export function BattleScreen() {
           {isSpecial ? (
             granted ? (
               <>
-                <Text style={styles.overlayTitle}>
+                <Text style={[styles.overlayTitle, { marginBottom: 6 }]}>
                   {setup.kind === 'tower' ? `${t('tower_floor')} ${setup.floor}` : setup.kind === 'rival' ? t('rival_victory') : t('boss_victory')}
                 </Text>
-                {setup.kind === 'boss' && <Text style={styles.bossDown} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
-                <Text style={styles.questRewardText}>
-                  {granted.coins > 0 ? `+${granted.coins} ${CURRENCY_ABBR}   ` : ''}
-                  {granted.xp > 0 ? `+${granted.xp} XP` : ''}
-                </Text>
-                {granted.lines.map((l) => (
-                  <Text key={l} style={styles.questRewardText}>
-                    {l}
-                  </Text>
-                ))}
+                {setup.kind === 'boss' && <Text style={[styles.bossDown, { marginBottom: 14 }]} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
+                <RewardChips coins={granted.coins} xp={granted.xp} gems={granted.gems} loot={granted.lines} unlocks={granted.unlocks} testID="victory-rewards" />
                 {setup.kind === 'tower' ? (
                   <>
                     <MenuButton label={`${t('tower_next')} ${(setup.floor ?? 1) + 1}`} onPress={nextFloor} />
@@ -1410,11 +1403,7 @@ export function BattleScreen() {
               {!siegeNext && questReward !== null && setup.bossFight && <Text style={styles.bossDown} testID="boss-victory-name">{bossName.toUpperCase()}</Text>}
               {siegeNext && siegeNext.gifts.length > 0 && <Text style={styles.questRewardText}>{`${t('siege_ally_gift')} ${siegeNext.gifts.join(', ')}`}</Text>}
               {siegeNext && <MenuButton label={t('siege_next')} onPress={() => router.replace({ pathname: '/battle', params: { ...params, siegeWave: String(siegeNext.wave), siegeTotal: String(siegeNext.total) } } as never)} />}
-              {!siegeNext && questReward !== null && (
-                <Text style={styles.questRewardText}>
-                  {t('quest_reward')}: +{questReward} {CURRENCY_ABBR}
-                </Text>
-              )}
+              {!siegeNext && questReward !== null && <RewardChips coins={questReward} testID="quest-reward" />}
               {siegeNext ? null : questReward !== null ? (
                 <MenuButton label={t('battle_continue')} onPress={() => router.back()} />
               ) : (
@@ -1432,7 +1421,7 @@ export function BattleScreen() {
             <>
               {/* contra a CPU, com a faixa de VITÓRIA na tela, o campeão é o jogador: repetir o nome só polui */}
               {(vt < 0 || !p2IsCpu) && <Text style={styles.overlayTitle}>{champion.name + ' ' + t('battle_wins_match')}</Text>}
-              {versusGain > 0 && <Text style={styles.questRewardText} testID="versus-diamonds">+{versusGain} 💎 Diamond Meme</Text>}
+              {versusGain > 0 && <RewardChips gems={versusGain} />}
               <RematchEmphasis streakLabel={streakVisible(streakRef.current) && streakRef.current ? `${streakRef.current.key === 'p1' ? p1.name : p2.name}: ${t('versus_streak').replace('{n}', String(streakRef.current.count))}` : null}>
                 <MenuButton label={t('battle_rematch')} onPress={startRematch} />
               </RematchEmphasis>

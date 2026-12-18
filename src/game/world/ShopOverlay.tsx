@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { shopPrice } from '@/game/story/abilities';
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { CURRENCY_ABBR, ITEMS, SHOP_STOCK } from '@/game/items/itemDefs';
-import { getOwnedArmors, getOwnedBags, usePlayerState } from '@/game/state/playerState';
-import { purchaseArmor, purchaseBag, purchaseFlash, purchaseItem } from '@/game/items/shopPurchases';
+import { getBagUsage, getOwnedArmors, getOwnedBags, usePlayerState } from '@/game/state/playerState';
+import { useAccount } from '@/game/account/accountState';
+import { COIN_PACKS } from '@/game/account/accountConfig';
+import { purchaseArmor, purchaseBag, purchaseCoinPack, purchaseFlash, purchaseGemArmor, purchaseGemBag, purchaseGemItem, purchaseItem, gemPriceOf } from '@/game/items/shopPurchases';
 import type { PurchaseResult } from '@/game/items/purchaseRules';
 import { BuyButton, PurchaseShell, usePurchaseFeedback } from '@/game/juicy/PurchaseFeedback';
 import { haptic } from '@/game/audio/haptics';
 import { BAGS, PLAZA_BAGS } from '@/game/items/bags';
 import { ARMORS, PLAZA_ARMORS } from '@/game/items/armorDefs';
-import { RARITY_COLOR, rarityBg, rarityKey } from '@/game/items/rarity';
-import { itemBonusLines } from '@/game/items/itemBonusText';
+import { RARITY_COLOR, rarityBg, rarityKey, type Rarity } from '@/game/items/rarity';
+import { shopLore } from '@/game/items/shopLore';
+import { armorEffectLines, bagEffectLines, fmtNum, itemEffectLines } from '@/game/items/shopEffects';
+import { buildShopCatalog, categoriesOf, findProduct, packRarity, type Currency, type ShopCategory, type ShopProduct } from '@/game/items/shopCatalog';
 import { playSfx } from '@/game/audio/audioManager';
 import { flashMsLeft, flashOffers, stockFor, type FlashOffer, type Vendor } from '@/game/items/shopCycle';
 import { GameIcon } from '@/game/ui/GameIcon';
@@ -21,6 +25,9 @@ import { RollingText, useFlyTarget } from '@/game/juicy/WorldJuiceFx';
 import { CoinDeltaChip } from '@/game/juicy/CoinDelta';
 import { flyIcon } from '@/game/juicy/worldFxStore';
 import { useI18n } from '@/game/i18n/i18n';
+
+/** Nome da moeda da conta, como aparece nas mensagens de "faltam N". */
+const SHOP_DIAMOND_UNIT = 'Diamond Meme';
 
 interface Props {
   onClose: () => void;
@@ -38,12 +45,39 @@ interface Props {
   vendor?: Vendor;
 }
 
+/** Tudo que um cartão e a ficha precisam saber de um produto, já pronto para desenhar. */
+interface ProductView {
+  key: string;
+  category: ShopCategory;
+  currency: Currency;
+  image: (size: number) => React.ReactNode;
+  name: string;
+  rarity: Rarity;
+  price: number;
+  oldPrice?: number;
+  /** Faixa no canto da arte (oferta relâmpago: "-30%"). */
+  ribbon?: string;
+  /** Quantas unidades a pessoa já tem (só itens de mochila). */
+  owned: number | null;
+  lore: string;
+  effects: string[];
+  meta: string[];
+  /** Texto que troca o botão (esgotado / já tem); `null` = dá para comprar. */
+  blocked: string | null;
+  canAfford: boolean;
+  buy: () => void;
+  /** Mesmo produto pago em diamante (só aparece na ficha; produtos vendidos em moeda). */
+  alt?: { price: number; canAfford: boolean; buy: () => void };
+}
+
 export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bags = PLAZA_BAGS, armors = PLAZA_ARMORS, shopKey = 'plaza_shop', vendor }: Props) {
   const { t } = useI18n();
   const coinRef = useFlyTarget('coin');
-  /** Juice (Parte 7): a moeda sai do contador e voa até o botão apertado. Só apresentação. */
-  const payFly = () => flyIcon(<GameIcon name="coin" size={26} />, 'coin', { reverse: true });
+  const gemRef = useFlyTarget('gem');
+  const { width } = useWindowDimensions();
   const { coins, inventory } = usePlayerState();
+  const { diamonds } = useAccount();
+  const usage = getBagUsage();
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const { night } = useTimeOfDay(); // re-renders as the clock runs: the countdown and the stock follow it
   const stock = stockFor(baseStock, night, vendor);
@@ -55,186 +89,259 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
     tip('flash');
   }, []);
 
-  const { selected, fx, attempt } = usePurchaseFeedback();
+  const catalog = buildShopCatalog({ stock, bags, armors, flash });
+  const cats = categoriesOf(catalog);
+  const [tab, setTab] = useState<ShopCategory>(cats[0]);
+  const active: ShopCategory = cats.includes(tab) ? tab : cats[0];
+  const products = catalog[active] ?? [];
+  const goTab = (c: ShopCategory) => {
+    playSfx('ui_confirm');
+    setMessage(null);
+    setTab(c);
+  };
+  const stepTab = (d: number) => goTab(cats[(cats.indexOf(active) + d + cats.length) % cats.length]);
 
-  /** Mostra o resultado da compra real: som, mensagem e (no sucesso) a moeda que voa. */
-  const settle = (result: PurchaseResult, success: () => string): boolean => {
+  const { fx, attempt } = usePurchaseFeedback();
+
+  /** Voa o ícone da moeda ou do diamante saindo do contador até o botão apertado. */
+  const payFly = (currency: Currency) => flyIcon(<GameIcon name={currency === 'gem' ? 'gem' : 'coin'} size={26} />, currency === 'gem' ? 'gem' : 'coin', { reverse: true });
+
+  /** Mostra o resultado da compra real: som, mensagem e (no sucesso) o ícone que voa. */
+  const settle = (result: PurchaseResult, currency: Currency, success: () => string): boolean => {
     if (result.ok) {
       playSfx('coin');
       haptic('success');
+      payFly(currency);
       setMessage({ ok: true, text: success() });
     } else {
       playSfx('ui_denied');
       haptic('warning');
-      setMessage({ ok: false, text: failText(result) });
+      setMessage({ ok: false, text: failText(result, currency) });
     }
     return result.ok;
   };
-  const failText = (r: Extract<PurchaseResult, { ok: false }>): string => {
+  const failText = (r: Extract<PurchaseResult, { ok: false }>, currency: Currency): string => {
     if (r.reason === 'bag_full') return t('bag_full');
-    if (r.reason === 'insufficient') return `${t('shop_insufficient')} ${t('shop_missing').replace('{n}', `${r.missing} ${CURRENCY_ABBR}`)}`;
+    if (r.reason === 'insufficient') {
+      const unit = currency === 'gem' ? SHOP_DIAMOND_UNIT : CURRENCY_ABBR;
+      return `${t(currency === 'gem' ? 'shop_insufficient_gem' : 'shop_insufficient')} ${t('shop_missing').replace('{n}', `${r.missing} ${unit}`)}`;
+    }
     if (r.reason === 'owned') return t('bag_owned');
     if (r.reason === 'soldout') return t('shop_soldout');
     return t('shop_failed');
   };
 
-  const buy = (itemId: string) =>
-    attempt(`item_${itemId}`, () =>
-      settle(purchaseItem(itemId), () => {
-        payFly();
-        return `${t('shop_bought')} ${ITEMS[itemId].name}!`;
-      })
-    );
-
-  const buyFlash = (o: FlashOffer) =>
-    attempt(`flash_${o.itemId}`, () =>
-      settle(purchaseFlash(shopKey, stock, o), () => {
-        payFly();
-        return `${t('shop_bought')} ${ITEMS[o.itemId].name}!`;
-      })
-    );
-
-  const buyBag = (bagId: string) =>
-    attempt(`bag_${bagId}`, () =>
-      settle(purchaseBag(bagId), () => {
-        payFly();
-        return `${t('bag_got')} ${BAGS[bagId].name}!`;
-      })
-    );
-
-  const buyArmor = (armorId: string) =>
-    attempt(`armor_${armorId}`, () =>
-      settle(purchaseArmor(armorId), () => {
-        payFly();
-        return `${t('armor_got')} ${ARMORS[armorId].name}!`;
-      })
-    );
-
-  /** Rótulo do botão: "COMPRADO" enquanto o sucesso aparece; vermelho quando o saldo não dá (o toque explica quanto falta). */
-  const priceLabel = (id: string, price: number) => {
-    const done = fx?.key === id && fx.ok;
-    return <Text style={[styles.buyLabel, done ? styles.buyDone : coins < price && styles.buyShort]}>{done ? `✓ ${t('shop_done')}` : `${price} ${CURRENCY_ABBR}`}</Text>;
+  /** Segunda forma de pagar (diamante) para produto vendido em moeda. `skip === null` desliga (oferta relâmpago é só em moeda). */
+  const altFor = (p: ShopProduct, kind: 'item' | 'bag' | 'armor', pay: () => PurchaseResult, ok: () => string, skip?: null) => {
+    if (p.currency !== 'coin' || skip === null) return undefined;
+    const price = gemPriceOf(kind, p.id);
+    if (price === null) return undefined;
+    return { price, canAfford: diamonds >= price, buy: () => attempt(p.key, () => settle(pay(), 'gem', ok)) };
   };
+
+  /** Monta o produto a partir da definição real. `null` = o produto sumiu (ex.: oferta relâmpago que acabou). */
+  const viewOf = (p: ShopProduct): ProductView | null => {
+    const base = { key: p.key, category: p.category, currency: p.currency };
+    const gems = p.gems ?? 0;
+    const bought = fx?.key === p.key && fx.ok; // mostra "COMPRADO" por um instante em vez de "JÁ TEM"
+    if (p.kind === 'item' || p.kind === 'flash' || p.kind === 'gem_item') {
+      const item = ITEMS[p.id];
+      if (!item) return null;
+      const offer: FlashOffer | undefined = p.offer;
+      const price = p.kind === 'gem_item' ? gems : shopPrice(offer ? offer.price : item.price!);
+      const left = offer?.left ?? null;
+      const buyNow = () =>
+        attempt(p.key, () => {
+          const done = p.kind === 'gem_item' ? purchaseGemItem(p.id) : offer ? purchaseFlash(shopKey, stock, offer) : purchaseItem(p.id);
+          return settle(done, p.currency, () => `${t('shop_bought')} ${item.name}!`);
+        });
+      return {
+        ...base,
+        image: (size) => <Image source={item.image} style={{ width: size, height: size }} resizeMode="contain" />,
+        name: item.name,
+        rarity: item.rarity,
+        price,
+        oldPrice: offer?.basePrice,
+        ribbon: offer ? `-${Math.round((1 - offer.price / offer.basePrice) * 100)}%` : undefined,
+        owned: inventory[p.id] ?? 0,
+        lore: shopLore(p.id, item.description),
+        effects: itemEffectLines(p.id, undefined, { night: p.kind !== 'gem_item' }),
+        meta: [`${t('shop_weight')} ${fmtNum(item.weight)} kg`, ...(left !== null ? [`${t('shop_left')}: ${left}`] : [])],
+        blocked: left !== null && left <= 0 ? t('shop_soldout') : null,
+        canAfford: p.currency === 'gem' ? diamonds >= price : coins >= price,
+        buy: buyNow,
+        alt: altFor(p, 'item', () => purchaseGemItem(p.id), () => `${t('shop_bought')} ${item.name}!`, offer ? null : undefined),
+      };
+    }
+    if (p.kind === 'bag' || p.kind === 'gem_bag') {
+      const bag = BAGS[p.id];
+      if (!bag) return null;
+      const price = p.kind === 'gem_bag' ? gems : shopPrice(bag.price!);
+      return {
+        ...base,
+        image: (size) => <GameIcon name={bag.icon} size={size} />,
+        name: bag.name,
+        rarity: bag.rarity,
+        price,
+        owned: null,
+        lore: shopLore(p.id, bag.description),
+        effects: bagEffectLines(p.id),
+        meta: [`${bag.slots} ${t('bag_slots')}`, `${bag.maxWeight} kg`],
+        blocked: getOwnedBags().includes(p.id) && !bought ? t('bag_owned') : null,
+        canAfford: p.currency === 'gem' ? diamonds >= price : coins >= price,
+        buy: () => attempt(p.key, () => settle(p.kind === 'gem_bag' ? purchaseGemBag(p.id) : purchaseBag(p.id), p.currency, () => `${t('bag_got')} ${bag.name}!`)),
+        alt: altFor(p, 'bag', () => purchaseGemBag(p.id), () => `${t('bag_got')} ${bag.name}!`),
+      };
+    }
+    if (p.kind === 'armor' || p.kind === 'gem_armor') {
+      const a = ARMORS[p.id];
+      if (!a) return null;
+      const price = p.kind === 'gem_armor' ? gems : shopPrice(a.price!);
+      return {
+        ...base,
+        image: (size) => <GameIcon name={a.icon} size={size} />,
+        name: a.name,
+        rarity: a.rarity,
+        price,
+        owned: null,
+        lore: shopLore(p.id, a.description),
+        effects: armorEffectLines(p.id),
+        meta: [],
+        blocked: getOwnedArmors().includes(p.id) && !bought ? t('bag_owned') : null,
+        canAfford: p.currency === 'gem' ? diamonds >= price : coins >= price,
+        buy: () => attempt(p.key, () => settle(p.kind === 'gem_armor' ? purchaseGemArmor(p.id) : purchaseArmor(p.id), p.currency, () => `${t('armor_got')} ${a.name}!`)),
+        alt: altFor(p, 'armor', () => purchaseGemArmor(p.id), () => `${t('armor_got')} ${a.name}!`),
+      };
+    }
+    // pacote de moedas
+    const pack = COIN_PACKS.find((c) => c.id === p.id);
+    if (!pack) return null;
+    const name = t('shop_pack_name').replace('{n}', String(pack.coins));
+    return {
+      ...base,
+      image: (size) => <GameIcon name="coin" size={size} />,
+      name,
+      rarity: packRarity(p.id),
+      price: pack.diamonds,
+      owned: null,
+      lore: shopLore('pack'),
+      effects: [t('shop_pack_effect').replace('{d}', String(pack.diamonds)).replace('{c}', String(pack.coins))],
+      meta: [],
+      blocked: null,
+      canAfford: diamonds >= pack.diamonds,
+      buy: () => attempt(p.key, () => settle(purchaseCoinPack(p.id), 'gem', () => `${t('shop_bought')} ${name}!`)),
+    };
+  };
+
+  /** Ficha aberta (toque no cartão). */
+  const [detailKey, setDetailKey] = useState<string | null>(null);
+  const openDetail = (key: string) => {
+    playSfx('ui_confirm');
+    setMessage(null);
+    setDetailKey(key);
+  };
+  const closeDetail = () => setDetailKey(null);
+  const detailProduct = detailKey ? findProduct(catalog, detailKey) : null;
+  const detail = detailProduct ? viewOf(detailProduct) : null;
+
+  const failedCurrency = fx && !fx.ok ? findProduct(catalog, fx.key)?.currency : undefined;
+  const gridWidth = Math.min(width - 24, 620);
+
+  let lastGroup = '';
+  const cards: React.ReactNode[] = [];
+  for (const p of products) {
+    const v = viewOf(p);
+    if (!v) continue;
+    if (active === 'premium') {
+      const group = p.kind === 'pack' ? 'shop_sec_exchange' : 'shop_sec_exclusive';
+      if (group !== lastGroup) {
+        lastGroup = group;
+        cards.push(
+          <Text key={`h_${group}`} style={styles.section}>
+            {t(group)}
+          </Text>
+        );
+      }
+    }
+    cards.push(<ShopCard key={p.key} v={v} fx={fx} onOpen={openDetail} />);
+  }
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{title ?? t('shop_title')}</Text>
-        <PurchaseShell id="wallet" fx={fx && !fx.ok ? { ...fx, key: 'wallet' } : null}>
-          <View ref={coinRef}>
-            <RollingText value={coins} format={(n) => `${n} ${CURRENCY_ABBR}`} style={styles.coins} testID="shop-coins" />
-            <CoinDeltaChip value={coins} testID="shop-coins-delta" />
+      <View style={[styles.header, { width: gridWidth }]}>
+        <View style={styles.bagPill} testID="shop-bag-usage" accessibilityLabel={`${t('bag_slots')} ${usage.slots}/${usage.maxSlots}`}>
+          <GameIcon name="backpack" size={22} />
+          <Text style={styles.bagText}>
+            {usage.slots}/{usage.maxSlots}
+          </Text>
+        </View>
+        <View style={styles.signWrap}>
+          <View style={styles.ropes}>
+            <View style={styles.rope} />
+            <View style={styles.rope} />
           </View>
-        </PurchaseShell>
+          <View style={styles.sign}>
+            <Text numberOfLines={2} style={[styles.signText, width < 520 && styles.signTextSmall]}>
+              {title ?? t('shop_title')}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.wallets}>
+          <PurchaseShell id="wallet_coin" fx={failedCurrency === 'coin' && fx ? { ...fx, key: 'wallet_coin' } : null}>
+            <View ref={coinRef} style={styles.wallet}>
+              <GameIcon name="coin" size={20} />
+              <RollingText value={coins} format={(n) => `${n} ${CURRENCY_ABBR}`} style={styles.walletText} testID="shop-coins" />
+              <CoinDeltaChip value={coins} testID="shop-coins-delta" />
+            </View>
+          </PurchaseShell>
+          <PurchaseShell id="wallet_gem" fx={failedCurrency === 'gem' && fx ? { ...fx, key: 'wallet_gem' } : null}>
+            <View ref={gemRef} style={styles.wallet}>
+              <GameIcon name="gem" size={20} />
+              <RollingText value={diamonds} format={(n) => String(n)} style={styles.walletText} testID="shop-gems" />
+              <CoinDeltaChip value={diamonds} testID="shop-gems-delta" />
+            </View>
+          </PurchaseShell>
+        </View>
       </View>
 
-      <View style={styles.cycleRow}>
+      <View style={[styles.tabsRow, { width: gridWidth }]}>
+        <Pressable testID="shop-tab-prev" accessibilityRole="button" accessibilityLabel="‹" onPress={() => stepTab(-1)} style={styles.arrow}>
+          <Text style={styles.arrowText}>‹</Text>
+        </Pressable>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} style={{ flex: 1 }}>
+          {cats.map((c) => (
+            <Pressable key={c} testID={`shop-tab-${c}`} accessibilityRole="tab" accessibilityState={{ selected: c === active }} onPress={() => goTab(c)} style={[styles.tab, c === active && styles.tabOn]}>
+              {c === 'premium' && <GameIcon name="gem" size={14} />}
+              <Text style={[styles.tabText, c === active && styles.tabTextOn]}>{t(tabKey(c))}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+        <Pressable testID="shop-tab-next" accessibilityRole="button" accessibilityLabel="›" onPress={() => stepTab(1)} style={styles.arrow}>
+          <Text style={styles.arrowText}>›</Text>
+        </Pressable>
+      </View>
+
+      <View style={[styles.cycleRow, { width: gridWidth }]}>
         <GameIcon name={night ? 'moon' : 'sun'} size={14} />
-        <Text style={[styles.cycle, night && styles.cycleNight]}>{night ? t(vendor === 'battle' ? 'shop_night_battle' : 'shop_night') : t(vendor === 'battle' ? 'shop_day_battle' : 'shop_day')}</Text>
-      </View>
-
-      <ScrollView contentContainerStyle={styles.list}>
+        <Text style={[styles.cycle, night && styles.cycleNight]} numberOfLines={1}>
+          {night ? t(vendor === 'battle' ? 'shop_night_battle' : 'shop_night') : t(vendor === 'battle' ? 'shop_day_battle' : 'shop_day')}
+        </Text>
         {flash.length > 0 && (
-          <View style={styles.flashTitleRow}>
-            <GameIcon name="bolt" size={14} />
+          <View style={styles.flashTimer}>
+            <GameIcon name="bolt" size={13} />
             <Text style={styles.flashTitle}>
-              {t('shop_flash')} · {Math.floor(secsLeft / 60)}:{String(secsLeft % 60).padStart(2, '0')}
+              {t('shop_flash')} {Math.floor(secsLeft / 60)}:{String(secsLeft % 60).padStart(2, '0')}
             </Text>
           </View>
         )}
-        {flash.map((o) => {
-          const item = ITEMS[o.itemId];
-          const soldOut = o.left <= 0;
-          return (
-            <PurchaseShell key={`f_${o.itemId}`} id={`flash_${o.itemId}`} fx={fx} style={[styles.row, styles.flashRow, selected === `flash_${o.itemId}` && styles.rowSelected]}>
-              <Image source={item.image} style={styles.iconImg} resizeMode="contain" />
-              <View style={styles.rowText}>
-                <Text style={[styles.itemName, { color: RARITY_COLOR[item.rarity] }]}>{item.name}</Text>
-                <Text style={styles.itemDesc}>
-                  {t('shop_left')}: {o.left}
-                </Text>
-              </View>
-              <BuyButton testID={`buy-flash_${o.itemId}`} style={[styles.buyBtn, styles.flashBtn, soldOut && styles.buyBtnOff]} onPress={() => buyFlash(o)} disabled={soldOut}>
-                {soldOut ? <Text style={styles.buyLabel}>{t('shop_soldout')}</Text> : priceLabel(`flash_${o.itemId}`, shopPrice(o.price))}
-                {!soldOut && <Text style={styles.oldPrice}>{o.basePrice}</Text>}
-              </BuyButton>
-            </PurchaseShell>
-          );
-        })}
-        {bags.length > 0 && <Text style={styles.sectionTitle}>{t('shop_bags')}</Text>}
-        {bags.map((bagId) => {
-          const bag = BAGS[bagId];
-          if (!bag) return null;
-          const has = getOwnedBags().includes(bagId);
-          return (
-            <PurchaseShell key={bagId} id={`bag_${bagId}`} fx={fx} style={[styles.row, { borderColor: RARITY_COLOR[bag.rarity], backgroundColor: rarityBg(bag.rarity) }, selected === `bag_${bagId}` && styles.rowSelected]}>
-              <GameIcon name={bag.icon} size={30} />
-              <View style={styles.rowText}>
-                <Text style={[styles.itemName, { color: RARITY_COLOR[bag.rarity] }]}>
-                  {bag.name} · {t(rarityKey(bag.rarity))}
-                </Text>
-                <Text style={styles.itemDesc}>
-                  {bag.slots} {t('bag_slots')} · {bag.maxWeight} kg
-                </Text>
-                <Text style={styles.itemDesc}>{bag.effectText}</Text>
-              </View>
-              <BuyButton testID={`buy-bag_${bagId}`} style={[styles.buyBtn, has && fx?.key !== `bag_${bagId}` && styles.buyBtnOff]} onPress={() => buyBag(bagId)} disabled={has}>
-                {has && fx?.key !== `bag_${bagId}` ? <Text style={styles.buyLabel}>{t('bag_owned')}</Text> : priceLabel(`bag_${bagId}`, shopPrice(bag.price!))}
-              </BuyButton>
-            </PurchaseShell>
-          );
-        })}
-        {armors.length > 0 && <Text style={styles.sectionTitle}>{t('shop_armors')}</Text>}
-        {armors.map((armorId) => {
-          const a = ARMORS[armorId];
-          if (!a) return null;
-          const has = getOwnedArmors().includes(armorId);
-          return (
-            <PurchaseShell key={armorId} id={`armor_${armorId}`} fx={fx} style={[styles.row, { borderColor: RARITY_COLOR[a.rarity], backgroundColor: rarityBg(a.rarity) }, selected === `armor_${armorId}` && styles.rowSelected]}>
-              <GameIcon name={a.icon} size={30} />
-              <View style={styles.rowText}>
-                <Text style={[styles.itemName, { color: RARITY_COLOR[a.rarity] }]}>
-                  {a.name} · {t(rarityKey(a.rarity))}
-                </Text>
-                <Text style={styles.itemDesc}>{a.description}</Text>
-                <Text style={styles.itemDesc}>
-                  +{a.regenPerSec} {t('armor_regen_unit')} · {a.effectText}
-                </Text>
-              </View>
-              <BuyButton testID={`buy-armor_${armorId}`} style={[styles.buyBtn, has && fx?.key !== `armor_${armorId}` && styles.buyBtnOff]} onPress={() => buyArmor(armorId)} disabled={has}>
-                {has && fx?.key !== `armor_${armorId}` ? <Text style={styles.buyLabel}>{t('bag_owned')}</Text> : priceLabel(`armor_${armorId}`, shopPrice(a.price!))}
-              </BuyButton>
-            </PurchaseShell>
-          );
-        })}
-        {(bags.length > 0 || armors.length > 0) && <Text style={styles.sectionTitle}>{t('shop_title')}</Text>}
-        {stock.map((id) => {
-          const item = ITEMS[id];
-          const owned = inventory[id] ?? 0;
-          return (
-            <PurchaseShell key={id} id={`item_${id}`} fx={fx} style={[styles.row, item.rarity === 'secret' && { backgroundColor: rarityBg('secret', 'transparent'), borderColor: RARITY_COLOR.secret }, selected === `item_${id}` && styles.rowSelected]}>
-              <Image source={item.image} style={styles.iconImg} resizeMode="contain" />
-              <View style={styles.rowText}>
-                <Text style={[styles.itemName, { color: RARITY_COLOR[item.rarity] }]}>
-                  {item.name} {owned > 0 ? `(${owned})` : ''}
-                </Text>
-                <Text style={styles.itemDesc}>{item.description}</Text>
-                {itemBonusLines(id).map((line) => (
-                  <Text key={line} style={[styles.itemBonus, { color: RARITY_COLOR[item.rarity] }]}>
-                    {line}
-                  </Text>
-                ))}
-              </View>
-              <BuyButton testID={`buy-item_${id}`} style={styles.buyBtn} onPress={() => buy(id)}>
-                {priceLabel(`item_${id}`, shopPrice(item.price!))}
-              </BuyButton>
-            </PurchaseShell>
-          );
-        })}
+      </View>
+
+      <ScrollView style={{ width: gridWidth, flex: 1 }} contentContainerStyle={styles.grid} testID="shop-grid">
+        {cards}
       </ScrollView>
 
       <View style={styles.messageSlot}>
-        {message && (
+        {message && !detail && (
           <Text testID="shop-message" accessibilityLiveRegion="polite" style={[styles.message, message.ok ? styles.messageOk : styles.messageFail]}>
             {message.text}
           </Text>
@@ -242,51 +349,215 @@ export function ShopOverlay({ onClose, stock: baseStock = SHOP_STOCK, title, bag
       </View>
 
       <MenuButton label={t('shop_exit')} variant="ghost" onPress={onClose} />
+
+      {detail && (
+        <View style={styles.sheetRoot} testID="shop-detail">
+          <Pressable style={StyleSheet.absoluteFill} onPress={closeDetail} accessibilityLabel={t('shop_detail_back')} />
+          <PurchaseShell id={detail.key} fx={fx} style={[styles.sheet, { borderColor: RARITY_COLOR[detail.rarity] }]}>
+            <View style={styles.sheetTop}>
+              <View style={[styles.sheetImgBox, { borderColor: RARITY_COLOR[detail.rarity] }]}>{detail.image(72)}</View>
+              <View style={styles.sheetHead}>
+                <Text style={[styles.sheetName, { color: RARITY_COLOR[detail.rarity] }]} testID="shop-detail-name">
+                  {detail.name}
+                </Text>
+                <View style={[styles.rarityPill, { borderColor: RARITY_COLOR[detail.rarity] }]}>
+                  <Text style={[styles.rarityPillText, { color: RARITY_COLOR[detail.rarity] }]}>{t(rarityKey(detail.rarity))}</Text>
+                </View>
+                {detail.meta.length > 0 && <Text style={styles.sheetMeta}>{detail.meta.join('  ·  ')}</Text>}
+                {detail.owned !== null && detail.owned > 0 && (
+                  <Text style={styles.sheetMeta}>
+                    {t('shop_have')}: {detail.owned}
+                  </Text>
+                )}
+              </View>
+            </View>
+            <ScrollView style={styles.sheetBody} contentContainerStyle={{ gap: 8 }}>
+              <Text style={styles.lore} testID="shop-detail-lore">
+                “{detail.lore}”
+              </Text>
+              {detail.effects.length > 0 && (
+                <View style={styles.effectBox}>
+                  <Text style={styles.effectTitle}>{t('shop_detail_effects')}</Text>
+                  {detail.effects.map((line) => (
+                    <Text key={line} style={styles.effectLine}>
+                      • {line}
+                    </Text>
+                  ))}
+                </View>
+              )}
+            </ScrollView>
+            <View style={styles.sheetMsgSlot}>
+              {message && (
+                <Text testID="shop-message" accessibilityLiveRegion="polite" style={[styles.message, message.ok ? styles.messageOk : styles.messageFail]}>
+                  {message.text}
+                </Text>
+              )}
+            </View>
+            <View style={styles.sheetActions}>
+              <BuyButton testID={`buy-detail-${detail.key}`} style={[styles.buyBig, detail.blocked ? styles.buyOff : null]} onPress={detail.buy} disabled={!!detail.blocked}>
+                {detail.blocked ? (
+                  <Text style={styles.buyBigLabel}>{detail.blocked}</Text>
+                ) : fx?.key === detail.key && fx.ok ? (
+                  <Text style={[styles.buyBigLabel, styles.buyDone]}>{`✓ ${t('shop_done')}`}</Text>
+                ) : (
+                  <View style={styles.priceInline}>
+                    <Text style={[styles.buyBigLabel, !detail.canAfford && styles.short]}>{t('shop_buy')} · </Text>
+                    <PriceTag currency={detail.currency} price={detail.price} red={!detail.canAfford} big />
+                    {detail.oldPrice !== undefined && <Text style={styles.oldPrice}> {detail.oldPrice}</Text>}
+                  </View>
+                )}
+              </BuyButton>
+              {detail.alt && !detail.blocked && (
+                <BuyButton testID={`buy-detail-gem-${detail.key}`} style={styles.buyGem} onPress={detail.alt.buy}>
+                  <View style={styles.priceInline}>
+                    <Text style={[styles.buyBigLabel, !detail.alt.canAfford && styles.short]}>{t('shop_buy')} · </Text>
+                    <PriceTag currency="gem" price={detail.alt.price} red={!detail.alt.canAfford} big />
+                  </View>
+                </BuyButton>
+              )}
+              <Pressable testID="shop-detail-close" accessibilityRole="button" onPress={closeDetail} style={styles.backBtn}>
+                <Text style={styles.backLabel}>{t('shop_detail_back')}</Text>
+              </Pressable>
+            </View>
+          </PurchaseShell>
+        </View>
+      )}
     </View>
   );
 }
 
+const TAB_KEY: Record<ShopCategory, string> = { items: 'shop_cat_items', weapons: 'shop_cat_weapons', bags: 'shop_bags', armors: 'shop_armors', premium: 'shop_cat_premium' };
+const tabKey = (c: ShopCategory) => TAB_KEY[c];
+
+/** Preço com o ícone da moeda: Meme Coins ("12 MC") ou Diamond Meme (número + diamante). */
+function PriceTag({ currency, price, red, big }: { currency: Currency; price: number; red?: boolean; big?: boolean }) {
+  const label = currency === 'gem' ? String(price) : `${price} ${CURRENCY_ABBR}`;
+  return (
+    <View style={styles.priceInline}>
+      <GameIcon name={currency === 'gem' ? 'gem' : 'coin'} size={big ? 18 : 15} />
+      <Text style={[big ? styles.priceBig : styles.priceText, red && styles.short]}>{label}</Text>
+    </View>
+  );
+}
+
+/** Cartão do produto, como na vitrine: etiqueta com o nome, a arte na moldura da raridade, o preço e o botão. Tocar na arte abre a ficha. */
+function ShopCard({ v, fx, onOpen }: { v: ProductView; fx: { key: string; ok: boolean; seq: number } | null; onOpen: (key: string) => void }) {
+  const { t } = useI18n();
+  const color = RARITY_COLOR[v.rarity];
+  const done = fx?.key === v.key && fx.ok;
+  return (
+    <PurchaseShell id={v.key} fx={fx} style={[styles.card, v.ribbon ? styles.cardFlash : null, v.blocked ? styles.cardOff : null]} testID={`card-${v.key}`}>
+      <Pressable testID={`row-${v.key}`} accessibilityRole="button" accessibilityLabel={`${v.name}, ${t(rarityKey(v.rarity))}`} onPress={() => onOpen(v.key)} style={styles.cardTop}>
+        <View style={styles.nameTab}>
+          <Text numberOfLines={2} style={[styles.cardName, { color }]}>
+            {v.name}
+          </Text>
+        </View>
+        <View style={[styles.art, { borderColor: color }, v.rarity === 'secret' && { backgroundColor: rarityBg('secret', 'transparent') }]}>
+          {v.image(54)}
+          {v.owned !== null && v.owned > 0 && (
+            <View style={styles.ownedBadge}>
+              <Text style={styles.ownedText}>×{v.owned}</Text>
+            </View>
+          )}
+          {v.ribbon && (
+            <View style={styles.ribbon}>
+              <Text style={styles.ribbonText}>{v.ribbon}</Text>
+            </View>
+          )}
+        </View>
+      </Pressable>
+      <View style={styles.cardPrice}>
+        <PriceTag currency={v.currency} price={v.price} red={!v.canAfford && !v.blocked} />
+        {v.oldPrice !== undefined && !v.blocked && <Text style={styles.oldPrice}>{v.oldPrice}</Text>}
+      </View>
+      <BuyButton testID={`buy-${v.key}`} style={[styles.buyBtn, v.blocked ? styles.buyOff : null, done ? styles.buyBtnDone : null]} onPress={v.buy} disabled={!!v.blocked}>
+        <Text style={[styles.buyLabel, v.blocked ? styles.buyLabelOff : null]}>{v.blocked ?? (done ? `✓ ${t('shop_done')}` : t('shop_buy'))}</Text>
+      </BuyButton>
+    </PurchaseShell>
+  );
+}
+
+const WOOD = '#8a4f22';
+const WOOD_DARK = '#3d2412';
+const WOOD_LIGHT = '#e0a458';
+
 const styles = StyleSheet.create({
-  iconImg: { width: 30, height: 30 },
-  root: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(5,5,10,0.92)', padding: 24, alignItems: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 16 },
-  title: { color: '#FFD700', fontWeight: '800', fontSize: 20, letterSpacing: 1 },
-  coins: { color: '#fff', fontWeight: '700', fontSize: 16, backgroundColor: 'rgba(255,215,0,0.15)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-  // folga nas laterais: o pulinho e o tremor da compra não são cortados pela lista
-  list: { gap: 10, width: 380, maxWidth: '100%', paddingHorizontal: 10, paddingVertical: 4 },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 2,
-    borderColor: 'rgba(255,215,0,0.35)',
-    borderRadius: 10,
-    padding: 10,
-    backgroundColor: 'rgba(255,255,255,0.04)',
-  },
-  icon: { fontSize: 28 },
-  rowText: { flex: 1 },
-  itemName: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  itemDesc: { color: '#fff', opacity: 0.65, fontSize: 11, marginTop: 2 },
-  itemBonus: { fontSize: 10, fontWeight: '700', marginTop: 2 },
-  buyBtn: { borderWidth: 2, borderColor: '#FFD700', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
-  sectionTitle: { color: '#FFD700', fontWeight: '800', fontSize: 12, letterSpacing: 1, marginTop: 4 },
-  buyBtnOff: { opacity: 0.45 },
-  buyLabel: { color: '#FFD700', fontWeight: '700', fontSize: 12 },
-  cycleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
-  flashTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  cycle: { color: '#ffe9a8', fontSize: 11, fontWeight: '700' },
-  cycleNight: { color: '#a9b8ff' },
-  flashTitle: { color: '#ff9f43', fontWeight: '800', fontSize: 12, letterSpacing: 1 },
-  flashRow: { borderColor: '#ff9f43', backgroundColor: 'rgba(255,159,67,0.1)' },
-  flashBtn: { alignItems: 'center', borderColor: '#ff9f43' },
-  oldPrice: { color: '#fff', opacity: 0.55, fontSize: 10, textDecorationLine: 'line-through' },
-  rowSelected: { borderColor: '#fff', borderWidth: 3, padding: 9 },
-  buyShort: { color: '#ff8a80' },
-  buyDone: { color: '#9be89b' },
-  // altura reservada: a mensagem aparece sem empurrar a lista nem o botão de sair
-  messageSlot: { minHeight: 44, justifyContent: 'center' },
-  message: { fontSize: 13, fontWeight: '800', textAlign: 'center', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, overflow: 'hidden' },
-  messageOk: { color: '#c9ffd0', borderColor: '#4cd964', backgroundColor: 'rgba(76,217,100,0.16)' },
-  messageFail: { color: '#ffd0cc', borderColor: '#ff453a', backgroundColor: 'rgba(255,69,58,0.16)' },
+  root: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(24,8,12,0.96)', paddingTop: 14, paddingBottom: 12, alignItems: 'center', gap: 8 },
+  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, paddingTop: 2 },
+  bagPill: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 2, borderColor: WOOD_LIGHT, backgroundColor: WOOD_DARK, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 4, minWidth: 74 },
+  bagText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  signWrap: { flex: 1, alignItems: 'center', maxWidth: 280 },
+  ropes: { flexDirection: 'row', justifyContent: 'space-between', width: '70%', height: 10 },
+  rope: { width: 3, height: 10, backgroundColor: '#c9a46a' },
+  sign: { backgroundColor: WOOD, borderWidth: 3, borderColor: '#5a2f0f', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 4, shadowOffset: { width: 0, height: 3 } },
+  signTextSmall: { fontSize: 14, letterSpacing: 1, textAlign: 'center' },
+  signText: { color: '#ffe8bf', fontWeight: '900', fontSize: 20, letterSpacing: 2, textShadowColor: '#3b1c06', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 0 },
+  wallets: { gap: 4, alignItems: 'flex-end' },
+  wallet: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.45)', borderWidth: 2, borderColor: '#FFD700', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3, minWidth: 92, justifyContent: 'flex-start' },
+  walletText: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  tabsRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  tabs: { gap: 6, paddingHorizontal: 2, alignItems: 'center' },
+  arrow: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: WOOD_LIGHT, backgroundColor: '#b8312a', alignItems: 'center', justifyContent: 'center' },
+  arrowText: { color: '#fff', fontWeight: '900', fontSize: 20, lineHeight: 22 },
+  tab: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 2, borderColor: '#5a2f0f', backgroundColor: WOOD_DARK, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 },
+  tabOn: { backgroundColor: WOOD, borderColor: WOOD_LIGHT },
+  tabText: { color: '#d9c3a0', fontWeight: '800', fontSize: 12, letterSpacing: 1 },
+  tabTextOn: { color: '#fff' },
+  cycleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  cycle: { color: '#ffe8bf', fontSize: 11, opacity: 0.85, flexShrink: 1 },
+  cycleNight: { color: '#9fb8ff' },
+  flashTimer: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
+  flashTitle: { color: '#ff9f43', fontWeight: '800', fontSize: 11, letterSpacing: 1 },
+  // folga nas laterais: o pulinho e o tremor da compra não são cortados pela grade
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, paddingHorizontal: 8, paddingVertical: 6 },
+  section: { width: '100%', color: WOOD_LIGHT, fontWeight: '900', fontSize: 11, letterSpacing: 2, marginTop: 6 },
+  card: { width: 108, backgroundColor: 'rgba(60,24,24,0.85)', borderWidth: 2, borderColor: '#a8672f', borderRadius: 14, padding: 6, gap: 6, alignItems: 'center' },
+  cardFlash: { borderColor: '#ff9f43', backgroundColor: 'rgba(90,40,10,0.85)' },
+  cardOff: { opacity: 0.7 },
+  cardTop: { width: '100%', gap: 6, alignItems: 'center' },
+  nameTab: { width: '100%', backgroundColor: WOOD_DARK, borderWidth: 2, borderColor: WOOD_LIGHT, borderRadius: 8, paddingVertical: 3, paddingHorizontal: 4, alignItems: 'center', minHeight: 44, justifyContent: 'center' },
+  cardName: { fontWeight: '800', fontSize: 11, textAlign: 'center', lineHeight: 13 },
+  art: { width: 80, height: 80, borderWidth: 2, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.07)', alignItems: 'center', justifyContent: 'center' },
+  ownedBadge: { position: 'absolute', right: -4, bottom: -4, backgroundColor: '#000', borderColor: '#fff', borderWidth: 1, borderRadius: 8, paddingHorizontal: 4 },
+  ownedText: { color: '#fff', fontWeight: '800', fontSize: 10 },
+  ribbon: { position: 'absolute', left: -6, top: -6, backgroundColor: '#ff7a1a', borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
+  ribbonText: { color: '#fff', fontWeight: '900', fontSize: 10 },
+  cardPrice: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 20 },
+  priceInline: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  priceText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  priceBig: { color: '#FFD700', fontWeight: '800', fontSize: 14 },
+  short: { color: '#ff6b5e' },
+  oldPrice: { color: '#fff', opacity: 0.5, fontSize: 10, textDecorationLine: 'line-through' },
+  buyBtn: { backgroundColor: '#c8452e', borderWidth: 2, borderColor: WOOD_LIGHT, borderRadius: 999, paddingVertical: 5, paddingHorizontal: 12, minWidth: 90 },
+  buyBtnDone: { backgroundColor: '#2f8f4a' },
+  buyOff: { backgroundColor: '#3a3a44', borderColor: '#666' },
+  buyLabel: { color: '#fff', fontWeight: '900', fontSize: 11, letterSpacing: 1 },
+  buyLabelOff: { opacity: 0.8 },
+  buyDone: { color: '#9dff9d' },
+  messageSlot: { minHeight: 38, justifyContent: 'center', width: 340, maxWidth: '100%' },
+  message: { textAlign: 'center', fontWeight: '700', fontSize: 13 },
+  messageOk: { color: '#9dff9d' },
+  messageFail: { color: '#ff8a80' },
+  sheetRoot: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.75)', alignItems: 'center', justifyContent: 'center', padding: 12 },
+  sheet: { width: 360, maxWidth: '100%', maxHeight: '100%', backgroundColor: '#1d0d10', borderWidth: 2, borderRadius: 14, padding: 14, gap: 10 },
+  sheetTop: { flexDirection: 'row', gap: 12, alignItems: 'center' },
+  sheetImgBox: { width: 92, height: 92, borderWidth: 2, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.05)', alignItems: 'center', justifyContent: 'center' },
+  sheetHead: { flex: 1, gap: 4 },
+  sheetName: { fontWeight: '800', fontSize: 18 },
+  rarityPill: { alignSelf: 'flex-start', borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 },
+  rarityPillText: { fontSize: 10, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
+  sheetMeta: { color: '#fff', opacity: 0.6, fontSize: 11 },
+  sheetBody: { flexGrow: 0, maxHeight: 220 },
+  lore: { color: '#f3e6c4', fontSize: 13, lineHeight: 18, fontStyle: 'italic' },
+  effectBox: { backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 8, padding: 8, gap: 3 },
+  effectTitle: { color: '#FFD700', fontWeight: '800', fontSize: 10, letterSpacing: 1 },
+  effectLine: { color: '#fff', fontSize: 12 },
+  sheetMsgSlot: { minHeight: 34, justifyContent: 'center' },
+  sheetActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'center' },
+  buyGem: { borderWidth: 2, borderColor: '#7fd6ff', backgroundColor: '#1f5f86', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minWidth: 150, alignItems: 'center' },
+  buyBig: { borderWidth: 2, borderColor: WOOD_LIGHT, backgroundColor: '#c8452e', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minWidth: 190, alignItems: 'center' },
+  buyBigLabel: { color: '#fff', fontWeight: '900', fontSize: 14, letterSpacing: 1 },
+  backBtn: { paddingHorizontal: 14, paddingVertical: 10 },
+  backLabel: { color: '#fff', opacity: 0.7, fontWeight: '700', fontSize: 13 },
 });
