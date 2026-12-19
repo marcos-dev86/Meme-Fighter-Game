@@ -472,6 +472,28 @@ export const NPCS: Record<string, NpcDef> = {
     hairColor: '#1a1a22',
     dialogue: ['Psiu... Eu só apareço quando a lua está alta.', 'Quem anda de dia nunca me vê. Que pena, tenho coisas que o sol não merece.'],
   },
+  mercador_cachorros: {
+    id: 'mercador_cachorros',
+    sheetChar: 'c02',
+    name: 'Dona Fiel',
+    role: 'Mercadora da Ilha dos Cães',
+    kind: 'friendly',
+    skinColor: '#e8c9a8',
+    outfitColor: '#b8312a',
+    hairColor: '#9aa0a8',
+    dialogue: ['Aqui na ilha todo mundo late alto, mas ninguém morde quem compra.', 'Cada dia eu trago uma carga diferente. Dê uma olhada antes que os cães cheguem.'],
+  },
+  mercador_sombras: {
+    id: 'mercador_sombras',
+    sheetChar: 'c23',
+    name: 'Vendedora do Breu',
+    role: 'Mercadora das Trevas',
+    kind: 'meme',
+    skinColor: '#cfae9a',
+    outfitColor: '#5a3a7a',
+    hairColor: '#8a8a96',
+    dialogue: ['Psiu. Ninguém vem aqui de propósito, mas todo mundo precisa de algo.', 'O que tenho muda de dia para dia. O que você leva muda você.'],
+  },
   cantora_chuva: {
     id: 'cantora_chuva',
     sheetChar: 'c19',
@@ -723,6 +745,9 @@ export const OUTDOOR_NPCS: OutdoorPlacement[] = [
   { npcId: 'mercador_noturno', x: PLAZA_SQUARE.x - 5, y: PLAZA_SQUARE.y + 4, only: 'night' },
   { npcId: 'cantora_chuva', x: PLAZA_SQUARE.x + 5, y: PLAZA_SQUARE.y + 5, only: 'rain' },
   { npcId: 'garoto_sombrio', x: REGION_ANCHORS.trevas.x + 15, y: REGION_ANCHORS.trevas.y + 10 },
+  // Mercadores ambulantes: conversar abre a loja (SHOP_NPCS em items/shopProfiles.ts). Posições com 5x5 livre e alcançáveis do pouso da ilha.
+  { npcId: 'mercador_sombras', x: 89, y: 203 }, // trevas
+  { npcId: 'mercador_cachorros', x: 1224, y: 1293 }, // ilha dos cães
   { npcId: 'turista', x: REGION_ANCHORS.misteriosa.x - 18, y: REGION_ANCHORS.misteriosa.y + 14 },
   // One per corner (see docs/AUDIT.md) - each checked against the real
   // decoded map grid, not just eyeballed from coordinates.

@@ -1,6 +1,6 @@
 import { registerSaveExt } from '@/game/state/saveExt';
 import { CYCLE_MS } from '@/game/state/timeState';
-import type { ShopProfile } from './shopProfiles';
+import { SHOP_PROFILES, type ShopProfile } from './shopProfiles';
 
 /**
  * ESTOQUE DO DIA. Cada loja sorteia, uma vez por "dia de mercado", uma parte do próprio catálogo (shopProfiles.ts).
@@ -96,4 +96,70 @@ export function rollShop(profile: ShopProfile, day: number, seed: number = world
     bags: pick(profile.bags, profile.bagCount, [], rnd),
     armors: pick(profile.armors, profile.armorCount, [], rnd),
   };
+}
+
+/* ───────────── Evento de mercado: uma loja por dia ───────────── */
+
+/**
+ * A cada dia de mercado, UMA loja (entre todas) tem um evento, sorteado do mesmo jeito do estoque (mesmo dia + mesmo mundo =
+ * mesmo evento). Os eventos só mexem no que a loja mostra ou no preço normal; ofertas relâmpago e preço em diamante não mudam.
+ *  - sale: liquidação, itens, mochilas e armaduras do estoque 25% mais baratos em moeda.
+ *  - full_shelves: prateleiras cheias, 3 itens a mais no estoque.
+ *  - gear_fair: feira de equipamento, 1 armadura e 1 mochila a mais (quando a loja tem de onde tirar).
+ */
+export type MarketEventKind = 'sale' | 'full_shelves' | 'gear_fair';
+export interface MarketEvent {
+  shopId: string;
+  kind: MarketEventKind;
+}
+export const SALE_DISCOUNT = 0.25;
+export const FULL_SHELVES_EXTRA = 3;
+
+/** Preço de tabela já com a liquidação (o desconto de habilidade vem depois, na loja). */
+export function salePrice(base: number): number {
+  return Math.max(1, Math.round(base * (1 - SALE_DISCOUNT)));
+}
+
+/** Quais eventos fazem sentido para a loja (não adianta "prateleiras cheias" numa loja que já mostra tudo). */
+export function allowedEvents(p: ShopProfile): MarketEventKind[] {
+  const out: MarketEventKind[] = ['sale'];
+  if (p.items.length > p.itemCount) out.push('full_shelves');
+  if (p.armors.length > p.armorCount || p.bags.length > p.bagCount) out.push('gear_fair');
+  return out;
+}
+
+/** O evento do dia: qual loja e qual tipo. Sempre existe exatamente um. */
+export function marketEvent(day: number, seed: number = worldSeed): MarketEvent {
+  const ids = Object.keys(SHOP_PROFILES).sort();
+  const rnd = mulberry32((Math.imul(day, 0x27d4eb2f) ^ Math.imul(seed, 0x165667b1) ^ 0x51ed270b) >>> 0);
+  const shopId = ids[Math.floor(rnd() * ids.length)];
+  const kinds = allowedEvents(SHOP_PROFILES[shopId]);
+  return { shopId, kind: kinds[Math.floor(rnd() * kinds.length)] };
+}
+
+/** Sorteia `n` ids de `pool` que ainda não estão em `chosen` e devolve a lista final na ordem do catálogo. */
+function addMore(pool: string[], chosen: string[], n: number, rnd: () => number): string[] {
+  const rest = pool.filter((id) => !chosen.includes(id));
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  const all = new Set([...chosen, ...rest.slice(0, n)]);
+  return pool.filter((id) => all.has(id));
+}
+
+export interface DailyStockEvent extends DailyStock {
+  /** O evento do dia, só quando ele é desta loja. */
+  event: MarketEvent | null;
+}
+
+/** O estoque do dia já com o evento (se houver) aplicado. `rollShop` continua sendo o estoque base, sem evento. */
+export function rollShopWithEvent(profile: ShopProfile, day: number, seed: number = worldSeed): DailyStockEvent {
+  const base = rollShop(profile, day, seed);
+  const ev = marketEvent(day, seed);
+  if (ev.shopId !== profile.id) return { ...base, event: null };
+  const rnd = mulberry32((strHash(profile.id) ^ Math.imul(day, 0x7feb352d) ^ Math.imul(seed, 0x846ca68b)) >>> 0);
+  if (ev.kind === 'full_shelves') return { ...base, items: addMore(profile.items, base.items, FULL_SHELVES_EXTRA, rnd), event: ev };
+  if (ev.kind === 'gear_fair') return { ...base, armors: addMore(profile.armors, base.armors, 1, rnd), bags: addMore(profile.bags, base.bags, 1, rnd), event: ev };
+  return { ...base, event: ev };
 }

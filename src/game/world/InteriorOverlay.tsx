@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { resolveMoveBoxes, type AABB } from '@/game/collision/collision';
 import { useGameLoop } from '@/game/core/useGameLoop';
 import { DPad } from '@/game/input/DPad';
+import { useAboveDpad } from '@/game/input/useAboveDpad';
 import { useDirectionalInput } from '@/game/input/useDirectionalInput';
 import type { Direction, MapDef, TileType } from '@/types/game';
 import { MenuButton } from '@/game/menu/MenuButton';
@@ -271,6 +272,7 @@ interface Props {
 export function InteriorOverlay({ buildingId, onExit }: Props) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const aboveDpad = useAboveDpad();
   const { t } = useI18n();
   const building = BUILDING_CONTENT[buildingId];
 
@@ -619,7 +621,7 @@ export function InteriorOverlay({ buildingId, onExit }: Props) {
       </View>
 
       {!dialogueOpen && !shopOpen && !battleShopOpen && !casinoOpen && !cosmeticsOpen && (hasShop || hasBattleShop || hasCasino || hasCosmetics) && (
-        <View style={[styles.shopRow, { bottom: insets.bottom + 100 }]}>
+        <View style={[styles.shopRow, { bottom: aboveDpad }]}>
           {hasShop && <MenuButton label={t('open_shop')} onPress={() => setShopOpen(true)} />}
           {hasCasino && <MenuButton label={t('open_casino')} onPress={() => setCasinoOpen(true)} />}
           {hasCosmetics && <MenuButton label={t('open_wardrobe')} variant="ghost" onPress={() => setCosmeticsOpen(true)} />}
@@ -629,7 +631,7 @@ export function InteriorOverlay({ buildingId, onExit }: Props) {
 
       {nearby && !dialogueOpen && !shopOpen && !battleShopOpen && !casinoOpen && !cosmeticsOpen && (
         <Pressable
-          style={[styles.interactBtn, { bottom: insets.bottom + 180 }]}
+          style={[styles.interactBtn, { bottom: aboveDpad + (hasShop || hasBattleShop || hasCasino || hasCosmetics ? 64 : 0) }]}
           onPress={() => {
             if (nearby === 'chest') openChest();
             else {
@@ -698,7 +700,7 @@ const styles = StyleSheet.create({
   hudText: { color: '#FFD700', fontWeight: '800', fontSize: 16, textShadowColor: '#000', textShadowRadius: 4 },
   hudSub: { color: '#fff', opacity: 0.75, fontSize: 11, marginTop: 2 },
   exitRow: { position: 'absolute' },
-  shopRow: { position: 'absolute', alignSelf: 'center', left: 0, right: 0, flexDirection: 'row', gap: 10, justifyContent: 'center' },
+  shopRow: { position: 'absolute', alignSelf: 'center', left: 0, right: 0, flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', paddingHorizontal: 12 },
   npcSlot: { position: 'absolute' },
   chestMarker: { position: 'absolute', width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
   chestMarkerOpen: { opacity: 0.5 },

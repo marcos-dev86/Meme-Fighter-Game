@@ -138,6 +138,31 @@ icon('ar_guardian', [
  "", "..YYY....YYY....", ".YyyyYYYYyyyY...", ".YyyyyyyyyyyY...", ".YsssbbbbsssY...", ".YsssbWWbsssY...",
  ".YsssbWWbsssY...", "..YsssbbbssY....", "..YyssssssyY....", "...YyyssyyY.....", "....YyyyyY......", ".....YYYY......."])
 
+icon('ar_scout', [
+ "", "..ggg....ggg....", "..gGgggggggG....", "..gggggggggg....", "..gnnnnnnnng....", ".gggnyynnnnggg..",
+ ".ggngggggngggg..", ".gGngggggngGgg..", ".gggngggggnggg..", ".gg.nnnnnn.gg...", ".G..gGgggG..G...", "....g.gg.g......"])
+icon('ar_pirate', [
+ "", "..RRR....RRR....", "..RWRRRRRRWR....", "..RWWRRRRWWR....", "..RRWRyyRWRR....", ".RRRRRRyyRRRRR..",
+ ".RRRyRRRRRyRRR..", ".RRRRRRRRRRRRR..", ".RRRyRRRRRyRRR..", ".RRRRRRRRRRRRR..", "..RDDDDDDDDDR...", "...DDDDDDDDD...."])
+icon('ar_shell', [
+ "", "..hhh....hhh....", "..hphhhhhhph....", "..hhhhhhhhhh....", ".hhWhhWWhhWhhh..", ".hhWhhWWhhWhhh..",
+ ".hhhWhWWhWhhhh..", ".hphhWWWWhhphh..", ".hhhhhWWhhhhhh..", "..hphhhhhhphh...", "...hhhphhhhh....", "....hhhhhhh....."])
+icon('ar_obsidian', [
+ "", "..DDD....DDD....", "..DSDDDDDDSD....", "..DDDDDDDDDD....", "..DDDrDDrDDD....", ".DDDDDrDDrDDDD..",
+ ".DSDDDDrrDDDSD..", ".DDDDrDDDDrDDD..", ".DDDDDrDDrDDDD..", ".DSDDDDDDDDSD...", "..DDDSDDDSDD....", "...DDDDDDDDD...."])
+icon('ar_shadow', [
+ "", "..VVV....VVV....", "..VvVVVVVVvV....", "..VVVVVVVVVV....", "..VVVVWVVVVV....", ".VVVVVVVWVVVVV..",
+ ".VvVVVVVVVVvVV..", ".VVVvVVVVvVVVV..", ".VVVVVVVVVVVVV..", ".VvVVVVVVVVvV...", "..V.VVvVVVV.V...", "..V..V.VV.V....."])
+icon('ar_lucky', [
+ "", "..GGG....GGG....", "..GgGGGGGGgG....", "..GWWGGGGWWG....", "..GGWGyyGWGG....", ".GGGGGyyyyGGGG..",
+ ".GGGgGGyyGGgGG..", ".GGGGgGyyGgGGG..", ".GGGGGGyyGGGGG..", ".GgGGGGyyGGGgG..", "..GGGGGGGGGGG...", "...GGGGGGGGG...."])
+icon('ar_hound', [
+ "", "..ooo....ooo....", "..oOooooooOo....", "..oooooooooo....", "..oonnnnnnoo....", ".oooWnnnnWoooo..",
+ ".ooooWWWWooooo..", ".oooWWnnWWoooo..", ".ooooWWWWooooo..", ".oOoooooooooOo..", "..ooonnnnnooo...", "...ooooooooo...."])
+icon('ar_royal', [
+ "", "..WWW....WWW....", "..WsWWWWWWsW....", "..rrrrrrrrrr....", "..ryrrrrrryr....", ".rrrrrWrrWrrrr..",
+ ".rrrrrrrrrrrrr..", ".rRrrWrrWrrRrr..", ".rrrrrrrrrrrrr..", ".rrrrrWrrWrrrr..", "..yyyyyyyyyyy...", "...rrrrrrrrr...."])
+
 # ───────────── MOCHILAS ─────────────
 icon('bg_pouch', [
  "", "", "....NNNNNNNN....", "...NnnnnnnnnN...", "..NnnnnnnnnnnN..", "..NnnnnyynnnnN..", "..NnnnnyYnnnnN..",

@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { resolveMoveBoxes, type AABB } from '@/game/collision/collision';
 import { useGameLoop } from '@/game/core/useGameLoop';
 import { DPad } from '@/game/input/DPad';
+import { useAboveDpad } from '@/game/input/useAboveDpad';
+import { ShopOverlay } from './ShopOverlay';
 import { useDirectionalInput } from '@/game/input/useDirectionalInput';
 import type { Direction, MapDef, TileType } from '@/types/game';
 import { MenuButton } from '@/game/menu/MenuButton';
@@ -154,9 +156,12 @@ export function CasinoInterior({ onExit }: Props) {
   const [dialogueIdx, setDialogueIdx] = useState<number | null>(null);
   const [choiceDef, setChoiceDef] = useState<ChoiceDef | null>(null);
   const [casinoGame, setCasinoGame] = useState<CasinoGame | null>(null);
+  const [nearShop, setNearShop] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
+  const aboveDpad = useAboveDpad();
   const [toast, setToast] = useState<string | null>(null);
   const [chestOpen, setChestOpen] = useState(() => (CASINO_FLOORS.ground.chest ? isCollected(CASINO_FLOORS.ground.chest.id) : true));
-  const busy = dialogueIdx !== null || casinoGame !== null;
+  const busy = dialogueIdx !== null || casinoGame !== null || shopOpen;
   const say = (text: string, ms = 2400) => {
     setToast(text);
     setTimeout(() => setToast(null), ms);
@@ -272,6 +277,9 @@ export function CasinoInterior({ onExit }: Props) {
     if (bestN !== nearNpc) setNearNpc(bestN);
     if (bestS !== nearStation) setNearStation(bestS);
     if (nearC !== nearChest) setNearChest(nearC);
+    const sh = fdef.shop;
+    const nearS = !!sh && Math.hypot(cx - sh.cx * TILE, cy - sh.cy * TILE) < PLAY_RANGE;
+    if (nearS !== nearShop) setNearShop(nearS);
   });
 
   const camStyle = (extraX: number, extraY: number, sign: 1 | -1) =>
@@ -410,15 +418,16 @@ export function CasinoInterior({ onExit }: Props) {
         <MenuButton label={t('pause_exit')} variant="ghost" onPress={onExit} />
       </View>
 
-      {!busy && (station || (nearChest && !chestOpen)) && (
-        <View style={[styles.playRow, { bottom: insets.bottom + 100 }]}>
+      {!busy && (station || nearShop || (nearChest && !chestOpen)) && (
+        <View style={[styles.playRow, { bottom: aboveDpad }]}>
+          {nearShop && def.shop && <MenuButton label={t('open_shop')} onPress={() => setShopOpen(true)} />}
           {station && <MenuButton label={`${t('cas_play')}: ${t(station.labelKey)}`} onPress={() => setCasinoGame(station.game)} />}
           {nearChest && !chestOpen && <MenuButton label={t('cas_chest_open')} variant="ghost" onPress={openChest} />}
         </View>
       )}
       {!busy && nearbyNpc && (
         <Pressable
-          style={[styles.interactBtn, { bottom: insets.bottom + 180 }]}
+          style={[styles.interactBtn, { bottom: aboveDpad + (station || nearShop || (nearChest && !chestOpen) ? 64 : 0) }]}
           onPress={() => {
             setChoiceDef(pendingChoiceFor(nearbyNpc.id));
             setDialogueIdx(nearNpc);
@@ -437,6 +446,11 @@ export function CasinoInterior({ onExit }: Props) {
 
       {talkNpc && choiceDef && <ChoiceOverlay npc={talkNpc} choice={choiceDef} onFinish={() => finishTalk(talkNpc.id)} />}
       {talkNpc && !choiceDef && <DialogueOverlay npc={resolveNpcDialogue(talkNpc)} onFinish={() => finishTalk(talkNpc.id)} />}
+      {shopOpen && def.shop && (
+        <View style={StyleSheet.absoluteFill}>
+          <ShopOverlay profile={def.shop.shopId} onClose={() => setShopOpen(false)} />
+        </View>
+      )}
       {casinoGame && <CasinoOverlay initialGame={casinoGame} onClose={() => setCasinoGame(null)} />}
     </View>
   );
@@ -450,7 +464,7 @@ const styles = StyleSheet.create({
   hudText: { color: '#FFD700', fontWeight: '800', fontSize: 16, textShadowColor: '#000', textShadowRadius: 4 },
   hudSub: { color: '#fff', opacity: 0.8, fontSize: 11, marginTop: 2, textShadowColor: '#000', textShadowRadius: 3 },
   exitRow: { position: 'absolute' },
-  playRow: { position: 'absolute', alignSelf: 'center', left: 0, right: 0, flexDirection: 'row', gap: 10, justifyContent: 'center' },
+  playRow: { position: 'absolute', alignSelf: 'center', left: 0, right: 0, flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', paddingHorizontal: 12 },
   interactBtn: { position: 'absolute', left: '50%', marginLeft: -110, width: 220, paddingVertical: 10, borderRadius: 10, borderWidth: 2, borderColor: '#FFD700', backgroundColor: 'rgba(10,10,18,0.85)', alignItems: 'center' },
   interactLabel: { color: '#FFD700', fontWeight: '800', fontSize: 13 },
   toast: { position: 'absolute', top: '40%', alignSelf: 'center', backgroundColor: 'rgba(10,10,18,0.9)', borderWidth: 2, borderColor: '#FFD700', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 18 },

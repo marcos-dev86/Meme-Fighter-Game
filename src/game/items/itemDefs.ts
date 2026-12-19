@@ -2,6 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 import type { Fighter } from '@/game/battle/Fighter';
 import { scaledEnergy, scaledHeal, type Rarity } from './rarity';
 import { getBagEffects } from './bagRuntime';
+import { localizeDefs } from './itemLocalize';
 import { iconSource, type IconName } from '@/game/ui/iconRegistry';
 
 /**
@@ -222,7 +223,7 @@ for (const d of list) {
   }
 }
 
-export const ITEMS: Record<string, ItemDef> = Object.fromEntries(list.map((d) => [d.id, d]));
+export const ITEMS: Record<string, ItemDef> = localizeDefs(Object.fromEntries(list.map((d) => [d.id, d])));
 
 /** Order the shop shows its stock in. */
 /** Stock of the ice-island shop (the piolet is only sold here). */

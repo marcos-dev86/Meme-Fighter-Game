@@ -1,5 +1,6 @@
 import { ITEMS } from './itemDefs';
 import { registerSaveExt } from '@/game/state/saveExt';
+import { SHOP_PROFILES } from './shopProfiles';
 
 /**
  * Shops change with the day/night cycle: fresh food is only sold by day, some
@@ -53,7 +54,10 @@ export function flashMsLeft(totalMs: number): number {
 /** The current flash offers of a shop (deterministic per shop + time slot). */
 export function flashOffers(shopKey: string, stock: string[], totalMs: number): FlashOffer[] {
   const slot = flashSlot(totalMs);
-  const pool = stock.filter((id) => ITEMS[id]?.price !== null && ITEMS[id] && id !== 'meme_token' && id !== 'piolet');
+  // Loja com perfil: a oferta relâmpago é sempre um produto que NÃO está no estoque do dia (senão seria o mesmo item mais barato ao lado).
+  const prof = SHOP_PROFILES[shopKey];
+  const source = prof ? prof.items.filter((id) => !stock.includes(id) && !DAY_ONLY.has(id)) : stock;
+  const pool = source.filter((id) => ITEMS[id]?.price !== null && ITEMS[id] && id !== 'meme_token' && id !== 'piolet');
   if (pool.length === 0) return [];
   const seed = strSeed(shopKey);
   const picked: string[] = [];

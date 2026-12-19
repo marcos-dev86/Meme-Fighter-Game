@@ -563,6 +563,62 @@ export const SHOP_LORE: Record<string, Five> = {
     'Pleine de poches pour la monnaie, les reçus et les pièces « perdues ». Celui qui la porte semble toujours sortir de la boutique avec un peu plus.',
     'お釣りやレシートや「落とした」コイン用のポケットだらけ。持ち主は、いつも少しだけ多く稼いで店を出る。',
   ],
+  armor_scout: [
+    'Feito pelos batedores do acampamento, com bolsos demais e botões de menos. Leve o bastante para esquecer que está vestido.',
+    'Made by the camp’s scouts, with too many pockets and too few buttons. Light enough to forget you are wearing it.',
+    'Hecho por los exploradores del campamento, con demasiados bolsillos y pocos botones. Tan ligero que olvidas que lo llevas.',
+    'Fabriqué par les éclaireurs du camp, avec trop de poches et pas assez de boutons. Si léger qu’on oublie qu’on le porte.',
+    '野営地の斥候が作ったベスト。ポケットは多すぎ、ボタンは足りない。着ているのを忘れるほど軽い。',
+  ],
+  armor_pirate: [
+    'Pertenceu a um pirata que jurava nunca ter perdido um tesouro. Os botões de ouro dizem outra coisa, mas o casaco segue firme.',
+    'It belonged to a pirate who swore he had never lost a treasure. The gold buttons say otherwise, but the coat holds up.',
+    'Perteneció a un pirata que juraba no haber perdido nunca un tesoro. Los botones de oro dicen otra cosa, pero el abrigo aguanta.',
+    'Il a appartenu à un pirate qui jurait n’avoir jamais perdu un trésor. Les boutons dorés disent le contraire, mais le manteau tient bon.',
+    '宝を一度も失ったことがないと豪語した海賊のコート。金のボタンは違うことを語るが、コートは丈夫だ。',
+  ],
+  armor_shell: [
+    'Os mercadores do fundo do mar juram que a concha respira sozinha. Ela só guarda um pouco de ar, mas já ajuda.',
+    'The merchants of the deep swear the shell breathes by itself. It only keeps a little air inside, but it helps.',
+    'Los mercaderes del fondo del mar juran que la concha respira sola. Solo guarda un poco de aire, pero ayuda.',
+    'Les marchands des profondeurs jurent que la coquille respire toute seule. Elle garde juste un peu d’air, mais ça aide.',
+    '深海の商人は、この貝は勝手に息をすると言い張る。中に少し空気がたまるだけだが、それでも助かる。',
+  ],
+  armor_lucky: [
+    'Cada casa do cassino pede para ver este terno e nenhuma entende por que o dono sempre sai ganhando. Ele garante que é costura.',
+    'Every table at the casino asks to inspect this suit and none can tell why its owner keeps winning. He says it is the tailoring.',
+    'Cada mesa del casino pide ver este traje y ninguna entiende por qué su dueño siempre gana. Él jura que es la costura.',
+    'Chaque table du casino veut inspecter ce costume et aucune ne comprend pourquoi son propriétaire gagne toujours. Il dit que c’est la coupe.',
+    'カジノのどの卓もこのスーツを調べたがるが、持ち主がなぜ勝ち続けるのかは誰にも分からない。本人は仕立てのおかげだと言う。',
+  ],
+  armor_hound: [
+    'Costurado na Ilha dos Cães com o pelo que eles mesmos deixam cair. O osso bordado no peito é uma apresentação.',
+    'Sewn on Dog Island from fur the dogs shed themselves. The bone embroidered on the chest is an introduction.',
+    'Cosido en la Isla de los Perros con el pelo que ellos mismos sueltan. El hueso bordado en el pecho es una presentación.',
+    'Cousu sur l’île des Chiens avec le poil qu’ils perdent eux-mêmes. L’os brodé sur la poitrine fait office de présentation.',
+    '犬の島で、犬たち自身が落とした毛で縫われたベスト。胸の骨の刺繍は、いわば自己紹介だ。',
+  ],
+  armor_shadow: [
+    'Vendido por alguém que nunca mostra o rosto, nas Trevas. Quem veste jura que as feridas fecham mais rápido quando ninguém olha.',
+    'Sold by someone who never shows a face, in the Shadows. Whoever wears it swears wounds close faster when nobody is looking.',
+    'Vendido por alguien que nunca muestra la cara, en las Sombras. Quien lo viste jura que las heridas cierran más rápido si nadie mira.',
+    'Vendu par quelqu’un qui ne montre jamais son visage, dans les Ombres. Celui qui le porte jure que les blessures se ferment plus vite quand personne ne regarde.',
+    '影の地で、顔を見せない者が売っているマント。着た者は、誰も見ていないときのほうが傷が早く塞がると言う。',
+  ],
+  armor_obsidian: [
+    'Forjada com vidro que o vulcão cuspiu e esfriou na hora. As rachaduras ainda brilham, e o Brasa só deixa alguém levar uma por vez.',
+    'Forged from glass the volcano spat out and cooled on the spot. The cracks still glow, and Brasa only lets one person take one at a time.',
+    'Forjada con vidrio que el volcán escupió y se enfrió al instante. Las grietas aún brillan, y Brasa solo deja llevarse una a la vez.',
+    'Forgée avec du verre que le volcan a craché et qui a refroidi sur place. Les fissures brillent encore, et Brasa n’en laisse partir qu’une à la fois.',
+    '火山が吐き出してその場で冷えたガラスから鍛えた胸当て。ひび割れはまだ光っていて、ブラサは一度に一つしか渡さない。',
+  ],
+  armor_royal: [
+    'Veludo, pele branca e ouro de verdade. Dizem que quem o veste deixa de pedir licença e passa a avisar que vai passar.',
+    'Velvet, white fur and real gold. They say whoever wears it stops asking for permission and starts announcing they are passing through.',
+    'Terciopelo, piel blanca y oro de verdad. Dicen que quien lo viste deja de pedir permiso y empieza a avisar de que pasa.',
+    'Du velours, de la fourrure blanche et de l’or véritable. On dit que celui qui le porte ne demande plus la permission et annonce qu’il passe.',
+    'ベルベットに白い毛皮、本物の金。着た者は通してくださいと頼むのをやめ、通りますと告げるようになるという。',
+  ],
 };
 
 /** Descrição de origem do produto, no idioma atual; sem texto próprio devolve `fallback` (a descrição que o item já tinha). */

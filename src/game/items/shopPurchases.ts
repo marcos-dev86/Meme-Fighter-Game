@@ -6,8 +6,10 @@ import { BAGS } from './bags';
 import { ARMORS } from './armorDefs';
 import { flashOffers, FLASH_SLOT_MS, markFlashBought, type FlashOffer } from './shopCycle';
 import { runPurchase, type PurchaseResult, type Wallet } from './purchaseRules';
+import { salePrice } from './shopMarket';
+import { sellPriceOf } from './shopSell';
 import { shopPrice } from '@/game/story/abilities';
-import { addCoins, addItem, bagRoomFor, getCoins, getOwnedArmors, getOwnedBags, giveArmor, giveBag, spendCoins } from '@/game/state/playerState';
+import { addCoins, addItem, bagRoomFor, getCoins, getOwnedArmors, getOwnedBags, giveArmor, giveBag, itemCount, removeItem, spendCoins } from '@/game/state/playerState';
 import { reportPurchase } from '@/game/state/questState';
 import { getDiamonds, grantDiamonds, spendDiamonds } from '@/game/account/accountState';
 import { exchangeForCoins } from '@/game/account/exchange';
@@ -18,9 +20,12 @@ export const coinWallet: Wallet = { coins: getCoins, spend: spendCoins, refund: 
 const room = (itemId: string) => (bagRoomFor(itemId, 1) < 1 ? 'bag_full' : null);
 const priceOf = (base: number | null | undefined) => (base === null || base === undefined ? null : shopPrice(base));
 
-export function purchaseItem(itemId: string): PurchaseResult {
+/** `sale` = liquidação do dia (evento de mercado): o preço de tabela cai 25% antes do desconto de habilidade. */
+const tablePrice = (base: number | null | undefined, sale: boolean) => (base === null || base === undefined ? base : sale ? salePrice(base) : base);
+
+export function purchaseItem(itemId: string, sale = false): PurchaseResult {
   const r = runPurchase(coinWallet, {
-    price: priceOf(ITEMS[itemId]?.price),
+    price: priceOf(tablePrice(ITEMS[itemId]?.price, sale)),
     check: () => room(itemId),
     deliver: () => addItem(itemId, 1) === 1,
   });
@@ -46,17 +51,17 @@ export function purchaseFlash(shopKey: string, stock: string[], offer: FlashOffe
   return r;
 }
 
-export function purchaseBag(bagId: string): PurchaseResult {
+export function purchaseBag(bagId: string, sale = false): PurchaseResult {
   return runPurchase(coinWallet, {
-    price: priceOf(BAGS[bagId]?.price),
+    price: priceOf(tablePrice(BAGS[bagId]?.price, sale)),
     check: () => (getOwnedBags().includes(bagId) ? 'owned' : null),
     deliver: () => giveBag(bagId),
   });
 }
 
-export function purchaseArmor(armorId: string): PurchaseResult {
+export function purchaseArmor(armorId: string, sale = false): PurchaseResult {
   return runPurchase(coinWallet, {
-    price: priceOf(ARMORS[armorId]?.price),
+    price: priceOf(tablePrice(ARMORS[armorId]?.price, sale)),
     check: () => (getOwnedArmors().includes(armorId) ? 'owned' : null),
     deliver: () => giveArmor(armorId),
   });
@@ -112,4 +117,23 @@ export function purchaseCoinPack(packId: string): PurchaseResult {
   const have = getDiamonds();
   if (have < pack.diamonds) return { ok: false, reason: 'insufficient', missing: pack.diamonds - have };
   return exchangeForCoins(packId) > 0 ? { ok: true, paid: pack.diamonds } : { ok: false, reason: 'error' };
+}
+
+/* ───────────── Venda para o mercador ───────────── */
+
+export type SellResult = { ok: true; sold: number; got: number } | { ok: false; reason: 'unavailable' | 'none' };
+
+/**
+ * Vende `qty` unidades (no máximo o que há na mochila) por metade do preço de tabela. As moedas entram SEM o bônus da mochila
+ * (como o reembolso e o cassino): vender não pode render mais do que o item vale.
+ */
+export function sellItem(itemId: string, qty = 1): SellResult {
+  const unit = sellPriceOf(itemId);
+  if (unit === null) return { ok: false, reason: 'unavailable' };
+  const n = Math.min(Math.max(0, Math.floor(qty)), itemCount(itemId));
+  if (n < 1) return { ok: false, reason: 'none' };
+  if (!removeItem(itemId, n)) return { ok: false, reason: 'none' };
+  const got = unit * n;
+  addCoins(got, false);
+  return { ok: true, sold: n, got };
 }

@@ -102,6 +102,19 @@ Com `SHOTS_DIR` grava `10-porta-<mapa>` e `11-loja-<mapa>`.
 Os ícones novos vêm de `tools/make_shop_icons.py` (rodar depois `python3 tools/gen_icon_registry.py`).
 A renovação usa a meia-noite do relógio do jogo; para usar a do relógio do aparelho, troque `SHOP_RENEWAL_MODE` para `'real'` em `src/game/items/shopMarket.ts`.
 
+## ZIP 11: venda, eventos de mercado, lojas nos mapas que faltavam e armaduras novas
+`unit/itens/venda-e-eventos` (o mercador paga metade do preço de tabela; ficha do cassino e piolet não se vendem; comprar e revender nunca dá lucro, nem com oferta
+relâmpago, liquidação e Preço Camarada; `sellItem` limita à quantidade da mochila e não aplica o bônus de moedas da mochila; aba VENDER presente mesmo vazia; exatamente
+uma loja por dia com evento, o mesmo para a mesma semente, e só os tipos que a loja permite; ofertas relâmpago nunca repetem o estoque do dia; perfis do cassino, da Ilha dos Cães
+e das Trevas; vendedoras andantes com posição no mapa; 8 armaduras novas com nome, história e ícone; nome e descrição de TODO item, armadura e mochila nos 5 idiomas, com os mesmos números
+do português; `ITEMS[id].name` e `.description` seguem o idioma atual).
+`e2e/itens/venda-e-eventos.e2e.mjs` anda até o balcão da loja dentro do cassino, confere que ABRIR LOJA não encosta no direcional em 1280x720, 844x390 e 390x800, abre a aba VENDER,
+vende uma unidade e confere o valor mostrado, o aviso e a quantidade restante, e abre um dia com liquidação (pílula e faixa -25%). Com `SHOTS_DIR` grava `19-balcao`, `20-botoes-<tela>`, `22-aba-vender` e `24-liquidacao`.
+`cobertura-npcs-dogge` continua passando: as falas, nomes e cargos das duas vendedoras novas estão em `tools/story-i18n/dogge.3.json`.
+Regras de venda: `src/game/items/shopSell.ts`. Eventos: `src/game/items/shopMarket.ts` (`marketEvent`, `rollShopWithEvent`). Textos dos itens: `itemNames.ts` e `itemDescs.ts`, aplicados em
+`ITEMS`, `ARMORS` e `BAGS` por `itemLocalize.ts`. Os ícones das armaduras novas vêm de `tools/make_shop_icons.py` (rodar depois `python3 tools/gen_icon_registry.py`).
+As traduções não passaram por revisão de falante nativo. Só itens podem ser vendidos (armaduras e mochilas não).
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.

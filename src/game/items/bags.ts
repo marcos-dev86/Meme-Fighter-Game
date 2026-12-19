@@ -1,5 +1,6 @@
 import type { IconName } from '@/game/ui/iconRegistry';
 import type { Rarity } from './rarity';
+import { localizeDefs } from './itemLocalize';
 
 /**
  * Bags ("mochilas"): the bag limits how many different items (slots) and how
@@ -34,7 +35,7 @@ export interface BagDef {
 export const DEFAULT_BAG = 'bag_cloth';
 export const MAX_STACK = 99;
 
-export const BAGS: Record<string, BagDef> = {
+export const BAGS: Record<string, BagDef> = localizeDefs<BagDef>({
   bag_cloth: {
     id: 'bag_cloth',
     name: 'Mochila de Pano',
@@ -143,7 +144,7 @@ export const BAGS: Record<string, BagDef> = {
     price: null,
     effectText: 'Sorte Real: +10% de XP e moedas, +5% de velocidade, itens pesam 40% menos.',
   },
-};
+});
 
 export function bagEffectsOf(id: string): BagEffects {
   const e = BAGS[id]?.effects ?? {};

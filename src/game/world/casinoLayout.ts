@@ -50,6 +50,8 @@ export interface FloorDef {
   label: string;
   pieces: CasinoPiece[];
   stations: CasinoStation[];
+  /** Balcão de loja do andar (o jogador chega perto e aparece ABRIR LOJA). */
+  shop?: { shopId: string; cx: number; cy: number };
   npcs: CasinoNpcPlacement[];
   /** Escadas deste andar (tile) e para onde levam. `hidden` = só aparece depois da bandeira CASINO_CELLAR_FLAG. */
   stairs: { x: number; y: number; to: FloorId; hidden?: boolean }[];
@@ -89,6 +91,7 @@ const GROUND: FloorDef = {
     vase(1, 1), vase(26, 1), vase(10, 1), vase(18, 1), vase(2, 17), vase(25, 17), vase(1, 10), vase(26, 10),
   ],
   stations: [...stationsFromTables(G_TABLES), ...G_SLOTS.stations],
+  shop: { shopId: 'cassino_misterioso', cx: 5.5, cy: 3.5 },
   npcs: [
     { npcId: 'barman_cassino', x: 5, y: 2 },
     { npcId: 'shiba_manso', x: 3, y: 5 },

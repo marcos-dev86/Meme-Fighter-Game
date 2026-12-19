@@ -4,16 +4,17 @@ import { GEAR } from './gearDefs';
 import { BAGS } from './bags';
 import { ARMORS } from './armorDefs';
 import type { FlashOffer } from './shopCycle';
+import type { SellEntry } from './shopSell';
 
 /**
  * O CATÁLOGO da loja: quais produtos aparecem em cada categoria (aba), em Meme Coins ou em Diamond Meme. Puro (sem React nem
  * estado): a tela só desenha o que vem daqui e as compras reais ficam em shopPurchases.ts. Os preços em moeda vêm das definições
  * dos itens (a tela aplica o desconto de habilidade); os preços em diamante vêm de accountConfig.ts (COIN_PACKS e SHOP_DIAMOND_GOODS).
  */
-export type ShopCategory = 'items' | 'weapons' | 'bags' | 'armors' | 'premium';
-export const SHOP_CATEGORIES: readonly ShopCategory[] = ['items', 'weapons', 'bags', 'armors', 'premium'];
+export type ShopCategory = 'items' | 'weapons' | 'bags' | 'armors' | 'sell' | 'premium';
+export const SHOP_CATEGORIES: readonly ShopCategory[] = ['items', 'weapons', 'bags', 'armors', 'sell', 'premium'];
 
-export type ProductKind = 'item' | 'flash' | 'bag' | 'armor' | 'gem_item' | 'gem_bag' | 'gem_armor' | 'pack';
+export type ProductKind = 'sell' | 'item' | 'flash' | 'bag' | 'armor' | 'gem_item' | 'gem_bag' | 'gem_armor' | 'pack';
 export type Currency = 'coin' | 'gem';
 
 export interface ShopProduct {
@@ -28,6 +29,8 @@ export interface ShopProduct {
   gems?: number;
   /** Só na oferta relâmpago. */
   offer?: FlashOffer;
+  /** Só na aba VENDER: quanto o mercador paga por unidade e quantas há na mochila. */
+  sell?: { unit: number; count: number };
 }
 
 /** Armas, escudo e bomba vão para ARMAS; poções, comidas, ferramentas e itens de mergulho para ITENS. */
@@ -44,6 +47,8 @@ export interface CatalogInput {
   bags: string[];
   armors: string[];
   flash: FlashOffer[];
+  /** O que dá para vender da mochila (aba VENDER). Sem a lista, a aba não existe (testes antigos). */
+  sellable?: SellEntry[];
 }
 
 /**
@@ -51,7 +56,7 @@ export interface CatalogInput {
  * some (a loja de batalha não vende mochila, por exemplo). A aba PREMIUM existe em toda loja: o diamante é da conta.
  */
 export function buildShopCatalog(input: CatalogInput): Partial<Record<ShopCategory, ShopProduct[]>> {
-  const out: Record<ShopCategory, ShopProduct[]> = { items: [], weapons: [], bags: [], armors: [], premium: [] };
+  const out: Record<ShopCategory, ShopProduct[]> = { items: [], weapons: [], bags: [], armors: [], sell: [], premium: [] };
   for (const offer of input.flash) {
     const category = itemCategory(offer.itemId);
     out[category].push({ key: `flash_${offer.itemId}`, kind: 'flash', id: offer.itemId, category, currency: 'coin', offer });
@@ -63,6 +68,7 @@ export function buildShopCatalog(input: CatalogInput): Partial<Record<ShopCatego
   }
   for (const id of input.bags) if (BAGS[id]?.price != null) out.bags.push({ key: `bag_${id}`, kind: 'bag', id, category: 'bags', currency: 'coin' });
   for (const id of input.armors) if (ARMORS[id]?.price != null) out.armors.push({ key: `armor_${id}`, kind: 'armor', id, category: 'armors', currency: 'coin' });
+  for (const e of input.sellable ?? []) out.sell.push({ key: `sell_${e.id}`, kind: 'sell', id: e.id, category: 'sell', currency: 'coin', sell: { unit: e.unit, count: e.count } });
   for (const p of COIN_PACKS) out.premium.push({ key: `pack_${p.id}`, kind: 'pack', id: p.id, category: 'premium', currency: 'gem', gems: p.diamonds });
   for (const g of SHOP_DIAMOND_GOODS) {
     const exists = g.kind === 'item' ? ITEMS[g.id] : g.kind === 'bag' ? BAGS[g.id] : ARMORS[g.id];
@@ -71,12 +77,14 @@ export function buildShopCatalog(input: CatalogInput): Partial<Record<ShopCatego
   }
   const res: Partial<Record<ShopCategory, ShopProduct[]>> = {};
   for (const c of SHOP_CATEGORIES) if (out[c].length > 0) res[c] = out[c];
+  // A aba VENDER existe sempre que a loja a oferece, mesmo com a mochila vazia (a tela mostra "nada para vender").
+  if (input.sellable) res.sell = out.sell;
   return res;
 }
 
 /** As categorias que existem no catálogo, na ordem das abas. */
 export function categoriesOf(catalog: Partial<Record<ShopCategory, ShopProduct[]>>): ShopCategory[] {
-  return SHOP_CATEGORIES.filter((c) => (catalog[c]?.length ?? 0) > 0);
+  return SHOP_CATEGORIES.filter((c) => (catalog[c]?.length ?? 0) > 0 || (c === 'sell' && !!catalog.sell));
 }
 
 /** Procura um produto pela chave. */

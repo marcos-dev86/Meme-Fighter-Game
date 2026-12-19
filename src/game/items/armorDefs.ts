@@ -1,5 +1,6 @@
 import type { IconName } from '@/game/ui/iconRegistry';
 import type { Rarity } from './rarity';
+import { localizeDefs } from './itemLocalize';
 import type { BreathMods } from '@/game/dive/breath';
 
 /**
@@ -23,7 +24,7 @@ export interface ArmorDef {
   breath?: Partial<BreathMods>;
 }
 
-export const ARMORS: Record<string, ArmorDef> = {
+export const ARMORS: Record<string, ArmorDef> = localizeDefs<ArmorDef>({
   armor_leather: {
     id: 'armor_leather',
     name: 'Colete de Couro',
@@ -93,6 +94,88 @@ export const ARMORS: Record<string, ArmorDef> = {
     regenPerSec: 1.1,
     price: 880,
     effectText: 'Recupera 1,1 de vida por segundo.',
+  },
+  armor_scout: {
+    id: 'armor_scout',
+    name: 'Colete de Batedor',
+    description: 'Cheio de bolsos que ninguém sabe para que servem. Leve, discreto e surpreendentemente útil.',
+    icon: 'ar_scout',
+    rarity: 'common',
+    regenPerSec: 0.3,
+    price: 180,
+    effectText: 'Recupera 0,3 de vida por segundo.',
+  },
+  armor_pirate: {
+    id: 'armor_pirate',
+    name: 'Casaco de Pirata',
+    description: 'Botões dourados, gola alta e cheiro de maresia. O mar parece gostar de quem se veste assim.',
+    icon: 'ar_pirate',
+    rarity: 'uncommon',
+    regenPerSec: 0.6,
+    price: 480,
+    effectText: 'Recupera 0,6 de vida por segundo. Gasta 8% menos ar no mergulho.',
+    breath: { drainMult: 0.92 },
+  },
+  armor_shell: {
+    id: 'armor_shell',
+    name: 'Carapaça de Concha',
+    description: 'Uma concha rosada moldada em peitoral. Guarda um pouco de ar dentro, como um segredo.',
+    icon: 'ar_shell',
+    rarity: 'uncommon',
+    regenPerSec: 0.5,
+    price: 520,
+    effectText: 'Recupera 0,5 de vida por segundo. +8 segundos de fôlego.',
+    breath: { capacitySec: 8 },
+  },
+  armor_lucky: {
+    id: 'armor_lucky',
+    name: 'Terno da Sorte',
+    description: 'Verde cassino, trevo no peito e nenhuma explicação para as vitórias. Quem veste não admite que é superstição.',
+    icon: 'ar_lucky',
+    rarity: 'uncommon',
+    regenPerSec: 0.7,
+    price: 560,
+    effectText: 'Recupera 0,7 de vida por segundo.',
+  },
+  armor_hound: {
+    id: 'armor_hound',
+    name: 'Colete Canino',
+    description: 'Costurado com pelo de verdade e um osso bordado no peito. Os cães da ilha respeitam quem usa.',
+    icon: 'ar_hound',
+    rarity: 'uncommon',
+    regenPerSec: 0.7,
+    price: 600,
+    effectText: 'Recupera 0,7 de vida por segundo.',
+  },
+  armor_shadow: {
+    id: 'armor_shadow',
+    name: 'Manto das Sombras',
+    description: 'Tecido que parece engolir a luz ao redor. Quem usa some no escuro e cura as feridas sem ninguém ver.',
+    icon: 'ar_shadow',
+    rarity: 'rare',
+    regenPerSec: 0.9,
+    price: 920,
+    effectText: 'Recupera 0,9 de vida por segundo.',
+  },
+  armor_obsidian: {
+    id: 'armor_obsidian',
+    name: 'Couraça de Obsidiana',
+    description: 'Vidro vulcânico lapidado com rachaduras que ainda brilham. Quente ao toque e quase impossível de arranhar.',
+    icon: 'ar_obsidian',
+    rarity: 'rare',
+    regenPerSec: 1.2,
+    price: 1050,
+    effectText: 'Recupera 1,2 de vida por segundo.',
+  },
+  armor_royal: {
+    id: 'armor_royal',
+    name: 'Manto Real',
+    description: 'Veludo vermelho com pele branca e botões de ouro. Pertenceu a alguém que mandava em muita gente.',
+    icon: 'ar_royal',
+    rarity: 'epic',
+    regenPerSec: 1.8,
+    price: 2400,
+    effectText: 'Recupera 1,8 de vida por segundo.',
   },
   armor_guardian: {
     id: 'armor_guardian',
@@ -179,9 +262,9 @@ export const ARMORS: Record<string, ArmorDef> = {
     effectText: 'Recupera 0,5 de vida por segundo. Fôlego infinito enquanto estiver equipada.',
     breath: { infinite: true },
   },
-};
+});
 
-export const PLAZA_ARMORS = ['armor_leather', 'armor_snorkel', 'armor_wetsuit', 'armor_rags', 'armor_padded'];
+export const PLAZA_ARMORS = ['armor_leather', 'armor_snorkel', 'armor_wetsuit', 'armor_rags', 'armor_padded', 'armor_scout'];
 export const GELO_ARMORS = ['armor_iron', 'armor_frost'];
 
 export function armorRegenOf(id: string | null | undefined): number {

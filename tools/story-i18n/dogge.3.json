@@ -2104,5 +2104,53 @@
     "La estatua parece... sonreír. “Interesante.” Algo de ti quedó marcado, y sientes que volverá a hablarte.",
     "La statue semble... sourire. « Intéressant. » Quelque chose de toi a été marqué, et tu sens qu’elle te parlera de nouveau.",
     "像が……微笑んだように見える。「興味深い。」君の中に何かが刻まれた。像はまた話しかけてくるだろう。"
+  ],
+  "Dona Fiel": [
+    "Lady Loyal",
+    "Doña Fiel",
+    "Dame Fidèle",
+    "フィエルさん"
+  ],
+  "Mercadora da Ilha dos Cães": [
+    "Dog Island Merchant",
+    "Mercader de la Isla de los Perros",
+    "Marchande de l’Île aux Chiens",
+    "犬の島の商人"
+  ],
+  "Aqui na ilha todo mundo late alto, mas ninguém morde quem compra.": [
+    "Everybody on this island barks loud, but nobody bites a customer.",
+    "En esta isla todos ladran fuerte, pero nadie muerde a quien compra.",
+    "Ici, sur l’île, tout le monde aboie fort, mais personne ne mord un client.",
+    "この島はみんな大声で吠えるけど、お客さんは誰も噛まないよ。"
+  ],
+  "Cada dia eu trago uma carga diferente. Dê uma olhada antes que os cães cheguem.": [
+    "I bring a different load every day. Take a look before the dogs get here.",
+    "Cada día traigo una carga distinta. Échale un vistazo antes de que lleguen los perros.",
+    "Chaque jour, j’apporte un chargement différent. Jetez un œil avant que les chiens arrivent.",
+    "毎日、違う荷物を持ってくるのよ。犬たちが来る前に見ておいてね。"
+  ],
+  "Vendedora do Breu": [
+    "Pitch-Dark Seller",
+    "Vendedora de la Oscuridad",
+    "Vendeuse de l’Obscurité",
+    "暗闇の売り子"
+  ],
+  "Mercadora das Trevas": [
+    "Merchant of the Dark Isle",
+    "Mercader de las Tinieblas",
+    "Marchande des Ténèbres",
+    "暗黒の島の商人"
+  ],
+  "Psiu. Ninguém vem aqui de propósito, mas todo mundo precisa de algo.": [
+    "Psst. Nobody comes here on purpose, but everybody needs something.",
+    "Psst. Nadie viene aquí a propósito, pero todos necesitan algo.",
+    "Psst. Personne ne vient ici exprès, mais tout le monde a besoin de quelque chose.",
+    "しっ。わざわざ来る人なんていないけど、誰だって何かは必要でしょう。"
+  ],
+  "O que tenho muda de dia para dia. O que você leva muda você.": [
+    "What I have changes from day to day. What you take changes you.",
+    "Lo que tengo cambia de un día a otro. Lo que te llevas te cambia a ti.",
+    "Ce que j’ai change d’un jour à l’autre. Ce que vous emportez vous change.",
+    "うちの品物は日によって変わる。持っていくものが、あなたを変えるの。"
   ]
 }

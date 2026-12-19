@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { shopPrice } from '@/game/story/abilities';
-import { Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { CURRENCY_ABBR, ITEMS, SHOP_STOCK } from '@/game/items/itemDefs';
 import { getBagUsage, getOwnedArmors, getOwnedBags, usePlayerState } from '@/game/state/playerState';
 import { useAccount } from '@/game/account/accountState';
 import { COIN_PACKS } from '@/game/account/accountConfig';
-import { purchaseArmor, purchaseBag, purchaseCoinPack, purchaseFlash, purchaseGemArmor, purchaseGemBag, purchaseGemItem, purchaseItem, gemPriceOf } from '@/game/items/shopPurchases';
+import { purchaseArmor, purchaseBag, purchaseCoinPack, purchaseFlash, purchaseGemArmor, purchaseGemBag, purchaseGemItem, purchaseItem, gemPriceOf, sellItem } from '@/game/items/shopPurchases';
+import { sellableEntries } from '@/game/items/shopSell';
 import type { PurchaseResult } from '@/game/items/purchaseRules';
 import { BuyButton, PurchaseShell, usePurchaseFeedback } from '@/game/juicy/PurchaseFeedback';
 import { haptic } from '@/game/audio/haptics';
@@ -16,7 +17,7 @@ import { shopLore } from '@/game/items/shopLore';
 import { localName } from '@/game/items/itemNames';
 import { armorEffectLines, bagEffectLines, fmtNum, itemEffectLines } from '@/game/items/shopEffects';
 import { SHOP_PROFILES } from '@/game/items/shopProfiles';
-import { marketDayKey, msUntilRenewal, rollShop } from '@/game/items/shopMarket';
+import { marketDayKey, msUntilRenewal, rollShopWithEvent, salePrice, SALE_DISCOUNT } from '@/game/items/shopMarket';
 import { buildShopCatalog, categoriesOf, findProduct, packRarity, type Currency, type ShopCategory, type ShopProduct } from '@/game/items/shopCatalog';
 import { playSfx } from '@/game/audio/audioManager';
 import { flashMsLeft, flashOffers, stockFor, type FlashOffer, type Vendor } from '@/game/items/shopCycle';
@@ -26,7 +27,7 @@ import { tip } from '@/game/state/tipsState';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { RollingText, useFlyTarget } from '@/game/juicy/WorldJuiceFx';
 import { CoinDeltaChip } from '@/game/juicy/CoinDelta';
-import { flyIcon } from '@/game/juicy/worldFxStore';
+import { flyIcon, worldJuiceOpts } from '@/game/juicy/worldFxStore';
 import { useI18n } from '@/game/i18n/i18n';
 
 /** Nome da moeda da conta, como aparece nas mensagens de "faltam N". */
@@ -71,6 +72,10 @@ interface ProductView {
   blocked: string | null;
   canAfford: boolean;
   buy: () => void;
+  /** 'sell' = produto da aba VENDER: o botão vende em vez de comprar e o preço é o que o mercador paga. */
+  mode: 'buy' | 'sell';
+  /** Só na aba VENDER, com mais de uma unidade: vende todas de uma vez. */
+  bulk?: { total: number; sell: () => void };
   /** Mesmo produto pago em diamante (só aparece na ficha; produtos vendidos em moeda). */
   alt?: { price: number; canAfford: boolean; buy: () => void };
 }
@@ -88,7 +93,9 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
   const total = getTotalMs();
   const prof = profile ? SHOP_PROFILES[profile] : undefined;
   // Loja com perfil: o estoque é o sorteio do dia (muda à meia-noite). Sem perfil: a lista recebida.
-  const daily = prof ? rollShop(prof, marketDayKey(total)) : null;
+  const daily = prof ? rollShopWithEvent(prof, marketDayKey(total)) : null;
+  const event = daily?.event ?? null;
+  const saleOn = event?.kind === 'sale';
   const baseStock = daily ? daily.items : stockProp;
   const bags = daily ? daily.bags : bagsProp;
   const armors = daily ? daily.armors : armorsProp;
@@ -104,7 +111,7 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     tip('flash');
   }, []);
 
-  const catalog = buildShopCatalog({ stock, bags, armors, flash });
+  const catalog = buildShopCatalog({ stock, bags, armors, flash, sellable: sellableEntries(inventory) });
   const cats = categoriesOf(catalog);
   const [tab, setTab] = useState<ShopCategory>(cats[0]);
   const active: ShopCategory = cats.includes(tab) ? tab : cats[0];
@@ -135,6 +142,21 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     }
     return result.ok;
   };
+  /** Venda: o mercador já pagou (ou não); mostra o resultado real. */
+  const settleSell = (id: string, name: string, qty: number): boolean => {
+    const r = sellItem(id, qty);
+    if (!r.ok) {
+      playSfx('ui_denied');
+      haptic('warning');
+      setMessage({ ok: false, text: t('shop_sell_failed') });
+      return false;
+    }
+    playSfx('coin');
+    haptic('success');
+    flyIcon(<GameIcon name="coin" size={26} />, 'coin');
+    setMessage({ ok: true, text: t('shop_sold').replace('{name}', name).replace('{n}', String(r.sold)).replace('{m}', String(r.got)) });
+    return true;
+  };
   const failText = (r: Extract<PurchaseResult, { ok: false }>, currency: Currency): string => {
     if (r.reason === 'bag_full') return t('bag_full');
     if (r.reason === 'insufficient') {
@@ -159,25 +181,49 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     const base = { key: p.key, category: p.category, currency: p.currency };
     const gems = p.gems ?? 0;
     const bought = fx?.key === p.key && fx.ok; // mostra "COMPRADO" por um instante em vez de "JÁ TEM"
+    if (p.kind === 'sell') {
+      const def = ITEMS[p.id];
+      if (!def || !p.sell) return null;
+      const name = localName(p.id, def.name);
+      const { unit, count } = p.sell;
+      return {
+        ...base,
+        mode: 'sell',
+        image: (size) => <Image source={def.image} style={{ width: size, height: size }} resizeMode="contain" />,
+        name,
+        rarity: def.rarity,
+        price: unit,
+        owned: count,
+        lore: shopLore(p.id, def.description),
+        effects: itemEffectLines(p.id, undefined, { night: false }),
+        meta: [`${t('shop_weight')} ${fmtNum(def.weight)} kg`, t('shop_sell_hint')],
+        blocked: null,
+        canAfford: true,
+        buy: () => attempt(p.key, () => settleSell(p.id, name, 1)),
+        bulk: count > 1 ? { total: unit * count, sell: () => attempt(`${p.key}_all`, () => settleSell(p.id, name, count)) } : undefined,
+      };
+    }
     if (p.kind === 'item' || p.kind === 'flash' || p.kind === 'gem_item') {
       const item = { ...ITEMS[p.id], name: localName(p.id, ITEMS[p.id]?.name) };
       if (!ITEMS[p.id]) return null;
       const offer: FlashOffer | undefined = p.offer;
-      const price = p.kind === 'gem_item' ? gems : shopPrice(offer ? offer.price : item.price!);
+      const onSale = saleOn && p.kind === 'item';
+      const price = p.kind === 'gem_item' ? gems : shopPrice(offer ? offer.price : onSale ? salePrice(item.price!) : item.price!);
       const left = offer?.left ?? null;
       const buyNow = () =>
         attempt(p.key, () => {
-          const done = p.kind === 'gem_item' ? purchaseGemItem(p.id) : offer ? purchaseFlash(shopKey, stock, offer) : purchaseItem(p.id);
+          const done = p.kind === 'gem_item' ? purchaseGemItem(p.id) : offer ? purchaseFlash(shopKey, stock, offer) : purchaseItem(p.id, onSale);
           return settle(done, p.currency, () => `${t('shop_bought')} ${item.name}!`);
         });
       return {
         ...base,
+        mode: 'buy',
         image: (size) => <Image source={item.image} style={{ width: size, height: size }} resizeMode="contain" />,
         name: item.name,
         rarity: item.rarity,
         price,
-        oldPrice: offer?.basePrice,
-        ribbon: offer ? `-${Math.round((1 - offer.price / offer.basePrice) * 100)}%` : undefined,
+        oldPrice: offer ? offer.basePrice : onSale ? shopPrice(item.price!) : undefined,
+        ribbon: offer ? `-${Math.round((1 - offer.price / offer.basePrice) * 100)}%` : onSale ? `-${Math.round(SALE_DISCOUNT * 100)}%` : undefined,
         owned: inventory[p.id] ?? 0,
         lore: shopLore(p.id, item.description),
         effects: itemEffectLines(p.id, undefined, { night: p.kind !== 'gem_item' }),
@@ -191,40 +237,48 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     if (p.kind === 'bag' || p.kind === 'gem_bag') {
       const bag = { ...BAGS[p.id], name: localName(p.id, BAGS[p.id]?.name) };
       if (!BAGS[p.id]) return null;
-      const price = p.kind === 'gem_bag' ? gems : shopPrice(bag.price!);
+      const onSale = saleOn && p.kind === 'bag';
+      const price = p.kind === 'gem_bag' ? gems : shopPrice(onSale ? salePrice(bag.price!) : bag.price!);
       return {
         ...base,
+        mode: 'buy',
         image: (size) => <GameIcon name={bag.icon} size={size} />,
         name: bag.name,
         rarity: bag.rarity,
         price,
+        oldPrice: onSale ? shopPrice(bag.price!) : undefined,
+        ribbon: onSale ? `-${Math.round(SALE_DISCOUNT * 100)}%` : undefined,
         owned: null,
         lore: shopLore(p.id, bag.description),
         effects: bagEffectLines(p.id),
         meta: [`${bag.slots} ${t('bag_slots')}`, `${bag.maxWeight} kg`],
         blocked: getOwnedBags().includes(p.id) && !bought ? t('bag_owned') : null,
         canAfford: p.currency === 'gem' ? diamonds >= price : coins >= price,
-        buy: () => attempt(p.key, () => settle(p.kind === 'gem_bag' ? purchaseGemBag(p.id) : purchaseBag(p.id), p.currency, () => `${t('bag_got')} ${bag.name}!`)),
+        buy: () => attempt(p.key, () => settle(p.kind === 'gem_bag' ? purchaseGemBag(p.id) : purchaseBag(p.id, onSale), p.currency, () => `${t('bag_got')} ${bag.name}!`)),
         alt: altFor(p, 'bag', () => purchaseGemBag(p.id), () => `${t('bag_got')} ${bag.name}!`),
       };
     }
     if (p.kind === 'armor' || p.kind === 'gem_armor') {
       const a = { ...ARMORS[p.id], name: localName(p.id, ARMORS[p.id]?.name) };
       if (!ARMORS[p.id]) return null;
-      const price = p.kind === 'gem_armor' ? gems : shopPrice(a.price!);
+      const onSale = saleOn && p.kind === 'armor';
+      const price = p.kind === 'gem_armor' ? gems : shopPrice(onSale ? salePrice(a.price!) : a.price!);
       return {
         ...base,
+        mode: 'buy',
         image: (size) => <GameIcon name={a.icon} size={size} />,
         name: a.name,
         rarity: a.rarity,
         price,
+        oldPrice: onSale ? shopPrice(a.price!) : undefined,
+        ribbon: onSale ? `-${Math.round(SALE_DISCOUNT * 100)}%` : undefined,
         owned: null,
         lore: shopLore(p.id, a.description),
         effects: armorEffectLines(p.id),
         meta: [],
         blocked: getOwnedArmors().includes(p.id) && !bought ? t('bag_owned') : null,
         canAfford: p.currency === 'gem' ? diamonds >= price : coins >= price,
-        buy: () => attempt(p.key, () => settle(p.kind === 'gem_armor' ? purchaseGemArmor(p.id) : purchaseArmor(p.id), p.currency, () => `${t('armor_got')} ${a.name}!`)),
+        buy: () => attempt(p.key, () => settle(p.kind === 'gem_armor' ? purchaseGemArmor(p.id) : purchaseArmor(p.id, onSale), p.currency, () => `${t('armor_got')} ${a.name}!`)),
         alt: altFor(p, 'armor', () => purchaseGemArmor(p.id), () => `${t('armor_got')} ${a.name}!`),
       };
     }
@@ -234,6 +288,7 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     const name = t('shop_pack_name').replace('{n}', String(pack.coins));
     return {
       ...base,
+      mode: 'buy',
       image: (size) => <GameIcon name="coin" size={size} />,
       name,
       rarity: packRarity(p.id),
@@ -278,7 +333,11 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
         );
       }
     }
-    cards.push(<ShopCard key={p.key} v={v} fx={fx} onOpen={openDetail} />);
+    cards.push(
+      <CardEnter key={p.key} index={cards.length}>
+        <ShopCard v={v} fx={fx} onOpen={openDetail} />
+      </CardEnter>,
+    );
   }
 
   return (
@@ -356,7 +415,19 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
         )}
       </View>
 
+      {event && (
+        <View style={styles.eventPill} testID="shop-event" accessibilityLabel={t(EVENT_KEY[event.kind])}>
+          <GameIcon name="bolt" size={13} />
+          <Text style={styles.eventText}>{t(EVENT_KEY[event.kind])}</Text>
+        </View>
+      )}
+
       <ScrollView style={{ width: gridWidth, flex: 1 }} contentContainerStyle={styles.grid} testID="shop-grid">
+        {active === 'sell' && cards.length === 0 && (
+          <Text style={styles.empty} testID="shop-sell-empty">
+            {t('shop_sell_empty')}
+          </Text>
+        )}
         {cards}
       </ScrollView>
 
@@ -418,15 +489,23 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
                 {detail.blocked ? (
                   <Text style={styles.buyBigLabel}>{detail.blocked}</Text>
                 ) : fx?.key === detail.key && fx.ok ? (
-                  <Text style={[styles.buyBigLabel, styles.buyDone]}>{`✓ ${t('shop_done')}`}</Text>
+                  <Text style={[styles.buyBigLabel, styles.buyDone]}>{`✓ ${t(detail.mode === 'sell' ? 'shop_done_sell' : 'shop_done')}`}</Text>
                 ) : (
                   <View style={styles.priceInline}>
-                    <Text style={[styles.buyBigLabel, !detail.canAfford && styles.short]}>{t('shop_buy')} · </Text>
-                    <PriceTag currency={detail.currency} price={detail.price} red={!detail.canAfford} big />
+                    <Text style={[styles.buyBigLabel, !detail.canAfford && styles.short]}>{t(detail.mode === 'sell' ? 'shop_sell' : 'shop_buy')} · </Text>
+                    <PriceTag currency={detail.currency} price={detail.price} red={!detail.canAfford} big plus={detail.mode === 'sell'} />
                     {detail.oldPrice !== undefined && <Text style={styles.oldPrice}> {detail.oldPrice}</Text>}
                   </View>
                 )}
               </BuyButton>
+              {detail.bulk && (
+                <BuyButton testID={`sell-all-${detail.key}`} style={styles.sellAll} onPress={detail.bulk.sell}>
+                  <View style={styles.priceInline}>
+                    <Text style={styles.buyBigLabel}>{t('shop_sell_all')} · </Text>
+                    <PriceTag currency="coin" price={detail.bulk.total} big plus />
+                  </View>
+                </BuyButton>
+              )}
               {detail.alt && !detail.blocked && (
                 <BuyButton testID={`buy-detail-gem-${detail.key}`} style={styles.buyGem} onPress={detail.alt.buy}>
                   <View style={styles.priceInline}>
@@ -446,12 +525,13 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
   );
 }
 
-const TAB_KEY: Record<ShopCategory, string> = { items: 'shop_cat_items', weapons: 'shop_cat_weapons', bags: 'shop_bags', armors: 'shop_armors', premium: 'shop_cat_premium' };
+const TAB_KEY: Record<ShopCategory, string> = { items: 'shop_cat_items', weapons: 'shop_cat_weapons', bags: 'shop_bags', armors: 'shop_armors', sell: 'shop_cat_sell', premium: 'shop_cat_premium' };
 const tabKey = (c: ShopCategory) => TAB_KEY[c];
+const EVENT_KEY = { sale: 'shop_ev_sale', full_shelves: 'shop_ev_full', gear_fair: 'shop_ev_gear' } as const;
 
 /** Preço com o ícone da moeda: Meme Coins ("12 MC") ou Diamond Meme (número + diamante). */
-function PriceTag({ currency, price, red, big }: { currency: Currency; price: number; red?: boolean; big?: boolean }) {
-  const label = currency === 'gem' ? String(price) : `${price} ${CURRENCY_ABBR}`;
+function PriceTag({ currency, price, red, big, plus }: { currency: Currency; price: number; red?: boolean; big?: boolean; plus?: boolean }) {
+  const label = `${plus ? '+' : ''}${currency === 'gem' ? String(price) : `${price} ${CURRENCY_ABBR}`}`;
   return (
     <View style={styles.priceInline}>
       <GameIcon name={currency === 'gem' ? 'gem' : 'coin'} size={big ? 18 : 15} />
@@ -461,6 +541,51 @@ function PriceTag({ currency, price, red, big }: { currency: Currency; price: nu
 }
 
 /** Cartão do produto, como na vitrine: etiqueta com o nome, a arte na moldura da raridade, o preço e o botão. Tocar na arte abre a ficha. */
+
+/**
+ * Entrada dos cartões ao abrir a loja ou trocar de aba: sobem e aparecem em sequência.
+ * No MODO LEVE vira só um fade curto e, com REDUZIR TREMOR E CLARÃO, o cartão já aparece parado.
+ */
+function CardEnter({ index, children }: { index: number; children: React.ReactNode }) {
+  const o = worldJuiceOpts();
+  const off = o.reduce;
+  const v = useRef(new Animated.Value(off ? 1 : 0)).current;
+  useEffect(() => {
+    if (off) return;
+    const delay = o.light ? 0 : Math.min(index, 11) * 35;
+    const a = Animated.timing(v, { toValue: 1, duration: o.light ? 90 : 220, delay, easing: Easing.out(Easing.cubic), useNativeDriver: Platform.OS !== 'web' });
+    a.start();
+    return () => a.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const rise = o.light ? 0 : 14;
+  return (
+    <Animated.View style={{ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [rise, 0] }) }] }}>
+      {children}
+    </Animated.View>
+  );
+}
+
+/** Dá um pulinho no preço quando ele muda de "dá pra pagar" para "falta moeda" (ou o contrário). */
+function PricePulse({ flag, children }: { flag: boolean; children: React.ReactNode }) {
+  const s = useRef(new Animated.Value(1)).current;
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const o = worldJuiceOpts();
+    if (o.reduce) return;
+    const k = o.light ? 1.08 : 1.22;
+    Animated.sequence([
+      Animated.timing(s, { toValue: k, duration: 90, useNativeDriver: Platform.OS !== 'web' }),
+      Animated.timing(s, { toValue: 1, duration: o.light ? 80 : 160, useNativeDriver: Platform.OS !== 'web' }),
+    ]).start();
+  }, [flag, s]);
+  return <Animated.View style={{ transform: [{ scale: s }] }}>{children}</Animated.View>;
+}
+
 function ShopCard({ v, fx, onOpen }: { v: ProductView; fx: { key: string; ok: boolean; seq: number } | null; onOpen: (key: string) => void }) {
   const { t } = useI18n();
   const color = RARITY_COLOR[v.rarity];
@@ -488,11 +613,13 @@ function ShopCard({ v, fx, onOpen }: { v: ProductView; fx: { key: string; ok: bo
         </View>
       </Pressable>
       <View style={styles.cardPrice}>
-        <PriceTag currency={v.currency} price={v.price} red={!v.canAfford && !v.blocked} />
+        <PricePulse flag={v.canAfford}>
+          <PriceTag currency={v.currency} price={v.price} red={!v.canAfford && !v.blocked} plus={v.mode === 'sell'} />
+        </PricePulse>
         {v.oldPrice !== undefined && !v.blocked && <Text style={styles.oldPrice}>{v.oldPrice}</Text>}
       </View>
-      <BuyButton testID={`buy-${v.key}`} style={[styles.buyBtn, v.blocked ? styles.buyOff : null, done ? styles.buyBtnDone : null]} onPress={v.buy} disabled={!!v.blocked}>
-        <Text style={[styles.buyLabel, v.blocked ? styles.buyLabelOff : null]}>{v.blocked ?? (done ? `✓ ${t('shop_done')}` : t('shop_buy'))}</Text>
+      <BuyButton testID={`buy-${v.key}`} style={[styles.buyBtn, v.mode === 'sell' ? styles.sellBtn : null, v.blocked ? styles.buyOff : null, done ? styles.buyBtnDone : null]} onPress={v.buy} disabled={!!v.blocked}>
+        <Text style={[styles.buyLabel, v.blocked ? styles.buyLabelOff : null]}>{v.blocked ?? (done ? `✓ ${t(v.mode === 'sell' ? 'shop_done_sell' : 'shop_done')}` : t(v.mode === 'sell' ? 'shop_sell' : 'shop_buy'))}</Text>
       </BuyButton>
     </PurchaseShell>
   );
@@ -552,6 +679,10 @@ const styles = StyleSheet.create({
   oldPrice: { color: '#fff', opacity: 0.5, fontSize: 10, textDecorationLine: 'line-through' },
   buyBtn: { backgroundColor: '#c8452e', borderWidth: 2, borderColor: WOOD_LIGHT, borderRadius: 999, paddingVertical: 5, paddingHorizontal: 12, minWidth: 90 },
   buyBtnDone: { backgroundColor: '#2f8f4a' },
+  sellBtn: { backgroundColor: '#2f7d4a' },
+  eventPill: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', borderWidth: 2, borderColor: '#ffd23f', backgroundColor: 'rgba(120,70,0,0.55)', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 3 },
+  eventText: { color: '#ffe9a0', fontWeight: '900', fontSize: 11, letterSpacing: 0.5 },
+  empty: { width: '100%', color: '#d9c3a0', textAlign: 'center', fontWeight: '700', fontSize: 13, paddingVertical: 24, paddingHorizontal: 16 },
   buyOff: { backgroundColor: '#3a3a44', borderColor: '#666' },
   buyLabel: { color: '#fff', fontWeight: '900', fontSize: 11, letterSpacing: 1 },
   buyLabelOff: { opacity: 0.8 },
@@ -577,6 +708,7 @@ const styles = StyleSheet.create({
   sheetMsgSlot: { minHeight: 34, justifyContent: 'center' },
   sheetActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'center' },
   buyGem: { borderWidth: 2, borderColor: '#7fd6ff', backgroundColor: '#1f5f86', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minWidth: 150, alignItems: 'center' },
+  sellAll: { borderWidth: 2, borderColor: '#8fe3a8', backgroundColor: '#2f7d4a', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minWidth: 150, alignItems: 'center' },
   buyBig: { borderWidth: 2, borderColor: WOOD_LIGHT, backgroundColor: '#c8452e', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, minWidth: 190, alignItems: 'center' },
   buyBigLabel: { color: '#fff', fontWeight: '900', fontSize: 14, letterSpacing: 1 },
   backBtn: { paddingHorizontal: 14, paddingVertical: 10 },

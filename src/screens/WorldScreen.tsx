@@ -68,6 +68,8 @@ import { MissionArrow, type ArrowState } from '@/game/world/MissionArrow';
 import { FERRY_STOPS, getIslandAt, nearestStopOf } from '@/game/world/islandMap';
 import { getMissionTargets } from '@/game/world/missionTargets';
 import { InteriorOverlay } from '@/game/world/InteriorOverlay';
+import { ShopOverlay } from '@/game/world/ShopOverlay';
+import { SHOP_NPCS } from '@/game/items/shopProfiles';
 import { CasinoInterior } from '@/game/world/CasinoInterior';
 import { PauseButton, PauseMenu } from '@/game/menu/PauseMenu';
 import { isWorldFrozen, setGamePaused } from '@/game/state/pauseState';
@@ -220,6 +222,8 @@ export function WorldScreen() {
   const [paused, setPaused] = useState(false);
   const [interior, setInterior] = useState<null | { buildingId: string; returnPos: { x: number; y: number } }>(null);
   const [ferryOpen, setFerryOpen] = useState(false);
+  /** Loja de um mercador ambulante (SHOP_NPCS) aberta depois da conversa; guarda o id do perfil da loja. */
+  const [npcShop, setNpcShop] = useState<string | null>(null);
   /** Mergulho aberto (id do local) ou null. Enquanto aberto o mundo fica parado, como num interior. */
   const [diveSite, setDiveSite] = useState<{ start: { x: number; y: number }; dock: string; from: { x: number; y: number } } | null>(null);
   /** Água ao alcance (de qualquer ponto da costa): dá para mergulhar. */
@@ -548,7 +552,7 @@ export function WorldScreen() {
   showToastRef.current = showToast;
 
   useGameLoop((dtMs) => {
-    if (booting || !worldFocused || pausedRef.current || downedRef.current || interior || diveSite || dialogueNpc || choiceNpc || questOffer || bossOffer || isShortCutscenePlaying()) return;
+    if (booting || !worldFocused || pausedRef.current || downedRef.current || interior || diveSite || npcShop || dialogueNpc || choiceNpc || questOffer || bossOffer || isShortCutscenePlaying()) return;
     applyArmorRegen(fighter, baseRegenRef.current); // armadura equipada: regenera vida aos poucos (fighter.update aplica)
     const sap = worldRegenPerSec(); // Seiva Viva (Dragão Verde): regenera ao andar pelo mundo, fora de combate
     if (sap > 0 && !fighter.isKO && fighter.health < fighter.maxHealth) {
@@ -1636,6 +1640,12 @@ export function WorldScreen() {
         }}
       />
 
+      {npcShop && (
+        <View style={StyleSheet.absoluteFill}>
+          <ShopOverlay profile={npcShop} onClose={() => setNpcShop(null)} />
+        </View>
+      )}
+
       {ferryOpen && (
         <View style={StyleSheet.absoluteFill}>
           <FerryOverlay current={dockHere} onClose={() => setFerryOpen(false)} onDepart={handleFerryDepart} />
@@ -1672,6 +1682,7 @@ export function WorldScreen() {
             }
             reportTalk(npc.id);
             if (npc.id === 'barqueiro' && dockHereRef.current) setFerryOpen(true);
+            if (SHOP_NPCS[npc.id]) setNpcShop(SHOP_NPCS[npc.id]);
           }}
         />
       )}
