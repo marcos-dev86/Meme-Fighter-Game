@@ -16,7 +16,6 @@ const ICON: Record<string, IconName> = { battle: 'swords', discover: 'question',
 /** "MISSÕES": every mission of the story grouped by chapter - done, the current one highlighted, locked ones hidden (no spoilers). */
 export function MissionsScreen() {
   const { t } = useI18n();
-  const { height } = useWindowDimensions();
   const list = useMissionList();
   const progress = useProgress();
   const done = list.filter((m) => m.done).length;
@@ -43,7 +42,7 @@ export function MissionsScreen() {
           </IconLabel>
         </Pressable>
       </View>
-      <ScrollView style={{ maxHeight: Math.max(160, height - 150), width: 520, maxWidth: '100%' }} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator>
+      <ScrollView style={styles.list} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator>
         {chapters.map((ch) => {
           const visible = ch.items.some((m) => m.available || m.done);
           return (
@@ -87,6 +86,8 @@ const styles = StyleSheet.create({
   progressBtn: { backgroundColor: 'rgba(255,215,0,0.18)', borderColor: '#FFD700', borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   progressBtnText: { color: '#FFD700', fontWeight: '800', fontSize: 12 },
   count: { color: '#fff', fontWeight: '700', fontSize: 13, opacity: 0.85 },
+  // a lista ocupa só o que sobra na tela (o ArtBackdrop já deixa a faixa do VOLTAR livre): nada de altura calculada na mão
+  list: { flexGrow: 0, flexShrink: 1, width: 520, maxWidth: '100%' },
   scroll: { gap: 10, paddingBottom: 12 },
   chapter: { gap: 4 },
   chapterName: { color: '#FFD700', fontWeight: '800', fontSize: 12, letterSpacing: 1, marginTop: 4 },

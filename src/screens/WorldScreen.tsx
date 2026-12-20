@@ -22,14 +22,17 @@ import { AuraEffect } from '@/game/battle/AuraEffect';
 import { ShieldGif } from '@/game/battle/ShieldGif';
 import { useDirectionalInput, type DirectionKey } from '@/game/input/useDirectionalInput';
 import { TapDashDetector } from '@/game/input/tapDash';
-import { TileMapRenderer, type ChunkCoord } from '@/game/world/TileMapRenderer';
+import { chunkKey, chunkListForViewport, makeNear } from '@/game/world/viewCull';
+import { exitSpot, sweepDoorTile } from '@/game/world/doorSweep';
+import { ShopSign } from '@/game/world/ShopSign';
+import { RENDER_CHUNK, TileMapRenderer, type ChunkCoord } from '@/game/world/TileMapRenderer';
 import { CHUNK_SIZE, overworld } from '@/game/world/overworld';
-import { BUILDING_RECTS, TOWER, getBuildingAtDoor, FERRY_DOCKS, getWorldTile } from '@/game/world/worldGen';
+import { BUILDING_DOORS, BUILDING_RECTS, TOWER, getBuildingAtDoor, FERRY_DOCKS, getWorldTile } from '@/game/world/worldGen';
 import { computeProgress } from '@/game/state/progressState';
 import { getBagEffects } from '@/game/items/bagRuntime';
 import { playMusic, playSfx, setAmbient, stopAmbients, warmSfx } from '@/game/audio/audioManager';
 import { ALL_AMBIENTS, ambientMix, interiorKindOf, type InteriorKind } from '@/game/audio/ambientMix';
-import { BUILDING_CONTENT } from '@/game/world/buildingContent';
+import { BUILDING_CONTENT, isShopBuilding } from '@/game/world/buildingContent';
 import { ClockPill, LightsLayer, NightLayer, useIsNight } from '@/game/world/DayNightLayers';
 import { WeatherLayer } from '@/game/world/WeatherLayer';
 import { weatherAt, type Weather } from '@/game/state/weatherState';
@@ -43,6 +46,7 @@ import { canClimbCliff } from '@/game/world/cliff';
 import { FerryOverlay } from '@/game/world/FerryOverlay';
 import { DiveOverlay } from '@/game/dive/DiveOverlay';
 import { CurrencyPill, HudBar } from '@/game/hud/StoryHudParts';
+import { isCompactHeight } from '@/game/ui/screenMetrics';
 import { WorldPops } from '@/game/juicy/WorldJuiceFx';
 import { popChest, popNumber, showMissionBanner } from '@/game/juicy/worldFxStore';
 import { lootToastColor } from '@/game/juicy/worldJuice';
@@ -123,7 +127,6 @@ import type { Direction, PlayerState } from '@/types/game';
 const PLAYER_SIZE = { x: 30, y: 42 };
 const PLAYER_SPEED = 190;
 const WALK_FRAME_MS = 140;
-const CHUNK_RADIUS = 1; // 3x3 chunks loaded at once, not 5x5 - see docs/AUDIT.md perf pass
 const ATTACK_ANIM_MS = 260;
 const JUMP_HEIGHT = 30;
 const JUMP_MS = 420; // o pulo precisa cobrir um bloco inteiro mais o corpo (uma pedra ou tronco no caminho)
@@ -149,20 +152,18 @@ function spawnWorldPos() {
   };
 }
 
-function chunkListAround(cx: number, cy: number): ChunkCoord[] {
-  const list: ChunkCoord[] = [];
-  for (let y = cy - CHUNK_RADIUS; y <= cy + CHUNK_RADIUS; y++) {
-    for (let x = cx - CHUNK_RADIUS; x <= cx + CHUNK_RADIUS; x++) list.push({ cx: x, cy: y });
-  }
-  return list;
-}
-
+/** Tamanho da tela em uso (atualizado a cada render); define quais chunks cabem na vista. */
+const VIEW = { w: 844, h: 390 };
+const chunkListForPixel = (px: number, py: number): ChunkCoord[] => chunkListForViewport(px, py, VIEW, map.tileSize);
+const chunkKeyOf = chunkKey;
 
 const CASINO_BUILDING_ID = 'loja_misteriosa';
 const TROLL_BOSS_ID = 'boss_troll';
 
 export function WorldScreen() {
   const { width, height } = useWindowDimensions();
+  VIEW.w = width;
+  VIEW.h = height;
   const insets = useSafeAreaInsets();
   const itemAnchor = useItemMenuAnchor();
   const { t } = useI18n();
@@ -188,7 +189,10 @@ export function WorldScreen() {
 
   const startChunk = { cx: Math.floor(startPos.x / map.tileSize / CHUNK_SIZE), cy: Math.floor(startPos.y / map.tileSize / CHUNK_SIZE) };
   const currentChunkRef = useRef(startChunk);
-  const [activeChunks, setActiveChunks] = useState<ChunkCoord[]>(() => chunkListAround(startChunk.cx, startChunk.cy));
+  const [activeChunks, setActiveChunks] = useState<ChunkCoord[]>(() => chunkListForPixel(startPos.x + PLAYER_SIZE.x / 2, startPos.y + PLAYER_SIZE.y / 2));
+  const activeKeyRef = useRef('');
+  const doorLockRef = useRef(true);
+  const doorGraceUntilRef = useRef(0);
   const [chunkPos, setChunkPos] = useState(startChunk);
 
   const { stateRef: inputRef, setPressed } = useDirectionalInput();
@@ -412,7 +416,7 @@ export function WorldScreen() {
       const cy = Math.floor(start.y / map.tileSize / CHUNK_SIZE);
       currentChunkRef.current = { cx, cy };
       setChunkPos({ cx, cy });
-      setActiveChunks(chunkListAround(cx, cy));
+      setActiveChunks(chunkListForPixel(start.x + PLAYER_SIZE.x / 2, start.y + PLAYER_SIZE.y / 2));
     }
     setBooting(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -620,6 +624,7 @@ export function WorldScreen() {
         for (const b of BOSSES) if (b.spot && !isBossDefeated(b.id) && near(b.spot.x * ts, b.spot.y * ts)) boxes.push(bodyBox(b.spot.x * ts, b.spot.y * ts, ts));
         bodiesRef.current = { at: nowMs, boxes };
       }
+      const fromPos = { ...positionRef.current };
       const result = resolveMoveSolid(map, positionRef.current, PLAYER_SIZE, step, bodiesRef.current.boxes, jumpingRef.current);
       positionRef.current = result.position;
       if (!isAreaSolid(map, { x: result.position.x, y: result.position.y, width: PLAYER_SIZE.x, height: PLAYER_SIZE.y })) lastSafeRef.current = result.position;
@@ -671,14 +676,30 @@ export function WorldScreen() {
       const cy = Math.floor(positionRef.current.y / map.tileSize / CHUNK_SIZE);
       if (cx !== currentChunkRef.current.cx || cy !== currentChunkRef.current.cy) {
         currentChunkRef.current = { cx, cy };
-        setActiveChunks(chunkListAround(cx, cy));
         setChunkPos({ cx, cy });
+      }
+      // Os chunks montados dependem do que cabe na tela, não só do chunk em que o jogador está.
+      const vis = chunkListForPixel(positionRef.current.x + PLAYER_SIZE.x / 2, positionRef.current.y + PLAYER_SIZE.y / 2);
+      const visKey = chunkKeyOf(vis);
+      if (visKey !== activeKeyRef.current) {
+        activeKeyRef.current = visKey;
+        setActiveChunks(vis);
       }
 
       const centerTileX = Math.floor((positionRef.current.x + PLAYER_SIZE.x / 2) / map.tileSize);
       const centerTileY = Math.floor((positionRef.current.y + PLAYER_SIZE.y / 2) / map.tileSize);
-      if (map.getTile(centerTileX, centerTileY) === 'door') {
-        const building = getBuildingAtDoor(centerTileX, centerTileY);
+      // A porta vale quando o corpo PASSA por ela, não só quando um quadro cai em cima: com a tela lenta (ou no dash) o passo
+      // tem mais de um tile e o jogador "pulava" a porta sem entrar. Confere o caminho do quadro em passos curtos.
+      const doorTile = sweepDoorTile(
+        { x: fromPos.x + PLAYER_SIZE.x / 2, y: fromPos.y + PLAYER_SIZE.y / 2 },
+        { x: positionRef.current.x + PLAYER_SIZE.x / 2, y: positionRef.current.y + PLAYER_SIZE.y / 2 },
+        map.tileSize,
+        (tx, ty) => map.getTile(tx, ty)
+      );
+      // Depois de sair de um prédio o jogador nasce na porta: a trava só solta quando ele sai de cima dela.
+      if (doorLockRef.current && map.getTile(centerTileX, centerTileY) !== 'door') doorLockRef.current = false;
+      if (doorTile && !doorLockRef.current && Date.now() >= doorGraceUntilRef.current) {
+        const building = getBuildingAtDoor(doorTile.x, doorTile.y);
         // O Troll Face e o dono do cassino: no primeiro acesso a porta fica barrada ate vencer a luta dele.
         if (building?.id === CASINO_BUILDING_ID && !isBossDefeated(TROLL_BOSS_ID)) {
           const back = { x: positionRef.current.x, y: positionRef.current.y + map.tileSize * 3 };
@@ -690,7 +711,9 @@ export function WorldScreen() {
           return;
         }
         reportEnter(building?.id ?? 'plaza_shop');
-        setInterior({ buildingId: building?.id ?? 'plaza_shop', returnPos: { ...positionRef.current } });
+        // Ao sair, o jogador volta UM passo abaixo da porta (e não em cima dela), no meio do vão.
+        const out = exitSpot(building ? building.doorX : doorTile.x, building ? building.doorY : doorTile.y, map.tileSize, PLAYER_SIZE);
+        setInterior({ buildingId: building?.id ?? 'plaza_shop', returnPos: out });
         return;
       }
 
@@ -1041,7 +1064,11 @@ export function WorldScreen() {
     const cy = Math.floor(sp.y / map.tileSize / CHUNK_SIZE);
     currentChunkRef.current = { cx, cy };
     setChunkPos({ cx, cy });
-    setActiveChunks(chunkListAround(cx, cy));
+    {
+      const vis = chunkListForPixel(sp.x + PLAYER_SIZE.x / 2, sp.y + PLAYER_SIZE.y / 2);
+      activeKeyRef.current = chunkKeyOf(vis);
+      setActiveChunks(vis);
+    }
     const ideal = computeCameraPosition(map, { x: sp.x + PLAYER_SIZE.x / 2, y: sp.y + PLAYER_SIZE.y / 2 }, { width, height });
     cameraX.value = ideal.x;
     cameraY.value = ideal.y;
@@ -1216,8 +1243,8 @@ export function WorldScreen() {
       s.chunkKey = key;
       const seen = new Set<string>();
       const list: ChunkCoord[] = [];
-      for (const c of [c0, c1]) {
-        for (const ch of chunkListAround(c.cx, c.cy)) {
+      for (const c of [{ x, y }, ahead]) {
+        for (const ch of chunkListForPixel(c.x * map.tileSize, c.y * map.tileSize)) {
           const k = `${ch.cx},${ch.cy}`;
           if (!seen.has(k)) {
             seen.add(k);
@@ -1261,7 +1288,11 @@ export function WorldScreen() {
     const ccx = Math.floor(tx / CHUNK_SIZE);
     const ccy = Math.floor(ty / CHUNK_SIZE);
     currentChunkRef.current = { cx: ccx, cy: ccy };
-    setActiveChunks(chunkListAround(ccx, ccy));
+    {
+      const vis = chunkListForPixel(px + PLAYER_SIZE.x / 2, py + PLAYER_SIZE.y / 2);
+      activeKeyRef.current = chunkKeyOf(vis);
+      setActiveChunks(vis);
+    }
     setChunkPos({ cx: ccx, cy: ccy });
     invulnRef.current = 1200;
   };
@@ -1281,7 +1312,11 @@ export function WorldScreen() {
     const ccx = Math.floor(px / map.tileSize / CHUNK_SIZE);
     const ccy = Math.floor(py / map.tileSize / CHUNK_SIZE);
     currentChunkRef.current = { cx: ccx, cy: ccy };
-    setActiveChunks(chunkListAround(ccx, ccy));
+    {
+      const vis = chunkListForPixel(px + PLAYER_SIZE.x / 2, py + PLAYER_SIZE.y / 2);
+      activeKeyRef.current = chunkKeyOf(vis);
+      setActiveChunks(vis);
+    }
     setChunkPos({ cx: ccx, cy: ccy });
     setFerryOpen(false);
   };
@@ -1376,6 +1411,8 @@ export function WorldScreen() {
       positionRef.current = { ...interior.returnPos };
       playerX.value = interior.returnPos.x;
       playerY.value = interior.returnPos.y;
+      doorLockRef.current = true;
+      doorGraceUntilRef.current = Date.now() + 600; // segurar a direção da porta ao apertar SAIR não deve entrar de novo
       setInterior(null);
     };
     // O cassino é uma sala gigante própria (câmera que rola), não a sala 9x7 das outras casas.
@@ -1383,7 +1420,9 @@ export function WorldScreen() {
     return <InteriorOverlay buildingId={interior.buildingId} onExit={leaveInterior} />;
   }
 
-  const visiblePickups: PickupDef[] = WORLD_PICKUPS.filter((p) => !isCollected(p.id));
+  // Só o que está perto da tela é montado (prédios, cenário, NPCs, achados): o resto do mundo não custa nada.
+  const near = makeNear(activeChunks);
+  const visiblePickups: PickupDef[] = WORLD_PICKUPS.filter((p) => !isCollected(p.id) && near(p.x, p.y));
 
   return (
     <View style={styles.root}>
@@ -1391,22 +1430,33 @@ export function WorldScreen() {
         <Animated.View style={worldStyle}>
           <TileMapRenderer map={map} activeChunks={activeChunks} />
 
-          {BUILDING_RECTS.map((b, i) => (
+          {BUILDING_RECTS.map((b, i) => (!near(b.x0, b.y0, b.x1, b.y1) ? null : (
             <View key={b.id} style={{ position: 'absolute', left: b.x0 * map.tileSize, top: b.y0 * map.tileSize }}>
               <BuildingSprite width={(b.x1 - b.x0 + 1) * map.tileSize} height={(b.y1 - b.y0 + 1) * map.tileSize} type={b.type} buildingId={b.id} tileSize={map.tileSize} variant={i} />
             </View>
-          ))}
+          )))}
 
-          <SceneryLayer tileSize={map.tileSize} />
-          <View style={{ position: 'absolute', left: TOWER.rect.x0 * map.tileSize, top: TOWER.rect.y0 * map.tileSize }}>
-            <TowerSprite width={(TOWER.rect.x1 - TOWER.rect.x0 + 1) * map.tileSize} height={(TOWER.rect.y1 - TOWER.rect.y0 + 1) * map.tileSize} />
-          </View>
+          {/* letreiro LOJA (com a moeda no lugar do O) em toda loja, logo acima da porta */}
+          {BUILDING_RECTS.filter((b) => isShopBuilding(b.id) && near(b.x0, b.y0, b.x1, b.y1)).map((b) => {
+            const door = BUILDING_DOORS[b.id];
+            return (
+              <View key={`sign_${b.id}`} pointerEvents="none" style={{ position: 'absolute', left: door.x * map.tileSize + map.tileSize / 2 - 48, top: door.y * map.tileSize - 46, zIndex: 5 }}>
+                <ShopSign width={96} testID={`shop-sign-${b.id}`} />
+              </View>
+            );
+          })}
+          <SceneryLayer tileSize={map.tileSize} near={near} />
+          {near(TOWER.rect.x0, TOWER.rect.y0, TOWER.rect.x1, TOWER.rect.y1) && (
+            <View style={{ position: 'absolute', left: TOWER.rect.x0 * map.tileSize, top: TOWER.rect.y0 * map.tileSize }}>
+              <TowerSprite width={(TOWER.rect.x1 - TOWER.rect.x0 + 1) * map.tileSize} height={(TOWER.rect.y1 - TOWER.rect.y0 + 1) * map.tileSize} />
+            </View>
+          )}
 
-          <FerryBoats tileSize={map.tileSize} hidden={sail?.origin ?? null} />
+          <FerryBoats tileSize={map.tileSize} hidden={sail?.origin ?? null} near={near} />
 
-          <OutdoorNpcs tileSize={map.tileSize} markerSize={NPC_MARKER_SIZE} />
+          <OutdoorNpcs tileSize={map.tileSize} markerSize={NPC_MARKER_SIZE} near={near} />
 
-          <BossMarkers tileSize={map.tileSize} />
+          <BossMarkers tileSize={map.tileSize} near={near} />
 
           <EnemyLayer manager={enemies} />
 
@@ -1450,7 +1500,7 @@ export function WorldScreen() {
         {settings.weatherParticles && <WeatherLayer width={width} height={height} weather={weather} flashKey={settings.reduceFx ? 0 : flashKey} paused={paused} intensity={settings.lightMode ? 0.3 : 1} />}
         {settings.nightDarkening && <NightLayer width={width} height={height} cx={width / 2} cy={height / 2 - 10} />}
         <Animated.View pointerEvents="none" style={[worldStyle, { position: 'absolute', left: 0, top: 0 }]}>
-          <LightsLayer tileSize={map.tileSize} />
+          <LightsLayer tileSize={map.tileSize} near={near} />
         </Animated.View>
       </View>
 
@@ -1509,7 +1559,7 @@ export function WorldScreen() {
       <View style={[styles.minimapWrap, { top: insets.top + 12, right: insets.right + 16 }]}>
         {!arrowOff && <Minimap playerChunkX={chunkPos.cx} playerChunkY={chunkPos.cy} />}
         {/* moedas e diamantes logo abaixo do mapa */}
-        <View pointerEvents="none" style={styles.currencyCol}>
+        <View pointerEvents="none" style={[styles.currencyCol, isCompactHeight(height) && styles.currencyColSide]} testID="hud-currency">
           <CurrencyPill kind="coin" value={coins} testID="hud-coins" />
           <CurrencyPill kind="gem" value={account.diamonds} testID="hud-gems" />
         </View>
@@ -1771,6 +1821,8 @@ const styles = StyleSheet.create({
   coinText: { color: '#FFD700', fontWeight: '700', fontSize: 13 },
   minimapWrap: { position: 'absolute', alignItems: 'flex-end' },
   currencyCol: { flexDirection: 'row', gap: 6, marginTop: 8, alignItems: 'center' },
+  // celular deitado: embaixo do mapa as moedas ficavam sob o botão FLASH; aqui vão para o lado esquerdo do mapa (um em cima do outro)
+  currencyColSide: { position: 'absolute', right: '100%', marginRight: 8, top: 0, marginTop: 0, flexDirection: 'column', alignItems: 'flex-end', gap: 4 },
   npcSlot: { position: 'absolute', alignItems: 'center' },
   pickupMarker: { position: 'absolute', width: 24, height: 24, alignItems: 'center', justifyContent: 'center' },
   pickupIcon: { fontSize: 20 },

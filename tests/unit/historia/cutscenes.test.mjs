@@ -248,7 +248,7 @@ describe('ligação das curtas no jogo (código-fonte)', () => {
     const st = read('src/game/state/settingsState.ts');
     assert.ok(/shortCutscenes: true[ ,}]/.test(st) && /d\.shortCutscenes !== false/.test(st) && /export function setShortCutscenes/.test(st));
     const o = read('src/screens/OptionsScreen.tsx');
-    assert.ok(/setShortCutscenes\(!settings\.shortCutscenes\)/.test(o) && /!c\.short && seenCutscenes\.includes/.test(o));
+    assert.ok(/onValueChange=\{setShortCutscenes\}/.test(o) && /value=\{settings\.shortCutscenes\}/.test(o) && /!c\.short && seenCutscenes\.includes/.test(o));
     const s = read('src/game/i18n/stringsCutscenes.ts');
     for (const k of ['opt_short_cutscenes', 'opt_short_cutscenes_note']) assert.equal([...s.matchAll(new RegExp(`${k}:`, 'g'))].length, 5, k);
   });

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, Platform, View, type ImageSourcePropType, type ImageStyle } from 'react-native';
 import { SCENERY } from './worldGen';
+import type { NearFn } from './viewCull';
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const ART: Record<string, { src: ImageSourcePropType; w: number; h: number }> = {
@@ -19,12 +20,13 @@ const ART: Record<string, { src: ImageSourcePropType; w: number; h: number }> = 
 const PIXELATED = Platform.OS === 'web' ? ({ imageRendering: 'pixelated' } as unknown as ImageStyle) : null;
 
 /** Estruturas decorativas da praça (SCENERY em worldGen.ts): sprite encostado na base do retângulo sólido. */
-export function SceneryLayer({ tileSize }: { tileSize: number }) {
+export function SceneryLayer({ tileSize, near }: { tileSize: number; near?: NearFn }) {
   return (
     <>
       {SCENERY.map((s) => {
         const art = ART[s.art];
         if (!art) return null;
+        if (near && !near(s.fp.x0 - 2, s.fp.y0 - Math.ceil(s.h) - 1, s.fp.x1 + 2, s.fp.y1)) return null;
         const fpW = (s.fp.x1 - s.fp.x0 + 1) * tileSize;
         const fpH = (s.fp.y1 - s.fp.y0 + 1) * tileSize;
         const ih = s.h * tileSize;

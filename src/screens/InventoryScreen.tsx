@@ -260,7 +260,7 @@ function Slot({ entry, selected, locked, onPress }: { entry: { id: string; qty: 
 
 const styles = StyleSheet.create({
   scroll: { maxHeight: '100%', alignSelf: 'stretch' },
-  scrollContent: { alignItems: 'center', paddingBottom: 70 },
+  scrollContent: { alignItems: 'center', paddingBottom: 16 },
   bagBar: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 2, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: 'rgba(10,10,18,0.6)', width: 400, maxWidth: '96%', marginBottom: 8 },
   bagIcon: { fontSize: 22 },
   bagName: { fontWeight: '800', fontSize: 13 },

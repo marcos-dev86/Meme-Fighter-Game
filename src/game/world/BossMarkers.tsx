@@ -3,17 +3,18 @@ import { GameIcon } from '@/game/ui/GameIcon';
 import { Image, StyleSheet, View } from 'react-native';
 import { BOSSES, isBossDefeated, useBosses } from '@/game/state/bossState';
 import { getIdleAspect, getSprite } from '@/game/battle/sprites';
+import type { NearFn } from './viewCull';
 
 /**
  * The world bosses waiting on their islands (see state/bossState.ts). They
  * stay on screen until beaten for the first time; walk up to one and the
  * DESAFIAR button appears (WorldScreen).
  */
-export function BossMarkers({ tileSize }: { tileSize: number }) {
+export function BossMarkers({ tileSize, near }: { tileSize: number; near?: NearFn }) {
   useBosses(); // re-render when one is defeated
   return (
     <>
-      {BOSSES.filter((b) => b.spot && !isBossDefeated(b.id)).map((b) => {
+      {BOSSES.filter((b) => b.spot && !isBossDefeated(b.id) && (!near || near(b.spot.x - 2, b.spot.y - 3, b.spot.x + 2, b.spot.y + 1))).map((b) => {
         const h = b.character === 'shadow_dragon' ? 92 : b.character === 'troll_face' || b.character === 'cara_tranquilo' || b.character === 'sahur' || b.character === 'sahur_god' || b.character === 'sahur_evil' ? 88 : 78;
         const w = h * getIdleAspect(b.character);
         return (

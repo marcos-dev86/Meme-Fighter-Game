@@ -174,7 +174,9 @@ describe('lojas dos mapas que faltavam', () => {
     }
   });
   it('o balcão do cassino abre a loja', () => {
-    assert.match(read('src/game/world/buildingContent.ts'), /loja_misteriosa[\s\S]{0,400}shop: 'cassino_misterioso'/);
+    // o cassino tem tela própria (CasinoInterior): o balcão e o botão ABRIR LOJA vêm do mapa do cassino
+    assert.match(read('src/game/world/casinoLayout.ts'), /shop:\s*\{\s*shopId: 'cassino_misterioso'/);
+    assert.match(read('src/game/world/CasinoInterior.tsx'), /def\.shop/);
   });
   it('cada título de loja existe nos 5 idiomas', () => {
     const src = read('src/game/i18n/stringsLojaMapas.ts');

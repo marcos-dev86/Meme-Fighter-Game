@@ -50,7 +50,7 @@ function PerfReadout() {
 
   if (!snap) return null;
   return (
-    <View pointerEvents="none" style={[styles.wrap, { bottom: insets.bottom + 4 }]} testID="perf-meter">
+    <View pointerEvents="none" style={[styles.wrap, { bottom: insets.bottom + 2 }]} testID="perf-meter">
       <View style={styles.box}>
         <Text style={[styles.fps, { color: LEVEL_COLOR[perfLevel(snap.fps)] }]} testID="perf-fps">{snap.fps} FPS</Text>
         <Text style={styles.detail} testID="perf-detail">
@@ -63,7 +63,7 @@ function PerfReadout() {
 
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 60, elevation: 60 },
-  box: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(8,10,24,0.82)', borderColor: 'rgba(255,215,0,0.55)', borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 },
-  fps: { fontSize: 12, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  detail: { color: '#fff', opacity: 0.85, fontSize: 10, fontVariant: ['tabular-nums'] },
+  box: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: 'rgba(8,10,24,0.82)', borderColor: 'rgba(255,215,0,0.55)', borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 0 },
+  fps: { fontSize: 11, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  detail: { color: '#fff', opacity: 0.85, fontSize: 9, fontVariant: ['tabular-nums'] },
 });

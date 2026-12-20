@@ -29,13 +29,13 @@ export function NightLayer({ width, height, cx, cy }: { width: number; height: n
 }
 
 /** Window glow of every building: lives inside the world container, above the veil. */
-export function LightsLayer({ tileSize }: { tileSize: number }) {
+export function LightsLayer({ tileSize, near }: { tileSize: number; near?: (x0: number, y0: number, x1?: number, y1?: number) => boolean }) {
   const { light } = useTimeOfDay();
   const dark = 1 - light;
   if (dark < 0.05) return null;
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: Math.min(1, dark * 1.3) }]}>
-      {BUILDING_RECTS.map((b) => (
+      {BUILDING_RECTS.filter((b) => !near || near(b.x0, b.y0, b.x1, b.y1)).map((b) => (
         <BuildingLights key={b.id} buildingId={b.id} x={b.x0 * tileSize} y={b.y0 * tileSize} width={(b.x1 - b.x0 + 1) * tileSize} height={(b.y1 - b.y0 + 1) * tileSize} tileSize={tileSize} />
       ))}
     </View>

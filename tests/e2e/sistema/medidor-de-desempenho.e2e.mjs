@@ -53,7 +53,7 @@ try {
   const label = page.getByText('MEDIDOR DE DESEMPENHO', { exact: true });
   await label.scrollIntoViewIfNeeded();
   await shot('02-opcoes-medidor-desligado');
-  await label.locator('xpath=following::div[text()="DESLIGADO"][1]').click();
+  await page.getByTestId('opt-perf').click(); // interruptor elástico
   await wait(1500);
   check('liga em Opções > Jogo', (await meterCount()) === 1);
   await shot('03-opcoes-medidor-ligado');
@@ -136,7 +136,7 @@ try {
   await click('JOGO');
   const l2 = page.getByText('MEDIDOR DE DESEMPENHO', { exact: true });
   await l2.scrollIntoViewIfNeeded();
-  await l2.locator('xpath=following::div[text()="LIGADO"][1]').click();
+  await page.getByTestId('opt-perf').click();
   await wait(1000);
   check('desliga em Opções e some', (await meterCount()) === 0);
 

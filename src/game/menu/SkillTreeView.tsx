@@ -10,6 +10,7 @@ import { getStoryCharacterId } from '@/game/state/questState';
 import { getStoryCharacter } from '@/game/story/characters';
 import { useI18n } from '@/game/i18n/i18n';
 import { GameIcon } from '@/game/ui/GameIcon';
+import { backReserve, isCompactHeight } from '@/game/ui/screenMetrics';
 
 /**
  * Árvore de habilidades do personagem da partida: 5 ramos de 5 habilidades e uma
@@ -31,7 +32,8 @@ export function SkillTreeView({ onClose }: { onClose?: () => void }) {
   const wide = width >= 640;
   // a barra VOLTAR da tela fica no canto de baixo: deixa folga embaixo
   const wrapW = Math.min(width - 24, 780);
-  const wrapH = Math.max(230, height - 120);
+  // por trás do VOLTAR da tela já há folga (ArtBackdrop reserva o espaço); na loja (onClose) o overlay ocupa a tela toda
+  const wrapH = Math.max(230, onClose ? height - 40 : height - backReserve(isCompactHeight(height), 0) - 14);
   const spent = skillPointsSpent();
 
   const learn = () => {
@@ -133,7 +135,7 @@ export function SkillTreeView({ onClose }: { onClose?: () => void }) {
   );
 
   return (
-    <View style={[styles.wrap, { width: wrapW, height: wrapH, marginBottom: 56 }]}>
+    <View style={[styles.wrap, { width: wrapW, height: wrapH }]}>
       <View style={styles.header}>
         <Text style={styles.title} numberOfLines={1}>
           {t('skills_title')} · {getStoryCharacter(charId).name}

@@ -218,3 +218,10 @@ export const BUILDING_CONTENT: Record<string, BuildingContent> = {
     chest: { id: 'chest_salao_camp', coins: 35 },
   },
 };
+
+/** Prédio que vende algo (loja, costureira, loja de combate): ganha o letreiro LOJA na fachada. */
+export function isShopBuilding(buildingId: string): boolean {
+  const c = BUILDING_CONTENT[buildingId];
+  if (!c) return false;
+  return c.template === 'shop' || !!c.shop || !!c.cosmetics || c.npcId === 'maximilian' || c.npcId2 === 'maximilian';
+}

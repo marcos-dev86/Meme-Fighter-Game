@@ -15,7 +15,6 @@ import { useI18n } from '@/game/i18n/i18n';
 /** TORRE DE DESAFIOS: endless floors, one round each, local ranking. */
 export function TowerScreen() {
   const { t } = useI18n();
-  const { height } = useWindowDimensions();
   const { best, ranking } = useTower();
   const checkpoint = checkpointFloor();
   const hasSession = !!getSession();
@@ -52,7 +51,7 @@ export function TowerScreen() {
         </View>
         <View style={styles.right}>
           <IconLabel icon="trophy" size={16} textStyle={styles.rankTitle}>{t('tower_ranking')}</IconLabel>
-          <ScrollView style={{ maxHeight: Math.max(120, height - 190) }} contentContainerStyle={{ gap: 4 }}>
+          <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: 4 }}>
             {ranking.length === 0 && <Text style={styles.note}>{t('tower_no_runs')}</Text>}
             {ranking.map((r, i) => (
               <View key={`${r.at}_${i}`} style={styles.rankRow}>

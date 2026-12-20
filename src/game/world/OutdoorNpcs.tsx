@@ -10,10 +10,14 @@ import { CharacterMarker } from './CharacterMarker';
 import { NpcSprite, hasWalkSheet } from './NpcSprite';
 import { getIdleAspect, getSprite } from '@/game/battle/sprites';
 import { useTimeOfDay } from '@/game/state/timeState';
+import type { NearFn } from './viewCull';
+import { SHOP_NPCS } from '@/game/items/shopProfiles';
+import { ShopSign } from './ShopSign';
 
 interface Props {
   tileSize: number;
   markerSize: number;
+  near?: NearFn;
 }
 
 function Npc({ placement, tileSize, markerSize, cycleTick, frame, onWalking }: { placement: OutdoorPlacement; tileSize: number; markerSize: number; cycleTick: number; frame: number; onWalking: () => void }) {
@@ -37,12 +41,17 @@ function Npc({ placement, tileSize, markerSize, cycleTick, frame, onWalking }: {
         <CharacterMarker size={markerSize} skinColor={npc.skinColor} outfitColor={npc.outfitColor} hairColor={npc.hairColor} />
       )}
       {pose.asleep && <GameIcon name="zzz" size={16} style={styles.zzz} />}
+      {SHOP_NPCS[placement.npcId] && (
+        <View pointerEvents="none" style={styles.npcSign}>
+          <ShopSign width={54} testID={`shop-sign-${placement.npcId}`} />
+        </View>
+      )}
     </View>
   );
 }
 
 /** All the outdoor NPCs, following their daily routine (re-evaluated as the game clock runs). */
-export function OutdoorNpcs({ tileSize, markerSize }: Props) {
+export function OutdoorNpcs({ tileSize, markerSize, near }: Props) {
   const { clock } = useTimeOfDay();
   const tick = Number(clock.slice(3, 5));
   // Passo da animação de andar: ~6 quadros/s, e só enquanto alguém está andando (parado não re-renderiza).
@@ -57,7 +66,11 @@ export function OutdoorNpcs({ tileSize, markerSize }: Props) {
   }, []);
   return (
     <>
-      {OUTDOOR_NPCS.filter(isPlacementActive).map((placement) => (
+      {OUTDOOR_NPCS.filter(isPlacementActive).filter((pl) => {
+        if (!near) return true;
+        const pose = npcPose(pl);
+        return near(pose.x - 1, pose.y - 2, pose.x + 1, pose.y + 1);
+      }).map((placement) => (
         <Npc key={`${placement.npcId}_${placement.x}_${placement.y}`} placement={placement} tileSize={tileSize} markerSize={markerSize} cycleTick={tick} frame={frame} onWalking={() => { walkingRef.current = true; }} />
       ))}
     </>
@@ -67,5 +80,6 @@ export function OutdoorNpcs({ tileSize, markerSize }: Props) {
 const styles = StyleSheet.create({
   slot: { position: 'absolute', alignItems: 'center' },
   flip: { transform: [{ scaleX: -1 }] },
+  npcSign: { position: 'absolute', top: -34, alignSelf: 'center' },
   zzz: { position: 'absolute', top: -12, right: -8, fontSize: 14 },
 });

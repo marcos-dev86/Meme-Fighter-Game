@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { FlatList, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { backReserve, isCompactHeight } from '@/game/ui/screenMetrics';
+import { diamondHudReserve } from '@/game/hud/diamondHudRules';
 import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
 import { MenuButton } from '@/game/menu/MenuButton';
@@ -39,12 +42,19 @@ export function ProfileScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rosterKey]);
 
-  const panelH = Math.max(160, height - 24);
+  const insets = useSafeAreaInsets();
+  const short = isCompactHeight(height);
+  // O painel não passa por baixo do VOLTAR (o ArtBackdrop já reserva a faixa de baixo) e as abas desviam do contador de diamantes (canto superior direito).
+  const panelH = Math.max(160, height - backReserve(short, insets.bottom) - (short ? 6 : 12));
   const compact = width < 700;
+  const gemReserve = diamondHudReserve({ top: insets.top, right: insets.right }, Platform.OS !== 'web', short);
+  const shellW = Math.min(width - 24, 940);
+  // só reserva à direita se a cápsula realmente cair sobre o painel (painel centrado: sobra (largura - painel)/2 de cada lado)
+  const tabsRight = Math.max(0, gemReserve - (width - shellW) / 2);
 
   return (
     <ArtBackdrop scene={SCREEN_SCENE.profile} dim onBack={() => router.back()}>
-      <View style={[styles.shell, { height: panelH, maxHeight: panelH, width: Math.min(width - 24, 940) }]}>
+      <View style={[styles.shell, { height: panelH, maxHeight: panelH, width: shellW }]}>
         <View style={[styles.side, compact && styles.sideCompact]}>
           <ProfileBadge avatar={acc.avatar} bg={acc.bg} frame={acc.frame} size={compact ? 64 : 104} />
           <Text style={styles.nick} numberOfLines={1} testID="profile-nick">
@@ -59,7 +69,7 @@ export function ProfileScreen() {
           <Text style={styles.sub}>{t('profile_diamond_name')}</Text>
         </View>
         <View style={styles.main}>
-          <View style={styles.tabs}>
+          <View style={[styles.tabs, { paddingRight: tabsRight }]} testID="profile-tabs">
             {(['info', 'ach', 'look'] as Tab[]).map((k) => (
               <Pressable key={k} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]} testID={`profile-tab-${k}`}>
                 <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{t(`profile_tab_${k}`)}</Text>
@@ -103,7 +113,7 @@ function InfoTab() {
   ];
   const since = new Date(acc.createdAt).toLocaleDateString();
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 70 }} showsVerticalScrollIndicator>
+    <ScrollView contentContainerStyle={{ paddingBottom: 16 }} showsVerticalScrollIndicator>
       <Text style={styles.section}>{t('profile_favorite')}</Text>
       <Text style={styles.sub}>{t('profile_favorite_hint')}</Text>
       <View style={styles.wrap}>
@@ -174,7 +184,7 @@ function AchievementsTab({ lang }: { lang: string }) {
         keyExtractor={(a) => a.id}
         initialNumToRender={80}
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingBottom: 70, gap: 6 }}
+        contentContainerStyle={{ paddingBottom: 16, gap: 6 }}
         renderItem={({ item: a }) => {
           const got = acc.achievements[a.id] !== undefined;
           const prog = got || a.secret ? null : condProgress(acc, a.cond);
@@ -269,7 +279,7 @@ function LookTab() {
         </View>
         <MenuButton label={label || t('look_equip')} compact onPress={act} disabled={!pick || equipped(pick) || fighterLocked} />
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 70 }} showsVerticalScrollIndicator>
+      <ScrollView contentContainerStyle={{ paddingBottom: 16 }} showsVerticalScrollIndicator>
         {(['fighter', 'npc'] as const).map((kind) => (
           <View key={kind}>
             <Text style={styles.section}>{kind === 'fighter' ? t('look_icon') : t('look_icon_memes')}</Text>

@@ -67,7 +67,7 @@ export function TutorialScreen() {
           </Text>
         </View>
 
-        <ScrollView style={{ maxHeight: Math.max(110, height - 172) }} contentContainerStyle={styles.body} showsVerticalScrollIndicator>
+        <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={styles.body} showsVerticalScrollIndicator>
           <View style={styles.titleRow}>
             <GameIcon name={p.icon} size={36} />
             <Text style={styles.title}>{t(`tut_${page + 1}_t`)}</Text>

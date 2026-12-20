@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
+import { RENDER_CHUNK } from './renderChunk';
 import { Image, StyleSheet, View } from 'react-native';
 import type { MapDef, TileType } from '@/types/game';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { CHUNK_SIZE, hash2 } from './overworld';
+import { hash2 } from './overworld';
 import { SCENERY_GROUND, WORLD_TILES_W } from './worldGen';
 import { startWaves, stopWaves, tide, waveT } from './waveClock';
 import { getSettings } from '@/game/state/settingsState';
@@ -58,6 +59,8 @@ const TREE_IMGS = [require('../../../assets/textures/tree_green.png'), require('
 const SNOW_TREE_IMGS = [require('../../../assets/textures/tree_snow.png'), require('../../../assets/textures/tree_snow2.png')];
 const ROCK_IMGS = [require('../../../assets/textures/rock1.png'), require('../../../assets/textures/rock2.png'), require('../../../assets/textures/rock3.png')];
 /* eslint-enable @typescript-eslint/no-require-imports */
+/** Lado, em tiles, de cada bloco de terreno montado. Menor que o chunk do mundo (CHUNK_SIZE = 24): menos elementos na tela e cada bloco novo custa menos ao entrar na vista. */
+export { RENDER_CHUNK };
 const STRIP_TILES = 24; // each strip image is this many tiles wide (== CHUNK_SIZE, the longest possible run)
 
 const BASE_COLORS: Partial<Record<TileType, [string, string]>> = {
@@ -152,7 +155,7 @@ function TreeDecal({ size, tx, ty, left, top, snowy }: { size: number; tx: numbe
 function RockDecal({ size, tx, ty, left, top }: { size: number; tx: number; ty: number; left: number; top: number }) {
   const w = hash2(tx * 5.2, ty * 8.9);
   if (TEXTURES_ENABLED) {
-    const d = size * 0.95;
+    const d = size * 1.3;
     return (
       <Image
         source={ROCK_IMGS[Math.floor(w * 3) % 3]}
@@ -281,14 +284,14 @@ const ChunkView = React.memo(function ChunkView({ map, cx, cy }: { map: MapDef; 
     const decals: React.ReactNode[] = [];
     const washA: React.ReactNode[] = [];
     const washB: React.ReactNode[] = [];
-    const baseX = cx * CHUNK_SIZE;
-    const baseY = cy * CHUNK_SIZE;
+    const baseX = cx * RENDER_CHUNK;
+    const baseY = cy * RENDER_CHUNK;
     const size = map.tileSize;
 
-    for (let ly = 0; ly < CHUNK_SIZE; ly++) {
+    for (let ly = 0; ly < RENDER_CHUNK; ly++) {
       const ty = baseY + ly;
       if (ty >= map.height) break;
-      const colsInRow = Math.min(CHUNK_SIZE, map.width - baseX);
+      const colsInRow = Math.min(RENDER_CHUNK, map.width - baseX);
       if (colsInRow <= 0) continue;
 
       let runStart = 0;
@@ -342,7 +345,7 @@ const ChunkView = React.memo(function ChunkView({ map, cx, cy }: { map: MapDef; 
             decals.push(<TreeDecal key={`d-${lx}-${ly}`} size={size} tx={tx} ty={ty} left={left} top={top} snowy={snowy} />);
           }
         } else if (type === 'rock') {
-          if (hash2(tx * 4.4, ty * 6.1) > 0.62) decals.push(<RockDecal key={`d-${lx}-${ly}`} size={size} tx={tx} ty={ty} left={left} top={top} />);
+          if (hash2(tx * 4.4, ty * 6.1) > 0.88) decals.push(<RockDecal key={`d-${lx}-${ly}`} size={size} tx={tx} ty={ty} left={left} top={top} />);
         } else if (type === 'cliff') {
           decals.push(<CliffDecal key={`d-${lx}-${ly}`} size={size} left={left} top={top} volcanic={tx > 1700} />);
         } else if (type === 'lava') {
@@ -371,10 +374,10 @@ const ChunkView = React.memo(function ChunkView({ map, cx, cy }: { map: MapDef; 
     <View
       style={{
         position: 'absolute',
-        left: cx * CHUNK_SIZE * map.tileSize,
-        top: cy * CHUNK_SIZE * map.tileSize,
-        width: CHUNK_SIZE * map.tileSize,
-        height: CHUNK_SIZE * map.tileSize,
+        left: cx * RENDER_CHUNK * map.tileSize,
+        top: cy * RENDER_CHUNK * map.tileSize,
+        width: RENDER_CHUNK * map.tileSize,
+        height: RENDER_CHUNK * map.tileSize,
         overflow: 'hidden',
       }}
     >

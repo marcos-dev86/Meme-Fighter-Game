@@ -43,7 +43,7 @@ export function BoatImage({ dir, frame }: { dir: BoatDir; frame: number }) {
 }
 
 /** The boats moored at every dock (one per ferry stop); `hidden` = the one that is out at sea right now. */
-export function FerryBoats({ tileSize, hidden }: { tileSize: number; hidden?: string | null }) {
+export function FerryBoats({ tileSize, hidden, near }: { tileSize: number; hidden?: string | null; near?: (x0: number, y0: number, x1?: number, y1?: number) => boolean }) {
   const bob = useSharedValue(0);
   const [frame, setFrame] = useState(0);
   const gamePaused = useGamePaused();
@@ -67,6 +67,7 @@ export function FerryBoats({ tileSize, hidden }: { tileSize: number; hidden?: st
     <>
       {Object.entries(FERRY_DOCKS).map(([id, d]) => {
         if (id === hidden) return null;
+        if (near && !near(d.boat.x - 4, d.boat.y - 3, d.boat.x + 4, d.boat.y + 3)) return null;
         // Bow towards the pier.
         const dir: BoatDir = d.boat.x >= d.anchor.x ? 'left' : 'right';
         const { w, h } = boatSize(dir);

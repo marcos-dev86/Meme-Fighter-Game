@@ -32,7 +32,6 @@ const ICON: Record<string, IconName> = {
 /** "PROGRESSO": how much of the game is done (0% -> 100% = platina), broken down by category. */
 export function ProgressScreen() {
   const { t } = useI18n();
-  const { height } = useWindowDimensions();
   const info = useProgress();
 
   return (
@@ -45,7 +44,7 @@ export function ProgressScreen() {
         <View style={[styles.totalFill, { width: `${info.percent}%` }, info.platinum && styles.totalFillGold]} />
       </View>
       {info.platinum && <Text style={styles.platinum}>{t('progress_platinum')}</Text>}
-      <ScrollView style={{ maxHeight: Math.max(150, height - 190), width: 520, maxWidth: '100%' }} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator>
+      <ScrollView style={{ flexGrow: 0, flexShrink: 1, width: 520, maxWidth: '100%' }} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator>
         {info.categories.map((c) => {
           const done = c.pct >= 1;
           return (

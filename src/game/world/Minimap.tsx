@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { REGION_COLORS, WORLD_CHUNKS_H, WORLD_CHUNKS_W, getRegionAtChunk } from './worldGen';
 import { useI18n } from '@/game/i18n/i18n';
 import { isExplored, revealAround, useExploredVersion } from '@/game/state/exploredState';
 import { REGION_NAMES } from '@/game/i18n/translations';
+import { blendOver, hexToRgb, minimapDataUri } from './minimapBitmap';
 
 interface Props {
   playerChunkX: number;
@@ -21,44 +22,30 @@ const GRID = (() => {
   return rows;
 })();
 
+// Na web o navegador suaviza imagens pequenas; isto mantém os quadradinhos nítidos (ignorado no celular).
+const PIXELATED = { imageRendering: 'pixelated' } as object;
+
 const FOG_TONES = ['#8b919c', '#7b8290'] as const;
 
-type Run = { cx: number; cy: number; len: number; color: string; opacity: number };
+const FOG_RGB = FOG_TONES.map(hexToRgb);
+const REGION_RGB: Record<string, [number, number, number]> = Object.fromEntries(Object.entries(REGION_COLORS).map(([k, v]) => [k, hexToRgb(v)]));
 
-/** Merges neighbouring cells of the same colour into one View per run (the
- * old one-View-per-cell grid was ~5000 Views). Unexplored cells are grey
- * "clouds" - the map only shows ground the player has walked near. */
-function buildRuns(): Run[] {
-  const runs: Run[] = [];
-  for (let cy = 0; cy < WORLD_CHUNKS_H; cy++) {
-    let cur: Run | null = null;
-    for (let cx = 0; cx < WORLD_CHUNKS_W; cx++) {
-      const known = isExplored(cx, cy);
-      const region = GRID[cy][cx];
-      const color = known ? REGION_COLORS[region as keyof typeof REGION_COLORS] : FOG_TONES[((cx >> 1) + (cy >> 1)) & 1];
-      const opacity = known ? (region === 'plaza' ? 1 : 0.85) : 1;
-      if (cur && cur.color === color && cur.opacity === opacity) cur.len++;
-      else {
-        cur = { cx, cy, len: 1, color, opacity };
-        runs.push(cur);
-      }
-    }
-  }
-  return runs;
+/** Um pixel por chunk: região descoberta com a cor dela, o resto como "nuvem" cinza. */
+function buildUri(): string {
+  return minimapDataUri(WORLD_CHUNKS_W, WORLD_CHUNKS_H, (cx, cy) => {
+    if (!isExplored(cx, cy)) return FOG_RGB[((cx >> 1) + (cy >> 1)) & 1] as [number, number, number];
+    const region = GRID[cy][cx];
+    return blendOver(REGION_RGB[region] ?? [128, 128, 128], region === 'plaza' ? 1 : 0.85);
+  });
 }
 
 function GridView({ cellSize, playerChunkX, playerChunkY, version }: { cellSize: number; playerChunkX: number; playerChunkY: number; version: number }) {
   'use no memo'; // buildRuns() reads the module-level exploration store
-  const runs = useMemo(() => buildRuns(), [version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const uri = useMemo(() => buildUri(), [version]); // eslint-disable-line react-hooks/exhaustive-deps
   const dot = Math.max(6, cellSize * 1.6);
   return (
     <View style={{ width: cellSize * WORLD_CHUNKS_W, height: cellSize * WORLD_CHUNKS_H }}>
-      {runs.map((r) => (
-        <View
-          key={`${r.cy}-${r.cx}`}
-          style={{ position: 'absolute', left: r.cx * cellSize, top: r.cy * cellSize, width: r.len * cellSize + 0.5, height: cellSize + 0.5, backgroundColor: r.color, opacity: r.opacity }}
-        />
-      ))}
+      <Image source={{ uri }} resizeMode="stretch" style={[{ width: cellSize * WORLD_CHUNKS_W, height: cellSize * WORLD_CHUNKS_H }, PIXELATED]} />
       <View
         pointerEvents="none"
         style={[

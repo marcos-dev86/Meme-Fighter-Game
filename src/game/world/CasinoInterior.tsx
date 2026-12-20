@@ -8,6 +8,7 @@ import { useGameLoop } from '@/game/core/useGameLoop';
 import { DPad } from '@/game/input/DPad';
 import { useAboveDpad } from '@/game/input/useAboveDpad';
 import { ShopOverlay } from './ShopOverlay';
+import { ShopSign } from './ShopSign';
 import { useDirectionalInput } from '@/game/input/useDirectionalInput';
 import type { Direction, MapDef, TileType } from '@/types/game';
 import { MenuButton } from '@/game/menu/MenuButton';
@@ -384,6 +385,11 @@ export function CasinoInterior({ onExit }: Props) {
             </View>
           );
         })}
+        {def.shop && (
+          <View pointerEvents="none" style={{ position: 'absolute', left: def.shop.cx * TILE - 48, top: (def.shop.cy - 2) * TILE - 6, zIndex: 3 }}>
+            <ShopSign width={96} testID="shop-sign-casino" />
+          </View>
+        )}
         {def.chest && (
           <View pointerEvents="none" style={{ position: 'absolute', left: def.chest.x * TILE + 6, top: def.chest.y * TILE + 6, width: 32, height: 32, alignItems: 'center', justifyContent: 'center', opacity: chestOpen ? 0.5 : 1 }}>
             <GameIcon name={chestOpen ? 'chest_open' : 'gift'} size={28} />

@@ -34,32 +34,33 @@ page.on('console', (m) => m.type() === 'error' && !/favicon|Failed to load resou
 try {
   await page.goto(`${base}/options`, { waitUntil: 'load' });
   await page.getByText('JOGO', { exact: true }).first().click({ timeout: 30000 });
-  for (const label of ['PARTÍCULAS DO CLIMA', 'ONDAS ANIMADAS', 'ESCURECER À NOITE']) {
+  // interruptor elástico: o estado fica em aria-checked do elemento com o testID
+const on_ = async (id) => (await page.getByTestId(id).getAttribute('aria-checked')) === 'true';
+  for (const [label, id] of [['PARTÍCULAS DO CLIMA', 'opt-weather'], ['ONDAS ANIMADAS', 'opt-wave'], ['ESCURECER À NOITE', 'opt-night']]) {
     const row = page.getByText(label, { exact: true }).first();
     await row.waitFor({ timeout: 8000 });
     check(true, `opção "${label}" aparece nas Opções`);
-    // o botão LIGADO/DESLIGADO é irmão do rótulo na mesma linha
-    const btn = row.locator('xpath=..').getByText(/^(LIGADO|DESLIGADO)$/).first();
-    const before = (await btn.innerText()).trim();
-    check(before === 'LIGADO', `"${label}" começa LIGADO (padrão seguro)`, before);
-    await btn.click();
-    const after = (await btn.innerText()).trim();
-    check(after === 'DESLIGADO', `"${label}" desliga ao tocar`, after);
+    const before = await on_(id);
+    check(before === true, `"${label}" começa LIGADO (padrão seguro)`, String(before));
+    await page.getByTestId(id).click();
+    await page.waitForTimeout(400);
+    const after = await on_(id);
+    check(after === false, `"${label}" desliga ao tocar`, String(after));
   }
   const stored = await page.evaluate(() => localStorage.getItem('meme_fighter_settings_v1'));
   const parsed = stored ? JSON.parse(stored) : {};
   check(parsed.weatherParticles === false && parsed.waveAnimation === false && parsed.nightDarkening === false, 'as 3 opções são gravadas', stored || '(vazio)');
   await page.reload({ waitUntil: 'load' });
   await page.getByText('JOGO', { exact: true }).first().click({ timeout: 30000 });
-  const off = await page.getByText('ESCURECER À NOITE', { exact: true }).first().locator('xpath=..').getByText(/^(LIGADO|DESLIGADO)$/).first().innerText();
-  check(off.trim() === 'DESLIGADO', 'a escolha sobrevive ao recarregar', off);
+  const off = await on_('opt-night');
+  check(off === false, 'a escolha sobrevive ao recarregar', String(off));
 
   // save antigo de opções (sem as chaves novas) volta ao padrão ligado
   await page.evaluate(() => localStorage.setItem('meme_fighter_settings_v1', JSON.stringify({ autoSave: true, autoSaveSeconds: 30, musicVolume: 0.5, sfxVolume: 0.5, ambientVolume: 0.5 })));
   await page.reload({ waitUntil: 'load' });
   await page.getByText('JOGO', { exact: true }).first().click({ timeout: 30000 });
-  const on = await page.getByText('ONDAS ANIMADAS', { exact: true }).first().locator('xpath=..').getByText(/^(LIGADO|DESLIGADO)$/).first().innerText();
-  check(on.trim() === 'LIGADO', 'opções antigas (sem as chaves novas) carregam com o padrão ligado', on);
+  const on = await on_('opt-wave');
+  check(on === true, 'opções antigas (sem as chaves novas) carregam com o padrão ligado', String(on));
 
   // barra de platina: novas categorias
   await page.goto(`${base}/progress`, { waitUntil: 'load' });

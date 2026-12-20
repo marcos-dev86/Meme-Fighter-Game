@@ -17,6 +17,7 @@ import {
 } from '@/game/items/upgrades';
 import { useI18n } from '@/game/i18n/i18n';
 import { GameIcon } from '@/game/ui/GameIcon';
+import { backReserve, isCompactHeight } from '@/game/ui/screenMetrics';
 
 const PER_LEVEL_VALUE: Record<UpgradeStat, number> = {
   health: HEALTH_PER_LEVEL,
@@ -47,7 +48,7 @@ export function PowerPointsView({ onClose }: { onClose?: () => void }) {
   };
 
   return (
-    <ScrollView style={[styles.card, { maxHeight: height - 110, width: twoCols ? Math.min(width - 40, 700) : 420 }]} contentContainerStyle={styles.cardContent} showsVerticalScrollIndicator>
+    <ScrollView style={[styles.card, { maxHeight: height - backReserve(isCompactHeight(height), 0) - 14, width: twoCols ? Math.min(width - 40, 700) : 420 }]} contentContainerStyle={styles.cardContent} showsVerticalScrollIndicator>
       <View style={styles.header}>
         <Text style={styles.title}>{t('power_title')}</Text>
         <Text style={styles.coins}>

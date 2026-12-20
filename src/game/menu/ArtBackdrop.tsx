@@ -9,6 +9,7 @@ import { SCENES, type SceneKey } from './sceneArt';
 import { SCENE_IMAGES } from './sceneImages';
 import { SceneParticles } from './SceneParticles';
 import { playSfx } from '@/game/audio/audioManager';
+import { BACK_BUTTON, backReserve, isCompactHeight } from '@/game/ui/screenMetrics';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -70,6 +71,10 @@ export function ArtBackdrop({ children, onBack, backLabel = '< VOLTAR', scene, r
   );
 
   const def = scene ? SCENES[scene] : null;
+  // Tela baixa (celular deitado): VOLTAR menor e colado na borda, e o conteúdo reserva o espaço dele para nunca ficar por baixo.
+  const compact = isCompactHeight(height);
+  const back = compact ? BACK_BUTTON.compact : BACK_BUTTON.regular;
+  const reserve = onBack ? backReserve(compact, insets.bottom) : insets.bottom;
   return (
     <Animated.View style={[styles.bg, !def && bgStyle, def && styles.sceneBg]}>
       {def && scene ? (
@@ -90,16 +95,25 @@ export function ArtBackdrop({ children, onBack, backLabel = '< VOLTAR', scene, r
       ) : (
         particles.map((p) => <Ember key={p.id} x={p.x} size={p.size} delay={p.delay} duration={p.duration} height={height} />)
       )}
-      <View style={[styles.content, rail && { alignItems: 'flex-start', paddingLeft: insets.left + 28, paddingRight: '48%', paddingTop: 10, paddingBottom: 64 }]}>{children}</View>
+      <View
+        style={[
+          styles.content,
+          { paddingBottom: reserve },
+          rail && { alignItems: 'flex-start', paddingLeft: insets.left + (compact ? 20 : 28), paddingRight: '48%', paddingTop: compact ? 6 : 10 },
+        ]}
+      >
+        {children}
+      </View>
       {onBack && (
         <Pressable
           onPress={() => {
             playSfx('ui_back');
             (onBack ?? (() => router.back()))();
           }}
-          style={[styles.backButton, { left: insets.left + 24, bottom: insets.bottom + 24 }]}
+          testID="back-button"
+          style={[styles.backButton, { left: insets.left + (compact ? 16 : 24), bottom: insets.bottom + back.margin, height: back.height }, compact && styles.backButtonCompact]}
         >
-          <Text style={styles.backLabel}>{backLabel}</Text>
+          <Text style={[styles.backLabel, compact && styles.backLabelCompact]}>{backLabel}</Text>
         </Pressable>
       )}
     </Animated.View>
@@ -136,9 +150,11 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'rgba(255,215,0,0.7)',
     borderRadius: 8,
-    paddingVertical: 10,
     paddingHorizontal: 18,
+    justifyContent: 'center',
     backgroundColor: 'rgba(10,10,18,0.6)',
   },
+  backButtonCompact: { paddingHorizontal: 12, borderRadius: 7 },
   backLabel: { color: '#FFD700', fontWeight: '700', fontSize: 14 },
+  backLabelCompact: { fontSize: 13 },
 });

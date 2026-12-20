@@ -53,7 +53,7 @@ describe('estrutura do contador', () => {
   });
   it('fica no canto superior direito respeitando a área segura', () => {
     assert.match(hud, /useSafeAreaInsets/);
-    assert.match(hud, /diamondHudPlacement\(\{ top: insets\.top, right: insets\.right \}, Platform\.OS !== 'web'\)/);
+    assert.match(hud, /diamondHudPlacement\(\{ top: insets\.top, right: insets\.right \}, Platform\.OS !== 'web', isCompactHeight\(height\)\)/);
     assert.match(hud, /top: place\.top, right: place\.right, transform: \[\{ scale: place\.scale \}\]/);
   });
   it('o pulinho ao mudar de valor usa transform sempre em array e animação nativa', () => {

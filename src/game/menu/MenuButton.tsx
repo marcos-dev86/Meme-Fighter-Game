@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCompact } from '@/game/ui/useCompact';
 import { playSfx } from '@/game/audio/audioManager';
 import { haptic } from '@/game/audio/haptics';
 import { PRESS, pressScale } from '@/game/juicy/worldJuice';
@@ -31,6 +32,7 @@ const PALETTE = {
  */
 export function MenuButton({ label, onPress, variant = 'primary', disabled, compact, fit }: Props) {
   const colors = PALETTE[variant];
+  const short = useCompact();
   // Feedback de toque (Parte 7): o botão afunda um pouco ao apertar, volta com mola ao soltar, vibra de leve e toca o som ao confirmar.
   const scale = useRef(new Animated.Value(1)).current;
   const press = (down: boolean) => {
@@ -52,10 +54,11 @@ export function MenuButton({ label, onPress, variant = 'primary', disabled, comp
           styles.face,
           { backgroundColor: colors.face },
           compact && styles.faceCompact,
+          short && (compact ? styles.faceCompactShort : styles.faceShort),
           pressed && !disabled && styles.facePressed,
         ]}
       >
-        <Text style={[styles.label, { color: colors.text }]}>{label}</Text>
+        <Text style={[styles.label, short && styles.labelShort, { color: colors.text }]}>{label}</Text>
       </Pressable>
     </View>
     </Animated.View>
@@ -63,13 +66,15 @@ export function MenuButton({ label, onPress, variant = 'primary', disabled, comp
 }
 
 export function ButtonColumn({ children }: { children: React.ReactNode }) {
-  return <View style={styles.column}>{children}</View>;
+  const short = useCompact();
+  return <View style={[styles.column, short && styles.columnShort]}>{children}</View>;
 }
 
 const BEZEL = 5;
 
 const styles = StyleSheet.create({
   column: { gap: 16 },
+  columnShort: { gap: 6 },
   shade: {
     minWidth: 260,
     borderRadius: 10,
@@ -91,6 +96,9 @@ const styles = StyleSheet.create({
   shadeCompact: { minWidth: 0 },
   shadeFit: { minWidth: 0, alignSelf: 'stretch' },
   faceCompact: { paddingHorizontal: 16, paddingVertical: 10 },
+  faceShort: { paddingVertical: 8, paddingHorizontal: 24 },
+  faceCompactShort: { paddingVertical: 6, paddingHorizontal: 14 },
+  labelShort: { fontSize: 15 },
   disabled: { opacity: 0.4 },
   label: {
     fontWeight: '800',

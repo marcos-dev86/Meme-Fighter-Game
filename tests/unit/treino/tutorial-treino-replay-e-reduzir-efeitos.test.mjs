@@ -199,7 +199,7 @@ describe('reduzir tremor e clarão', () => {
     const st = read('src/game/state/settingsState.ts');
     assert.match(st, /reduceFx: d\.reduceFx === true/);
     assert.match(st, /export function setReduceFx/);
-    assert.match(read('src/screens/OptionsScreen.tsx'), /setReduceFx\(!settings\.reduceFx\)/);
+    assert.match(read('src/screens/OptionsScreen.tsx'), /value=\{settings\.reduceFx\} onValueChange=\{setReduceFx\}/);
   });
   it('hit-stop é zerado com a opção ligada (função real) e o texto da opção existe nos 5 idiomas', () => {
     const F = require('../../../src/game/juicy/fightJuice.ts');

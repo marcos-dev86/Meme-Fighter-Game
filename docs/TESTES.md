@@ -115,6 +115,24 @@ Regras de venda: `src/game/items/shopSell.ts`. Eventos: `src/game/items/shopMark
 `ITEMS`, `ARMORS` e `BAGS` por `itemLocalize.ts`. Os ícones das armaduras novas vêm de `tools/make_shop_icons.py` (rodar depois `python3 tools/gen_icon_registry.py`).
 As traduções não passaram por revisão de falante nativo. Só itens podem ser vendidos (armaduras e mochilas não).
 
+## ZIP 12: interface em celular deitado, desempenho do mundo, portas, letreiro LOJA, interruptor e segurar para apagar
+`unit/interface/controles-layout-e-portas` (medidas de tela baixa e faixa reservada para o VOLTAR; regras do interruptor elástico e do botão de segurar, com MODO LEVE e REDUZIR; contador de diamantes
+em tela baixa; quais prédios são loja; tabelas de movimento do letreiro; blocos do mapa montados só perto da tela, `makeNear` e `chunkListForViewport`; varredura de portas e ponto de saída;
+apagar mundo sem segunda tela) e `unit/desempenho/minimapa-em-imagem` (o minimapa vira uma imagem PNG de 1 pixel por bloco, conferida contra o `zlib` do Node).
+`e2e/interface/sem-sobreposicao.e2e.mjs` abre 12 telas do menu em 5 tamanhos de celular deitado (818x390, 844x390, 740x360, 667x375, 932x430) e confere, medindo o pedaço visível de cada
+botão (já recortado pelas áreas de rolagem), que nenhum cruza o VOLTAR nem o contador de diamantes nem sai da tela; confere as subpáginas do Status, o interruptor das Opções (liga, desliga,
+grava, a bolinha anda) e o botão de segurar para apagar (toque rápido e soltar antes não apagam; segurar até o fim apaga).
+`e2e/mundo/portas-letreiro-e-blocos.e2e.mjs` confere na praça (818x390) menos de 3.000 elementos na tela, o letreiro LOJA sobre as lojas (com a moeda no lugar do "O") e nenhum em casa comum,
+a loja distante nem montada, entrar e sair sem reabrir o prédio (andar para o lado e para baixo logo depois de sair) e 12 portas abrindo e fechando.
+Desempenho, medido no Chromium sem tela (844x390, praça, CPU 4x mais lenta): elementos na tela 7.812 -> 1.295 e imagens 1.249 -> 237; andando, de 10 para 55 quadros por segundo.
+As causas eram: o minimapa montava ~2.600 Views e refazia tudo a cada área descoberta; 9 blocos de 24x24 sempre montados; uma imagem por pedra; e prédios, cenário, NPCs, itens e luzes
+desenhados mesmo longe da tela. Agora só os blocos de 12x12 que tocam a tela (mais 128 px de folga) ficam montados e tudo o mais passa por `makeNear` (`src/game/world/viewCull.ts`).
+Os dados do mundo já eram gerados sob demanda (0,02 ms por bloco), então isso não era o problema. Os números acima são de navegador de computador; não foram medidos em Android nem iOS de verdade.
+Portas: o ponto de saída fica um tile abaixo da porta (`exitSpot`), a porta vale quando o corpo passa por ela no quadro (`sweepDoorTile`, também com passo grande), e ela fica travada até o
+personagem sair de cima dela, com 600 ms de folga depois de sair do prédio. Letreiro: `src/game/world/ShopSign.tsx` (um relógio por letreiro; parado em MODO LEVE/REDUZIR).
+Interruptor: `src/game/ui/ToggleSwitch.tsx`; botão de segurar: `src/game/ui/HoldToConfirm.tsx`; regras comuns em `src/game/ui/controlMotion.ts`. As traduções novas (3 textos) não passaram por revisão de falante nativo.
+Os e2e `sistema/medidor-de-desempenho` e `sistema/opcoes-graficas-e-platina` passaram a ler o interruptor pelo testID (`aria-checked`) em vez dos botões LIGADO/DESLIGADO.
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.

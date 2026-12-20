@@ -53,7 +53,7 @@ describe('ligação no jogo', () => {
     const s = read('src/game/state/settingsState.ts');
     assert.match(s, /showPerf: false, /);
     assert.match(s, /showPerf: d\.showPerf === true/);
-    assert.match(read('src/screens/OptionsScreen.tsx'), /setShowPerf\(!settings\.showPerf\)/);
+    assert.match(read('src/screens/OptionsScreen.tsx'), /value=\{settings\.showPerf\} onValueChange=\{setShowPerf\}/);
   });
   it('desligado não roda laço; ligado limpa o rAF e o listener, e não segura o toque', () => {
     assert.match(meter, /settings\.showPerf \? <PerfReadout \/> : null/);

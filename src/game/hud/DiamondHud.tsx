@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAccount } from '@/game/account/accountState';
 import { CurrencyPill } from './StoryHudParts';
 import { diamondHudPlacement, diamondHudVisible } from './diamondHudRules';
+import { isCompactHeight } from '@/game/ui/screenMetrics';
 
 /**
  * CONTADOR FIXO DE DIAMANTES: mesma cápsula azul do modo história, num lugar sempre igual (canto superior direito, afastado da barra de status e dos botões do sistema, e maior que a cápsula do mapa) em todas as telas
@@ -15,6 +16,7 @@ export function DiamondHud() {
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const account = useAccount();
+  const { height } = useWindowDimensions();
   const pop = useRef(new Animated.Value(1)).current;
   const last = useRef(account.diamonds);
 
@@ -26,7 +28,7 @@ export function DiamondHud() {
   }, [account.diamonds, pop]);
 
   if (!diamondHudVisible(pathname)) return null;
-  const place = diamondHudPlacement({ top: insets.top, right: insets.right }, Platform.OS !== 'web');
+  const place = diamondHudPlacement({ top: insets.top, right: insets.right }, Platform.OS !== 'web', isCompactHeight(height));
   return (
     <View pointerEvents="none" style={[styles.wrap, { top: place.top, right: place.right, transform: [{ scale: place.scale }], transformOrigin: 'top right' }]} testID="diamond-hud">
       <Animated.View style={{ transform: [{ scale: pop }] }}>

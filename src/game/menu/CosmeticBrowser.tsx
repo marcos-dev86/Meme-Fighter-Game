@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { CoinBalance } from '@/game/juicy/CoinDelta';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { backReserve, isCompactHeight } from '@/game/ui/screenMetrics';
 import { CosmeticPreview } from '@/game/cosmetics/CosmeticLayers';
 import { COSMETICS, COSMETIC_BY_ID, COSMETIC_SLOTS, type CosmeticDef, type CosmeticSlot } from '@/game/cosmetics/cosmeticDefs';
 import { buyCosmetic, equipCosmetic, useCosmetics, type Equipped } from '@/game/state/cosmeticsState';
@@ -93,10 +94,12 @@ export function CosmeticBrowser({ mode, onClose }: { mode: 'wardrobe' | 'shop'; 
   const canAfford = selDef ? coins >= selDef.price : false;
 
   const ownedCount = owned.length;
-  const previewH = Math.min(170, height - (mode === 'shop' ? 110 : 150));
+  // Na loja, o overlay já desconta as margens seguras e o rodapé do medidor: aqui sobra a altura inteira do pai.
+  const avail = mode === 'shop' ? height - 40 : height - backReserve(isCompactHeight(height), 0) - 14;
+  const previewH = Math.max(80, Math.min(170, avail - 70));
 
   return (
-    <View style={[styles.wrap, { width: Math.min(width - 24, 780), height: Math.max(230, mode === 'shop' ? height - 20 : height - 120), marginBottom: mode === 'shop' ? 0 : 56 }]}>
+    <View style={[styles.wrap, { width: Math.min(width - 24, 780), height: Math.max(230, avail) }]}>
       <View style={styles.header}>
         <Text style={styles.title}>{mode === 'shop' ? t('cos_title_shop') : t('cos_title_wardrobe')}</Text>
         {mode === 'shop' && (

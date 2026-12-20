@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
 import { MenuButton } from '@/game/menu/MenuButton';
+import { HoldToConfirm } from '@/game/ui/HoldToConfirm';
 import { DEFAULT_CHARACTER_ID, STORY_CHARACTERS } from '@/game/story/characters';
 import { buyFighter, useRoster, useRosterEarned } from '@/game/state/rosterState';
 import { fighterPrice } from '@/game/state/rosterPricing';
@@ -38,7 +39,7 @@ function storyEntries() {
  */
 export function SaveSlotsScreen() {
   const { t } = useI18n();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const account = useAccount();
   const visible = slotTotal(account);
   const price = nextSlotPrice(account);
@@ -47,7 +48,6 @@ export function SaveSlotsScreen() {
   const [selecting, setSelecting] = useState(false);
   const [slots, setSlots] = useState<(SaveData | null)[] | null>(null);
   const [creating, setCreating] = useState<number | null>(null);
-  const [confirmDel, setConfirmDel] = useState<number | null>(null);
   const [name, setName] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [characterId, setCharacterId] = useState(DEFAULT_CHARACTER_ID);
@@ -103,7 +103,6 @@ export function SaveSlotsScreen() {
 
   const remove = async (i: number) => {
     await deleteSlot(i);
-    setConfirmDel(null);
     refresh();
   };
 
@@ -181,7 +180,7 @@ export function SaveSlotsScreen() {
     <ArtBackdrop scene={SCREEN_SCENE.slots} dim onBack={() => router.back()}>
       <Text style={styles.heading}>{t('slots_title')}</Text>
       <Text style={styles.diamonds} testID="slots-diamonds">{t('slots_diamonds').replace('{n}', String(account.diamonds))}</Text>
-      <ScrollView style={{ maxHeight: Math.max(220, height - 120), width: '100%' }} contentContainerStyle={styles.gridScroll} showsVerticalScrollIndicator={false} testID="slots-scroll">
+      <ScrollView style={{ flexGrow: 0, flexShrink: 1, width: '100%' }} contentContainerStyle={styles.gridScroll} showsVerticalScrollIndicator={false} testID="slots-scroll">
       <View style={styles.row}>
         {(slots ?? Array.from({ length: visible }, () => null)).map((data, i) => (
           <View key={i} style={[styles.card, { width: cardW }, data && { borderColor: DIFFICULTY_PARAMS[data.difficulty].color }]}>
@@ -189,30 +188,23 @@ export function SaveSlotsScreen() {
             {slots === null ? (
               <Text style={styles.muted}>...</Text>
             ) : data ? (
-              confirmDel === i ? (
-                <View style={styles.cardBody}>
-                  <Text style={styles.confirmText}>{t('slots_delete_confirm')}</Text>
-                  <Text style={styles.worldName} numberOfLines={1}>{data.name}</Text>
-                  <MenuButton compact fit variant="danger" label={t('slots_delete_yes')} onPress={() => remove(i)} />
-                  <MenuButton compact fit variant="ghost" label={t('exit_cancel')} onPress={() => setConfirmDel(null)} />
+              <View style={styles.cardBody}>
+                <Text style={styles.worldName} numberOfLines={1}>{data.name}</Text>
+                <View style={[styles.diffChip, { backgroundColor: DIFFICULTY_PARAMS[data.difficulty].color }]}>
+                  <Text style={styles.diffText}>{t(`difficulty_${data.difficulty}`)}</Text>
                 </View>
-              ) : (
-                <View style={styles.cardBody}>
-                  <Text style={styles.worldName} numberOfLines={1}>{data.name}</Text>
-                  <View style={[styles.diffChip, { backgroundColor: DIFFICULTY_PARAMS[data.difficulty].color }]}>
-                    <Text style={styles.diffText}>{t(`difficulty_${data.difficulty}`)}</Text>
-                  </View>
-                  <Text style={styles.info}>{t('slots_played')}: {formatPlayTime(data.playTimeMs)}</Text>
-                  <Text style={styles.info}>{t('slots_created')}: {formatDate(data.createdAt)}</Text>
-                  <Text style={styles.info}>{t('slots_last_save')}: {formatDate(data.savedAt)}</Text>
-                  <Text style={styles.info}>
-                    {t('slots_missions')}: {summarize(data).missionsDone}/{summarize(data).missionsTotal}
-                  </Text>
-                  <Text style={styles.info}>{t('slots_coins')}: {summarize(data).coins}</Text>
-                  <MenuButton compact fit label={t('slots_play')} onPress={() => play(i, data)} />
-                  <MenuButton compact fit variant="ghost" label={t('slots_delete')} onPress={() => setConfirmDel(i)} />
-                </View>
-              )
+                <Text style={styles.info}>{t('slots_played')}: {formatPlayTime(data.playTimeMs)}</Text>
+                <Text style={styles.info}>{t('slots_created')}: {formatDate(data.createdAt)}</Text>
+                <Text style={styles.info}>{t('slots_last_save')}: {formatDate(data.savedAt)}</Text>
+                <Text style={styles.info}>
+                  {t('slots_missions')}: {summarize(data).missionsDone}/{summarize(data).missionsTotal}
+                </Text>
+                <Text style={styles.info}>{t('slots_coins')}: {summarize(data).coins}</Text>
+                <MenuButton compact fit label={t('slots_play')} onPress={() => play(i, data)} />
+                {/* Apagar não tem volta: em vez de uma segunda tela de confirmação, só apaga quem segura o botão até encher. */}
+                <HoldToConfirm testID={`slot-delete-${i}`} label={t('slots_hold_delete')} holdingLabel={t('slots_hold_going')} onConfirm={() => remove(i)} />
+                <Text style={styles.holdHint}>{t('slots_hold_hint')}</Text>
+              </View>
             ) : (
               <View style={styles.cardBody}>
                 <Text style={styles.muted}>{t('slots_empty')}</Text>
@@ -292,6 +284,7 @@ const styles = StyleSheet.create({
   diffText: { color: '#1a1200', fontWeight: '800', fontSize: 11 },
   info: { color: '#fff', fontSize: 11, opacity: 0.85 },
   muted: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginVertical: 14, textAlign: 'center' },
+  holdHint: { color: 'rgba(255,255,255,0.55)', fontSize: 9, lineHeight: 12, textAlign: 'center' },
   confirmText: { color: '#ffb199', fontSize: 12, fontWeight: '700' },
   newWrap: { flex: 1, width: '100%', alignItems: 'center' },
   newScroll: { alignItems: 'center', paddingVertical: 20, paddingHorizontal: 20 },
