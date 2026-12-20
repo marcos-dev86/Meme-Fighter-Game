@@ -25,9 +25,10 @@ import { TapDashDetector } from '@/game/input/tapDash';
 import { chunkKey, chunkListForViewport, makeNear } from '@/game/world/viewCull';
 import { exitSpot, sweepDoorTile } from '@/game/world/doorSweep';
 import { ShopSign } from '@/game/world/ShopSign';
+import { shopSignPlacement } from '@/game/world/shopSignMotion';
 import { RENDER_CHUNK, TileMapRenderer, type ChunkCoord } from '@/game/world/TileMapRenderer';
 import { CHUNK_SIZE, overworld } from '@/game/world/overworld';
-import { BUILDING_DOORS, BUILDING_RECTS, TOWER, getBuildingAtDoor, FERRY_DOCKS, getWorldTile } from '@/game/world/worldGen';
+import { BUILDING_RECTS, TOWER, getBuildingAtDoor, FERRY_DOCKS, getWorldTile } from '@/game/world/worldGen';
 import { computeProgress } from '@/game/state/progressState';
 import { getBagEffects } from '@/game/items/bagRuntime';
 import { playMusic, playSfx, setAmbient, stopAmbients, warmSfx } from '@/game/audio/audioManager';
@@ -1436,12 +1437,12 @@ export function WorldScreen() {
             </View>
           )))}
 
-          {/* letreiro LOJA (com a moeda no lugar do O) em toda loja, logo acima da porta */}
+          {/* letreiro LOJA (com a moeda no lugar do O) flutuando sobre o telhado de toda loja, centrado no prédio */}
           {BUILDING_RECTS.filter((b) => isShopBuilding(b.id) && near(b.x0, b.y0, b.x1, b.y1)).map((b) => {
-            const door = BUILDING_DOORS[b.id];
+            const p = shopSignPlacement(b, map.tileSize);
             return (
-              <View key={`sign_${b.id}`} pointerEvents="none" style={{ position: 'absolute', left: door.x * map.tileSize + map.tileSize / 2 - 48, top: door.y * map.tileSize - 46, zIndex: 5 }}>
-                <ShopSign width={96} testID={`shop-sign-${b.id}`} />
+              <View key={`sign_${b.id}`} pointerEvents="none" style={{ position: 'absolute', left: p.left, top: p.top, zIndex: 5 }}>
+                <ShopSign width={p.width} floating testID={`shop-sign-${b.id}`} />
               </View>
             );
           })}

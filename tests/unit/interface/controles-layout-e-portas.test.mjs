@@ -189,6 +189,21 @@ describe('letreiro LOJA animado', () => {
     assert.notEqual(a, SM.signPhase('shop-sign-casa_iracema'));
     for (const k of ['a', 'b', 'shop-sign-x']) { const p = SM.signPhase(k); assert.ok(p >= 0 && p < 1); }
   });
+  it('o letreiro paira centrado EM CIMA do telhado, com a base logo acima do beiral e dentro do prédio', () => {
+    const rect = { x0: 10, x1: 15, y0: 20, y1: 27 };
+    const p = SM.shopSignPlacement(rect, 32);
+    assert.ok(p.width >= 84 && p.width <= 112);
+    assert.equal(p.left + p.width / 2, 10 * 32 + (6 * 32) / 2);
+    const h = Math.round(p.width * 0.34);
+    const eaves = rect.y0 * 32 + 8 * 32 * SM.ROOF_FRACTION;
+    assert.ok(p.top + h < eaves, 'a placa fica toda acima do beiral');
+    assert.ok(p.top >= rect.y0 * 32, 'e sobre o telhado, não acima do prédio');
+  });
+  it('o mundo usa a posição de telhado e o letreiro sem correntes', () => {
+    const w = read('src/screens/WorldScreen.tsx');
+    assert.match(w, /shopSignPlacement\(b, map\.tileSize\)/);
+    assert.match(w, /<ShopSign width=\{p\.width\} floating/);
+  });
   it('o componente usa um relógio só e respeita as opções de efeito', () => {
     const s = read('src/game/world/ShopSign.tsx');
     assert.equal((s.match(/new Animated\.Value/g) || []).length, 1);

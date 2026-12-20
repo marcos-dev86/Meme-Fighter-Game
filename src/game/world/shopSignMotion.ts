@@ -53,3 +53,19 @@ export function sample(k: Keyframes, t: number): number {
   }
   return k.output[k.output.length - 1];
 }
+
+/** Fração da altura do prédio que o telhado ocupa (de cima até o beiral). Medida nas fachadas do jogo: 0,40 a 0,53. */
+export const ROOF_FRACTION = 0.42;
+
+/**
+ * Onde o letreiro paira: centrado no prédio, EM CIMA do telhado, com a base da placa (e a setinha) logo acima do beiral, de modo que
+ * a placa aparece na tela mesmo quando o jogador está colado na porta (o topo do telhado fica fora da vista num celular deitado).
+ * `rect` em tiles (x0..x1, y0..y1 inclusivos); devolve o canto superior esquerdo e a largura em pixels.
+ */
+export function shopSignPlacement(rect: { x0: number; x1: number; y0: number; y1: number }, tile: number): { left: number; top: number; width: number } {
+  const bw = (rect.x1 - rect.x0 + 1) * tile;
+  const width = Math.max(84, Math.min(112, Math.round(bw * 0.6)));
+  const height = Math.round(width * 0.34) + Math.round(width * 0.34 * 0.3); // placa + setinha
+  const bh = (rect.y1 - rect.y0 + 1) * tile;
+  return { left: rect.x0 * tile + bw / 2 - width / 2, top: rect.y0 * tile + bh * ROOF_FRACTION - height - 6, width };
+}

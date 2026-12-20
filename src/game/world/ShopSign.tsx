@@ -23,9 +23,10 @@ function Spark({ size, style, opacity }: { size: number; style: object; opacity:
  * Placa de madeira com tábuas, pregos e borda dourada, pendurada em correntes. Fica flutuando e balançando; um brilho
  * atravessa a placa, a moeda gira, faíscas piscam e um halo dourado respira. Tudo roda com UM relógio por letreiro.
  * Com MODO LEVE ou REDUZIR TREMOR/CLARÃO o letreiro fica parado (continua dourado e legível).
+ * `floating`: sem correntes, a placa paira sobre o telhado (com uma setinha dourada apontando para a loja e uma sombra no chão do telhado).
  * `width` é a largura da placa em pixels; o resto escala junto.
  */
-export function ShopSign({ width = 96, testID }: { width?: number; testID?: string }) {
+export function ShopSign({ width = 96, testID, floating = false }: { width?: number; testID?: string; floating?: boolean }) {
   const settings = useSettings();
   const animated = signAnimated({ light: !!settings.lightMode, reduce: !!settings.reduceFx });
   const h = Math.round(width * 0.34);
@@ -61,11 +62,13 @@ export function ShopSign({ width = 96, testID }: { width?: number; testID?: stri
   const shine = animated ? { transform: [{ translateX: t.interpolate({ inputRange: SHINE_X.input, outputRange: SHINE_X.output.map((v) => v * width) }) }, { rotate: '18deg' }] } : null;
 
   return (
-    <Animated.View pointerEvents="none" testID={testID} accessibilityLabel="LOJA" style={[{ alignItems: 'center', transformOrigin: '50% 0%' }, float]}>
-      <View style={[styles.chains, { width: width * 0.62 }]}>
-        <View style={[styles.chain, { height: Math.max(3, h * 0.22) }]} />
-        <View style={[styles.chain, { height: Math.max(3, h * 0.22) }]} />
-      </View>
+    <Animated.View pointerEvents="none" testID={testID} accessibilityLabel="LOJA" style={[{ alignItems: 'center', transformOrigin: floating ? '50% 50%' : '50% 0%' }, float]}>
+      {!floating && (
+        <View style={[styles.chains, { width: width * 0.62 }]}>
+          <View style={[styles.chain, { height: Math.max(3, h * 0.22) }]} />
+          <View style={[styles.chain, { height: Math.max(3, h * 0.22) }]} />
+        </View>
+      )}
       <View>
         {/* halo dourado atrás da placa */}
         <Animated.View style={[styles.glow, { borderRadius: radius + 4, opacity: animated ? map(t, GLOW) : 0.55 }]} />
@@ -87,6 +90,7 @@ export function ShopSign({ width = 96, testID }: { width?: number; testID?: stri
           {/* brilho que atravessa */}
           {animated && <Animated.View pointerEvents="none" style={[styles.shine, { width: width * 0.16, height: h * 2 }, shine]} />}
         </View>
+        {floating && <View pointerEvents="none" style={[styles.arrow, { borderLeftWidth: h * 0.2, borderRightWidth: h * 0.2, borderTopWidth: h * 0.26, marginLeft: -h * 0.2, left: '50%', bottom: -h * 0.24 }]} />}
         {/* faíscas nos cantos (fora da placa, por isso não são cortadas) */}
         {animated && <Spark size={Math.max(8, h * 0.4)} opacity={map(t, SPARK_A)} style={{ left: -h * 0.12, top: -h * 0.18 }} />}
         {animated && <Spark size={Math.max(7, h * 0.32)} opacity={map(t, SPARK_B)} style={{ right: -h * 0.1, bottom: -h * 0.14 }} />}
@@ -98,6 +102,7 @@ export function ShopSign({ width = 96, testID }: { width?: number; testID?: stri
 const styles = StyleSheet.create({
   chains: { flexDirection: 'row', justifyContent: 'space-between' },
   chain: { width: 2, backgroundColor: '#3a2414' },
+  arrow: { position: 'absolute', width: 0, height: 0, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: '#f2c94c' },
   glow: { position: 'absolute', left: -4, right: -4, top: -4, bottom: -4, backgroundColor: 'rgba(255,214,74,0.55)' },
   board: {
     flexDirection: 'row',

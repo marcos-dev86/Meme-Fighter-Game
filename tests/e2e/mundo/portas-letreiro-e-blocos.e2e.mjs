@@ -100,6 +100,7 @@ try {
   check('mundo criado pela tela', !!(await slotKey()));
 
   /* ---------- praça: letreiro LOJA e contagem de elementos ---------- */
+  // colado na porta, o letreiro (sobre o telhado, acima do beiral) já aparece inteiro na tela do celular deitado
   await load(DOORS.plaza_shop);
   const dom = await page.evaluate(() => document.getElementsByTagName('*').length);
   const imgs = await page.evaluate(() => document.images.length);
@@ -110,6 +111,9 @@ try {
   check('loja distante (Gelo) nem está montada na tela', (await page.getByTestId('shop-sign-loja_gelo').count()) === 0);
   const sign = await page.getByTestId('shop-sign-plaza_shop').boundingBox();
   check('o letreiro está inteiro dentro da tela', !!sign && sign.x >= 0 && sign.y >= 0 && sign.x + sign.width <= 818 && sign.y + sign.height <= 390, JSON.stringify(sign));
+  const other = await page.getByTestId('shop-sign-casa_iracema').boundingBox();
+  // as duas casas têm alturas de telhado diferentes e cada letreiro flutua com fase própria: basta os dois estarem no alto da tela, acima das portas (porta ~ 3/4 da altura)
+  check('os letreiros da praça e da costureira estão sobre os telhados (acima das portas)', !!other && sign.y + sign.height < 195 && other.y + other.height < 195, `${sign.y} / ${other && other.y}`);
   const coinInSign = await page.getByTestId('shop-sign-plaza_shop').locator('img, [role=img], div[style*="background-image"]').count();
   check('o "O" do letreiro é a moeda (imagem dentro do letreiro)', coinInSign >= 1, `${coinInSign}`);
   await shot('mundo_praca_letreiros');

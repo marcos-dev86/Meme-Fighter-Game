@@ -129,7 +129,7 @@ As causas eram: o minimapa montava ~2.600 Views e refazia tudo a cada área desc
 desenhados mesmo longe da tela. Agora só os blocos de 12x12 que tocam a tela (mais 128 px de folga) ficam montados e tudo o mais passa por `makeNear` (`src/game/world/viewCull.ts`).
 Os dados do mundo já eram gerados sob demanda (0,02 ms por bloco), então isso não era o problema. Os números acima são de navegador de computador; não foram medidos em Android nem iOS de verdade.
 Portas: o ponto de saída fica um tile abaixo da porta (`exitSpot`), a porta vale quando o corpo passa por ela no quadro (`sweepDoorTile`, também com passo grande), e ela fica travada até o
-personagem sair de cima dela, com 600 ms de folga depois de sair do prédio. Letreiro: `src/game/world/ShopSign.tsx` (um relógio por letreiro; parado em MODO LEVE/REDUZIR).
+personagem sair de cima dela, com 600 ms de folga depois de sair do prédio. Letreiro: `src/game/world/ShopSign.tsx` (paira sobre o telhado, centrado no prédio e logo acima do beiral, com uma setinha para a loja; um relógio por letreiro; parado em MODO LEVE/REDUZIR).
 Interruptor: `src/game/ui/ToggleSwitch.tsx`; botão de segurar: `src/game/ui/HoldToConfirm.tsx`; regras comuns em `src/game/ui/controlMotion.ts`. As traduções novas (3 textos) não passaram por revisão de falante nativo.
 Os e2e `sistema/medidor-de-desempenho` e `sistema/opcoes-graficas-e-platina` passaram a ler o interruptor pelo testID (`aria-checked`) em vez dos botões LIGADO/DESLIGADO.
 
