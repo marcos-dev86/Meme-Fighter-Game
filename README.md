@@ -1,103 +1,188 @@
 # Meme Fighter RPG
 
-RPG de ação 2D em visão de cima com lutas de arena estilo "Mortal Kombat": explore o mapa, cumpra missões, derrote chefes,
-desbloqueie lutadores e jogue Versus (contra a CPU ou em 2 jogadores). Feito com Expo (SDK 57), React Native 0.86, React 19,
-expo-router e TypeScript. Roda no celular (Android/iOS via Expo Go ou APK) e no navegador.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/images/game-logo-gold.png" alt="Meme Fighter RPG" width="150" />
+</p>
 
-## Rodando
+<h3 align="center">Um universo de memes, batalhas e aventuras.</h3>
 
-```bash
-npm install
-npx expo start            # QR code para o Expo Go; pressione "w" para abrir no navegador
-npx expo start --web
-npx tsc --noEmit          # checagem de tipos (deve terminar sem erros)
-```
-
-Orientação: sempre paisagem. Idiomas: português (BR), inglês, espanhol, francês e japonês (Opções).
-
-## Testes
-
-Os testes ficam em `tests/`, separados por categoria. Os de lógica rodam no Node, sem Expo (`tests/_support/ts-register.cjs`
-transpila o TypeScript na hora):
-
-```bash
-npm test                                  # todos os testes de lógica (tests/unit), com resumo por categoria
-node tests/rodar-todos.mjs mar cassino    # só algumas categorias
-```
-
-| Pasta (tests/unit) | O que cobre |
-| --- | --- |
-| `combate` | dano e crítico, game feel e raridade, rival e elites, chefe Sea Beast |
-| `habilidades` | as 16 habilidades exclusivas dos personagens (lutador, loja, baús, cura, cassino) |
-| `historia` | interface e movimento, acampamento, Sahur e vulcão, vida persistente e armaduras, cutscenes por código |
-| `cassino` | Troll Face e Cara Tranquilo, cassino gigante |
-| `mar` | missões, eventos e chefes, mundo submerso, mergulho, travessia, efeitos de água |
-| `versus` | seleção e tela VS, elenco e compra de lutadores |
-| `conta` | conta, perfil e conquistas, saves antigos, platina |
-| `itens` | raridade Secret e avisos de morte |
-| `sistema` | idiomas, pausa e timers, sons ambiente |
-
-Os efeitos de sensação têm testes em `combate` (`combo-juicy`, `vida-suave-e-levelup`, `vitoria-juicy`, `ultimate-juicy`).
-
-Os de navegador ficam em `tests/e2e` (mesmas categorias): precisam de `npx expo export --platform web --output-dir dist` e do
-Playwright; o cabeçalho de cada arquivo diz como rodar.
-
-## Estrutura
-
-```
-src/app/            rotas (expo-router): mapa, luta, versus, cutscene, opções ...
-src/screens/        telas (WorldScreen, BattleScreen, VersusScreen, EndingScreen ...)
-src/game/battle/    motor de luta, sprites (sprites.ts, spritesV2.ts gerado), IA, âncoras de mão
-src/game/world/     mapa, NPCs, baús, cassino, escalada, eventos
-src/game/state/     estado persistente (saves em 3 slots, missões, chefes, elenco, progresso/platina)
-src/game/story/     personagens, missões e cutscenes por código (codeCutscenes.ts, CodeCutscenePlayer, campaigns/), campanhas de cada personagem
-src/game/juicy/     efeitos de sensação (combo, vida suave, Level Up, vitória, ultimate): funções puras do tempo + componentes que só desenham
-src/game/versus/    Versus estilo Mortal Kombat: registro de lutadores, FighterSelect (dois toques), VersusSplash, versusLogic
-src/game/audio/     audioManager (música, sfx, ambientes com cross-fade), ambientMix (qual ambiente toca onde)
-src/game/enemies/   inimigos do mundo e elites (eliteDefs)
-src/game/i18n/      textos nos 5 idiomas (translations.ts + stringsXxx.ts mesclados por extraStrings.ts)
-assets/             sprites-v2 (lutadores), npc-walk, npc-portraits, avatars, legacy-art (cenários/menus),
-                    audio (música, sfx, ambiente), icons, furniture ... (não há mais vídeos: as cutscenes são código)
-tools/              geradores de assets (Python) e utilitários (check-i18n.mjs, ts-register, medição de âncoras ...); os testes ficam em tests/
-docs/               AUDIT.md (diário técnico), EFEITOS.md, CAMPANHAS.md, CUTSCENES.md, HISTORIA.md, HABILIDADES.md, MUNDO_E_MOVIMENTO.md,
-                    FUNDOS_E_TELAS.md, SPRITES_V2.md, MEMES.md, TESTES.md, APK_CHECKLIST.md
-```
-
-## Sistemas principais
-
-- **Estado e saves**: cada sistema guarda seu pedaço em `registerSaveExt` (`src/game/state/saveExt.ts`); `saveState.ts` grava os slots (v2) e migra saves antigos. São 3 slots grátis e a conta pode comprar mais, um a um, até o slot 20 (`SLOT_SHOP` e `MAX_SLOTS` em `src/game/account/accountConfig.ts`). Opções (volumes, gráficos) ficam à parte em `settingsState.ts`; a conta (perfil, conquistas, cosméticos) é global em `src/game/account/`.
-- **Desbloqueio único de personagens**: existe UM só (`rosterState.ts`): libera-se na história (chefe ou Torre, em qualquer campanha), compra-se com diamantes e o comprado vale no Versus e no modo história. `profileState.ts` é OBSOLETO: não é mais usado pelo jogo; fica só para ler contas antigas, e `rosterState` migra o que ele tinha (Gadigago e Orc liberados) sem cobrar nada de novo.
-- **Progresso e platina**: `progressState.ts` calcula 18 categorias (soma 100); a platina libera com todas completas (pesos e justificativa em `docs/AUDIT.md`).
-- **Rival e elites**: `rivalState.ts` + `battle/battleModes.ts` (5 aparições) e `enemies/eliteDefs.ts` (6 elites sobre spawns existentes).
-- **Áudio**: `audioManager.ts` (pausa global em `state/pauseState.ts`), ambientes em `assets/audio/ambient` (os novos saem de `python3 tools/make_ambient.py`).
-- **Opções gráficas** (Opções > Geral): MODO LEVE, partículas do clima, ondas animadas e escurecer à noite.
-- **Efeitos de sensação** (`src/game/juicy/`, detalhes em `docs/EFEITOS.md`): combo com 12 estilos (Opções), barra de vida suave, sequência de Level Up, vitória com estrelas reais, ultimate com carga e impacto, número de dano em escala RPG (até 999). Só apresentação: nenhuma fórmula de dano ou balanço muda, e o MODO LEVE simplifica tudo.
-
-## Regenerando assets (opcional; o repositório já traz os arquivos prontos)
-
-Os scripts em `tools/` precisam de Python 3 com Pillow e numpy (e `ffmpeg` para os sons ambiente).
-
-- Sons ambiente por região: `python3 tools/make_ambient.py` (síntese determinística; precisa de numpy e ffmpeg).
-- Lutadores: `python3 tools/import_sheets.py` recorta as folhas de `tools/art_src/sheets/` para `assets/sprites-v2` e gera `spritesV2.ts`.
-- Avatares: `python3 tools/make_avatars.py` (ícones feitos à mão em `tools/art_src/avatars_fixed/` têm prioridade).
-- Cosméticos/armaduras sobre os sprites: `python3 tools/make_wear_v2.py`.
-- Cutscenes: não há o que regenerar; são código em `src/game/story/campaigns/` (veja `docs/CUTSCENES.md`).
-
-## Regras do projeto
-
-- Nada de sprites, animações, áudios ou dados inventados: o jogo só usa arte e som que existem em `assets/`.
-- Saves ficam só no aparelho (AsyncStorage). Formato e migrações: `src/game/state/saveState.ts`.
-- Limpezas e decisões antigas: `docs/AUDIT.md` (as seções antigas sobre MP4, `tools/cutscenes` e tela de Sair são histórico).
-
-## Gerar o APK
-
-Veja `docs/APK_CHECKLIST.md`.
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Em%20desenvolvimento-orange?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Engine-Migra%C3%A7%C3%A3o%20para%20Godot-478CBF?style=for-the-badge&logo=godotengine&logoColor=white" />
+  <img src="https://img.shields.io/badge/Plataforma-PC%20%7C%20Mobile-blue?style=for-the-badge" />
+</p>
 
 
-## Expansão marítima (mergulho)
+---
 
-- `src/game/dive/`: fôlego (`breath.ts`), MUNDO SUBMERSO (`seaWorld.ts`: espelha o mar da superfície, mergulha-se de qualquer costa), locais com entrada no mar (`diveSites.ts`), criaturas (`diveCreatures.ts`, `diveSim.ts`), eventos (`diveEvents.ts`), estado salvo (`diveState.ts`), NPCs, cena (`DiveOverlay.tsx`).
-- `src/game/battle/seaBeastBrain.ts` + `combatMemory.ts`: o Sea Beast, rodando por cima do motor de luta existente.
-- Mapas de mergulho: `node tools/dump-dive-grids.mjs > /tmp/g.json && python3 tools/render_dive_maps.py /tmp/g.json`.
-- Sprites do chefe: `python3 tools/import_sea_beast.py <pasta com as folhas>`.
-- Créditos e licenças: `assets/sea/CREDITS.md`.
+## 🚧 Estado atual do projeto
+
+**O Meme Fighter RPG está passando por uma grande reformulação e migração para a Godot Engine.**
+
+O projeto está sendo reconstruído para oferecer uma estrutura mais robusta, melhor desempenho, maior liberdade de desenvolvimento e uma experiência de jogo aprimorada.
+
+A nova versão está sendo desenvolvida na **Godot Engine 4**, com foco inicial em PC e arquitetura preparada para futura adaptação para dispositivos móveis.
+
+### O que está acontecendo?
+
+- Migração da estrutura atual para a Godot Engine.
+- Reconstrução dos sistemas fundamentais do jogo.
+- Reestruturação do sistema de combate.
+- Aprimoramento das animações e efeitos visuais.
+- Evolução dos sistemas de exploração e progressão.
+- Melhorias na interface e experiência do jogador.
+- Preparação para suporte a PC e dispositivos móveis.
+
+> A versão atual e a nova versão em desenvolvimento fazem parte da evolução do mesmo projeto. A migração está sendo realizada gradualmente, preservando a identidade e os elementos característicos do Meme Fighter RPG.
+
+---
+
+## 🎮 Sobre o jogo
+
+Meme Fighter RPG é um RPG de ação 2D que mistura exploração, combates, personagens inspirados na cultura de memes e elementos tradicionais de RPG.
+
+O jogador pode explorar diferentes regiões, conhecer personagens, realizar missões, enfrentar inimigos e desbloquear novos lutadores.
+
+O universo do jogo combina humor, referências à internet, aventuras e batalhas.
+
+## 🧑‍🎤 Personagens
+
+O jogo possui um elenco de personagens com estilos, características e identidades próprias.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/dogge.png" alt="Dogge" width="110" />
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/npc_vermelhao.png" alt="Dog King" width="110" />
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/gadigago.png" alt="Gadigago" width="110" />
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/cara_tranquilo.png" alt="Cara Tranquilo" width="110" />
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/npc_shiba_manso.png" alt="Ninja" width="110" />
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/avatars/npc_moai.png" alt="Green Dragon" width="110" />
+</p>
+
+<p align="center">
+  <sub>Dogge • Dog King • Gadigago • Cara Tranquilo • Ninja • Green Dragon</sub>
+</p>
+
+O elenco também conta com outros personagens, NPCs, inimigos e criaturas que fazem parte do universo do jogo.
+
+## ⚔️ Principais funcionalidades
+
+### Exploração
+- Mundo com diferentes regiões e ambientes.
+- NPCs e interações.
+- Baús, recompensas e eventos.
+- Áreas secretas e locais especiais.
+- Exploração marítima e regiões submersas.
+
+### Sistema de combate
+- Batalhas em arena.
+- Diferentes personagens jogáveis.
+- Ataques e habilidades especiais.
+- Combos e efeitos de impacto.
+- Inimigos, adversários especiais e chefes.
+- Modo Versus.
+
+### RPG e progressão
+- Sistema de missões.
+- Campanhas e narrativa.
+- Diálogos e personagens secundários.
+- Desbloqueio de personagens.
+- Equipamentos e recompensas.
+- Progressão do jogador.
+
+### Mundo e conteúdo
+- Regiões com características próprias.
+- Eventos e encontros especiais.
+- NPCs com funções diferentes.
+- Campanhas e desafios.
+- Conteúdo secundário e descobertas.
+
+---
+
+## 🖥️ Nova versão — Godot Engine
+
+A próxima geração do Meme Fighter RPG está sendo construída na Godot Engine.
+
+A decisão de migrar para a Godot tem como objetivo permitir uma evolução técnica mais ampla, especialmente nos sistemas de combate, animação, física, renderização e gerenciamento de cenas.
+
+### Objetivos da nova versão
+
+| Área | Objetivo |
+|---|---|
+| Engine | Godot Engine 4 |
+| Linguagem | GDScript |
+| Plataforma inicial | PC |
+| Plataforma futura | Android e iOS |
+| Combate | Sistema reconstruído e aprimorado |
+| Interface | UI adaptável a diferentes resoluções |
+| Arquitetura | Modular e escalável |
+| Performance | Otimização para diferentes dispositivos |
+
+A intenção é manter uma única base de código, evitando a necessidade de desenvolver versões independentes para PC e mobile.
+
+---
+
+## 🛠️ Tecnologias da versão atual
+
+A versão existente do projeto utiliza:
+
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+
+A nova versão está sendo desenvolvida com:
+
+- Godot Engine 4
+- GDScript
+- Sistema de cenas e nós da Godot
+
+---
+
+## 📁 Estrutura de recursos
+
+O repositório contém recursos utilizados no desenvolvimento do jogo.
+
+| Diretório | Conteúdo |
+|---|---|
+| `assets/avatars/` | Retratos dos personagens |
+| `assets/sprites-v2/` | Sprites e animações |
+| `assets/scenes/` | Cenários e artes de ambientes |
+| `assets/audio/` | Músicas e efeitos sonoros |
+| `assets/ui/` | Recursos da interface |
+| `src/game/battle/` | Sistemas de combate |
+| `src/game/world/` | Sistemas de exploração |
+| `src/game/story/` | História, campanhas e missões |
+| `docs/` | Documentação técnica |
+
+---
+
+## 📌 Desenvolvimento
+
+O desenvolvimento é realizado de forma incremental, com foco em qualidade, organização e estabilidade.
+
+As prioridades da migração são:
+
+1. Fundação técnica do novo projeto Godot.
+2. Reconstrução da interface.
+3. Sistemas fundamentais.
+4. Personagens e animações.
+5. Sistema de combate.
+6. Exploração e sistemas de RPG.
+7. Campanhas e conteúdo.
+8. Polimento e otimização.
+9. Adaptação para dispositivos móveis.
+
+---
+
+## 🔗 Repositório
+
+**GitHub:** [marcos-dev86/Meme-Fighter-Game](https://github.com/marcos-dev86/Meme-Fighter-Game)
+
+---
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/marcos-dev86/Meme-Fighter-Game/main/assets/images/game-logo-gold.png" alt="Meme Fighter RPG" width="180" />
+</p>
+
+<h3 align="center">Meme Fighter RPG</h3>
+<p align="center">Uma nova era está sendo construída.</p>
