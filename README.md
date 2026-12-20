@@ -59,7 +59,7 @@ O jogo possui um elenco de personagens com estilos, características e identidad
 </p>
 
 <p align="center">
-  <sub>Dogge • Dog King • Gadigago • Cara Tranquilo • Ninja • Green Dragon</sub>
+    <sub>Dogge • Red • Gadigago • Cara Tranquilo • Shiba Manso • SigmaBoy</sub>
 </p>
 
 O elenco também conta com outros personagens, NPCs, inimigos e criaturas que fazem parte do universo do jogo.
