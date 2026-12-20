@@ -31,7 +31,11 @@ export interface Particle {
   grow: number;
   /** Aceleração vertical (px por quadro de 60 fps). */
   gravity: number;
+  /** Forma: ponto (padrão), anel de choque, risco alongado (na direção do movimento) ou brasa. */
+  shape?: ParticleShape;
 }
+
+export type ParticleShape = 'dot' | 'ring' | 'streak' | 'ember';
 
 export interface DamageNumber {
   id: number;
@@ -295,6 +299,45 @@ export function numberVisual(n: DamageNumber): { dy: number; opacity: number; sc
 export function particleVisual(p: Particle): { size: number; alpha: number } {
   const t = clamp(1 - p.life / p.maxLife, 0, 1);
   return { size: p.size * (1 + (p.grow - 1) * t), alpha: clamp(p.life / p.maxLife, 0, 1) };
+}
+
+/** Ângulo (graus) em que um risco alongado deve ser desenhado: a direção do movimento da partícula. */
+export function streakAngle(p: Particle): number {
+  return (Math.atan2(p.vy, p.vx) * 180) / Math.PI;
+}
+
+/**
+ * Formas extras do impacto por tipo de golpe (somam-se às faíscas de `spawnImpact`, que não mudam):
+ *  - FORTE: um anel de choque que se abre no ponto do contato;
+ *  - crítico: anel + riscos compridos (estilhaços de luz) saindo na direção do golpe;
+ *  - SUPER: anel duplo + riscos + brasas que sobem e caem devagar.
+ * Golpe comum e bloqueio não ganham nada (o bloqueio já tem as faíscas dele). Em modo leve só sobra o anel e o número de
+ * peças cai à metade; tudo passa pelo mesmo teto de partículas.
+ */
+export function spawnImpactShapes(fx: FxState, o: { x: number; y: number; dir: 1 | -1; kind: HitKind; light?: boolean; rng?: () => number }) {
+  if (o.kind === 'normal' || o.kind === 'block') return;
+  const rng = o.rng ?? Math.random;
+  const light = !!o.light;
+  const s = KIND_STYLE[o.kind];
+  const ringSize = o.kind === 'ult' ? 70 : o.kind === 'crit' ? 56 : 44;
+  const ringMs = o.kind === 'ult' ? 320 : 240;
+  pushParticle(fx, { x: o.x, y: o.y, vx: 0, vy: 0, life: ringMs, maxLife: ringMs, color: s.flashColor, size: ringSize * 0.4, grow: o.kind === 'ult' ? 4.6 : 3.4, gravity: 0, shape: 'ring' }, light);
+  if (o.kind === 'ult') pushParticle(fx, { x: o.x, y: o.y, vx: 0, vy: 0, life: ringMs + 120, maxLife: ringMs + 120, color: s.sparkColor, size: ringSize * 0.25, grow: 6.5, gravity: 0, shape: 'ring' }, light);
+  if (light) return;
+  const base = o.dir > 0 ? 0 : Math.PI;
+  const streaks = o.kind === 'ult' ? 8 : o.kind === 'crit' ? 6 : 0;
+  for (let i = 0; i < streaks; i++) {
+    const a = base + (rng() * 2 - 1) * (Math.PI * 0.55);
+    const sp = s.sparkSpeed * (1.1 + rng() * 0.9);
+    const life = 200 + rng() * 120;
+    pushParticle(fx, { x: o.x, y: o.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life, maxLife: life, color: i % 2 ? '255,255,255' : s.flashColor, size: 22 + rng() * 14, grow: 0.5, gravity: 0, shape: 'streak' }, false);
+  }
+  if (o.kind === 'ult') {
+    for (let i = 0; i < 6; i++) {
+      const life = 600 + rng() * 300;
+      pushParticle(fx, { x: o.x + (rng() * 2 - 1) * 26, y: o.y + (rng() * 2 - 1) * 16, vx: (rng() * 2 - 1) * 1.2, vy: -1.4 - rng() * 1.6, life, maxLife: life, color: '255,150,40', size: 6 + rng() * 3, grow: 0.2, gravity: 0.035, shape: 'ember' }, false);
+    }
+  }
 }
 
 /** Deslocamento do tremor da arena neste quadro (0,0 quando não há tremor). */

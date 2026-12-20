@@ -3,12 +3,13 @@ import { GameIcon } from '@/game/ui/GameIcon';
 import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { getPlayingMusic, playMusic, playSfx } from '@/game/audio/audioManager';
+import { getPlayingMusic, playMusic, playSfx, setMusicDynamics } from '@/game/audio/audioManager';
 import { BATTLE_MUSIC, BOSS_MUSIC } from '@/game/audio/music';
 import { haptic } from '@/game/audio/haptics';
 import { useGameLoop } from '@/game/core/useGameLoop';
 import { boxesOverlap, createFighter, Fighter, HIT_FLASH_MS, STATUS_COLOR, STATUS_ICON, STATUS_KINDS, type CharacterKey, type StatusKind } from '@/game/battle/Fighter';
-import { clearFx, createFx, hitKindOf, KIND_STYLE, numberVisual, particleVisual, reactionVisual, shakeOffset, spawnBlockSparks, spawnBurst, spawnDamageNumber, spawnDust, spawnImpact, stepFx, type FxState, type HitKind } from '@/game/battle/combatFx';
+import { clearFx, createFx, hitKindOf, KIND_STYLE, numberVisual, particleVisual, reactionVisual, shakeOffset, spawnBlockSparks, spawnBurst, spawnDamageNumber, spawnDust, spawnImpact, spawnImpactShapes, stepFx, streakAngle, type FxState, type HitKind } from '@/game/battle/combatFx';
+import { MUSIC_NEUTRAL, MusicDynamics, SfxVariator, hitStopForDamage, koPower, type SfxVariation } from '@/game/juicy/combatDynamics';
 import { grantVictory, resolveSetup, type Granted } from '@/game/battle/battleModes';
 import { applySkills } from '@/game/items/skills';
 import { applyAbility } from '@/game/story/abilities';
@@ -82,7 +83,7 @@ import { adaptiveHint, type DifficultyHint } from '@/game/versus/adaptiveHint';
 import { getVersusRanking, noteVersusMatch } from '@/game/versus/versusRankingState';
 import { calmCamera, calmCombo, calmHitFlash, calmShake, calmUltimate } from '@/game/juicy/reduceFx';
 import { UltimateBackLayer, UltimateFrontLayer } from '@/game/juicy/UltimateFx';
-import { CAM, CameraKick, ComboWords, MotionWatcher, POSE_IDLE, TS, TimeScaler, chargePoseFrame, hitStopMs, isFinalRound, nearKoBeat, nearKoFrame, ultReadyEdge, ultReadyFrame, type JuiceOpts, type PoseFrame } from '@/game/juicy/fightJuice';
+import { CAM, CameraKick, ComboWords, MotionWatcher, POSE_IDLE, TS, TimeScaler, chargePoseFrame, isFinalRound, nearKoBeat, nearKoFrame, ultReadyEdge, ultReadyFrame, type JuiceOpts, type PoseFrame } from '@/game/juicy/fightJuice';
 import { AnnounceFlash, ComboWordPop, FighterShadow, NearKoVignette, RoundAnnounce } from '@/game/juicy/FightJuiceFx';
 import { ultPaletteFor } from '@/game/juicy/ultPalettes';
 import { BossIntroPanel, RematchEmphasis, StarCriteriaStrip } from '@/game/juicy/WorldJuiceFx';
@@ -145,6 +146,8 @@ interface HitCtx {
   /** Feedback das habilidades supremas (banner e partículas); opcional. */
   onSupreme?: (f: Fighter, ev: SupremeEvent[]) => void;
   /** Golpe CONFIRMADO (acertou; `blocked` = o escudo segurou). Chamado uma vez por golpe: o combo conta por aqui. */
+  /** Variação de tom/volume do som de golpe (sorteada pelo BattleScreen; sobe com o combo). Ausente = som original. */
+  vary?: (key: string) => SfxVariation;
   onConfirm?: (attacker: Fighter, defender: Fighter, hit: { x: number; y: number; dealt: number; blocked: boolean; kind: HitKind }) => void;
 }
 
@@ -220,13 +223,16 @@ function checkHit(attacker: Fighter, defender: Fighter, ctx: HitCtx, onEffect: (
     ctx.onConfirm?.(attacker, defender, { x: hx, y: hy, dealt, blocked, kind });
     // Efeitos criados DEPOIS do acerto já resolvido: não atrasam golpe, comando nem animação.
     spawnImpact(ctx.fx, { x: hx, y: hy, dir: attacker.facing, kind, light: ctx.light });
+    spawnImpactShapes(ctx.fx, { x: hx, y: hy, dir: attacker.facing, kind, light: ctx.light });
     if (dealt > 0) {
       // Número vermelho sobe da cabeça do atingido (nunca sobre a barra de vida, no topo da arena).
       spawnDamageNumber(ctx.fx, { x: (d.x1 + d.x2) / 2, y: Math.max(110, d.y1 - 8), damage: dealt, kind, targetKey: ctx.targetKey, label: kind === 'crit' ? ctx.critLabel : undefined });
     }
     // Reação visual do atingido (recuo + amassado), empurrado para longe de quem bateu. Não mexe em posição nem hitbox.
     defender.triggerReaction(KIND_STYLE[kind].react, attacker.facing);
-    playSfx(kind === 'block' ? 'block' : kind === 'ult' ? 'fire' : kind === 'crit' ? 'hit_heavy' : atkType === 'strong' ? 'hit_heavy' : 'hit_flesh', { minGapMs: 50 });
+    const hitSfx = kind === 'block' ? 'block' : kind === 'ult' ? 'fire' : kind === 'crit' ? 'hit_heavy' : atkType === 'strong' ? 'hit_heavy' : 'hit_flesh';
+    const vr = ctx.vary?.(hitSfx);
+    playSfx(hitSfx, { minGapMs: 50, gain: vr?.gain, rate: vr?.rate });
     haptic(kind === 'ult' || kind === 'crit' ? 'heavy' : kind === 'block' ? 'light' : 'medium');
     if (kind === 'block') onEffect('hit_block', hx, hy, 90);
     else if (isUlt) onEffect('hit_ult', hx, hy, 190);
@@ -260,7 +266,11 @@ export function BattleScreen() {
     const prev = getPlayingMusic();
     playMusic(setup.bossFight ? BOSS_MUSIC : BATTLE_MUSIC);
     playSfx('encounter');
-    return () => playMusic(prev);
+    return () => {
+      musicDynRef.reset();
+      setMusicDynamics(MUSIC_NEUTRAL);
+      playMusic(prev);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -430,7 +440,9 @@ export function BattleScreen() {
     }
     // Hit-stop e câmera: só nos golpes que acertaram de verdade (o bloqueio e o golpe comum não congelam).
     if (h.dealt > 0) {
-      timeRef.hitStop(hitStopMs(h.kind, jo));
+      // Congelamento proporcional ao dano (fração da vida máxima de quem apanhou) e menor dentro de combos longos.
+      timeRef.hitStop(hitStopForDamage(h.kind, h.dealt / Math.max(1, def.maxHealth), comboRef.count, jo));
+      lastHitRef.current = { fraction: h.dealt / Math.max(1, def.maxHealth), kind: h.kind };
       if (h.kind === 'strong') camRef.kick(h.x, h.y, CAM.STRONG, jo);
       else if (h.kind === 'crit' || h.kind === 'ult') camRef.kick(h.x, h.y, CAM.CRIT, jo);
     }
@@ -474,6 +486,10 @@ export function BattleScreen() {
   // Tudo é apresentação; o único efeito na simulação é a escala de tempo do quadro.
   const timeRef = useRef(new TimeScaler()).current;
   const camRef = useRef(new CameraKick()).current;
+  // Dinâmica do combate (ZIP 13): último golpe (força do nocaute), variação de som e música reativa.
+  const lastHitRef = useRef<{ fraction: number; kind: HitKind }>({ fraction: 0, kind: 'normal' });
+  const sfxVarRef = useRef(new SfxVariator()).current;
+  const musicDynRef = useRef(new MusicDynamics()).current;
   const wordsRef = useRef(new ComboWords()).current;
   const motionRef = useRef({ p1: new MotionWatcher(), p2: new MotionWatcher() }).current;
   /** Relógio do juice em ms reais (pulsos do quase-KO e do ultimate pronto). */
@@ -608,7 +624,38 @@ export function BattleScreen() {
     timeRef.hitStop(Math.round(TS.KO_STOP * (jo.light ? 0.5 : 1)));
     const sl = finalBlow ? TS.SLOW_FINAL : TS.SLOW_ROUND;
     timeRef.slowMo(sl.ms, sl.scale);
-    camRef.koZoom(fallen.x + fallen.drawWidth / 2, fallen.y + fallen.getReferenceHeight() / 2, finalBlow, jo);
+    const lh = lastHitRef.current;
+    const winner = fallen === p1 ? p2 : p1;
+    camRef.koZoom(fallen.x + fallen.drawWidth / 2, fallen.y + fallen.getReferenceHeight() / 2, finalBlow, jo, { power: koPower(lh.fraction, lh.kind), dir: fallen.x <= winner.x ? -1 : 1 });
+  };
+  /** Enquanto a câmera do nocaute está ativa, o foco acompanha o corpo caindo e desliza para o meio entre ele e o vencedor. */
+  const trackKoCamera = () => {
+    if (!camRef.isKoActive()) return;
+    const fallen = p1.isKO ? p1 : p2.isKO ? p2 : null;
+    if (!fallen) return;
+    const winner = fallen === p1 ? p2 : p1;
+    camRef.koTrack(fallen.x + fallen.drawWidth / 2, fallen.y + fallen.getReferenceHeight() / 2, { x: winner.x + winner.drawWidth / 2, y: winner.y + winner.getReferenceHeight() / 2 });
+  };
+  /** Música reativa: perto do nocaute acelera e sobe, na câmera lenta e no ultimate abaixa. Em modo leve só muda o volume. */
+  const stepMusicDynamics = (realDt: number) => {
+    const ph = phaseRef.current;
+    const inFight = ph === 'fight' || ph === 'roundEnd' || ph === 'downed';
+    const d = inFight
+      ? musicDynRef.step(
+          realDt,
+          {
+            p1Hp: p1.health / Math.max(1, p1.maxHealth),
+            p2Hp: p2.health / Math.max(1, p2.maxHealth),
+            finalRound: isFinalRound(p1.roundsWon, p2.roundsWon, ROUNDS_TO_WIN),
+            combo: comboRef.count,
+            koSlow: timeRef.isSlow() && (p1.isKO || p2.isKO),
+            ultimate: p1.currentAttack?.type === 'ultimate' || p2.currentAttack?.type === 'ultimate',
+            ended: false,
+          },
+          getSettings().lightMode,
+        )
+      : musicDynRef.step(realDt, { p1Hp: 1, p2Hp: 1, finalRound: false, combo: 0, koSlow: false, ultimate: false, ended: true }, true);
+    setMusicDynamics(d);
   };
 
   const endRound = () => {
@@ -666,6 +713,8 @@ export function BattleScreen() {
     const prevClock = juiceClockRef.current;
     juiceClockRef.current += realDt;
     camRef.step(realDt);
+    trackKoCamera();
+    stepMusicDynamics(realDt);
     wordsRef.step(realDt);
     stepDrain(realDt);
     stepUltimate(realDt); // em todas as fases: o flash e o tremor de um ultimate que nocauteia precisam terminar no fim do round
@@ -829,7 +878,7 @@ export function BattleScreen() {
       }
 
       const gear = getGear(); // equipped weapon/shield (see items/gear.ts)
-      const hitCtx = (targetKey: string): HitCtx => ({ fx: fxRef.current, light: getSettings().lightMode, critLabel: t('battle_crit'), targetKey, onSupreme: showSupreme, onConfirm: confirmHit });
+      const hitCtx = (targetKey: string): HitCtx => ({ fx: fxRef.current, light: getSettings().lightMode, critLabel: t('battle_crit'), targetKey, onSupreme: showSupreme, onConfirm: confirmHit, vary: (key) => sfxVarRef.next(key, comboRef.count, { light: getSettings().lightMode }) });
       checkHit(p1, p2, hitCtx('p2'), addEffect, gear.damageMult, gear.critChance);
       lastHitDealt = 0;
       checkHit(p2, p1, hitCtx('p1'), addEffect, gear.guardMult);
@@ -1146,7 +1195,7 @@ export function BattleScreen() {
   // Vitória juicy (relógio em ms; -1 = sem vitória nesta tela). Tudo abaixo é só desenho: nada daqui muda o resultado.
   const uv = calmUltimate(ultRef.visual(), reduceFx);
   const jo = juiceOpts();
-  const cam = paused ? { zoom: 1, tx: 0, ty: 0 } : calmCamera(camRef.visual(ARENA_W, ARENA_H), reduceFx);
+  const cam: { zoom: number; tx: number; ty: number; roll?: number } = paused ? { zoom: 1, tx: 0, ty: 0 } : calmCamera(camRef.visual(ARENA_W, ARENA_H), reduceFx);
   const jClock = juiceClockRef.current;
   const p1Pct = Math.max(0, p1.health / p1.maxHealth);
   const nearP1 = phase === 'fight' ? nearKoFrame(p1Pct, jClock, jo) : nearKoFrame(0, jClock, jo);
@@ -1178,7 +1227,7 @@ export function BattleScreen() {
 
   return (
     <View style={styles.root}>
-      <View style={[styles.arena, { width: ARENA_W, height: ARENA_H, transform: [{ translateX: offsetX + (shake.x + uv.shakeX + cam.tx) * scale + cineTx * scale }, { translateY: offsetY + (shake.y + uv.shakeY + cam.ty) * scale + cineTy * scale }, { scale: scale * uv.zoom * cam.zoom * cineZoom }] }]}>
+      <View style={[styles.arena, { width: ARENA_W, height: ARENA_H, transform: [{ translateX: offsetX + (shake.x + uv.shakeX + cam.tx) * scale + cineTx * scale }, { translateY: offsetY + (shake.y + uv.shakeY + cam.ty) * scale + cineTy * scale }, { scale: scale * uv.zoom * cam.zoom * cineZoom }, ...(cam.roll ? [{ rotate: `${cam.roll.toFixed(2)}deg` }] : [])] }]}>
         <Image source={stageArt(stageKey, ambience ? stageVariantForLight(ambience.light) : 'day')} resizeMode="cover" style={styles.arenaBg} />
         {/* a hora do dia já vem pintada na arte (dia / entardecer / noite): o véu escuro/laranja não é mais aplicado, só o tom da ilha */}
         {ambience && <BattleSkyOverlay light={1} phase="day" tint={ambience.tint} />}
@@ -1200,9 +1249,17 @@ export function BattleScreen() {
         ))}
         {fx.particles.map((p, i) => {
           const v = particleVisual(p);
+          if (p.shape === 'ring') {
+            return <View key={i} testID="fx-ring" pointerEvents="none" style={{ position: 'absolute', left: p.x - v.size / 2, top: p.y - v.size / 2, width: v.size, height: v.size, borderRadius: v.size / 2, borderWidth: Math.max(2, v.size * 0.07), borderColor: `rgba(${p.color},${v.alpha})` }} />;
+          }
+          if (p.shape === 'streak') {
+            // risco comprido na direção do movimento: largura = comprimento, altura fina
+            return <View key={i} testID="fx-streak" pointerEvents="none" style={{ position: 'absolute', left: p.x - v.size / 2, top: p.y - 2, width: v.size, height: 4, borderRadius: 2, backgroundColor: `rgba(${p.color},${v.alpha})`, transform: [{ rotate: `${streakAngle(p).toFixed(1)}deg` }] }} />;
+          }
           return (
             <View
               key={i}
+              testID={p.shape === 'ember' ? 'fx-ember' : undefined}
               pointerEvents="none"
               style={{
                 position: 'absolute',
@@ -1210,8 +1267,9 @@ export function BattleScreen() {
                 top: p.y - v.size / 2,
                 width: v.size,
                 height: v.size,
-                borderRadius: v.size / 2,
+                borderRadius: p.shape === 'ember' ? v.size * 0.2 : v.size / 2,
                 backgroundColor: `rgba(${p.color},${v.alpha})`,
+                ...(p.shape === 'ember' ? { transform: [{ rotate: '45deg' }] } : null),
               }}
             />
           );

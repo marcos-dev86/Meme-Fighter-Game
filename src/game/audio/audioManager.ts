@@ -21,11 +21,13 @@ let current: Track | null = null;
 let wanted: MusicKey | null = null;
 let inited = false;
 let duck = 1; // temporary music lowering (e.g. during cutscenes), 0..1
+let dynGain = 1; // volume reativo da música da luta (combatDynamics), 0..1.2
+let dynRate = 1; // velocidade reativa da música da luta
 const fading = new Set<Track>();
 let fadeTimer: ReturnType<typeof setInterval> | null = null;
 
 function musicLevel(tr: Track) {
-  return Math.min(1, Math.max(0, getSettings().musicVolume * tr.fade * duck));
+  return Math.min(1, Math.max(0, getSettings().musicVolume * tr.fade * duck * dynGain));
 }
 
 function applyVolume(tr: Track) {
@@ -117,6 +119,7 @@ export function playMusic(key: MusicKey | null) {
       const tr: Track = { key, player, fade: 0 };
       current = tr;
       applyVolume(tr);
+      if (dynRate !== 1) applyRate(tr);
       tryPlay(player);
     } catch {
       current = null;
@@ -133,6 +136,32 @@ export function getPlayingMusic(): MusicKey | null {
 export function duckMusic(level: number) {
   duck = Math.min(1, Math.max(0, level));
   if (current) applyVolume(current);
+}
+
+/**
+ * Música reativa da luta: `rate` (velocidade) e `gain` (multiplicador do volume), já suavizados por quem chama.
+ * Vale para a faixa que estiver tocando; `{rate:1, gain:1}` devolve tudo ao normal (chamado ao sair da luta).
+ */
+export function setMusicDynamics(d: { rate: number; gain: number }) {
+  const gain = Math.min(1.2, Math.max(0, d.gain));
+  const rate = Math.min(1.25, Math.max(0.75, d.rate));
+  const gainChanged = Math.abs(gain - dynGain) > 0.004;
+  const rateChanged = Math.abs(rate - dynRate) > 0.004;
+  dynGain = gain;
+  dynRate = rate;
+  if (!current) return;
+  if (gainChanged) applyVolume(current);
+  if (rateChanged) applyRate(current);
+}
+
+function applyRate(tr: Track) {
+  try {
+    // Mantém o tom: só a velocidade muda.
+    tr.player.shouldCorrectPitch = true;
+    tr.player.playbackRate = dynRate;
+  } catch {
+    // released / unsupported
+  }
 }
 
 // ---- sound effects ----
@@ -154,7 +183,7 @@ function poolFor(key: SfxKey) {
  * EFEITOS SONOROS volume; `minGapMs` drops a repeat of the same sound that
  * comes too soon (footsteps, hit spam).
  */
-export function playSfx(key: SfxKey, opts?: { gain?: number; minGapMs?: number }) {
+export function playSfx(key: SfxKey, opts?: { gain?: number; minGapMs?: number; /** variação de tom (velocidade, 1 = original) */ rate?: number }) {
   initOnce();
   // Jogo pausado: só os sons do próprio menu (ui_*, pause/unpause) tocam.
   if (audioPaused && !key.startsWith('ui_') && key !== 'pause' && key !== 'unpause') return;
@@ -176,6 +205,13 @@ export function playSfx(key: SfxKey, opts?: { gain?: number; minGapMs?: number }
     }
     pool.next = (pool.next + 1) % POOL_SIZE;
     player.volume = Math.min(1, vol);
+    try {
+      // Tom: o mesmo player do pool volta a 1 quando o chamador não pede variação.
+      player.shouldCorrectPitch = false;
+      player.playbackRate = opts?.rate ?? 1;
+    } catch {
+      // unsupported: toca no tom original
+    }
     try {
       void player.seekTo(0);
     } catch {

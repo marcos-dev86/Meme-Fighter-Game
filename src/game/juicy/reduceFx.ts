@@ -24,7 +24,7 @@ export function calmCombo(v: ComboVisual, reduce: boolean): ComboVisual {
   return { ...v, shakeX: 0, whiteness: 0 };
 }
 
-export function calmCamera(c: { zoom: number; tx: number; ty: number }, reduce: boolean): { zoom: number; tx: number; ty: number } {
+export function calmCamera(c: { zoom: number; tx: number; ty: number; roll?: number }, reduce: boolean): { zoom: number; tx: number; ty: number; roll?: number } {
   return reduce ? { zoom: 1, tx: 0, ty: 0 } : c;
 }
 

@@ -133,6 +133,23 @@ personagem sair de cima dela, com 600 ms de folga depois de sair do prédio. Let
 Interruptor: `src/game/ui/ToggleSwitch.tsx`; botão de segurar: `src/game/ui/HoldToConfirm.tsx`; regras comuns em `src/game/ui/controlMotion.ts`. As traduções novas (3 textos) não passaram por revisão de falante nativo.
 Os e2e `sistema/medidor-de-desempenho` e `sistema/opcoes-graficas-e-platina` passaram a ler o interruptor pelo testID (`aria-checked`) em vez dos botões LIGADO/DESLIGADO.
 
+## ZIP 13: dinâmica do combate (freio pelo dano, câmera do nocaute, partículas por golpe, tom dos sons e música reativa)
+`unit/combate/dinamica-do-combate` (39 testes) cobre as regras puras de `src/game/juicy/combatDynamics.ts`, a câmera em `fightJuice.ts`, as formas em `battle/combatFx.ts` e a ligação no `BattleScreen`/`audioManager`.
+Já existiam e não foram refeitos: freio fixo por tipo de golpe (`hitStopMs`), câmera lenta e aproximação no nocaute, contador de combo, faíscas de contato e sons de golpe. O que foi somado:
+- Hit-stop proporcional: `hitStopForDamage` multiplica o freio do tipo (FORTE 45, crítico 70, SUPER 110 ms) por 0,55 a 1,5 conforme a fração da vida máxima do atingido (satura em 12%); golpe comum só ganha até 18 ms
+  quando tira 5% ou mais; combo acima de 3 golpes encurta o freio (até -45%); bloqueio e golpe sem dano não congelam; teto de 140 ms; MODO LEVE vale metade; REDUZIR EFEITOS zera.
+- Câmera do nocaute: a força vem do último golpe (`koPower`, 0,7 a 1,5), o foco acompanha o corpo que cai (`koTrack`, suavizado), na segunda metade desliza até o meio entre o caído e o vencedor e a câmera
+  inclina um pouco para o lado da queda (1,7 graus na luta decidida, 0,9 no round; metade em MODO LEVE; sem nada em REDUZIR EFEITOS).
+- Partículas por tipo (`spawnImpactShapes`): FORTE = anel de choque; crítico = anel + riscos compridos; SUPER = anel duplo + riscos + brasas que sobem. Em MODO LEVE só o anel. O teto de partículas continua valendo.
+- Som: `SfxVariator` varia o tom em até 6% e o volume em até 8% a cada golpe, sem repetir o tom do golpe anterior, e o tom sobe 1,5% por golpe de combo (teto +12%); em MODO LEVE tudo pela metade.
+  `playSfx` aceita `rate` e devolve o tom original quando não é pedido.
+- Música reativa (`MusicDynamics`): perto do nocaute (vida de alguém abaixo de 25%), no round final e em combo longo a música acelera até 8% e fica um pouco mais alta; na câmera lenta do nocaute desacelera e abaixa;
+  no ultimate abaixa rápido e volta devagar. Tudo suavizado, mantém o tom, volta ao normal ao fim da luta e ao sair da tela. Em MODO LEVE a velocidade não muda (só o volume, pela metade).
+`e2e/combate/dinamica-do-combate.e2e.mjs` luta de verdade contra a CPU e confere: anéis de choque nos golpes fortes; riscos e brasas no SUPER; em MODO LEVE só anéis; sons de golpe tocando com 40 velocidades
+diferentes, todas entre 0,93 e 1,06; sem erros de página. Conferido à parte no navegador: no nocaute a arena inclina até 2,4 graus e volta. A variação de tom e a música reativa foram medidas pelo valor de
+`playbackRate` aplicado ao elemento de áudio do navegador; não foram ouvidas em Android nem iOS de verdade, e a música reativa depende de cada aparelho aceitar mudar a velocidade sem mudar o tom.
+O e2e `combate/game-feel` continua com a instabilidade que já tinha.
+
 ## Testes de navegador que ainda falham (já falhavam antes das Partes 2 a 5)
 Conferido rodando os mesmos testes na `main` original e no estado atual, com o mesmo resultado:
 - `cassino/porta-e-npcs-no-mundo`: as coordenadas do Troll Face e do Cara Tranquilo estão velhas (o Cassino Gigante mudou a porta, e o Cara Tranquilo não fica mais na praça). Falham 4 a 5 checagens.

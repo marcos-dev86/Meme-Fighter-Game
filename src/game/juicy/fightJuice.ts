@@ -107,9 +107,14 @@ export interface CameraVisual {
   /** Deslocamento em px da arena que mantém o ponto de foco no lugar enquanto aproxima. */
   tx: number;
   ty: number;
+  /** Inclinação em graus (só no nocaute: a câmera "cai" junto com o derrubado). Ausente = 0. */
+  roll?: number;
 }
 
 const CAM_IDLE: CameraVisual = { zoom: 1, tx: 0, ty: 0 };
+
+/** Inclinação máxima da câmera no nocaute (graus): pequena no round, maior na luta decidida. */
+export const KO_ROLL = { ROUND: 0.9, FINAL: 1.7 } as const;
 
 export class CameraKick {
   private kickAge = -1;
@@ -120,6 +125,11 @@ export class CameraKick {
   private koAmt = 0;
   private kox = 0;
   private koy = 0;
+  private koRoll = 0;
+  /** Ponto do vencedor: no fim do nocaute o foco desliza do corpo caído para o meio dos dois. */
+  private kwx = 0;
+  private kwy = 0;
+  private hasWinner = false;
 
   /** Pancada de câmera num golpe forte ou crítico (aproxima e volta). */
   kick(x: number, y: number, amount: number, o: JuiceOpts) {
@@ -133,17 +143,39 @@ export class CameraKick {
   }
 
   /** Aproximação no nocaute: sobe, segura (durante a câmera lenta) e volta. */
-  koZoom(x: number, y: number, final: boolean, o: JuiceOpts) {
+  koZoom(x: number, y: number, final: boolean, o: JuiceOpts, ko?: { power?: number; dir?: 1 | -1 }) {
     if (o.reduce) return;
+    const power = Math.min(1.5, Math.max(0.5, ko?.power ?? 1));
     this.koAge = 0;
-    this.koAmt = (final ? CAM.KO_FINAL : CAM.KO_ROUND) * (o.light ? 0.6 : 1);
+    this.koAmt = (final ? CAM.KO_FINAL : CAM.KO_ROUND) * power * (o.light ? 0.6 : 1);
+    this.koRoll = (final ? KO_ROLL.FINAL : KO_ROLL.ROUND) * power * (ko?.dir ?? 0) * (o.light ? 0.5 : 1);
     this.kox = x;
     this.koy = y;
+    this.hasWinner = false;
+  }
+
+  /** Durante o nocaute: acompanha o corpo caindo (suavizado) e informa onde está o vencedor. Sem efeito fora do nocaute. */
+  koTrack(x: number, y: number, winner?: { x: number; y: number }) {
+    if (this.koAge < 0) return;
+    const k = 0.25;
+    this.kox += (x - this.kox) * k;
+    this.koy += (y - this.koy) * k;
+    if (winner) {
+      this.kwx = winner.x;
+      this.kwy = winner.y;
+      this.hasWinner = true;
+    }
+  }
+
+  isKoActive(): boolean {
+    return this.koAge >= 0;
   }
 
   reset() {
     this.kickAge = -1;
     this.koAge = -1;
+    this.koRoll = 0;
+    this.hasWinner = false;
   }
 
   step(realDt: number) {
@@ -166,17 +198,30 @@ export class CameraKick {
       kz = this.kickAmt * up * (1 - easeOutCubic(down));
     }
     let oz = 0;
+    let roll = 0;
+    let kfx = this.kox;
+    let kfy = this.koy;
     if (this.koAge >= 0) {
       const up = easeOutCubic(clamp01(this.koAge / 140));
       const out = clamp01((this.koAge - CAM.KO_HOLD_MS) / CAM.KO_OUT_MS);
-      oz = this.koAmt * up * (1 - easeOutCubic(out));
+      const env = up * (1 - easeOutCubic(out));
+      oz = this.koAmt * env;
+      roll = this.koRoll * env;
+      if (this.hasWinner) {
+        // na segunda metade da câmera lenta o foco desliza até o meio entre o caído e o vencedor
+        const slide = 0.5 * easeOutCubic(clamp01((this.koAge - CAM.KO_HOLD_MS * 0.45) / (CAM.KO_HOLD_MS * 0.8)));
+        kfx += (this.kwx - kfx) * slide;
+        kfy += (this.kwy - kfy) * slide;
+      }
     }
     // foco: o efeito mais forte manda no ponto para onde a câmera se aproxima
     const useKo = oz >= kz;
-    const fx = useKo ? this.kox : this.kx;
-    const fy = useKo ? this.koy : this.ky;
+    const fx = useKo ? kfx : this.kx;
+    const fy = useKo ? kfy : this.ky;
     const z = kz + oz;
-    return { zoom: 1 + z, tx: (arenaW / 2 - fx) * z, ty: (arenaH / 2 - fy) * z };
+    const v: CameraVisual = { zoom: 1 + z, tx: (arenaW / 2 - fx) * z, ty: (arenaH / 2 - fy) * z };
+    if (roll !== 0) v.roll = roll;
+    return v;
   }
 }
 

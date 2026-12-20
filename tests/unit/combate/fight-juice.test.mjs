@@ -380,7 +380,7 @@ describe('ligação na tela de batalha', () => {
     assert.match(src, /if \(dt <= 0\)/);
   });
   it('golpe confirmado dispara hit-stop, câmera e faíscas de bloqueio; nocaute dispara câmera lenta', () => {
-    assert.match(src, /timeRef\.hitStop\(hitStopMs\(h\.kind, jo\)\)/);
+    assert.match(src, /timeRef\.hitStop\(hitStopForDamage\(h\.kind, /);
     assert.match(src, /camRef\.kick\(/);
     assert.match(src, /spawnBlockSparks\(/);
     assert.match(src, /timeRef\.slowMo\(sl\.ms, sl\.scale\)/);
