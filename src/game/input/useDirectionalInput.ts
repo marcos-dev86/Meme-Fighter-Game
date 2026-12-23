@@ -48,12 +48,18 @@ export function useDirectionalInput() {
     Object.assign(stateRef.current, resolveSingleAxis(heldRef.current));
   }, []);
 
+  /** Solta tudo (troca de cenário, janela sem foco): um botão desmontado nunca pode continuar "apertado". */
+  const releaseAll = useCallback(() => {
+    heldRef.current = [];
+    Object.assign(stateRef.current, resolveSingleAxis([]));
+  }, []);
+
   useEffect(() => {
     if (Platform.OS !== 'web') return undefined;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       const dir = KEY_MAP[e.code];
-      if (dir) setPressed(dir, true);
+      if (dir && !e.repeat) setPressed(dir, true); // tecla ainda segurada não revive depois de uma troca de cenário
     };
     const handleKeyUp = (e: KeyboardEvent) => {
       const dir = KEY_MAP[e.code];
@@ -62,11 +68,13 @@ export function useDirectionalInput() {
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', releaseAll);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', releaseAll);
     };
-  }, [setPressed]);
+  }, [setPressed, releaseAll]);
 
-  return { stateRef, setPressed };
+  return { stateRef, setPressed, releaseAll };
 }

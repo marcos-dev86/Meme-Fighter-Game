@@ -1,7 +1,8 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { HUD_ART } from '@/game/hud/hudArt';
 import type { DirectionKey } from './useDirectionalInput';
+import { HoldButton } from './HoldButton';
 import { useButtonRects, withAlpha } from './controlsLayout';
 
 interface Props {
@@ -47,9 +48,11 @@ export function MoveButton({
   style,
   disabled,
   textColor,
+  testID,
 }: {
+  testID?: string;
   label: string;
-  onPressIn?: () => void;
+  onPressIn?: () => boolean | void;
   onPressOut?: () => void;
   onPress?: () => void;
   size?: number;
@@ -62,22 +65,23 @@ export function MoveButton({
   textColor?: string;
 }) {
   return (
-    <Pressable
+    <HoldButton
+      testID={testID}
       onPressIn={onPressIn}
       onPressOut={onPressOut}
-      onPress={onPress}
-      hitSlop={10}
+      onTap={onPress}
       disabled={disabled}
-      style={({ pressed }) => [
+      style={({ pressed, blocked }) => [
         styles.button,
         { width: size, height: size, borderRadius: size / 2 },
         style,
         pressed && styles.buttonPressed,
+        blocked && styles.buttonBlocked,
         disabled && styles.buttonDisabled,
       ]}
     >
       <Text style={[styles.arrow, { fontSize: fontSize ?? size * 0.36 }, textColor ? { color: textColor } : null]}>{label}</Text>
-    </Pressable>
+    </HoldButton>
   );
 }
 
@@ -88,16 +92,15 @@ function DPadButton({ dKey, onPress }: { dKey: DirectionKey; onPress: Props['onP
   const size = rect.size * 1.1;
   // Arte do layout novo (triângulos pretos arredondados). Se o jogador recolorir o botão, vira um anel dessa cor por trás.
   return (
-    <Pressable
+    <HoldButton
       onPressIn={() => onPress(dKey, true)}
       onPressOut={() => onPress(dKey, false)}
-      hitSlop={10}
       testID={`dpad-${dKey}`}
       style={({ pressed }) => [{ position: 'absolute', left: rect.cx - size / 2, top: rect.cy - size / 2, width: size, height: size, opacity: pressed ? 0.7 : 0.94, transform: [{ scale: pressed ? 0.93 : 1 }] }]}
     >
       {color ? <View style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, borderRadius: size / 3, backgroundColor: withAlpha(color, 0.35), borderWidth: 2, borderColor: color }} /> : null}
       <Image source={HUD_ART[`dpad_${dKey}`]} resizeMode="contain" style={{ width: size, height: size }} />
-    </Pressable>
+    </HoldButton>
   );
 }
 
@@ -129,6 +132,10 @@ const styles = StyleSheet.create({
   buttonPressed: {
     backgroundColor: 'rgba(255,215,0,0.35)',
     borderColor: '#FFD700',
+  },
+  buttonBlocked: {
+    opacity: 0.4,
+    borderColor: '#ff5252',
   },
   buttonDisabled: {
     opacity: 0.35,

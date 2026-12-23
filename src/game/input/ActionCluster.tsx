@@ -37,8 +37,9 @@ interface Props {
   onStrong: () => void;
   onSuper: () => void;
   onFlash: () => void;
-  onShieldChange: (pressed: boolean) => void;
-  onAuraChange: (pressed: boolean) => void;
+  /** false = bloqueado (andando). */
+  onShieldChange: (pressed: boolean) => boolean | void;
+  onAuraChange: (pressed: boolean) => boolean | void;
   onItemMenu: () => void;
   jumpReady?: boolean;
 }
@@ -48,7 +49,7 @@ type ActionKey = keyof typeof ACTION_COLORS;
 export function ActionCluster({ onJump, onStrong, onSuper, onFlash, onShieldChange, onAuraChange, onItemMenu, jumpReady = true }: Props) {
   const rects = useButtonRects();
 
-  const btn = (id: ActionKey, handlers: { onPress?: () => void; onPressIn?: () => void; onPressOut?: () => void; disabled?: boolean }) => {
+  const btn = (id: ActionKey, handlers: { onPress?: () => void; onPressIn?: () => boolean | void; onPressOut?: () => void; disabled?: boolean }) => {
     const rect = rects[id as ButtonId];
     if (rect.layout.hidden) return null;
     const custom = rect.layout.color;
@@ -58,6 +59,7 @@ export function ActionCluster({ onJump, onStrong, onSuper, onFlash, onShieldChan
     return (
       <MoveButton
         key={id}
+        testID={`btn-${id}`}
         label={label}
         size={rect.size}
         fontSize={small ? rect.size * (id === 'jump' ? 0.16 : 0.18) : undefined}
@@ -73,16 +75,16 @@ export function ActionCluster({ onJump, onStrong, onSuper, onFlash, onShieldChan
 
   return (
     <View style={styles.container} pointerEvents="box-none">
-      {btn('flash', { onPress: onFlash })}
+      {btn('flash', { onPressIn: onFlash })}
       {btn('shield', { onPressIn: () => onShieldChange(true), onPressOut: () => onShieldChange(false) })}
-      {btn('super', { onPress: onSuper })}
-      {btn('strong', { onPress: onStrong })}
+      {btn('super', { onPressIn: onSuper })}
+      {btn('strong', { onPressIn: onStrong })}
       {/* "Farmar aura": hold, don't tap - same shape as shield (onPressIn/
           onPressOut), enforced as mutually exclusive with everything else
           by Fighter.canAct()/isCharging, not by anything in this component. */}
       {btn('aura', { onPressIn: () => onAuraChange(true), onPressOut: () => onAuraChange(false) })}
       {btn('item', { onPress: onItemMenu })}
-      {btn('jump', { onPress: onJump, disabled: !jumpReady })}
+      {btn('jump', { onPressIn: onJump, disabled: !jumpReady })}
     </View>
   );
 }

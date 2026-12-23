@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useEffect, useRef, useState } from 'react';
 import { shopPrice } from '@/game/story/abilities';
 import { Animated, Easing, Image, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -84,7 +85,7 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
   const { t } = useI18n();
   const coinRef = useFlyTarget('coin');
   const gemRef = useFlyTarget('gem');
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const { coins, inventory } = usePlayerState();
   const { diamonds } = useAccount();
   const usage = getBagUsage();
@@ -315,7 +316,13 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
   const detail = detailProduct ? viewOf(detailProduct) : null;
 
   const failedCurrency = fx && !fx.ok ? findProduct(catalog, fx.key)?.currency : undefined;
-  const gridWidth = Math.min(width - 24, 620);
+  // Celular (em pé ou deitado): topo enxuto, SAIR vira ✕ ao lado das abas e a mensagem flutua, para sobrar vitrine.
+  const compact = width < 520 || height < 500;
+  const insets = useSafeAreaInsets();
+  const gridWidth = Math.min(width - (compact ? 12 : 24), 620);
+  const inner = gridWidth - 16; // folga lateral da grade
+  const cols = Math.max(3, Math.floor((inner + 8) / 116));
+  const cardWidth = compact ? Math.floor((inner - 8 * (cols - 1)) / cols) : undefined;
 
   let lastGroup = '';
   const cards: React.ReactNode[] = [];
@@ -335,13 +342,13 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
     }
     cards.push(
       <CardEnter key={p.key} index={cards.length}>
-        <ShopCard v={v} fx={fx} onOpen={openDetail} />
+        <ShopCard v={v} fx={fx} onOpen={openDetail} width={cardWidth} />
       </CardEnter>,
     );
   }
 
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, compact && { paddingTop: insets.top + 6, paddingBottom: insets.bottom + 4, gap: 5 }]}>
       <View style={[styles.header, { width: gridWidth }]}>
         <View style={styles.bagPill} testID="shop-bag-usage" accessibilityLabel={`${t('bag_slots')} ${usage.slots}/${usage.maxSlots}`}>
           <GameIcon name="backpack" size={22} />
@@ -350,12 +357,14 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
           </Text>
         </View>
         <View style={styles.signWrap}>
-          <View style={styles.ropes}>
-            <View style={styles.rope} />
-            <View style={styles.rope} />
-          </View>
+          {!compact && (
+            <View style={styles.ropes}>
+              <View style={styles.rope} />
+              <View style={styles.rope} />
+            </View>
+          )}
           <View style={styles.sign}>
-            <Text numberOfLines={2} style={[styles.signText, width < 520 && styles.signTextSmall]}>
+            <Text numberOfLines={2} style={[styles.signText, compact && styles.signTextSmall]}>
               {title ?? t('shop_title')}
             </Text>
           </View>
@@ -379,9 +388,11 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
       </View>
 
       <View style={[styles.tabsRow, { width: gridWidth }]}>
+        {!compact && (
         <Pressable testID="shop-tab-prev" accessibilityRole="button" accessibilityLabel="‹" onPress={() => stepTab(-1)} style={styles.arrow}>
           <Text style={styles.arrowText}>‹</Text>
         </Pressable>
+        )}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} style={{ flex: 1 }}>
           {cats.map((c) => (
             <Pressable key={c} testID={`shop-tab-${c}`} accessibilityRole="tab" accessibilityState={{ selected: c === active }} onPress={() => goTab(c)} style={[styles.tab, c === active && styles.tabOn]}>
@@ -390,16 +401,23 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
             </Pressable>
           ))}
         </ScrollView>
+        {!compact && (
         <Pressable testID="shop-tab-next" accessibilityRole="button" accessibilityLabel="›" onPress={() => stepTab(1)} style={styles.arrow}>
           <Text style={styles.arrowText}>›</Text>
         </Pressable>
+        )}
+        {compact && (
+          <Pressable testID="shop-close" accessibilityRole="button" accessibilityLabel={t('shop_exit')} onPress={onClose} hitSlop={6} style={styles.arrow}>
+            <Text style={styles.closeText}>✕</Text>
+          </Pressable>
+        )}
       </View>
 
       <View style={[styles.cycleRow, { width: gridWidth }]}>
         <GameIcon name={night ? 'moon' : 'sun'} size={14} />
-        <Text style={[styles.cycle, night && styles.cycleNight]}>
+        {width >= 520 && <Text style={[styles.cycle, night && styles.cycleNight]}>
           {night ? t(vendor === 'battle' ? 'shop_night_battle' : 'shop_night') : t(vendor === 'battle' ? 'shop_day_battle' : 'shop_day')}
-        </Text>
+        </Text>}
         {prof && (
           <Text style={styles.renew} testID="shop-renew">
             {t('shop_renews').replace('{m}', String(renewMin))}
@@ -422,7 +440,7 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
         </View>
       )}
 
-      <ScrollView style={{ width: gridWidth, flex: 1 }} contentContainerStyle={styles.grid} testID="shop-grid">
+      <ScrollView style={{ width: gridWidth, flex: 1 }} contentContainerStyle={[styles.grid, compact && { gap: 8 }]} testID="shop-grid">
         {active === 'sell' && cards.length === 0 && (
           <Text style={styles.empty} testID="shop-sell-empty">
             {t('shop_sell_empty')}
@@ -431,15 +449,15 @@ export function ShopOverlay({ onClose, stock: stockProp = SHOP_STOCK, title: tit
         {cards}
       </ScrollView>
 
-      <View style={styles.messageSlot}>
+      <View pointerEvents="none" style={compact ? [styles.messageFloat, { bottom: insets.bottom + 8 }] : styles.messageSlot}>
         {message && !detail && (
-          <Text testID="shop-message" accessibilityLiveRegion="polite" style={[styles.message, message.ok ? styles.messageOk : styles.messageFail]}>
+          <Text testID="shop-message" accessibilityLiveRegion="polite" style={[styles.message, compact && styles.messagePill, message.ok ? styles.messageOk : styles.messageFail]}>
             {message.text}
           </Text>
         )}
       </View>
 
-      <MenuButton label={t('shop_exit')} variant="ghost" onPress={onClose} />
+      {!compact && <MenuButton label={t('shop_exit')} variant="ghost" onPress={onClose} />}
 
       {detail && (
         <View style={styles.sheetRoot} testID="shop-detail">
@@ -586,20 +604,21 @@ function PricePulse({ flag, children }: { flag: boolean; children: React.ReactNo
   return <Animated.View style={{ transform: [{ scale: s }] }}>{children}</Animated.View>;
 }
 
-function ShopCard({ v, fx, onOpen }: { v: ProductView; fx: { key: string; ok: boolean; seq: number } | null; onOpen: (key: string) => void }) {
+function ShopCard({ v, fx, onOpen, width }: { v: ProductView; fx: { key: string; ok: boolean; seq: number } | null; onOpen: (key: string) => void; width?: number }) {
+  const small = width !== undefined;
   const { t } = useI18n();
   const color = RARITY_COLOR[v.rarity];
   const done = fx?.key === v.key && fx.ok;
   return (
-    <PurchaseShell id={v.key} fx={fx} style={[styles.card, v.ribbon ? styles.cardFlash : null, v.blocked ? styles.cardOff : null]} testID={`card-${v.key}`}>
+    <PurchaseShell id={v.key} fx={fx} style={[styles.card, v.ribbon ? styles.cardFlash : null, v.blocked ? styles.cardOff : null, small ? { width, padding: 4, gap: 4 } : null]} testID={`card-${v.key}`}>
       <Pressable testID={`row-${v.key}`} accessibilityRole="button" accessibilityLabel={`${v.name}, ${t(rarityKey(v.rarity))}`} onPress={() => onOpen(v.key)} style={styles.cardTop}>
-        <View style={styles.nameTab}>
+        <View style={[styles.nameTab, small && styles.nameTabSmall]}>
           <Text numberOfLines={2} style={[styles.cardName, { color }]}>
             {v.name}
           </Text>
         </View>
-        <View style={[styles.art, { borderColor: color }, v.rarity === 'secret' && { backgroundColor: rarityBg('secret', 'transparent') }]}>
-          {v.image(54)}
+        <View style={[styles.art, small && styles.artSmall, { borderColor: color }, v.rarity === 'secret' && { backgroundColor: rarityBg('secret', 'transparent') }]}>
+          {v.image(small ? 44 : 54)}
           {v.owned !== null && v.owned > 0 && (
             <View style={styles.ownedBadge}>
               <Text style={styles.ownedText}>×{v.owned}</Text>
@@ -618,8 +637,8 @@ function ShopCard({ v, fx, onOpen }: { v: ProductView; fx: { key: string; ok: bo
         </PricePulse>
         {v.oldPrice !== undefined && !v.blocked && <Text style={styles.oldPrice}>{v.oldPrice}</Text>}
       </View>
-      <BuyButton testID={`buy-${v.key}`} style={[styles.buyBtn, v.mode === 'sell' ? styles.sellBtn : null, v.blocked ? styles.buyOff : null, done ? styles.buyBtnDone : null]} onPress={v.buy} disabled={!!v.blocked}>
-        <Text style={[styles.buyLabel, v.blocked ? styles.buyLabelOff : null]}>{v.blocked ?? (done ? `✓ ${t(v.mode === 'sell' ? 'shop_done_sell' : 'shop_done')}` : t(v.mode === 'sell' ? 'shop_sell' : 'shop_buy'))}</Text>
+      <BuyButton testID={`buy-${v.key}`} style={[styles.buyBtn, small && styles.buyBtnSmall, v.mode === 'sell' ? styles.sellBtn : null, v.blocked ? styles.buyOff : null, done ? styles.buyBtnDone : null]} onPress={v.buy} disabled={!!v.blocked}>
+        <Text numberOfLines={2} style={[styles.buyLabel, small && { textAlign: 'center', letterSpacing: 0 }, v.blocked ? styles.buyLabelOff : null]}>{v.blocked ?? (done ? `✓ ${t(v.mode === 'sell' ? 'shop_done_sell' : 'shop_done')}` : t(v.mode === 'sell' ? 'shop_sell' : 'shop_buy'))}</Text>
       </BuyButton>
     </PurchaseShell>
   );
@@ -687,6 +706,12 @@ const styles = StyleSheet.create({
   buyLabel: { color: '#fff', fontWeight: '900', fontSize: 11, letterSpacing: 1 },
   buyLabelOff: { opacity: 0.8 },
   buyDone: { color: '#9dff9d' },
+  closeText: { color: '#fff', fontWeight: '900', fontSize: 16 },
+  nameTabSmall: { minHeight: 32, paddingVertical: 2, paddingHorizontal: 2 },
+  artSmall: { width: 64, height: 64 },
+  buyBtnSmall: { minWidth: 0, alignSelf: 'stretch', paddingHorizontal: 4, paddingVertical: 7, alignItems: 'center' },
+  messageFloat: { position: 'absolute', left: 12, right: 12, alignItems: 'center' },
+  messagePill: { backgroundColor: 'rgba(0,0,0,0.88)', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 6, overflow: 'hidden' },
   messageSlot: { minHeight: 38, justifyContent: 'center', width: 340, maxWidth: '100%' },
   message: { textAlign: 'center', fontWeight: '700', fontSize: 13 },
   messageOk: { color: '#9dff9d' },

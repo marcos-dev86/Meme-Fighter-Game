@@ -766,9 +766,11 @@ export function BattleScreen() {
       const newSeconds = Math.max(0, Math.ceil(roundTimerRef.current / 1000));
       if (newSeconds !== seconds) setSeconds(newSeconds);
 
+      p1.moveWhileAttacking = true;
+      p1.isMoveHeld = () => held1.current.left || held1.current.right;
       if (held1.current.shield) p1.startShield();
       else p1.stopShield();
-      if (p1.canAct()) {
+      if (p1.canMove()) {
         let dir: -1 | 0 | 1 = 0;
         if (held1.current.left) dir -= 1;
         if (held1.current.right) dir += 1;
@@ -1172,6 +1174,7 @@ export function BattleScreen() {
   const handleP1Aura = (pressed: boolean) => {
     if (pressed) command(() => p1.startCharge());
     else p1.stopCharge();
+    return !pressed || !p1.isMoveHeld();
   };
 
   const scale = Math.min(width / ARENA_W, height / ARENA_H);
@@ -1539,7 +1542,10 @@ export function BattleScreen() {
             onStrong={() => command(() => p1.startAttack('strong'))}
             onSuper={() => command(() => p1.startAttack('ultimate'))}
             onFlash={() => command(() => p1.startAttack('flash'))}
-            onShieldChange={(v) => (held1.current.shield = v)}
+            onShieldChange={(v) => {
+              held1.current.shield = v;
+              return !v || !p1.isMoveHeld();
+            }}
             onAuraChange={handleP1Aura}
             onItemMenu={() => setItemMenuOpen((v) => !v)}
           />

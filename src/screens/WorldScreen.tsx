@@ -196,7 +196,7 @@ export function WorldScreen() {
   const doorGraceUntilRef = useRef(0);
   const [chunkPos, setChunkPos] = useState(startChunk);
 
-  const { stateRef: inputRef, setPressed } = useDirectionalInput();
+  const { stateRef: inputRef, setPressed, releaseAll } = useDirectionalInput();
   const dashDirRef = useRef({ x: 0, y: 1 });
   const tapDashRef = useRef(new TapDashDetector<DirectionKey>()).current;
 
@@ -541,6 +541,11 @@ export function WorldScreen() {
   // Same dash trigger as battle (double-tap a direction within 300ms, see
   // src/game/input/tapDash.ts) instead of a dedicated button, so it's the
   // same move in both modes - just aimed in 2D instead of left/right only.
+  // Entrar/sair de prédio, mergulho ou outra tela: nada fica "segurado" (era a causa de voltar andando para cima e reentrar).
+  useEffect(() => {
+    releaseAll();
+  }, [interior, diveSite, worldFocused, releaseAll]);
+
   const handleDirPress = (key: DirectionKey, pressed: boolean) => {
     setPressed(key, pressed);
     if (pressed && tapDashRef.tap(key)) {
@@ -590,7 +595,7 @@ export function WorldScreen() {
       dx = dashDirRef.current.x;
       dy = dashDirRef.current.y;
       usingDash = true;
-    } else if (!fighter.isShielding) {
+    } else if (!fighter.isShielding && !fighter.isCharging) {
       // UMA direção por vez: sem andar na diagonal (se apertar duas, vale a última)
       const one = singleAxisInput(input, heldAxesRef.current, lastAxisRef.current);
       dx = one.dx;
@@ -600,7 +605,7 @@ export function WorldScreen() {
     }
     if (dx !== 0 || dy !== 0) lastMoveRef.current = { x: dx, y: dy };
 
-    const isMoving = (dx !== 0 || dy !== 0) && !attacking;
+    const isMoving = dx !== 0 || dy !== 0;
 
     if (isMoving) {
       const len = Math.hypot(dx, dy) || 1;
@@ -976,7 +981,7 @@ export function WorldScreen() {
   });
 
   const handleAttack = (type: 'flash' | 'strong' | 'ultimate') => {
-    if (paused || interior || diveSite || sailRef.current || attacking || jumpingRef.current) return;
+    if (paused || interior || diveSite || sailRef.current || attacking) return;
     const started = fighter.startAttack(type);
     if (!started) {
       // Only the ultimate can be refused here (needs a full energy bar) -
@@ -1115,7 +1120,7 @@ export function WorldScreen() {
    * overworld yet, so for now this is movement flavour - it can't be
    * mashed (short cooldown) and can't overlap an attack. */
   const handleJump = () => {
-    if (paused || interior || diveSite || sailRef.current || attacking || jumpingRef.current) return;
+    if (paused || interior || diveSite || sailRef.current || jumpingRef.current) return;
     if (!isAreaSolid(map, { x: positionRef.current.x, y: positionRef.current.y, width: PLAYER_SIZE.x, height: PLAYER_SIZE.y })) lastSafeRef.current = positionRef.current;
     jumpingRef.current = true;
     setJumpReady(false);
@@ -1137,9 +1142,12 @@ export function WorldScreen() {
   };
   const handleShield = (on: boolean) => {
     if (paused || interior || diveSite || sailRef.current) return;
+    fighter.isMoveHeld = () => Object.values(inputRef.current).some(Boolean);
+    const blocked = on && fighter.isMoveHeld();
     if (on) fighter.startShield();
     else fighter.stopShield();
     setShielding(fighter.isShielding);
+    return !blocked;
   };
 
   const [worldFx, setWorldFx] = useState<{ id: number; name: EffectName } | null>(null);
@@ -1173,9 +1181,12 @@ export function WorldScreen() {
 
   const handleAura = (on: boolean) => {
     if (paused || interior || diveSite || sailRef.current) return;
+    fighter.isMoveHeld = () => Object.values(inputRef.current).some(Boolean);
+    const blocked = on && fighter.isMoveHeld();
     if (on) fighter.startCharge();
     else fighter.stopCharge();
     setCharging(fighter.isCharging);
+    return !blocked;
   };
 
   /** The player boards the boat at the current dock and sails to `dest` along a water route. */

@@ -149,6 +149,10 @@ export class Fighter {
    * shield (see canAct()). Replaces the old always-on passive regen (see
    * update()) - see docs/AUDIT.md. */
   isCharging = false;
+  /** Só para lutador controlado por gente: andar e pular durante o ataque (a CPU mantém o comportamento antigo). */
+  moveWhileAttacking = false;
+  /** O jogador está segurando a movimentação? Enquanto sim, ESCUDO e AURA não começam. */
+  isMoveHeld: () => boolean = () => false;
   chargeRate = 0.09; // energy/ms - a full bar in ~1.1s of holding. Mutable: the aura upgrade (upgrades.ts) scales this per-fighter.
 
   /** Status effects: milliseconds remaining per kind (see applyStatus). */
@@ -252,19 +256,25 @@ export class Fighter {
     return !this.isKO && !this.isShielding && !this.isCharging && this.hitstunTimer <= 0 && !this.currentAttack && this.dashTimer <= 0 && !this.hasStatus('stun');
   }
 
+  canMove(): boolean {
+    if (!this.moveWhileAttacking || !this.currentAttack) return this.canAct();
+    return !this.isKO && !this.isShielding && !this.isCharging && this.hitstunTimer <= 0 && this.dashTimer <= 0 && !this.hasStatus('stun');
+  }
+
   canDash(): boolean {
     return this.canAct() && this.isGrounded && this.dashCooldownTimer <= 0 && !this.hasStatus('freeze');
   }
 
   walk(dir: number, frameScale: number) {
-    if (!this.canAct() || dir === 0) return;
+    if (!this.canMove() || dir === 0) return;
     this.x += dir * this.speed * (this.hasStatus('freeze') ? FREEZE_SPEED : 1) * frameScale;
+    if (this.currentAttack) return; // o golpe mantém a direção e a animação
     this.facing = dir > 0 ? 1 : -1;
     this.setState('walk');
   }
 
   jump(): boolean {
-    if (!this.canAct() || !this.isGrounded) return false;
+    if (!this.canMove() || !this.isGrounded) return false;
     this.vy = -this.jumpPower;
     this.isGrounded = false;
     return true;
@@ -303,7 +313,7 @@ export class Fighter {
   }
 
   startShield() {
-    if (this.isShielding) return;
+    if (this.isShielding || this.isMoveHeld()) return;
     if (!this.canAct()) return;
     this.isShielding = true;
     this.setState('shield');
@@ -316,7 +326,7 @@ export class Fighter {
   }
 
   startCharge() {
-    if (this.isCharging) return;
+    if (this.isCharging || this.isMoveHeld()) return;
     if (!this.canAct()) return;
     this.isCharging = true;
     this.setState('charge');
