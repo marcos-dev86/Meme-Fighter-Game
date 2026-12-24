@@ -11,7 +11,7 @@ import { fighterPrice } from '@/game/state/rosterPricing';
 import { CharacterInfoPanel } from '@/game/menu/CharacterInfoPanel';
 import { DifficultyPicker } from '@/game/menu/DifficultyPicker';
 import { DIFFICULTY_PARAMS, type Difficulty } from '@/game/state/difficulty';
-import { createWorld, deleteSlot, listSlots, startSession, summarize, type SaveData } from '@/game/state/saveState';
+import { createWorld, deleteSlot, listSlots, startSession, summarize, updateWorld, type SaveData } from '@/game/state/saveState';
 import { FighterSelect } from '@/game/versus/FighterSelect';
 import { getFighterRegistry } from '@/game/versus/fighterRegistry';
 import type { CharacterKey } from '@/game/battle/Fighter';
@@ -32,11 +32,7 @@ function storyEntries() {
   return Object.keys(STORY_CHARACTERS).map((id) => all.find((e) => e.key === id)).filter((e): e is NonNullable<typeof e> => !!e);
 }
 
-/**
- * STORY entry: 3 saved worlds (more can be bought with diamonds, see SLOT_SHOP). Each card shows the world's name,
- * difficulty, play time, creation date and progress. Empty slots start the
- * "new world" step (name + difficulty), filled ones can be played or deleted.
- */
+/** Lista de mundos da história, com criação, edição (nome e dificuldade) e exclusão por HoldToConfirm. */
 export function SaveSlotsScreen() {
   const { t } = useI18n();
   const { width } = useWindowDimensions();
@@ -54,6 +50,8 @@ export function SaveSlotsScreen() {
   // O desbloqueio é o MESMO do Versus (rosterState): liberar na história, depois comprar com diamantes. Comprado vale nos dois modos.
   const unlockedCharacters: string[] = useRoster();
   const earnedCharacters: string[] = useRosterEarned();
+  const [editing, setEditing] = useState<number | null>(null);
+  const [tab, setTab] = useState<'general' | 'char'>('general');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
 
@@ -103,6 +101,7 @@ export function SaveSlotsScreen() {
 
   const remove = async (i: number) => {
     await deleteSlot(i);
+    setEditing(null);
     refresh();
   };
 
@@ -133,101 +132,131 @@ export function SaveSlotsScreen() {
     );
   }
 
-  if (creating !== null) {
-    const i = creating;
-    const chosen = storyEntries().find((e) => e.key === characterId);
+  const wide = width >= 700;
+  const firstEmpty = slots ? slots.findIndex((d) => !d) : -1;
+  const closeForm = () => (setCreating(null), setEditing(null), setError(false));
+  const openCreate = () => {
+    setName('');
+    setDifficulty('medium');
+    setError(false);
+    setTab('general');
+    setCreating(firstEmpty);
+  };
+  const openEdit = (i: number, data: SaveData) => {
+    setName(data.name);
+    setDifficulty(data.difficulty);
+    setError(false);
+    setTab('general');
+    setEditing(i);
+  };
+  const saveEdit = async (i: number) => {
+    if (busy) return;
+    setBusy(true);
+    const ok = await updateWorld(i, name, difficulty);
+    setBusy(false);
+    if (!ok) return setError(true);
+    closeForm();
+    refresh();
+  };
+  // Capa inicial: o retrato do personagem (não finge ser captura do jogo).
+  const cover = (id: string | undefined, big?: boolean) => {
+    const entry = storyEntries().find((e) => e.key === (id ?? DEFAULT_CHARACTER_ID));
+    return <View style={big ? styles.coverBig : styles.cover}>{entry && <Image source={entry.avatar} style={styles.coverImg} resizeMode="contain" />}</View>;
+  };
+
+  if (creating !== null || editing !== null) {
+    const isNew = creating !== null;
+    const i = editing;
+    const data = editing !== null ? slots?.[editing] : null;
+    const charId = isNew ? characterId : data?.characterId ?? DEFAULT_CHARACTER_ID;
+    const chosen = storyEntries().find((e) => e.key === charId);
     return (
-      <ArtBackdrop scene={SCREEN_SCENE.slots} dim onBack={() => (setCreating(null), setError(false))}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.newWrap}>
-          <ScrollView contentContainerStyle={styles.newScroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <Text style={styles.heading}>{t('slots_new_title')}</Text>
-            <Text style={styles.label}>{t('slots_world_name')}</Text>
-            <TextInput
-              value={name}
-              onChangeText={setName}
-              maxLength={18}
-              placeholder={t('slots_name_placeholder')}
-              placeholderTextColor="rgba(255,255,255,0.4)"
-              style={styles.input}
-            />
-            <Text style={[styles.label, { marginTop: 10 }]}>{t('slots_character')}</Text>
-            <Pressable onPress={() => setSelecting(true)} testID="select-character-btn" accessibilityRole="button" style={styles.selectBtn}>
-              {chosen && <Image source={chosen.avatar} style={styles.selectImg} resizeMode="contain" testID="select-character-img" />}
-              <View style={{ flex: 1 }}>
-                <Text style={styles.selectLabel}>{t('char_select_btn')}</Text>
-                <Text style={styles.selectName} testID="select-character-name" numberOfLines={1}>{STORY_CHARACTERS[characterId]?.name ?? characterId}</Text>
-              </View>
-              <Text style={styles.selectArrow}>{'>'}</Text>
-            </Pressable>
-            <View style={styles.charPanel}>
-              <CharacterInfoPanel characterId={characterId} locked={!unlockedCharacters.includes(characterId)} maxHeight={300} />
+      <ArtBackdrop scene={SCREEN_SCENE.slots} dim onBack={closeForm}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.page}>
+          <Text style={styles.header}>{t(isNew ? 'slots_new_title' : 'worlds_edit_title')}</Text>
+          <ScrollView style={styles.scroll} contentContainerStyle={[styles.form, wide && styles.formWide]} keyboardShouldPersistTaps="handled">
+            <View style={[styles.side, wide && { width: 240 }]}>
+              {cover(charId, true)}
+              <MenuButton label={t(isNew ? 'slots_create' : 'worlds_save')} onPress={() => (isNew ? create(creating!) : saveEdit(editing!))} disabled={busy || (isNew && !unlockedCharacters.includes(characterId))} />
+              {error && <Text style={styles.error}>{t('save_fail')}</Text>}
+              {i !== null && (
+                <>
+                  <HoldToConfirm testID={`slot-delete-${i}`} label={t('slots_hold_delete')} holdingLabel={t('slots_hold_going')} onConfirm={() => remove(i)} />
+                  <Text style={styles.holdHint}>{t('slots_hold_hint')}</Text>
+                </>
+              )}
             </View>
-            <Text style={[styles.label, { marginTop: 10 }]}>{t('difficulty_title')}</Text>
-            <DifficultyPicker value={difficulty} onChange={setDifficulty} />
-            {error && <Text style={styles.error}>{t('save_fail')}</Text>}
-            <View style={{ height: 14 }} />
-            <MenuButton label={t('slots_create')} onPress={() => create(i)} disabled={busy || !unlockedCharacters.includes(characterId)} />
+            <View style={[styles.panel, wide && { flex: 1 }]}>
+              {isNew && (
+                <View style={styles.tabs}>
+                  {(['general', 'char'] as const).map((k) => (
+                    <Pressable key={k} onPress={() => setTab(k)} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} style={[styles.tab, tab === k && styles.tabOn]}>
+                      <Text style={styles.tabText}>{t(`worlds_tab_${k}`)}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              )}
+              {tab === 'general' ? (
+                <>
+                  <Text style={styles.label}>{t('slots_world_name')}</Text>
+                  <TextInput value={name} onChangeText={setName} maxLength={18} placeholder={t('slots_name_placeholder')} placeholderTextColor="rgba(255,255,255,0.4)" style={styles.input} />
+                  <Text style={styles.label}>{t('worlds_mode')}</Text>
+                  <Text style={styles.mode}>{t('worlds_mode_story')}</Text>
+                  <Text style={styles.label}>{t('difficulty_title')}</Text>
+                  <DifficultyPicker value={difficulty} onChange={setDifficulty} />
+                </>
+              ) : (
+                <>
+                  <Pressable onPress={() => setSelecting(true)} testID="select-character-btn" accessibilityRole="button" style={styles.selectBtn}>
+                    {chosen && <Image source={chosen.avatar} style={styles.selectImg} resizeMode="contain" testID="select-character-img" />}
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.selectLabel}>{t('char_select_btn')}</Text>
+                      <Text style={styles.selectName} testID="select-character-name" numberOfLines={1}>{STORY_CHARACTERS[characterId]?.name ?? characterId}</Text>
+                    </View>
+                    <Text style={styles.selectArrow}>{'>'}</Text>
+                  </Pressable>
+                  <View style={styles.charPanel}>
+                    <CharacterInfoPanel characterId={characterId} locked={!unlockedCharacters.includes(characterId)} maxHeight={300} />
+                  </View>
+                </>
+              )}
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       </ArtBackdrop>
     );
   }
 
-  const cols = Math.max(1, Math.min(slots?.length ?? visible, width >= 900 ? 4 : 3));
-  const cardW = Math.max(150, Math.min(220, (width - 120) / cols));
-
   return (
     <ArtBackdrop scene={SCREEN_SCENE.slots} dim onBack={() => router.back()}>
-      <Text style={styles.heading}>{t('slots_title')}</Text>
-      <Text style={styles.diamonds} testID="slots-diamonds">{t('slots_diamonds').replace('{n}', String(account.diamonds))}</Text>
-      <ScrollView style={{ flexGrow: 0, flexShrink: 1, width: '100%' }} contentContainerStyle={styles.gridScroll} showsVerticalScrollIndicator={false} testID="slots-scroll">
-      <View style={styles.row}>
-        {(slots ?? Array.from({ length: visible }, () => null)).map((data, i) => (
-          <View key={i} style={[styles.card, { width: cardW }, data && { borderColor: DIFFICULTY_PARAMS[data.difficulty].color }]}>
-            <Text style={styles.slotNum}>{t('slots_slot')} {i + 1}</Text>
-            {slots === null ? (
-              <Text style={styles.muted}>...</Text>
-            ) : data ? (
-              <View style={styles.cardBody}>
-                <Text style={styles.worldName} numberOfLines={1}>{data.name}</Text>
-                <View style={[styles.diffChip, { backgroundColor: DIFFICULTY_PARAMS[data.difficulty].color }]}>
-                  <Text style={styles.diffText}>{t(`difficulty_${data.difficulty}`)}</Text>
-                </View>
-                <Text style={styles.info}>{t('slots_played')}: {formatPlayTime(data.playTimeMs)}</Text>
-                <Text style={styles.info}>{t('slots_created')}: {formatDate(data.createdAt)}</Text>
-                <Text style={styles.info}>{t('slots_last_save')}: {formatDate(data.savedAt)}</Text>
-                <Text style={styles.info}>
-                  {t('slots_missions')}: {summarize(data).missionsDone}/{summarize(data).missionsTotal}
-                </Text>
-                <Text style={styles.info}>{t('slots_coins')}: {summarize(data).coins}</Text>
-                <MenuButton compact fit label={t('slots_play')} onPress={() => play(i, data)} />
-                {/* Apagar não tem volta: em vez de uma segunda tela de confirmação, só apaga quem segura o botão até encher. */}
-                <HoldToConfirm testID={`slot-delete-${i}`} label={t('slots_hold_delete')} holdingLabel={t('slots_hold_going')} onConfirm={() => remove(i)} />
-                <Text style={styles.holdHint}>{t('slots_hold_hint')}</Text>
+      <View style={styles.page}>
+        <Text style={styles.header}>{t('worlds_title')}</Text>
+        <Text style={styles.diamonds} testID="slots-diamonds">{t('slots_diamonds').replace('{n}', String(account.diamonds))}</Text>
+        <MenuButton compact label={t('worlds_new')} onPress={openCreate} disabled={firstEmpty < 0} />
+        {slots !== null && firstEmpty < 0 && <Text style={styles.buyMsg}>{t('worlds_full')}</Text>}
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.list} testID="slots-scroll">
+          {slots === null && <Text style={styles.info}>...</Text>}
+          {slots?.map((data, i) =>
+            data ? (
+              <View key={i} style={styles.item}>
+                <Pressable onPress={() => play(i, data)} testID={`slot-play-${i}`} accessibilityRole="button" accessibilityLabel={`${t('slots_play')} ${data.name}`} style={styles.itemMain}>
+                  {cover(data.characterId)}
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.worldName} numberOfLines={1}>{data.name}</Text>
+                    <Text style={[styles.info, { color: DIFFICULTY_PARAMS[data.difficulty].color }]}>{t('worlds_mode_story')}, {t(`difficulty_${data.difficulty}`)}</Text>
+                    <Text style={styles.info}>{t('slots_played')}: {formatPlayTime(data.playTimeMs)}   {t('slots_last_save')}: {formatDate(data.savedAt)}</Text>
+                    <Text style={styles.info}>{t('slots_missions')}: {summarize(data).missionsDone}/{summarize(data).missionsTotal}   {t('slots_coins')}: {summarize(data).coins}</Text>
+                  </View>
+                </Pressable>
+                <Pressable onPress={() => openEdit(i, data)} testID={`slot-edit-${i}`} accessibilityRole="button" style={styles.editBtn}>
+                  <Text style={styles.tabText}>{t('worlds_edit')}</Text>
+                </Pressable>
               </View>
-            ) : (
-              <View style={styles.cardBody}>
-                <Text style={styles.muted}>{t('slots_empty')}</Text>
-                <MenuButton
-                  compact
-                  fit
-                  label={t('slots_new')}
-                  onPress={() => {
-                    setName('');
-                    setDifficulty('medium');
-                    setError(false);
-                    setCreating(i);
-                  }}
-                />
-              </View>
-            )}
-          </View>
-        ))}
-        {price !== null && (
-          <View style={[styles.card, styles.buyCard, { width: cardW }]} testID="slot-buy-card">
-            <Text style={styles.slotNum}>{t('slots_buy_title')}</Text>
-            <View style={styles.cardBody}>
-              <Text style={styles.muted}>{t('slots_buy_hint')}</Text>
+            ) : null
+          )}
+          {price !== null ? (
+            <View style={styles.buyCard} testID="slot-buy-card">
+              <Text style={styles.info}>{t('slots_buy_hint')}</Text>
               {buyStep === 'confirm' ? (
                 <>
                   <Text style={styles.confirmText}>{t('slots_buy_confirm').replace('{price}', String(price))}</Text>
@@ -239,67 +268,49 @@ export function SaveSlotsScreen() {
               )}
               {buyMsg && <Text style={styles.buyMsg} testID="slot-buy-msg">{buyMsg}</Text>}
             </View>
-          </View>
-        )}
+          ) : (
+            <Text style={styles.buyMsg}>{t('slots_buy_max')}</Text>
+          )}
+        </ScrollView>
       </View>
-      {price === null && <Text style={styles.buyMsg}>{t('slots_buy_max')}</Text>}
-      </ScrollView>
     </ArtBackdrop>
   );
 }
 
 const styles = StyleSheet.create({
+  page: { flex: 1, width: '100%', maxWidth: 760, alignSelf: 'center', alignItems: 'center', paddingHorizontal: 12 },
+  header: { alignSelf: 'stretch', textAlign: 'center', color: '#FFD700', fontSize: 20, fontWeight: '900', paddingVertical: 8, marginBottom: 6, backgroundColor: 'rgba(10,10,18,0.85)', borderBottomWidth: 3, borderColor: '#FFD700' },
+  scroll: { alignSelf: 'stretch', marginTop: 8 },
+  list: { gap: 8, paddingBottom: 16 },
+  item: { flexDirection: 'row', alignItems: 'stretch', backgroundColor: 'rgba(10,10,18,0.82)', borderWidth: 2, borderColor: 'rgba(255,255,255,0.35)' },
+  itemMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8 },
+  cover: { width: 88, height: 60, backgroundColor: '#24344d', alignItems: 'center', justifyContent: 'center' },
+  coverBig: { width: '100%', height: 130, backgroundColor: '#24344d', alignItems: 'center', justifyContent: 'center' },
+  coverImg: { width: '80%', height: '90%' },
+  worldName: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  info: { color: '#d0d4e0', fontSize: 11 },
+  editBtn: { minWidth: 64, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', borderLeftWidth: 2, borderColor: 'rgba(255,255,255,0.35)' },
+  buyCard: { alignItems: 'center', gap: 6, padding: 10, borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(159,232,255,0.6)' },
+  form: { gap: 12, paddingBottom: 20 },
+  formWide: { flexDirection: 'row', alignItems: 'flex-start' },
+  side: { gap: 10, alignItems: 'center' },
+  panel: { padding: 12, gap: 8, alignItems: 'center', backgroundColor: 'rgba(10,10,18,0.82)' },
+  tabs: { flexDirection: 'row', alignSelf: 'stretch' },
+  tab: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 3, borderColor: 'transparent' },
+  tabOn: { borderColor: '#FFD700' },
+  tabText: { color: '#fff', fontWeight: '800' },
+  label: { color: '#fff', fontSize: 12, marginTop: 4 },
+  mode: { color: '#FFD700', fontWeight: '800' },
+  input: { width: '100%', maxWidth: 300, borderWidth: 2, borderColor: '#FFD700', paddingHorizontal: 12, paddingVertical: 8, color: '#fff', fontSize: 16, textAlign: 'center' },
   selectBtn: { flexDirection: 'row', alignItems: 'center', gap: 12, width: 300, borderWidth: 2, borderColor: '#FFD700', borderRadius: 12, padding: 8, backgroundColor: 'rgba(10,10,18,0.7)' },
   selectImg: { width: 56, height: 56, borderRadius: 8, backgroundColor: 'rgba(255,255,255,0.08)' },
   selectLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 10, fontWeight: '800', letterSpacing: 1 },
   selectName: { color: '#FFD700', fontSize: 18, fontWeight: '900' },
   selectArrow: { color: '#FFD700', fontSize: 22, fontWeight: '900', paddingHorizontal: 6 },
   diamonds: { color: '#9fe8ff', fontWeight: '800', fontSize: 13, marginBottom: 8, textAlign: 'center' },
-  gridScroll: { alignItems: 'center', paddingBottom: 12 },
-  buyCard: { borderStyle: 'dashed', borderColor: 'rgba(159,232,255,0.6)' },
   buyMsg: { color: '#9fe8ff', fontSize: 11, fontWeight: '700', textAlign: 'center', marginTop: 6 },
-  charRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginTop: 6 },
-  charChip: { borderWidth: 2, borderColor: 'rgba(255,215,0,0.4)', borderRadius: 10, paddingVertical: 6, paddingHorizontal: 14, backgroundColor: 'rgba(10,10,18,0.5)' },
-  charChipOn: { borderColor: '#FFD700', backgroundColor: 'rgba(255,215,0,0.22)' },
-  charText: { color: '#fff', fontWeight: '700', fontSize: 13 },
-  charChipLocked: { opacity: 0.6, borderColor: 'rgba(255,120,120,0.5)' },
-  charTextLocked: { color: '#ffb3b3' },
   charPanel: { width: '100%', maxWidth: 560, alignSelf: 'center', marginTop: 8, padding: 10, borderRadius: 12, backgroundColor: 'rgba(8,10,28,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
-  charTextOn: { color: '#FFD700' },
-  heading: { color: '#FFD700', fontWeight: '800', fontSize: 20, letterSpacing: 2, marginBottom: 14, textAlign: 'center' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, alignItems: 'stretch', justifyContent: 'center' },
-  card: {
-    borderWidth: 2,
-    borderColor: 'rgba(255,215,0,0.4)',
-    borderRadius: 12,
-    backgroundColor: 'rgba(10,10,18,0.7)',
-    padding: 12,
-    gap: 6,
-    overflow: 'hidden',
-  },
-  slotNum: { color: 'rgba(255,255,255,0.6)', fontSize: 11, fontWeight: '700', letterSpacing: 1 },
-  cardBody: { gap: 5 },
-  worldName: { color: '#FFD700', fontWeight: '800', fontSize: 16 },
-  diffChip: { alignSelf: 'flex-start', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
-  diffText: { color: '#1a1200', fontWeight: '800', fontSize: 11 },
-  info: { color: '#fff', fontSize: 11, opacity: 0.85 },
-  muted: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginVertical: 14, textAlign: 'center' },
   holdHint: { color: 'rgba(255,255,255,0.55)', fontSize: 9, lineHeight: 12, textAlign: 'center' },
   confirmText: { color: '#ffb199', fontSize: 12, fontWeight: '700' },
-  newWrap: { flex: 1, width: '100%', alignItems: 'center' },
-  newScroll: { alignItems: 'center', paddingVertical: 20, paddingHorizontal: 20 },
-  label: { color: '#fff', opacity: 0.85, fontSize: 12, marginBottom: 6 },
-  input: {
-    width: 260,
-    borderWidth: 2,
-    borderColor: '#FFD700',
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    color: '#fff',
-    backgroundColor: 'rgba(10,10,18,0.7)',
-    fontSize: 16,
-    textAlign: 'center',
-  },
   error: { color: '#ff8a65', marginTop: 8, fontWeight: '700' },
 });

@@ -217,6 +217,17 @@ export async function saveGame(player: { x: number; y: number; facing: Direction
   return writeSlot(s.slot, data);
 }
 
+/** Edita nome e dificuldade de um mundo salvo; o progresso não é tocado. */
+export async function updateWorld(slot: number, name: string, difficulty: Difficulty): Promise<boolean> {
+  try {
+    const data = parse(await AsyncStorage.getItem(SLOT_KEY(slot)));
+    if (!data) return false;
+    return writeSlot(slot, { ...data, name: name.trim().slice(0, 18) || data.name, difficulty });
+  } catch {
+    return false;
+  }
+}
+
 export async function deleteSlot(slot: number): Promise<void> {
   try {
     await AsyncStorage.removeItem(SLOT_KEY(slot));
