@@ -1,8 +1,11 @@
 /** Sessão online: o host é o mini servidor; a API só apresenta os aparelhos. */
+import { sha256 } from 'js-sha256';
 import { createHost, type Pos } from './hostCore';
 import { PeerConnection } from './rtc';
 
 const API = process.env.EXPO_PUBLIC_API_URL || 'https://server-meme-fighter.vercel.app';
+// Vai dentro do APK: barra scripts simples, mas não quem desmonta o app. Nunca commitar o valor.
+const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY || '';
 export type Peer = { id: string; name: string; char: string; buffer: Pos[] };
 export const online = { status: 'off' as 'off' | 'connecting' | 'on' | 'error', error: '', code: '', isHost: false, peers: new Map<string, Peer>(), version: 0 };
 const listeners = new Set<() => void>();
@@ -19,7 +22,9 @@ let hostKey = '';
 let session = 0;
 
 async function api(body: object): Promise<any> {
-  const r = await fetch(`${API}/api/signal`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const d = JSON.stringify(body);
+  const t = Date.now();
+  const r = await fetch(`${API}/api/signal`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, d, s: sha256.hmac(APP_KEY, `${t}.${d}`) }) });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || 'server');
   return j;
