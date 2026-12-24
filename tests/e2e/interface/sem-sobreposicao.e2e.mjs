@@ -161,6 +161,8 @@ for (const [vw, vh] of VIEWPORTS) {
   await page.waitForTimeout(2200);
   const worlds = async () => page.evaluate(() => Object.keys(localStorage).filter((k) => /^meme_fighter_slot_\d+_v2$/.test(k)).length);
   check('existe 1 mundo salvo antes de apagar', (await worlds()) === 1);
+  await page.getByTestId('slot-edit-0').click(); // o apagar fica na tela de edição do mundo
+  await page.waitForTimeout(700);
   const btn = page.getByTestId('slot-delete-0');
   check('botão de segurar aparece no mundo salvo', (await btn.count()) === 1);
   check('não existe mais a pergunta "Apagar este mundo para sempre?"', (await page.getByText('Apagar este mundo para sempre?', { exact: true }).count()) === 0);

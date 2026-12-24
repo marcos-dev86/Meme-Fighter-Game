@@ -34,6 +34,22 @@ import { MAX_SLOTS, SLOT_SHOP } from '@/game/account/accountConfig';
 
 export const SLOT_COUNT = SLOT_SHOP.base; // slots grátis; a conta pode comprar mais (até MAX_SLOTS)
 const SLOT_KEY = (i: number) => `meme_fighter_slot_${i + 1}_v2`;
+/** Capa (captura da cena) fica em chave própria para não pesar o save gravado a cada autosave. */
+const COVER_KEY = (i: number) => `meme_fighter_cover_${i + 1}`;
+export async function saveCover(slot: number, uri: string): Promise<void> {
+  try {
+    await AsyncStorage.setItem(COVER_KEY(slot), uri);
+  } catch {
+    // sem espaço: mantém a capa anterior
+  }
+}
+export async function loadCover(slot: number): Promise<string | null> {
+  try {
+    return await AsyncStorage.getItem(COVER_KEY(slot));
+  } catch {
+    return null;
+  }
+}
 const LEGACY_KEY = 'meme_fighter_save_v1';
 const SAVE_VERSION = 2;
 
@@ -174,6 +190,7 @@ export async function createWorld(slot: number, name: string, difficulty: Diffic
     explored: getExploredSnapshot(),
     ext: snapshotExts(),
   };
+  await AsyncStorage.removeItem(COVER_KEY(slot)).catch(() => {});
   const ok = await writeSlot(slot, data);
   if (ok) noteWorldCreated();
   return ok ? data : null;
@@ -231,6 +248,7 @@ export async function updateWorld(slot: number, name: string, difficulty: Diffic
 export async function deleteSlot(slot: number): Promise<void> {
   try {
     await AsyncStorage.removeItem(SLOT_KEY(slot));
+    await AsyncStorage.removeItem(COVER_KEY(slot));
   } catch {
     // best-effort
   }

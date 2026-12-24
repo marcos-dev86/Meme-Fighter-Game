@@ -111,7 +111,8 @@ import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { markLorePieceFound, allLorePiecesFound, combinedInscription } from '@/game/state/loreState';
-import { saveGame } from '@/game/state/saveState';
+import { captureRef } from 'react-native-view-shot';
+import { saveCover, saveGame } from '@/game/state/saveState';
 import { useSettings } from '@/game/state/settingsState';
 import { getSession } from '@/game/state/session';
 import { MissionHud } from '@/game/world/MissionHud';
@@ -470,6 +471,30 @@ export function WorldScreen() {
       clearInterval(id);
     };
   }, []);
+
+  // CAPA DO MUNDO: fotografa só o viewport (a HUD fica fora dele) e só com o jogo pausado, para não travar a partida.
+  // Sair do mundo passa pela pausa, então a capa fica sempre recente.
+  const viewportRef = useRef<any>(null);
+  const [shooting, setShooting] = useState(false);
+  useEffect(() => {
+    if (booting || !paused || !worldFocused) return;
+    const slot = getSession()?.slot;
+    if (slot === undefined) return;
+    setShooting(true); // esconde os números flutuantes
+    const frame = requestAnimationFrame(async () => {
+      try {
+        if (viewportRef.current) {
+          const size = { width: 320, height: Math.round((320 * height) / width) };
+          await saveCover(slot, await captureRef(viewportRef, { format: 'jpg', quality: 0.6, result: 'data-uri', ...size }));
+        }
+      } catch {
+        // captura indisponível: mantém a capa anterior
+      } finally {
+        setShooting(false);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [booting, paused, worldFocused, width, height]);
 
   // AUTO SAVE (Options): every 15/30 s while this world is running.
   const settings = useSettings();
@@ -1438,7 +1463,7 @@ export function WorldScreen() {
 
   return (
     <View style={styles.root}>
-      <View style={[styles.viewport, { width, height }, sail && { backgroundColor: '#3a7bc4' }]}>
+      <View ref={viewportRef} collapsable={false} style={[styles.viewport, { width, height }, sail && { backgroundColor: '#3a7bc4' }]}>
         <Animated.View style={worldStyle}>
           <TileMapRenderer map={map} activeChunks={activeChunks} />
 
@@ -1478,7 +1503,9 @@ export function WorldScreen() {
             </View>
           ))}
 
-          <WorldPops />
+          <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: shooting ? 0 : 1 }}>
+            <WorldPops />
+          </View>
 
           <Animated.View pointerEvents="none" style={[styles.jumpShadow, shadowStyle, sail && styles.hiddenWhileSailing]} />
 
