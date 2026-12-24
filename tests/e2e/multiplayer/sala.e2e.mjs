@@ -8,7 +8,13 @@ const server = await serve(path.resolve(process.argv[2] || 'dist'));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
 const open = async () => {
-  const page = await (await browser.newContext({ viewport: { width: 844, height: 390 } })).newPage();
+  const context = await browser.newContext({ viewport: { width: 844, height: 390 } });
+  await context.addInitScript(() => {
+    const Real = window.RTCPeerConnection;
+    window.__pcs = [];
+    window.RTCPeerConnection = class extends Real { constructor(c) { super(c); window.__pcs.push(this); } };
+  });
+  const page = await context.newPage();
   await page.goto(`${base}/slots`);
   await page.getByTestId('friends-tab').click();
   return page;
@@ -47,7 +53,14 @@ try {
   const after = await ana.boundingBox();
   if (after.x - before.x < 10) throw new Error(`movimento não chegou ${before.x} -> ${after.x}`);
   console.log('PASS movimento do host chegou ao convidado', Math.round(after.x - before.x));
+  await guest.getByTestId('online-roster').getByText('Ana (host)').waitFor();
+  console.log('PASS lista mostra quem é o host');
   await guest.screenshot({ path: '/tmp/dois.png' });
+  await guest.evaluate(() => window.__pcs[0].close()); // derruba a ligação do convidado
+  await guest.waitForFunction(() => window.__pcs.length > 1, null, { timeout: 25000 });
+  await ana.waitFor({ timeout: 25000 });
+  await host.getByTestId('remote-player').waitFor({ timeout: 25000 });
+  console.log('PASS convidado reconectou sozinho');
 } catch (e) {
   console.log('FAIL', e.message.slice(0, 300));
   process.exitCode = 1;

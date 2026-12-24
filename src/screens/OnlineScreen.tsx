@@ -24,7 +24,7 @@ export default function OnlineScreen() {
     <ArtBackdrop scene={SCREEN_SCENE.slots} dim onBack={() => router.back()}>
       <ScrollView contentContainerStyle={styles.box} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>{t('online_title')}</Text>
-        {online.status === 'error' && <Text style={styles.error}>{t('online_error')} ({online.error})</Text>}
+        {online.status === 'error' && <Text style={styles.error}>{t(['full', 'no_room', 'lost'].includes(online.error) ? `online_${online.error}` : 'online_error')}</Text>}
         {online.status === 'on' ? (
           <>
             <Text style={styles.code} testID="room-code">{online.code}</Text>

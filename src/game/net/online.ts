@@ -6,7 +6,7 @@ import { PeerConnection } from './rtc';
 const API = process.env.EXPO_PUBLIC_API_URL || 'https://server-meme-fighter.vercel.app';
 // Vai dentro do APK: barra scripts simples, mas não quem desmonta o app. Nunca commitar o valor.
 const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY || '';
-export type Peer = { id: string; name: string; char: string; buffer: Pos[] };
+export type Peer = { id: string; name: string; char: string; buffer: Pos[]; host?: boolean };
 export const online = { status: 'off' as 'off' | 'connecting' | 'on' | 'error', error: '', code: '', isHost: false, peers: new Map<string, Peer>(), version: 0 };
 const listeners = new Set<() => void>();
 export const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
@@ -20,6 +20,8 @@ let timers: ReturnType<typeof setInterval>[] = [];
 let conns: any[] = [];
 let hostKey = '';
 let session = 0;
+let retries = 0;
+const FINAL = ['full', 'denied', 'no_room', 'no_webrtc'];
 
 async function api(body: object): Promise<any> {
   const d = JSON.stringify(body);
@@ -41,10 +43,11 @@ const send = (ch: any, msg: object) => {
   // Canal cheio: descarta a posição velha em vez de acumular atraso.
   if (ch?.readyState === 'open' && ch.bufferedAmount < 16000) ch.send(JSON.stringify(msg));
 };
-function upsert(pid: string, name: string, char: string, x: number, y: number, here: boolean) {
+function upsert(pid: string, name: string, char: string, x: number, y: number, here: boolean, host = false) {
   const p = online.peers.get(pid) ?? { id: pid, name, char, buffer: [] };
   const isNew = !online.peers.has(pid) || p.char !== char;
   p.name = name;
+  p.host = host;
   p.char = char;
   p.buffer = here ? [...p.buffer.slice(-5), { x, y, t: Date.now() }] : [];
   online.peers.set(pid, p);
@@ -96,6 +99,8 @@ export async function hostRoom(name: string) {
           const m = JSON.parse(data);
           if (m.k === 'hello') {
             const res = core.join(m.id, m.secret);
+            const old = guests.get(pid);
+            if (res.ok && old && old.pc !== pc) old.pc.close(); // reconexão: fecha a ligação antiga
             if (!res.ok || m.id !== pid) return send(channel, { k: 'no', reason: res.ok ? 'denied' : res.reason });
             guests.set(pid, { pc, seen: Date.now(), name: String(m.name).slice(0, 18), char: '', x: 0, y: 0, here: false });
             send(channel, { k: 'welcome' });
@@ -125,7 +130,7 @@ export async function hostRoom(name: string) {
         }
       }, 2000),
       setInterval(() => {
-        const players = [{ id, ...me }, ...[...guests].map(([pid, g]) => ({ id: pid, name: g.name, char: g.char, x: g.x, y: g.y, here: g.here }))];
+        const players = [{ id, ...me, h: true }, ...[...guests].map(([pid, g]) => ({ id: pid, name: g.name, char: g.char, x: g.x, y: g.y, here: g.here }))];
         guests.forEach((g, pid) => {
           if (Date.now() - g.seen > 8000) return drop(pid);
           send(g.fast, { k: 's', players: players.filter((p) => p.id !== pid) });
@@ -137,7 +142,19 @@ export async function hostRoom(name: string) {
   }
 }
 
-export async function joinRoom(code: string, name: string) {
+/** Queda no meio do jogo: tenta voltar até 5 vezes. */
+function retry(code: string, name: string, reason: string) {
+  if (!retries || retries > 5 || FINAL.includes(reason)) return leave(reason);
+  retries++;
+  leave();
+  const mine = session;
+  Object.assign(online, { status: 'connecting', code });
+  changed();
+  setTimeout(() => mine === session && joinRoom(code, name, true), 3000);
+}
+
+export async function joinRoom(code: string, name: string, again = false) {
+  if (!again) retries = 0;
   leave();
   if (!PeerConnection) return leave('no_webrtc');
   const mine = session;
@@ -155,6 +172,7 @@ export async function joinRoom(code: string, name: string) {
     safe.onmessage = ({ data }: any) => {
       const m = JSON.parse(data);
       if (m.k === 'no') return leave(m.reason);
+      retries = 0;
       online.status = 'on';
       last = Date.now();
       changed();
@@ -163,7 +181,7 @@ export async function joinRoom(code: string, name: string) {
     fast.onmessage = ({ data }: any) => {
       last = Date.now();
       const { players } = JSON.parse(data);
-      players.forEach((p: any) => upsert(p.id, p.name, p.char, p.x, p.y, p.here));
+      players.forEach((p: any) => upsert(p.id, p.name, p.char, p.x, p.y, p.here, !!p.h));
       const ids = new Set(players.map((p: any) => p.id));
       online.peers.forEach((_, pid) => !ids.has(pid) && (online.peers.delete(pid), changed()));
     };
@@ -173,13 +191,17 @@ export async function joinRoom(code: string, name: string) {
       const { answer } = await api({ op: 'answer', code, peer: id });
       if (answer) {
         await pc.setRemoteDescription(JSON.parse(answer));
-        timers.push(setInterval(() => Date.now() - last > 9000 && leave('lost'), 1000));
+        timers.push(setInterval(() => {
+          if (Date.now() - last <= 9000) return;
+          retries = Math.max(retries, 1);
+          retry(code, name, 'lost');
+        }, 1000));
         return;
       }
       await new Promise((r) => setTimeout(r, 1000));
     }
-    if (mine === session) leave('timeout');
+    if (mine === session) retry(code, name, 'timeout');
   } catch (e) {
-    if (mine === session) leave((e as Error).message);
+    if (mine === session) retry(code, name, (e as Error).message);
   }
 }

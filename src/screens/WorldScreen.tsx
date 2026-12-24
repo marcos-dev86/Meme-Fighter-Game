@@ -111,7 +111,7 @@ import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { markLorePieceFound, allLorePiecesFound, combinedInscription } from '@/game/state/loreState';
-import { RemotePlayers } from '@/game/world/RemotePlayers';
+import { OnlineRoster, RemotePlayers } from '@/game/world/RemotePlayers';
 import { captureRef } from 'react-native-view-shot';
 import { saveCover, saveGame } from '@/game/state/saveState';
 import { useSettings } from '@/game/state/settingsState';
@@ -1546,6 +1546,7 @@ export function WorldScreen() {
         </Animated.View>
       </View>
 
+      <OnlineRoster />
       {!sail && <ClockPill top={insets.top + 8} weather={weather} />}
 
       {/* INTERFACE DO MODO HISTÓRIA (layout novo): vida e energia com a arte do jogo, MISSÃO logo abaixo, pausa no centro, mapa com moedas e diamantes à direita */}

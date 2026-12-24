@@ -3,6 +3,10 @@ import type { Lang } from './translations';
 /** Telas de mundos (lista, criação e edição). */
 export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
   pt: {
+    online_full: "A sala está cheia (5 jogadores).",
+    online_no_room: "Sala não encontrada.",
+    online_lost: "A conexão com o host caiu.",
+    online_reconnecting: "Reconectando...",
     online_friends: "Amigos",
     online_title: "JOGAR COM AMIGOS",
     online_name: "Seu nome",
@@ -25,6 +29,10 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos os espaços estão ocupados.',
   },
   en: {
+    online_full: "The room is full (5 players).",
+    online_no_room: "Room not found.",
+    online_lost: "Lost connection to the host.",
+    online_reconnecting: "Reconnecting...",
     online_friends: "Friends",
     online_title: "PLAY WITH FRIENDS",
     online_name: "Your name",
@@ -47,6 +55,10 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'All world slots are full.',
   },
   es: {
+    online_full: "La sala está llena (5 jugadores).",
+    online_no_room: "Sala no encontrada.",
+    online_lost: "Se perdió la conexión con el host.",
+    online_reconnecting: "Volviendo a conectar...",
     online_friends: "Amigos",
     online_title: "JUGAR CON AMIGOS",
     online_name: "Tu nombre",
@@ -69,6 +81,10 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos los espacios están ocupados.',
   },
   fr: {
+    online_full: "Le salon est plein (5 joueurs).",
+    online_no_room: "Salon introuvable.",
+    online_lost: "Connexion à l’hôte perdue.",
+    online_reconnecting: "Reconnexion...",
     online_friends: "Amis",
     online_title: "JOUER ENTRE AMIS",
     online_name: "Votre nom",
@@ -91,6 +107,10 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Tous les emplacements sont pleins.',
   },
   ja: {
+    online_full: "ルームは満員です（5人）。",
+    online_no_room: "ルームが見つかりません。",
+    online_lost: "ホストとの接続が切れました。",
+    online_reconnecting: "再接続中...",
     online_friends: "フレンド",
     online_title: "フレンドと遊ぶ",
     online_name: "名前",
