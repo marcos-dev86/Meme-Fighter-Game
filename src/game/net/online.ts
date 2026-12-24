@@ -1,0 +1,180 @@
+/** Sessão online: o host é o mini servidor; a API só apresenta os aparelhos. */
+import { createHost, type Pos } from './hostCore';
+import { PeerConnection } from './rtc';
+
+const API = process.env.EXPO_PUBLIC_API_URL || 'https://server-meme-fighter.vercel.app';
+export type Peer = { id: string; name: string; char: string; buffer: Pos[] };
+export const online = { status: 'off' as 'off' | 'connecting' | 'on' | 'error', error: '', code: '', isHost: false, peers: new Map<string, Peer>(), version: 0 };
+const listeners = new Set<() => void>();
+export const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
+const changed = () => (online.version++, listeners.forEach((f) => f()));
+
+const rnd = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+const id = rnd();
+const secret = rnd() + rnd();
+let me = { name: '', char: '', x: 0, y: 0, here: false };
+let timers: ReturnType<typeof setInterval>[] = [];
+let conns: any[] = [];
+let hostKey = '';
+let session = 0;
+
+async function api(body: object): Promise<any> {
+  const r = await fetch(`${API}/api/signal`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || 'server');
+  return j;
+}
+/** Espera os candidatos de rede para mandar oferta/resposta de uma vez só. */
+const gathered = (pc: any) =>
+  new Promise<string>((done) => {
+    const end = () => done(JSON.stringify(pc.localDescription));
+    if (pc.iceGatheringState === 'complete') return end();
+    pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && end();
+    setTimeout(end, 4000);
+  });
+const send = (ch: any, msg: object) => {
+  // Canal cheio: descarta a posição velha em vez de acumular atraso.
+  if (ch?.readyState === 'open' && ch.bufferedAmount < 16000) ch.send(JSON.stringify(msg));
+};
+function upsert(pid: string, name: string, char: string, x: number, y: number, here: boolean) {
+  const p = online.peers.get(pid) ?? { id: pid, name, char, buffer: [] };
+  const isNew = !online.peers.has(pid) || p.char !== char;
+  p.name = name;
+  p.char = char;
+  p.buffer = here ? [...p.buffer.slice(-5), { x, y, t: Date.now() }] : [];
+  online.peers.set(pid, p);
+  if (isNew) changed();
+}
+/** Chamado pelo mundo ~10x por segundo. */
+export const setMyState = (s: Partial<typeof me>) => Object.assign(me, s);
+
+export function leave(error = '') {
+  session++;
+  timers.forEach((t) => clearInterval(t));
+  conns.forEach((c) => c.close());
+  timers = [];
+  conns = [];
+  if (hostKey) api({ op: 'close', code: online.code, key: hostKey }).catch(() => {});
+  hostKey = '';
+  online.peers.clear();
+  Object.assign(online, { status: error ? 'error' : 'off', error, code: '', isHost: false });
+  changed();
+}
+
+export async function hostRoom(name: string) {
+  leave();
+  if (!PeerConnection) return leave('no_webrtc');
+  const mine = session;
+  me.name = name;
+  online.status = 'connecting';
+  changed();
+  try {
+    const room = await api({ op: 'create' });
+    if (mine !== session) return;
+    hostKey = room.key;
+    Object.assign(online, { status: 'on', code: room.code, isHost: true });
+    changed();
+    const core = createHost(id, () => {});
+    const guests = new Map<string, { pc: any; fast?: any; seen: number; name: string; char: string; x: number; y: number; here: boolean }>();
+    const drop = (pid: string) => {
+      guests.get(pid)?.pc.close();
+      guests.delete(pid);
+      core.leave(pid);
+      online.peers.delete(pid);
+      changed();
+    };
+    const accept = async (pid: string, offer: string) => {
+      const pc = new PeerConnection({ iceServers: room.ice });
+      conns.push(pc);
+      pc.ondatachannel = ({ channel }: any) => {
+        channel.onmessage = ({ data }: any) => {
+          const m = JSON.parse(data);
+          if (m.k === 'hello') {
+            const res = core.join(m.id, m.secret);
+            if (!res.ok || m.id !== pid) return send(channel, { k: 'no', reason: res.ok ? 'denied' : res.reason });
+            guests.set(pid, { pc, seen: Date.now(), name: String(m.name).slice(0, 18), char: '', x: 0, y: 0, here: false });
+            send(channel, { k: 'welcome' });
+          }
+          const g = guests.get(pid);
+          if (!g || g.pc !== pc) return;
+          g.seen = Date.now();
+          if (m.k === 'p') {
+            g.fast = channel;
+            Object.assign(g, { char: String(m.char), x: Number(m.x) || 0, y: Number(m.y) || 0, here: !!m.here });
+            upsert(pid, g.name, g.char, g.x, g.y, g.here);
+          }
+        };
+      };
+      await pc.setRemoteDescription(JSON.parse(offer));
+      await pc.setLocalDescription(await pc.createAnswer());
+      await api({ op: 'reply', code: room.code, key: room.key, peer: pid, answer: await gathered(pc) });
+    };
+    const busy = new Set<string>();
+    timers.push(
+      setInterval(async () => {
+        const res = await api({ op: 'poll', code: room.code, key: room.key }).catch(() => null);
+        for (const o of res?.offers ?? []) {
+          if (mine !== session || busy.has(o.peer)) continue;
+          busy.add(o.peer);
+          accept(o.peer, o.offer).catch(() => {}).finally(() => busy.delete(o.peer));
+        }
+      }, 2000),
+      setInterval(() => {
+        const players = [{ id, ...me }, ...[...guests].map(([pid, g]) => ({ id: pid, name: g.name, char: g.char, x: g.x, y: g.y, here: g.here }))];
+        guests.forEach((g, pid) => {
+          if (Date.now() - g.seen > 8000) return drop(pid);
+          send(g.fast, { k: 's', players: players.filter((p) => p.id !== pid) });
+        });
+      }, 100),
+    );
+  } catch (e) {
+    if (mine === session) leave((e as Error).message);
+  }
+}
+
+export async function joinRoom(code: string, name: string) {
+  leave();
+  if (!PeerConnection) return leave('no_webrtc');
+  const mine = session;
+  me.name = name;
+  Object.assign(online, { status: 'connecting', code: code.toUpperCase() });
+  changed();
+  try {
+    const { ice } = await api({ op: 'ice' });
+    const pc = new PeerConnection({ iceServers: ice });
+    conns.push(pc);
+    const safe = pc.createDataChannel('a');
+    const fast = pc.createDataChannel('p', { ordered: false, maxRetransmits: 0 });
+    let last = Date.now();
+    safe.onopen = () => send(safe, { k: 'hello', id, secret, name });
+    safe.onmessage = ({ data }: any) => {
+      const m = JSON.parse(data);
+      if (m.k === 'no') return leave(m.reason);
+      online.status = 'on';
+      last = Date.now();
+      changed();
+      timers.push(setInterval(() => send(fast, { k: 'p', ...me }), 100));
+    };
+    fast.onmessage = ({ data }: any) => {
+      last = Date.now();
+      const { players } = JSON.parse(data);
+      players.forEach((p: any) => upsert(p.id, p.name, p.char, p.x, p.y, p.here));
+      const ids = new Set(players.map((p: any) => p.id));
+      online.peers.forEach((_, pid) => !ids.has(pid) && (online.peers.delete(pid), changed()));
+    };
+    await pc.setLocalDescription(await pc.createOffer());
+    await api({ op: 'join', code, peer: id, offer: await gathered(pc) });
+    for (let i = 0; i < 20 && mine === session; i++) {
+      const { answer } = await api({ op: 'answer', code, peer: id });
+      if (answer) {
+        await pc.setRemoteDescription(JSON.parse(answer));
+        timers.push(setInterval(() => Date.now() - last > 9000 && leave('lost'), 1000));
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    if (mine === session) leave('timeout');
+  } catch (e) {
+    if (mine === session) leave((e as Error).message);
+  }
+}

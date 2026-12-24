@@ -39,8 +39,8 @@ describe('timers e animações não vazam', () => {
   });
   it('setInterval dentro de useEffect devolve a limpeza (return () => clearInterval)', () => {
     for (const f of files) {
-      // audioManager e worldFxStore sao stores de modulo (fora de useEffect): o laço liga so com efeitos na tela e para sozinho (clearInterval)
-      if (f.p.endsWith('audioManager.ts') || f.p.endsWith('worldFxStore.ts') || !/\bsetInterval\(/.test(f.s)) continue;
+      // audioManager e worldFxStore (e net/online, que limpa em leave()) sao stores de modulo (fora de useEffect): o laço liga so com efeitos na tela e para sozinho (clearInterval)
+      if (f.p.endsWith('audioManager.ts') || f.p.endsWith('worldFxStore.ts') || f.p.endsWith('net/online.ts') || !/\bsetInterval\(/.test(f.s)) continue;
       assert.ok(/return \(\) => (\{[^}]*)?clearInterval\(/.test(f.s.replace(/\n/g, ' ')) || /forEach\(clearInterval\)/.test(f.s), `${f.p} sem return de limpeza`);
     }
   });

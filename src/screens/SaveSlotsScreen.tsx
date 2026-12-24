@@ -248,6 +248,9 @@ export function SaveSlotsScreen() {
             <Text style={styles.worldsTabText}>{t('worlds_title')}</Text>
             <Text style={styles.badge}>{slots?.filter(Boolean).length ?? 0}</Text>
           </View>
+          <Pressable onPress={() => router.push('/online')} testID="friends-tab" accessibilityRole="button" style={styles.friendsTab}>
+            <Text style={styles.tabText}>{t('online_friends')}</Text>
+          </Pressable>
           <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('exit_cancel')} style={styles.close}>
             <View style={[styles.closeLine, { transform: [{ rotate: '45deg' }] }]} />
             <View style={[styles.closeLine, { transform: [{ rotate: '-45deg' }] }]} />
@@ -311,6 +314,7 @@ export function SaveSlotsScreen() {
 }
 
 const styles = StyleSheet.create({
+  friendsTab: { minHeight: 40, justifyContent: 'center', paddingHorizontal: 16, backgroundColor: '#2b2647', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   tabRow: { alignSelf: 'stretch', paddingRight: 96, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   worldsTab: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, paddingHorizontal: 22, backgroundColor: '#FFD700', borderTopLeftRadius: 6, borderTopRightRadius: 6 },
   worldsTabText: { color: '#1a1530', fontSize: 16, fontWeight: '900' },

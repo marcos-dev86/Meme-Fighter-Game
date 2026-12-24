@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { setFlag } from '@/game/state/storyFlags';
 import { GameIcon, IconLabel } from '@/game/ui/GameIcon';
 import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -111,6 +111,7 @@ import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { markLorePieceFound, allLorePiecesFound, combinedInscription } from '@/game/state/loreState';
+import { RemotePlayers } from '@/game/world/RemotePlayers';
 import { captureRef } from 'react-native-view-shot';
 import { saveCover, saveGame } from '@/game/state/saveState';
 import { useSettings } from '@/game/state/settingsState';
@@ -474,6 +475,7 @@ export function WorldScreen() {
 
   // CAPA DO MUNDO: fotografa só o viewport (a HUD fica fora dele) e só com o jogo pausado, para não travar a partida.
   // Sair do mundo passa pela pausa, então a capa fica sempre recente.
+  const getMyPos = useCallback(() => positionRef.current, []);
   const viewportRef = useRef<any>(null);
   const [shooting, setShooting] = useState(false);
   useEffect(() => {
@@ -1503,6 +1505,7 @@ export function WorldScreen() {
             </View>
           ))}
 
+          <RemotePlayers getPos={getMyPos} />
           <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: shooting ? 0 : 1 }}>
             <WorldPops />
           </View>
