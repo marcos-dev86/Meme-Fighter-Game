@@ -481,7 +481,7 @@ export function WorldScreen() {
   useEffect(() => {
     if (booting || !paused || !worldFocused) return;
     const slot = getSession()?.slot;
-    if (slot === undefined) return;
+    if (slot === undefined || slot < 0) return;
     setShooting(true); // esconde os números flutuantes
     const frame = requestAnimationFrame(async () => {
       try {

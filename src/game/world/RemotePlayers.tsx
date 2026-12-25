@@ -6,19 +6,20 @@ import { getSprite, walkFrames } from '@/game/battle/sprites';
 import { getStoryCharacter } from '@/game/story/characters';
 import { interpolate } from '@/game/net/hostCore';
 import { useI18n } from '@/game/i18n/i18n';
-import { online, setMyState, subscribe } from '@/game/net/online';
-import { listSlots } from '@/game/state/saveState';
+import { online, setMyState, subscribe, syncWorld } from '@/game/net/online';
+import { saveGame } from '@/game/state/saveState';
 import { getSession } from '@/game/state/session';
 
 export function RemotePlayers({ getPos }: { getPos: () => { x: number; y: number } }) {
   const [, tick] = useState(0);
   useEffect(() => {
-    const slot = getSession()?.slot;
-    if (slot !== undefined) listSlots(slot + 1).then((l) => setMyState({ char: l[slot]?.characterId ?? '' })).catch(() => {});
+    setMyState({ char: getSession()?.characterId ?? '' });
+    let beat = 0;
     const timer = setInterval(() => {
       if (online.status !== 'on') return;
       setMyState({ ...getPos(), here: true });
       tick((n) => n + 1);
+      if (++beat % 40 === 0 && syncWorld() > 0) saveGame({ ...getPos(), facing: 'down' }).catch(() => {}); // a cada 2 s
     }, 50);
     return () => {
       clearInterval(timer);

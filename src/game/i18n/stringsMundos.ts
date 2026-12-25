@@ -3,6 +3,9 @@ import type { Lang } from './translations';
 /** Telas de mundos (lista, criação e edição). */
 export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
   pt: {
+    online_visit: "ENTRAR NO MUNDO DO HOST",
+    online_visit_hint: "No mundo do host, nada é salvo no seu aparelho.",
+    online_no_world: "Peça ao host para entrar no mundo dele primeiro.",
     online_full: "A sala está cheia (5 jogadores).",
     online_no_room: "Sala não encontrada.",
     online_lost: "A conexão com o host caiu.",
@@ -29,6 +32,9 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos os espaços estão ocupados.',
   },
   en: {
+    online_visit: "ENTER HOST’S WORLD",
+    online_visit_hint: "In the host’s world, nothing is saved on your device.",
+    online_no_world: "Ask the host to enter their world first.",
     online_full: "The room is full (5 players).",
     online_no_room: "Room not found.",
     online_lost: "Lost connection to the host.",
@@ -55,6 +61,9 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'All world slots are full.',
   },
   es: {
+    online_visit: "ENTRAR AL MUNDO DEL HOST",
+    online_visit_hint: "En el mundo del host no se guarda nada en tu dispositivo.",
+    online_no_world: "Pide al host que entre primero en su mundo.",
     online_full: "La sala está llena (5 jugadores).",
     online_no_room: "Sala no encontrada.",
     online_lost: "Se perdió la conexión con el host.",
@@ -81,6 +90,9 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos los espacios están ocupados.',
   },
   fr: {
+    online_visit: "ENTRER DANS LE MONDE DE L’HÔTE",
+    online_visit_hint: "Dans ce monde, rien n’est enregistré sur votre appareil.",
+    online_no_world: "Demandez à l’hôte d’entrer d’abord dans son monde.",
     online_full: "Le salon est plein (5 joueurs).",
     online_no_room: "Salon introuvable.",
     online_lost: "Connexion à l’hôte perdue.",
@@ -107,6 +119,9 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Tous les emplacements sont pleins.',
   },
   ja: {
+    online_visit: "ホストのワールドに入る",
+    online_visit_hint: "ホストのワールドでは、この端末に何も保存されません。",
+    online_no_world: "先にホストが自分のワールドに入る必要があります。",
     online_full: "ルームは満員です（5人）。",
     online_no_room: "ルームが見つかりません。",
     online_lost: "ホストとの接続が切れました。",

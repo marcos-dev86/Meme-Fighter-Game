@@ -216,6 +216,7 @@ export function startSession(slot: number, data: SaveData) {
 export async function saveGame(player: { x: number; y: number; facing: Direction }): Promise<boolean> {
   const s = getSession();
   if (!s) return false;
+  if (s.slot < 0) return true; // visita ao mundo de outro jogador: nada é gravado aqui
   const data: SaveData = {
     version: SAVE_VERSION,
     name: s.name,

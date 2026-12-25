@@ -5,7 +5,8 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ArtBackdrop } from '@/game/menu/ArtBackdrop';
 import { MenuButton } from '@/game/menu/MenuButton';
 import { SCREEN_SCENE } from '@/game/menu/sceneArt';
-import { hostRoom, joinRoom, leave, online, subscribe } from '@/game/net/online';
+import { hostRoom, joinRoom, leave, online, requestWorld, subscribe } from '@/game/net/online';
+import { startVisit } from '@/game/net/worldSync';
 import { useI18n } from '@/game/i18n/i18n';
 
 export default function OnlineScreen() {
@@ -14,6 +15,14 @@ export default function OnlineScreen() {
   const [, redraw] = useState(0);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
+  const [wait, setWait] = useState(false);
+  const visit = async () => {
+    setWait(false);
+    const world = await requestWorld();
+    if (!world) return setWait(true);
+    await startVisit(world);
+    router.push('/world');
+  };
   useEffect(() => subscribe(() => redraw((n) => n + 1)), []);
   const busy = online.status === 'connecting';
   const who = name.trim() || 'Player';
@@ -28,7 +37,9 @@ export default function OnlineScreen() {
         {online.status === 'on' ? (
           <>
             <Text style={styles.code} testID="room-code">{online.code}</Text>
-            <Text style={styles.text}>{t('online_play')}</Text>
+            <Text style={styles.text}>{t(online.isHost ? 'online_play' : 'online_visit_hint')}</Text>
+            {!online.isHost && <MenuButton compact label={t('online_visit')} onPress={visit} />}
+            {wait && <Text style={styles.error}>{t('online_no_world')}</Text>}
             <Text style={styles.text} testID="room-players">{[`${who}${online.isHost ? ' (host)' : ''}`, ...[...online.peers.values()].map((p) => p.name)].join(', ')}</Text>
             <MenuButton compact label={t('online_leave')} onPress={() => leave()} />
           </>
