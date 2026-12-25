@@ -32,9 +32,6 @@ export const ROSTER: RosterEntry[] = [
   // Expansão marítima: o rei das águas, liberado ao derrotar o Sea Beast (e comprado com diamantes, como os outros).
   { key: 'poseidon', unlock: { kind: 'boss', bossId: 'boss_sea_beast' } },
   { key: 'mystic', unlock: { kind: 'boss', bossId: 'boss_misteriosa' } },
-  { key: 'green_dragon', unlock: { kind: 'boss', bossId: 'boss_fragments' } },
-  { key: 'ice_dragon', unlock: { kind: 'boss', bossId: 'boss_gelo' } },
-  { key: 'shadow_dragon', unlock: { kind: 'boss', bossId: 'boss_trevas' } },
   { key: 'troll_face', unlock: { kind: 'boss', bossId: 'boss_troll' } },
   { key: 'cara_tranquilo', unlock: { kind: 'boss', bossId: 'boss_chill' } },
   { key: 'sahur', unlock: { kind: 'boss', bossId: 'boss_sahur' } },

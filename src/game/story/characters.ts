@@ -8,9 +8,6 @@ import { DOGKING_CAMPAIGN } from './campaigns/dogking';
 import { TANK_CAMPAIGN, TANK_SPAWN } from './campaigns/tank';
 import { NINJA_CAMPAIGN } from './campaigns/ninja';
 import { MYSTIC_CAMPAIGN } from './campaigns/mystic';
-import { GREEN_DRAGON_CAMPAIGN, GREEN_DRAGON_SPAWN } from './campaigns/greenDragon';
-import { ICE_DRAGON_CAMPAIGN, ICE_DRAGON_SPAWN } from './campaigns/iceDragon';
-import { SHADOW_DRAGON_CAMPAIGN, SHADOW_DRAGON_SPAWN } from './campaigns/shadowDragon';
 import { TROLL_FACE_CAMPAIGN, TROLL_FACE_SPAWN } from './campaigns/trollFace';
 import { CARA_TRANQUILO_CAMPAIGN, CARA_TRANQUILO_SPAWN } from './campaigns/caraTranquilo';
 import { SAHUR_CAMPAIGN, SAHUR_SPAWN } from './campaigns/sahur';
@@ -133,36 +130,6 @@ export const STORY_CHARACTERS: Record<string, StoryCharacter> = {
     missions: MYSTIC_CAMPAIGN.missions,
     ability: { id: 'mente_aberta', name: 'Mente Aberta', description: 'Uma vida extra por luta: ao zerar a vida, revive com 1 de vida e fica imune por 1 s.' },
     spawn: { x: 1163, y: 336 }, // cais da Ilha Misteriosa
-    unlockedByDefault: false,
-    unlocks: [],
-  },
-  green_dragon: {
-    id: 'green_dragon',
-    name: 'Dragão Verde',
-    fighter: 'green_dragon',
-    missions: GREEN_DRAGON_CAMPAIGN.missions,
-    ability: { id: 'seiva_viva', name: 'Seiva Viva', description: 'Fora de combate, recupera 0,4% da vida máxima por segundo ao andar pelo mundo.' },
-    spawn: GREEN_DRAGON_SPAWN, // covil da Ilha dos Fragmentos
-    unlockedByDefault: false,
-    unlocks: [],
-  },
-  ice_dragon: {
-    id: 'ice_dragon',
-    name: 'Dragão de Gelo',
-    fighter: 'ice_dragon',
-    missions: ICE_DRAGON_CAMPAIGN.missions,
-    ability: { id: 'toque_de_gelo', name: 'Toque de Gelo', description: 'Ao acertar, chance de congelar o oponente por 2 s (8% rápido, 14% forte, 30% ultimate).' },
-    spawn: ICE_DRAGON_SPAWN, // cume da Ilha Gelada, ao lado da estátua do Sigma Boy
-    unlockedByDefault: false,
-    unlocks: [],
-  },
-  shadow_dragon: {
-    id: 'shadow_dragon',
-    name: 'Dragão Sombrio',
-    fighter: 'shadow_dragon',
-    missions: SHADOW_DRAGON_CAMPAIGN.missions,
-    ability: { id: 'sede_de_sombra', name: 'Sede de Sombra', description: 'Recupera uma pequena parte da vida ao acertar golpes.' },
-    spawn: SHADOW_DRAGON_SPAWN, // salão do trono, Ilha das Trevas
     unlockedByDefault: false,
     unlocks: [],
   },

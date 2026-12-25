@@ -62,7 +62,7 @@ export function FighterSelect({ mode, unlocked, earned, diamonds = 0, priceOf, o
   const list = useMemo(() => entries ?? getFighterRegistry(), [entries]);
   const keys = useMemo(() => list.map((e) => e.key as string), [list]);
   const pool1: readonly string[] = unlocked;
-  const pool2: readonly string[] = mode === 'cpu' ? keys : unlocked;
+  const pool2: readonly string[] = unlocked; // o CPU só usa lutadores que o jogador tem
   const idxOf = (k: CharacterKey, pool: readonly string[]) => (pool.includes(k) && keys.includes(k) ? keys.indexOf(k) : firstPickable(keys, pool));
 
   const [side, setSide] = useState<1 | 2>(1);

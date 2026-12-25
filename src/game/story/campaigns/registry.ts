@@ -6,9 +6,6 @@ import { DOGKING_CAMPAIGN } from './dogking';
 import { TANK_CAMPAIGN } from './tank';
 import { NINJA_CAMPAIGN } from './ninja';
 import { MYSTIC_CAMPAIGN } from './mystic';
-import { GREEN_DRAGON_CAMPAIGN } from './greenDragon';
-import { ICE_DRAGON_CAMPAIGN } from './iceDragon';
-import { SHADOW_DRAGON_CAMPAIGN } from './shadowDragon';
 import { TROLL_FACE_CAMPAIGN } from './trollFace';
 import { CARA_TRANQUILO_CAMPAIGN } from './caraTranquilo';
 import { SAHUR_CAMPAIGN } from './sahur';
@@ -28,9 +25,6 @@ export const CAMPAIGNS: Record<string, CampaignDef> = {
   tank: TANK_CAMPAIGN,
   ninja: NINJA_CAMPAIGN,
   mystic: MYSTIC_CAMPAIGN,
-  green_dragon: GREEN_DRAGON_CAMPAIGN,
-  ice_dragon: ICE_DRAGON_CAMPAIGN,
-  shadow_dragon: SHADOW_DRAGON_CAMPAIGN,
   troll_face: TROLL_FACE_CAMPAIGN,
   cara_tranquilo: CARA_TRANQUILO_CAMPAIGN,
   sahur: SAHUR_CAMPAIGN,

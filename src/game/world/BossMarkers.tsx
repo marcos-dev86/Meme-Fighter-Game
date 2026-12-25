@@ -15,7 +15,7 @@ export function BossMarkers({ tileSize, near }: { tileSize: number; near?: NearF
   return (
     <>
       {BOSSES.filter((b) => b.spot && !isBossDefeated(b.id) && (!near || near(b.spot.x - 2, b.spot.y - 3, b.spot.x + 2, b.spot.y + 1))).map((b) => {
-        const h = b.character === 'shadow_dragon' ? 92 : b.character === 'troll_face' || b.character === 'cara_tranquilo' || b.character === 'sahur' || b.character === 'sahur_god' || b.character === 'sahur_evil' ? 88 : 78;
+        const h = b.character === 'shadow_dragon' || b.character === 'green_dragon' || b.character === 'ice_dragon' ? 240 : b.character === 'troll_face' || b.character === 'cara_tranquilo' || b.character === 'sahur' || b.character === 'sahur_god' || b.character === 'sahur_evil' ? 88 : 78;
         const w = h * getIdleAspect(b.character);
         return (
           <View key={b.id} pointerEvents="none" style={[styles.slot, { left: b.spot!.x * tileSize + tileSize / 2 - w / 2, top: b.spot!.y * tileSize + tileSize - h }]}>

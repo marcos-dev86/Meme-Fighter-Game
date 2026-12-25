@@ -39,7 +39,7 @@ const S = (id: string, rarity: Rarity, tp: string, dp: string, te: string, de: s
 
 /** lutadores do elenco que terão história própria (ids de lutador == ids de personagem da história) */
 export const STORY_CLEAR_ROSTER = [
-  'dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon', 'ice_dragon', 'shadow_dragon', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil',
+  'dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil',
 ];
 
 const BOSS_IDS = ['boss_main', 'boss_misteriosa', 'boss_fragments', 'boss_gelo', 'boss_trevas', 'boss_troll', 'boss_chill', 'boss_sahur', 'boss_sahur_god', 'boss_sahur_evil', 'boss_camp', 'boss_dogisland', 'boss_vulcao'];
@@ -121,9 +121,6 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   A('story_tank', 'epic', 'PASSANDO POR CIMA', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TANQUE', 'RUNNING THEM OVER', 'BEAT STORY MODE USING TANK', { has: 'tank', in: 'clears' }, 'tank'),
   A('story_ninja', 'epic', 'SEM FAZER BARULHO', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM NINJA', 'WITHOUT A SOUND', 'BEAT STORY MODE USING NINJA', { has: 'ninja', in: 'clears' }, 'ninja'),
   A('story_mystic', 'epic', 'MAGO DE VERDADE', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM MÍSTICO', 'A REAL WIZARD', 'BEAT STORY MODE USING MYSTIC', { has: 'mystic', in: 'clears' }, 'mystic'),
-  A('story_green_dragon', 'epic', 'FÔLEGO DE FLORESTA', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DA FLORESTA', 'FOREST BREATH', 'BEAT STORY MODE USING FOREST DRAGON', { has: 'green_dragon', in: 'clears' }, 'green_dragon'),
-  A('story_ice_dragon', 'epic', 'SANGUE FRIO', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO DO GELO', 'COLD BLOODED', 'BEAT STORY MODE USING ICE DRAGON', { has: 'ice_dragon', in: 'clears' }, 'ice_dragon'),
-  A('story_shadow_dragon', 'epic', 'ASAS DA NOITE', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM DRAGÃO SOMBRIO', 'WINGS OF NIGHT', 'BEAT STORY MODE USING SHADOW DRAGON', { has: 'shadow_dragon', in: 'clears' }, 'shadow_dragon'),
   A('story_troll_face', 'epic', 'PROBLEMA SEU', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM TROLL FACE', 'YOUR PROBLEM', 'BEAT STORY MODE USING TROLL FACE', { has: 'troll_face', in: 'clears' }, 'troll_face'),
   A('story_cara_tranquilo', 'epic', 'SEM PRESSA', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM CARA TRANQUILO', 'NO RUSH', 'BEAT STORY MODE USING CARA TRANQUILO', { has: 'cara_tranquilo', in: 'clears' }, 'cara_tranquilo'),
   A('story_sahur', 'epic', 'MADRUGADA FIRME', 'ZERE O MODO HISTÓRIA USANDO O PERSONAGEM SAHUR', 'EARLY RISER', 'BEAT STORY MODE USING SAHUR', { has: 'sahur', in: 'clears' }, 'sahur'),

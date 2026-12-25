@@ -706,7 +706,7 @@ export class Fighter {
 }
 
 // Dogge/Gadigago numbers, straight from dogge.js / gadigago.js.
-export function createFighter(characterKey: CharacterKey, idleAspect: number): Fighter {
+function createBaseFighter(characterKey: CharacterKey, idleAspect: number): Fighter {
   if (characterKey === 'dogge') {
     const f = new Fighter('Dogge', 'dogge');
     f.drawWidth = 200;
@@ -915,4 +915,14 @@ export function createFighter(characterKey: CharacterKey, idleAspect: number): F
 }
 export function boxesOverlap(a: Box, b: Box): boolean {
   return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+}
+
+/** Os três dragões são chefes finais: 3x o tamanho do desenho base. */
+export function createFighter(...args: Parameters<typeof createBaseFighter>): Fighter {
+  const f = createBaseFighter(...args);
+  if (f.characterKey === 'green_dragon' || f.characterKey === 'ice_dragon' || f.characterKey === 'shadow_dragon') {
+    f.drawWidth *= 3;
+    f.ultEffectWidth = f.drawWidth * 0.6;
+  }
+  return f;
 }
