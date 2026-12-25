@@ -111,6 +111,8 @@ import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { markLorePieceFound, allLorePiecesFound, combinedInscription } from '@/game/state/loreState';
+import { online, sendHit } from '@/game/net/online';
+import { enableSafe, inReach, isSafe, takeHits } from '@/game/net/pvp';
 import { OnlineRoster, RemotePlayers } from '@/game/world/RemotePlayers';
 import { captureRef } from 'react-native-view-shot';
 import { saveCover, saveGame } from '@/game/state/saveState';
@@ -520,6 +522,7 @@ export function WorldScreen() {
 
   const baseRegenRef = useRef(0);
   const fighter = useRef<Fighter>(createFighter(getStoryCharacter(getStoryCharacterId()).fighter, getLayoutAspect(getStoryCharacter(getStoryCharacterId()).fighter))).current;
+  const getMyInfo = useCallback(() => ({ hp: fighter.health / fighter.maxHealth, en: fighter.energy / 100 }), [fighter]);
 
   // Overworld enemies (see game/enemies): the manager owns their logic, the
   // loop below drives it, EnemyLayer draws it.
@@ -987,6 +990,7 @@ export function WorldScreen() {
       setHurt(true);
       setTimeout(() => setHurt(false), 420);
     }
+    for (const dmg of takeHits()) fighter.takeHit(dmg * getGear().guardMult);
     healthPct.value = (fighter.health / fighter.maxHealth) * 100;
     energyPct.value = fighter.energy;
     if (fighter.isKO || fighter.health <= 0) {
@@ -1033,6 +1037,13 @@ export function WorldScreen() {
     // Mesma conta do VERSUS: dano aleatorio na faixa do golpe + critico (base 5% + habilidades + arma afiada).
     const roll = rollHit({ base: fighter[def.damageKey] * gear.damageMult, type, critChance: fighter.critChance + gear.critChance, critMult: fighter.critMult });
     const res = enemies.playerAttack(cx, cy, facingRef.current, type, roll.damage);
+    if (online.status === 'on' && !isSafe())
+      online.peers.forEach((p) => {
+        const at = p.buffer[p.buffer.length - 1];
+        if (!at || p.info?.safe !== false || !inReach({ x: cx, y: cy }, { x: at.x + 15, y: at.y + 21 })) return;
+        sendHit(p.id, roll.damage);
+        fighter.gainEnergy(def.energyGain);
+      });
     if (res.hits > 0) {
       fighter.gainEnergy(def.energyGain);
       playSfx(type === 'flash' && !roll.crit ? 'hit_flesh' : 'hit_heavy', { minGapMs: 60 });
@@ -1072,6 +1083,7 @@ export function WorldScreen() {
   const beginDowned = () => {
     if (downedRef.current) return;
     downedRef.current = true;
+    enableSafe();
     attackTimerRef.current = 0;
     pendingAttackRef.current = null;
     setAttacking(null);
@@ -1505,7 +1517,7 @@ export function WorldScreen() {
             </View>
           ))}
 
-          <RemotePlayers getPos={getMyPos} />
+          <RemotePlayers getPos={getMyPos} getInfo={getMyInfo} />
           <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: shooting ? 0 : 1 }}>
             <WorldPops />
           </View>

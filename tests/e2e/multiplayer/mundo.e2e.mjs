@@ -45,11 +45,36 @@ try {
   const gravado = (await saves(host)).map(([, v]) => v).join('');
   if (gravado.includes('nao-existe') || !gravado.includes('"fragA":true')) throw new Error('validação ou fragmento');
   console.log('PASS progresso do convidado salvo no mundo do host, id inválido ignorado');
+  // Golpe: com modo seguro ligado não há dano; os dois desligam e o botão não religa.
+  await host.getByTestId('safe-mode').click();
+  await guest.getByTestId('safe-mode').click();
+  if (await host.getByTestId('safe-mode').isEnabled()) throw new Error('modo seguro pode ser religado');
+  await host.getByText('Lv.', { exact: false }).first().waitFor();
+  await guest.screenshot({ path: '/tmp/pvp.png' });
+  const vida = () => host.getByTestId('hp-Player').last().boundingBox().then((b) => b.width);
+  const antes = await vida();
+  for (let i = 0; i < 4; i++) {
+    await guest.mouse.click(653, 284); // FORTE
+    await guest.waitForTimeout(900);
+  }
+  const depois = await vida();
+  if (!(depois < antes)) throw new Error(`golpe não tirou vida ${antes} -> ${depois}`);
+  console.log('PASS golpe do convidado tirou vida do host', Math.round(antes), '->', Math.round(depois));
+  console.log('PASS modo seguro só desliga, e nick/nível aparecem');
   await guest.mouse.click(422, 58); // pausa: não pode gravar capa nem save
   await guest.waitForTimeout(2500);
   const meus = await saves(guest);
   if (meus.length) throw new Error('convidado gravou ' + meus.map(([k]) => k));
   console.log('PASS nada gravado no convidado');
+  // Sai e volta: as moedas ficam no save do host e retornam ao convidado.
+  await guest.evaluate(() => window.__safe.send(JSON.stringify({ k: 'me', pos: null, state: { coins: 987, inventory: {}, collected: [], xp: 0, level: 1 } })));
+  await guest.goto(`http://127.0.0.1:${server.address().port}/slots`);
+  await guest.getByTestId('friends-tab').click();
+  await guest.getByLabel('Código da sala').fill(code);
+  await guest.getByText('ENTRAR', { exact: true }).click();
+  await guest.getByText('ENTRAR NO MUNDO DO HOST', { exact: true }).click({ timeout: 30000 });
+  await guest.getByText('987', { exact: true }).first().waitFor({ timeout: 20000 });
+  console.log('PASS convidado voltou com as moedas salvas no host');
 } catch (e) {
   console.log('FAIL', e.message.slice(0, 300));
   process.exitCode = 1;

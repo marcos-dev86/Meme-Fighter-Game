@@ -5,20 +5,38 @@ import { PeerConnection } from './rtc';
 import { applyFlags, readFlags, VISIT_SLOT, type Flags } from './worldSync';
 import { listSlots, type SaveData } from '@/game/state/saveState';
 import { getSession } from '@/game/state/session';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getGuest, setGuest, type Guest } from './guestStore';
+import { enableSafe, inReach, isSafe, queueHit } from './pvp';
+import { getPlayerStateSnapshot } from '@/game/state/playerState';
 
 const API = process.env.EXPO_PUBLIC_API_URL || 'https://server-meme-fighter.vercel.app';
 // Vai dentro do APK: barra scripts simples, mas não quem desmonta o app. Nunca commitar o valor.
 const APP_KEY = process.env.EXPO_PUBLIC_APP_KEY || '';
-export type Peer = { id: string; name: string; char: string; buffer: Pos[]; host?: boolean };
+export type Peer = { id: string; name: string; char: string; buffer: Pos[]; host?: boolean; info?: Info };
+export type Info = { hp: number; en: number; lv: number; safe: boolean };
 export const online = { status: 'off' as 'off' | 'connecting' | 'on' | 'error', error: '', code: '', isHost: false, peers: new Map<string, Peer>(), version: 0 };
 const listeners = new Set<() => void>();
 export const subscribe = (f: () => void) => (listeners.add(f), () => void listeners.delete(f));
 const changed = () => (online.version++, listeners.forEach((f) => f()));
 
 const rnd = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
-const id = rnd();
-const secret = rnd() + rnd();
-let me = { name: '', char: '', x: 0, y: 0, here: false };
+// Identidade fixa do aparelho: é por ela que o host devolve o progresso do convidado.
+let id = rnd();
+let secret = rnd() + rnd();
+let loaded = false;
+async function identity() {
+  if (loaded) return;
+  try {
+    const old = JSON.parse((await AsyncStorage.getItem('meme_fighter_net_id')) ?? 'null');
+    if (old) ({ id, secret } = old);
+    else await AsyncStorage.setItem('meme_fighter_net_id', JSON.stringify({ id, secret }));
+    loaded = true;
+  } catch {
+    // sem armazenamento: identidade só desta vez
+  }
+}
+let me = { name: '', char: '', x: 0, y: 0, here: false, info: undefined as Info | undefined };
 let timers: ReturnType<typeof setInterval>[] = [];
 let conns: any[] = [];
 let hostKey = '';
@@ -26,30 +44,48 @@ let session = 0;
 // Mundo da sala: preso ao primeiro pedido, para progresso de um mundo nunca cair em outro.
 let bound: { slot: number; createdAt: number } | null = null;
 let inbox: { w: number; f: Flags }[] = [];
+const pending = new Map<string, Guest>();
+let lastSave = 0;
+let relayHit: (from: string, to: string, dmg: number) => void = () => {};
 let toPeers: any[] = [];
-let onWorld: ((w: SaveData | null) => void) | null = null;
+let onWorld: ((w: World | null) => void) | null = null;
 const reliable = (ch: any, msg: object) => ch?.readyState === 'open' && ch.send(JSON.stringify(msg));
 
-async function hostWorld(): Promise<SaveData | null> {
+type World = SaveData & { mine?: Omit<Guest, 'secret'> };
+async function hostWorld(pid: string, key: string): Promise<World | null> {
   const s = getSession();
   if (!bound && s && s.slot >= 0) bound = { slot: s.slot, createdAt: s.createdAt };
   const data = bound ? (await listSlots(bound.slot + 1))[bound.slot] : null;
-  return data && data.createdAt === bound?.createdAt ? data : null;
+  if (!data || data.createdAt !== bound?.createdAt) return null;
+  const live = getSession()?.createdAt === bound.createdAt ? getGuest(pid) : undefined;
+  const rec = pending.get(pid) ?? live ?? (data.ext?.guests as Record<string, Guest> | undefined)?.[pid];
+  if (rec && rec.secret !== key) return null;
+  // Os registros dos outros convidados (com segredos) nunca saem do host.
+  return { ...data, ext: { ...data.ext, guests: {} }, mine: rec && { state: rec.state, pos: rec.pos } };
 }
 /** Convidado pede a cópia do mundo. Nulo: o host ainda não entrou no mundo dele. */
 export const requestWorld = () =>
-  new Promise<SaveData | null>((done) => {
+  new Promise<World | null>((done) => {
     onWorld = done;
     reliable(toPeers[0], { k: 'world?' });
     setTimeout(() => done(null), 8000);
   });
 /** Chamado dentro do mundo. No host, devolve quantas conquistas novas precisam ser salvas. */
-export function syncWorld(): number {
+export function syncWorld(pos?: { x: number; y: number }): number {
   const s = getSession();
   if (online.status !== 'on' || !s) return 0;
   const mine = online.isHost ? bound?.createdAt === s.createdAt && s.slot >= 0 : s.slot === VISIT_SLOT;
   if (!mine) return 0;
   let n = 0;
+  if (online.isHost) {
+    let moved = false;
+    pending.forEach((g, pid) => (moved = setGuest(pid, g) || moved));
+    pending.clear();
+    if (moved && Date.now() - lastSave > 10000) {
+      lastSave = Date.now();
+      n++;
+    }
+  } else if (pos) reliable(toPeers[0], { k: 'me', state: getPlayerStateSnapshot(), pos: { ...pos, facing: 'down' } });
   for (const m of inbox.splice(0)) if (m.w === s.createdAt) n += applyFlags(m.f);
   const msg = { k: 'flags', w: s.createdAt, f: readFlags() };
   toPeers.forEach((ch) => reliable(ch, msg));
@@ -78,18 +114,26 @@ const send = (ch: any, msg: object) => {
   // Canal cheio: descarta a posição velha em vez de acumular atraso.
   if (ch?.readyState === 'open' && ch.bufferedAmount < 16000) ch.send(JSON.stringify(msg));
 };
-function upsert(pid: string, name: string, char: string, x: number, y: number, here: boolean, host = false) {
+function upsert(pid: string, name: string, char: string, x: number, y: number, here: boolean, host = false, info?: Info) {
   const p = online.peers.get(pid) ?? { id: pid, name, char, buffer: [] };
   const isNew = !online.peers.has(pid) || p.char !== char;
   p.name = name;
   p.host = host;
+  p.info = info;
   p.char = char;
   p.buffer = here ? [...p.buffer.slice(-5), { x, y, t: Date.now() }] : [];
   online.peers.set(pid, p);
   if (isNew) changed();
 }
 /** Chamado pelo mundo ~10x por segundo. */
+export const myName = () => me.name;
 export const setMyState = (s: Partial<typeof me>) => Object.assign(me, s);
+
+/** Golpe em outro jogador: o host confere antes de entregar. */
+export function sendHit(to: string, dmg: number) {
+  if (online.isHost) relayHit(id, to, dmg);
+  else reliable(toPeers[0], { k: 'hit', to, dmg });
+}
 
 export function leave(error = '') {
   session++;
@@ -101,6 +145,7 @@ export function leave(error = '') {
   hostKey = '';
   bound = null;
   inbox = [];
+  enableSafe();
   toPeers = [];
   online.peers.clear();
   Object.assign(online, { status: error ? 'error' : 'off', error, code: '', isHost: false });
@@ -111,6 +156,7 @@ export async function hostRoom(name: string) {
   leave();
   if (!PeerConnection) return leave('no_webrtc');
   const mine = session;
+  await identity();
   me.name = name;
   online.status = 'connecting';
   changed();
@@ -121,7 +167,7 @@ export async function hostRoom(name: string) {
     Object.assign(online, { status: 'on', code: room.code, isHost: true });
     changed();
     const core = createHost(id, () => {});
-    const guests = new Map<string, { pc: any; fast?: any; seen: number; name: string; char: string; x: number; y: number; here: boolean }>();
+    const guests = new Map<string, { pc: any; fast?: any; seen: number; name: string; char: string; x: number; y: number; here: boolean; key: string; info?: Info }>();
     const drop = (pid: string) => {
       toPeers = toPeers.filter((c) => c !== (guests.get(pid) as any)?.safe);
       guests.get(pid)?.pc.close();
@@ -141,7 +187,7 @@ export async function hostRoom(name: string) {
             const old = guests.get(pid);
             if (res.ok && old && old.pc !== pc) old.pc.close(); // reconexão: fecha a ligação antiga
             if (!res.ok || m.id !== pid) return send(channel, { k: 'no', reason: res.ok ? 'denied' : res.reason });
-            guests.set(pid, { pc, seen: Date.now(), name: String(m.name).slice(0, 18), char: '', x: 0, y: 0, here: false });
+            guests.set(pid, { pc, seen: Date.now(), name: String(m.name).slice(0, 18), char: '', x: 0, y: 0, here: false, key: String(m.secret) });
             send(channel, { k: 'welcome' });
             toPeers = [...toPeers.filter((c) => c !== (old as any)?.safe), channel];
             (guests.get(pid) as any).safe = channel;
@@ -149,18 +195,32 @@ export async function hostRoom(name: string) {
           const g = guests.get(pid);
           if (!g || g.pc !== pc) return;
           g.seen = Date.now();
-          if (m.k === 'world?') hostWorld().then((data) => reliable(channel, { k: 'world', data })).catch(() => {});
+          if (m.k === 'world?') hostWorld(pid, g.key).then((data) => reliable(channel, { k: 'world', data })).catch(() => {});
           if (m.k === 'flags' && inbox.length < 50) inbox.push(m);
+          if (m.k === 'me' && data.length < 20000 && m.state && typeof m.state.coins === 'number') pending.set(pid, { secret: g.key, state: m.state, pos: m.pos ?? null });
+          if (m.k === 'hit') relayHit(pid, String(m.to), Number(m.dmg));
           if (m.k === 'p') {
             g.fast = channel;
-            Object.assign(g, { char: String(m.char), x: Number(m.x) || 0, y: Number(m.y) || 0, here: !!m.here });
-            upsert(pid, g.name, g.char, g.x, g.y, g.here);
+            Object.assign(g, { char: String(m.char), x: Number(m.x) || 0, y: Number(m.y) || 0, here: !!m.here, info: m.info });
+            upsert(pid, g.name, g.char, g.x, g.y, g.here, false, g.info);
           }
         };
       };
       await pc.setRemoteDescription(JSON.parse(offer));
       await pc.setLocalDescription(await pc.createAnswer());
       await api({ op: 'reply', code: room.code, key: room.key, peer: pid, answer: await gathered(pc) });
+    };
+    const lastHit = new Map<string, number>();
+    relayHit = (from, to, dmg) => {
+      const at = (p: string) => (p === id ? me : guests.get(p));
+      const a = at(from);
+      const b = at(to);
+      // Os dois sem modo seguro, perto um do outro, e sem metralhar golpes.
+      if (from === to || !a?.here || !b?.here || a.info?.safe !== false || b.info?.safe !== false) return;
+      if (!inReach(a, b, 90) || Date.now() - (lastHit.get(from) ?? 0) < 200) return;
+      lastHit.set(from, Date.now());
+      if (to === id) queueHit(dmg);
+      else reliable((guests.get(to) as any).safe, { k: 'hit', dmg });
     };
     const busy = new Set<string>();
     timers.push(
@@ -173,7 +233,7 @@ export async function hostRoom(name: string) {
         }
       }, 2000),
       setInterval(() => {
-        const players = [{ id, ...me, h: true }, ...[...guests].map(([pid, g]) => ({ id: pid, name: g.name, char: g.char, x: g.x, y: g.y, here: g.here }))];
+        const players = [{ id, ...me, h: true }, ...[...guests].map(([pid, g]) => ({ id: pid, name: g.name, char: g.char, x: g.x, y: g.y, here: g.here, info: g.info }))];
         guests.forEach((g, pid) => {
           if (Date.now() - g.seen > 8000) return drop(pid);
           send(g.fast, { k: 's', players: players.filter((p) => p.id !== pid) });
@@ -201,6 +261,8 @@ export async function joinRoom(code: string, name: string, again = false) {
   leave();
   if (!PeerConnection) return leave('no_webrtc');
   const mine = session;
+  await identity();
+  if (mine !== session) return;
   me.name = name;
   Object.assign(online, { status: 'connecting', code: code.toUpperCase() });
   changed();
@@ -215,6 +277,7 @@ export async function joinRoom(code: string, name: string, again = false) {
     safe.onmessage = ({ data }: any) => {
       const m = JSON.parse(data);
       if (m.k === 'no') return leave(m.reason);
+      if (m.k === 'hit') return queueHit(m.dmg);
       if (m.k === 'world') return onWorld?.(m.data ?? null);
       if (m.k === 'flags') return void (inbox = [m]);
       toPeers = [safe];
@@ -222,12 +285,12 @@ export async function joinRoom(code: string, name: string, again = false) {
       online.status = 'on';
       last = Date.now();
       changed();
-      timers.push(setInterval(() => send(fast, { k: 'p', ...me }), 100));
+      timers.push(setInterval(() => send(fast, { k: 'p', ...me, info: me.info && { ...me.info, safe: isSafe() } }), 100));
     };
     fast.onmessage = ({ data }: any) => {
       last = Date.now();
       const { players } = JSON.parse(data);
-      players.forEach((p: any) => upsert(p.id, p.name, p.char, p.x, p.y, p.here, !!p.h));
+      players.forEach((p: any) => upsert(p.id, p.name, p.char, p.x, p.y, p.here, !!p.h, p.info));
       const ids = new Set(players.map((p: any) => p.id));
       online.peers.forEach((_, pid) => !ids.has(pid) && (online.peers.delete(pid), changed()));
     };

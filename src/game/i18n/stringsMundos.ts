@@ -3,6 +3,8 @@ import type { Lang } from './translations';
 /** Telas de mundos (lista, criação e edição). */
 export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
   pt: {
+    online_safe_on: "MODO SEGURO: DESATIVAR",
+    online_safe_off: "PvP LIGADO",
     online_visit: "ENTRAR NO MUNDO DO HOST",
     online_visit_hint: "No mundo do host, nada é salvo no seu aparelho.",
     online_no_world: "Peça ao host para entrar no mundo dele primeiro.",
@@ -32,6 +34,8 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos os espaços estão ocupados.',
   },
   en: {
+    online_safe_on: "SAFE MODE: TURN OFF",
+    online_safe_off: "PvP ON",
     online_visit: "ENTER HOST’S WORLD",
     online_visit_hint: "In the host’s world, nothing is saved on your device.",
     online_no_world: "Ask the host to enter their world first.",
@@ -61,6 +65,8 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'All world slots are full.',
   },
   es: {
+    online_safe_on: "MODO SEGURO: DESACTIVAR",
+    online_safe_off: "PvP ACTIVADO",
     online_visit: "ENTRAR AL MUNDO DEL HOST",
     online_visit_hint: "En el mundo del host no se guarda nada en tu dispositivo.",
     online_no_world: "Pide al host que entre primero en su mundo.",
@@ -90,6 +96,8 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Todos los espacios están ocupados.',
   },
   fr: {
+    online_safe_on: "MODE SÛR : DÉSACTIVER",
+    online_safe_off: "PvP ACTIVÉ",
     online_visit: "ENTRER DANS LE MONDE DE L’HÔTE",
     online_visit_hint: "Dans ce monde, rien n’est enregistré sur votre appareil.",
     online_no_world: "Demandez à l’hôte d’entrer d’abord dans son monde.",
@@ -119,6 +127,8 @@ export const STRINGS_MUNDOS: Record<Lang, Record<string, string>> = {
     worlds_full: 'Tous les emplacements sont pleins.',
   },
   ja: {
+    online_safe_on: "セーフモード：解除",
+    online_safe_off: "PvP有効",
     online_visit: "ホストのワールドに入る",
     online_visit_hint: "ホストのワールドでは、この端末に何も保存されません。",
     online_no_world: "先にホストが自分のワールドに入る必要があります。",

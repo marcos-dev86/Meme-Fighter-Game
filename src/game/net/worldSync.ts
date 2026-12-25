@@ -30,7 +30,14 @@ export function applyFlags(f: Flags): number {
 }
 
 /** Abre a cópia do mundo do host com o personagem e os itens do próprio convidado. */
-export async function startVisit(world: SaveData) {
+export async function startVisit(world: SaveData & { mine?: { state: any; pos: SaveData['player'] } }) {
   const own = (await listSlots(10)).filter((d): d is SaveData => !!d).sort((a, b) => b.savedAt - a.savedAt)[0];
-  startSession(VISIT_SLOT, own ? { ...world, characterId: own.characterId, playerState: own.playerState } : world);
+  const { mine, ...base } = world;
+  // Já visitou: volta com as moedas, XP, itens e lugar guardados no host.
+  startSession(VISIT_SLOT, {
+    ...base,
+    characterId: own?.characterId ?? base.characterId,
+    playerState: mine?.state ?? own?.playerState ?? base.playerState,
+    player: mine?.pos ?? base.player,
+  });
 }
