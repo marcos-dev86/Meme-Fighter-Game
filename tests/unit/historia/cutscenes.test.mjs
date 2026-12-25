@@ -18,18 +18,18 @@ const CODE = require('../../../src/game/story/campaigns/index.ts');
 const TXT = require('../../../src/game/story/cutsceneText.ts');
 const LU = require('../../../src/game/story/levelUpScene.ts');
 
-const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc', 'campaigns/soldier', 'campaigns/dogking', 'campaigns/tank', 'campaigns/ninja', 'campaigns/mystic', 'campaigns/greenDragon', 'campaigns/iceDragon', 'campaigns/shadowDragon', 'campaigns/trollFace', 'campaigns/caraTranquilo', 'campaigns/sahur', 'campaigns/sahurGod', 'campaigns/sahurEvil', 'campaigns/poseidon'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
+const missionSrc = ['missionsDogge', 'missionsCassino', 'missionsStory', 'missionsMar', 'campaigns/gadigago', 'campaigns/orc', 'campaigns/soldier', 'campaigns/dogking', 'campaigns/tank', 'campaigns/ninja', 'campaigns/mystic', 'campaigns/trollFace', 'campaigns/caraTranquilo', 'campaigns/sahur', 'campaigns/sahurGod', 'campaigns/sahurEvil', 'campaigns/poseidon'].map((f) => read(`src/game/story/${f}.ts`)).join('\n');
 const missionIds = new Set([...missionSrc.matchAll(/\bid: '([a-z0-9_]+)'/g)].map((m) => m[1]));
 const STORY = CS.CUTSCENES.filter((c) => !c.short);
 const SHORT = CS.CUTSCENES.filter((c) => c.short);
 
 describe('registro das cutscenes', () => {
-  it('tem 151 itens: 135 de história (13 + 8 do mar + 3 finais do Dogge + 111 das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Dragão Verde, Dragão de Gelo, Dragão Sombrio, Troll Face, Cara Tranquilo, Sahur, Sahur God, Sahur Evil e Kuroshio) + 16 curtas por ação, ids únicos', () => {
-    assert.equal(CS.CUTSCENES.length, 151);
-    assert.equal(STORY.length, 135);
+  it('tem 129 itens: 113 de história (13 + 8 do mar + 3 finais do Dogge + das campanhas do Gadigago, Orc, Soldier, Rei dos Cães, Tank, Ninja, Mystic, Troll Face, Cara Tranquilo, Sahur, Sahur God, Sahur Evil e Kuroshio) + 16 curtas por ação, ids únicos', () => {
+    assert.equal(CS.CUTSCENES.length, 129);
+    assert.equal(STORY.length, 113);
     assert.equal(SHORT.length, 16);
-    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 151);
-    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 50);
+    assert.equal(new Set(CS.CUTSCENES.map((c) => c.id)).size, 129);
+    assert.equal(CS.CUTSCENES.filter((c) => c.final).length, 40);
     for (const c of CS.CUTSCENES) assert.ok(c.title.length > 3, c.id);
   });
   it('todas as missões usadas como gatilho existem', () => {
@@ -372,7 +372,7 @@ describe('roteiros em código', () => {
 
 describe('subir de nível: aura do personagem e chão do lugar', () => {
   it('cada um dos 16 personagens tem as 3 cores da aura, todas diferentes entre si', () => {
-    const ids = ['dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'green_dragon', 'ice_dragon', 'shadow_dragon', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil'];
+    const ids = ['dogge', 'gadigago', 'orc', 'soldier', 'dogking', 'tank', 'ninja', 'mystic', 'troll_face', 'cara_tranquilo', 'sahur', 'sahur_god', 'sahur_evil'];
     const seen = new Set();
     for (const id of ids) {
       const c = LU.auraColors(id);

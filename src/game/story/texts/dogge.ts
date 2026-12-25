@@ -2,6 +2,8 @@ import type { CutsceneTexts } from '../cutsceneText';
 
 /** GERADO por tools/build-story-texts.cjs a partir de tools/story-i18n/dogge*.json. Não edite à mão. Chave: texto em português. Valor: [en, es, fr, ja]. */
 export const DOGGE_STORY_TEXTS: CutsceneTexts = {
+  "Entre no refúgio do pico.": ["Enter the summit shelter.","Entra al refugio de la cima.","Entre dans le refuge du sommet.","山頂の小屋に入ろう。"],
+  "A Ilha dos Cães": ["Dog Island","Isla de los Perros","L’Île des Chiens","ドッグ島"],
   "...": ["...","...","...","……"],
   "...miau. (deixa um rastro de arco-íris pelo chão)": ["...meow. (leaves a rainbow trail on the floor)","...miau. (deja un rastro de arcoíris por el suelo)","...miaou. (laisse une traînée d’arc-en-ciel sur le sol)","……ニャー。(床に虹色の跡を残していく)"],
   "\"Hm... raro. A maioria aceita sem pensar.\" O Crupiê guarda a ficha e te serve uma poção de energia de cortesia.": ["“Hm... rare. Most accept without thinking.” The Croupier pockets the chip and serves you a complimentary energy potion.","“Hm... raro. La mayoría acepta sin pensar.” El Crupier guarda la ficha y te sirve una poción de energía de cortesía.","« Hm... rare. La plupart acceptent sans réfléchir. » Le Croupier range le jeton et te sert une potion d’énergie offerte par la maison.","「ふむ……珍しい。たいていは考えもせずに受け取るものだ。」ディーラーはチップをしまい、サービスのエナジーポーションを差し出した。"],

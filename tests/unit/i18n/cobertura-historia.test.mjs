@@ -21,7 +21,7 @@ const LANGS = ['en', 'es', 'fr', 'ja'];
 const CJK = /[぀-ヿ一-鿿]/;
 
 describe('cobertura das campanhas (pt, en, es, fr, ja)', () => {
-  it('são 16 campanhas', () => assert.equal(IDS.length, 16));
+  it('são 13 campanhas', () => assert.equal(IDS.length, 13));
   for (const id of IDS) {
     it(`${id}: todo texto tem en, es, fr e ja`, () => {
       const need = collect(id);

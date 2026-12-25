@@ -80,13 +80,13 @@ describe('liberar pela história NÃO entrega: precisa comprar', () => {
     assert.equal(A.getDiamonds(), before);
   });
   it('sem diamantes suficientes: nada é cobrado e o lutador segue bloqueado', () => {
-    R.unlockByEvent({ boss: 'boss_trevas' }); // Dragão Sombrio: 150
+    R.unlockByEvent({ boss: 'boss_troll' }); // Troll Face
     A.spendDiamonds(A.getDiamonds() - 20); // sobram 20
-    const r = R.buyFighter('shadow_dragon');
+    const r = R.buyFighter('troll_face');
     assert.deepEqual(r, { ok: false, reason: 'poor' });
     assert.equal(A.getDiamonds(), 20);
-    assert.equal(R.isFighterUnlocked('shadow_dragon'), false);
-    assert.equal(R.isFighterEarned('shadow_dragon'), true);
+    assert.equal(R.isFighterUnlocked('troll_face'), false);
+    assert.equal(R.isFighterEarned('troll_face'), true);
   });
   it('torre andar 10 libera o Orc para compra (não entrega)', () => {
     assert.deepEqual(R.unlockByEvent({ floor: 10 }), ['orc']);
