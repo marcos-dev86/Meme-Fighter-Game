@@ -111,8 +111,9 @@ import { resolveNpcDialogue } from '@/game/story/npcDialogue';
 import { ChoiceOverlay } from '@/game/dialogue/ChoiceOverlay';
 import { pendingChoiceFor, type ChoiceDef } from '@/game/story/storyChoices';
 import { markLorePieceFound, allLorePiecesFound, combinedInscription } from '@/game/state/loreState';
-import { online, sendHit } from '@/game/net/online';
-import { enableSafe, inReach, isSafe, takeHits } from '@/game/net/pvp';
+import { duelAction, online, sendHit } from '@/game/net/online';
+import { DuelPanel } from '@/game/world/DuelPanel';
+import { duel, enableSafe, inReach, isSafe, takeHits } from '@/game/net/pvp';
 import { OnlineRoster, RemotePlayers } from '@/game/world/RemotePlayers';
 import { captureRef } from 'react-native-view-shot';
 import { saveCover, saveGame } from '@/game/state/saveState';
@@ -990,7 +991,17 @@ export function WorldScreen() {
       setHurt(true);
       setTimeout(() => setHurt(false), 420);
     }
-    for (const dmg of takeHits()) fighter.takeHit(dmg * getGear().guardMult);
+    for (const dmg of takeHits()) {
+      fighter.takeHit(dmg * getGear().guardMult);
+      // Perder um duelo não é morrer: a vida volta e o duelo acaba.
+      if (duel.with && fighter.health <= 0) {
+        fighter.health = fighter.maxHealth;
+        duelAction('lost', duel.with);
+        duel.with = '';
+        takeHits();
+        break;
+      }
+    }
     healthPct.value = (fighter.health / fighter.maxHealth) * 100;
     energyPct.value = fighter.energy;
     if (fighter.isKO || fighter.health <= 0) {
@@ -1037,10 +1048,10 @@ export function WorldScreen() {
     // Mesma conta do VERSUS: dano aleatorio na faixa do golpe + critico (base 5% + habilidades + arma afiada).
     const roll = rollHit({ base: fighter[def.damageKey] * gear.damageMult, type, critChance: fighter.critChance + gear.critChance, critMult: fighter.critMult });
     const res = enemies.playerAttack(cx, cy, facingRef.current, type, roll.damage);
-    if (online.status === 'on' && !isSafe())
+    if (online.status === 'on' && (!isSafe() || duel.with))
       online.peers.forEach((p) => {
         const at = p.buffer[p.buffer.length - 1];
-        if (!at || p.info?.safe !== false || !inReach({ x: cx, y: cy }, { x: at.x + 15, y: at.y + 21 })) return;
+        if (!at || (duel.with ? p.id !== duel.with : p.info?.safe !== false) || !inReach({ x: cx, y: cy }, { x: at.x + 15, y: at.y + 21 })) return;
         sendHit(p.id, roll.damage);
         fighter.gainEnergy(def.energyGain);
       });
@@ -1559,6 +1570,7 @@ export function WorldScreen() {
       </View>
 
       <OnlineRoster />
+      <DuelPanel onStart={() => (fighter.health = fighter.maxHealth)} />
       {!sail && <ClockPill top={insets.top + 8} weather={weather} />}
 
       {/* INTERFACE DO MODO HISTÓRIA (layout novo): vida e energia com a arte do jogo, MISSÃO logo abaixo, pausa no centro, mapa com moedas e diamantes à direita */}

@@ -7,7 +7,9 @@ import { listSlots, type SaveData } from '@/game/state/saveState';
 import { getSession } from '@/game/state/session';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getGuest, setGuest, type Guest } from './guestStore';
-import { enableSafe, inReach, isSafe, queueHit } from './pvp';
+import { duel, enableSafe, inReach, isSafe, onDuel, queueHit, resetDuel } from './pvp';
+import { createDuels, type DuelOp } from './duels';
+let duels: ReturnType<typeof createDuels> | null = null;
 import { getPlayerStateSnapshot } from '@/game/state/playerState';
 
 const API = process.env.EXPO_PUBLIC_API_URL || 'https://server-meme-fighter.vercel.app';
@@ -135,6 +137,15 @@ export function sendHit(to: string, dmg: number) {
   else reliable(toPeers[0], { k: 'hit', to, dmg });
 }
 
+export function duelAction(op: DuelOp, other: string) {
+  if (op === 'invite') duel.outgoing = other;
+  if (op === 'cancel') duel.outgoing = '';
+  if (op === 'accept' || op === 'decline') duel.incoming = '';
+  if (online.isHost) duels?.handle(id, op, other);
+  else reliable(toPeers[0], { k: 'duel', op, other });
+  changed();
+}
+
 export function leave(error = '') {
   session++;
   timers.forEach((t) => clearInterval(t));
@@ -146,6 +157,8 @@ export function leave(error = '') {
   bound = null;
   inbox = [];
   enableSafe();
+  resetDuel();
+  duels = null;
   toPeers = [];
   online.peers.clear();
   Object.assign(online, { status: error ? 'error' : 'off', error, code: '', isHost: false });
@@ -173,6 +186,7 @@ export async function hostRoom(name: string) {
       guests.get(pid)?.pc.close();
       guests.delete(pid);
       core.leave(pid);
+      duels?.drop(pid);
       online.peers.delete(pid);
       changed();
     };
@@ -199,6 +213,7 @@ export async function hostRoom(name: string) {
           if (m.k === 'flags' && inbox.length < 50) inbox.push(m);
           if (m.k === 'me' && data.length < 20000 && m.state && typeof m.state.coins === 'number') pending.set(pid, { secret: g.key, state: m.state, pos: m.pos ?? null });
           if (m.k === 'hit') relayHit(pid, String(m.to), Number(m.dmg));
+          if (m.k === 'duel') duels?.handle(pid, m.op, String(m.other));
           if (m.k === 'p') {
             g.fast = channel;
             Object.assign(g, { char: String(m.char), x: Number(m.x) || 0, y: Number(m.y) || 0, here: !!m.here, info: m.info });
@@ -210,17 +225,27 @@ export async function hostRoom(name: string) {
       await pc.setLocalDescription(await pc.createAnswer());
       await api({ op: 'reply', code: room.code, key: room.key, peer: pid, answer: await gathered(pc) });
     };
+    duels = createDuels(
+      (to, e) => {
+        if (to === id) return void (onDuel(e), changed());
+        reliable((guests.get(to) as any)?.safe, { k: 'duel', e });
+      },
+      (p) => !!(p === id ? me : guests.get(p))?.here,
+    );
+    timers.push(setInterval(() => duels?.tick(), 1000));
     const lastHit = new Map<string, number>();
     relayHit = (from, to, dmg) => {
       const at = (p: string) => (p === id ? me : guests.get(p));
       const a = at(from);
       const b = at(to);
       // Os dois sem modo seguro, perto um do outro, e sem metralhar golpes.
-      if (from === to || !a?.here || !b?.here || a.info?.safe !== false || b.info?.safe !== false) return;
+      const rule = duels?.rule(from, to);
+      if (from === to || !a?.here || !b?.here || rule === 'blocked') return;
+      if (rule !== 'duel' && (a.info?.safe !== false || b.info?.safe !== false)) return;
       if (!inReach(a, b, 90) || Date.now() - (lastHit.get(from) ?? 0) < 200) return;
       lastHit.set(from, Date.now());
-      if (to === id) queueHit(dmg);
-      else reliable((guests.get(to) as any).safe, { k: 'hit', dmg });
+      if (to === id) queueHit(dmg, rule === 'duel');
+      else reliable((guests.get(to) as any).safe, { k: 'hit', dmg, duel: rule === 'duel' });
     };
     const busy = new Set<string>();
     timers.push(
@@ -277,7 +302,8 @@ export async function joinRoom(code: string, name: string, again = false) {
     safe.onmessage = ({ data }: any) => {
       const m = JSON.parse(data);
       if (m.k === 'no') return leave(m.reason);
-      if (m.k === 'hit') return queueHit(m.dmg);
+      if (m.k === 'hit') return queueHit(m.dmg, !!m.duel);
+      if (m.k === 'duel') return void (onDuel(m.e), changed());
       if (m.k === 'world') return onWorld?.(m.data ?? null);
       if (m.k === 'flags') return void (inbox = [m]);
       toPeers = [safe];
