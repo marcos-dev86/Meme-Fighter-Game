@@ -11,6 +11,7 @@ import { DiamondHud } from '@/game/hud/DiamondHud';
 import { PerfMeter } from '@/game/perf/PerfMeter';
 import { WorldFxGlobal } from '@/game/juicy/WorldJuiceFx';
 import { setLastTouch } from '@/game/juicy/worldFxStore';
+import { InviteToast } from '@/game/net/InviteToast';
 import { AchievementToast } from '@/game/account/AchievementToast';
 import { ShortCutsceneHost } from '@/game/story/ShortCutsceneHost';
 
@@ -66,6 +67,7 @@ export default function RootLayout() {
       <DiamondHud />
       <TipBanner />
       <AchievementToast />
+      <InviteToast />
       <ShortCutsceneHost />
       <WorldFxGlobal />
       <PerfMeter />

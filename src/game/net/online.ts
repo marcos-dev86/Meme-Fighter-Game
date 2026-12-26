@@ -26,13 +26,15 @@ const rnd = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(
 // Identidade fixa do aparelho: é por ela que o host devolve o progresso do convidado.
 let id = rnd();
 let secret = rnd() + rnd();
+// Chave da caixa de convites: separada do segredo, que o host conhece.
+let mail = rnd() + rnd();
 let loaded = false;
 async function identity() {
   if (loaded) return;
   try {
     const old = JSON.parse((await AsyncStorage.getItem('meme_fighter_net_id')) ?? 'null');
-    if (old) ({ id, secret } = old);
-    else await AsyncStorage.setItem('meme_fighter_net_id', JSON.stringify({ id, secret }));
+    if (old) ({ id, secret, mail = mail } = old);
+    if (!old?.mail) await AsyncStorage.setItem('meme_fighter_net_id', JSON.stringify({ id, secret, mail }));
     loaded = true;
   } catch {
     // sem armazenamento: identidade só desta vez
@@ -138,6 +140,24 @@ export function sendHit(to: string, dmg: number) {
 }
 
 export const myId = () => id;
+export const friendCode = async () => (await identity(), sha256(`friend:${mail}`).slice(0, 8).toUpperCase());
+export type Friend = { code: string; name: string };
+export const listFriends = async (): Promise<Friend[]> => JSON.parse((await AsyncStorage.getItem('meme_fighter_friends').catch(() => null)) ?? '[]');
+/** Quem já entrou na sua sala fica na lista para ser convidado de novo. */
+async function remember(friend: Friend) {
+  const rest = (await listFriends()).filter((f) => f.code !== friend.code);
+  await AsyncStorage.setItem('meme_fighter_friends', JSON.stringify([friend, ...rest].slice(0, 10))).catch(() => {});
+}
+export const sendInvite = (to: string) => api({ op: 'invite', code: online.code, key: hostKey, to: to.toUpperCase(), me: mail, name: me.name });
+export type Inbox = { invites: { from: string; name: string; room: string }[]; declined: { to: string }[] };
+/** Nulo para quem nunca abriu o multiplayer: essa pessoa não consulta a API. */
+export async function checkInbox(): Promise<Inbox | null> {
+  if (!(await AsyncStorage.getItem('meme_fighter_net_id'))) return null;
+  await identity();
+  return api({ op: 'inbox', me: mail });
+}
+export const answerInvite = (from: string, accept: boolean) => api({ op: 'respond', me: mail, from, accept });
+
 export function duelAction(op: DuelOp, other: string = id) {
   if (op === 'accept' || op === 'decline') duel.incoming = '';
   if (online.isHost) duels?.handle(id, op, other);
@@ -202,6 +222,7 @@ export async function hostRoom(name: string) {
             if (!res.ok || m.id !== pid) return send(channel, { k: 'no', reason: res.ok ? 'denied' : res.reason });
             guests.set(pid, { pc, seen: Date.now(), name: String(m.name).slice(0, 18), char: '', x: 0, y: 0, here: false, key: String(m.secret) });
             send(channel, { k: 'welcome' });
+            if (/^[0-9A-F]{8}$/.test(m.fc)) remember({ code: m.fc, name: String(m.name).slice(0, 18) });
             toPeers = [...toPeers.filter((c) => c !== (old as any)?.safe), channel];
             (guests.get(pid) as any).safe = channel;
           }
@@ -297,7 +318,7 @@ export async function joinRoom(code: string, name: string, again = false) {
     const safe = pc.createDataChannel('a');
     const fast = pc.createDataChannel('p', { ordered: false, maxRetransmits: 0 });
     let last = Date.now();
-    safe.onopen = () => send(safe, { k: 'hello', id, secret, name });
+    safe.onopen = () => friendCode().then((fc) => send(safe, { k: 'hello', id, secret, name, fc }));
     safe.onmessage = ({ data }: any) => {
       const m = JSON.parse(data);
       if (m.k === 'no') return leave(m.reason);
