@@ -137,9 +137,8 @@ export function sendHit(to: string, dmg: number) {
   else reliable(toPeers[0], { k: 'hit', to, dmg });
 }
 
-export function duelAction(op: DuelOp, other: string) {
-  if (op === 'invite') duel.outgoing = other;
-  if (op === 'cancel') duel.outgoing = '';
+export const myId = () => id;
+export function duelAction(op: DuelOp, other: string = id) {
   if (op === 'accept' || op === 'decline') duel.incoming = '';
   if (online.isHost) duels?.handle(id, op, other);
   else reliable(toPeers[0], { k: 'duel', op, other });
@@ -227,7 +226,7 @@ export async function hostRoom(name: string) {
     };
     duels = createDuels(
       (to, e) => {
-        if (to === id) return void (onDuel(e), changed());
+        if (to === id) return void (onDuel(e, id), changed());
         reliable((guests.get(to) as any)?.safe, { k: 'duel', e });
       },
       (p) => !!(p === id ? me : guests.get(p))?.here,
@@ -303,7 +302,7 @@ export async function joinRoom(code: string, name: string, again = false) {
       const m = JSON.parse(data);
       if (m.k === 'no') return leave(m.reason);
       if (m.k === 'hit') return queueHit(m.dmg, !!m.duel);
-      if (m.k === 'duel') return void (onDuel(m.e), changed());
+      if (m.k === 'duel') return void (onDuel(m.e, id), changed());
       if (m.k === 'world') return onWorld?.(m.data ?? null);
       if (m.k === 'flags') return void (inbox = [m]);
       toPeers = [safe];

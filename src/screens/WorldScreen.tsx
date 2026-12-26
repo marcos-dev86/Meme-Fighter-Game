@@ -997,7 +997,7 @@ export function WorldScreen() {
       if (duel.with && fighter.health <= 0) {
         fighter.health = fighter.maxHealth;
         duelAction('lost', duel.with);
-        duel.with = '';
+        duel.foes = []; // em equipe o parceiro segue lutando
         takeHits();
         break;
       }
@@ -1051,7 +1051,7 @@ export function WorldScreen() {
     if (online.status === 'on' && (!isSafe() || duel.with))
       online.peers.forEach((p) => {
         const at = p.buffer[p.buffer.length - 1];
-        if (!at || (duel.with ? p.id !== duel.with : p.info?.safe !== false) || !inReach({ x: cx, y: cy }, { x: at.x + 15, y: at.y + 21 })) return;
+        if (!at || (duel.with ? !duel.foes.includes(p.id) : p.info?.safe !== false) || !inReach({ x: cx, y: cy }, { x: at.x + 15, y: at.y + 21 })) return;
         sendHit(p.id, roll.damage);
         fighter.gainEnergy(def.energyGain);
       });

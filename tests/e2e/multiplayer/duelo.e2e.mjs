@@ -35,8 +35,13 @@ try {
   console.log('PASS recusa chega a quem convidou');
   await guest.getByTestId('duel-invite').click();
   await host.getByTestId('duel-card').waitFor();
-  await host.screenshot({ path: '/tmp/convite.png' });
   await host.getByTestId('duel-yes').click();
+  await host.getByTestId('duel-team-1').getByText('Ana').waitFor();
+  await host.screenshot({ path: '/tmp/sala.png' });
+  await guest.getByTestId('duel-ready').click();
+  await guest.waitForTimeout(1500);
+  if (await guest.getByTestId('duel-status').count()) throw new Error('começou sem todos prontos');
+  await host.getByTestId('duel-ready').click();
   await guest.getByText('Duelo contra Ana').waitFor();
   console.log('PASS aceito: duelo começou nos dois');
   const vida = () => host.getByTestId('hp-Ana').last().boundingBox().then((b) => b.width);
